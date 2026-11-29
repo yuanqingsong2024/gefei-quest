@@ -1,0 +1,144 @@
+{
+  "date": "2026-11-29",
+  "updated": "2026-11-29T10:48:00+08:00",
+  "weekday": "weekend",
+  "items": [
+    {
+      "id": "ferraridamiano-converternow",
+      "rank": 1,
+      "name": "Converter NOW（单位与汇率换算）",
+      "category": "生活",
+      "summary": "开源的单位与汇率换算器：边输入边实时换算出同一量的其他单位，页面内还带计算器。可换 200 多种计量单位和 30 多种货币，货币列表含人民币（CNY）、港币、新元、日元、美元、欧元等。质量（克/磅/盎司）、体积（毫升/杯/汤匙）和鞋码都在其中，适合超市比分量、看海外食谱和出行换算。汇率按日更新，数据来自欧洲央行（ECB）公开接口；当天已更新过就用本地缓存，下载失败则回退到内置默认汇率。单位换算本身不需要联网。无广告、无用户跟踪，汇率更新才需要网络。GPL-3.0。有简体与繁体中文（应用内 app_zh.arb / app_zh_TW.arb，商店说明亦有 zh）。Android 7.0+，F-Droid 包名 com.ferrarid.converterpro；也有网页版，不必先装应用。",
+      "why": "消费决策（不是又一本记账本）：在超市拿起进口麦片或洗衣液时，打开质量和体积页，先把盎司、磅、液盎司换成克或毫升，再用内置计算器做「价格÷克数」，得出每 100 克/毫升大概多少钱，再和货架上另一款比。准备出行或看海外标价时，打开货币页看人民币与美元、日元、港币、新元等的大概换算（以欧洲央行日频牌价为参考）。它不会自动算出货架单位价，也不能当理财或购汇建议。可打包「超市换算 + 出行汇率」跟做——怎么切到克/毫升、怎么用计算器算每 100 克单价，以及汇率页怎么用。",
+      "url": "https://github.com/ferraridamiano/ConverterNOW",
+      "repo": "ferraridamiano/ConverterNOW",
+      "stars": 636,
+      "tags": [
+        "消费决策",
+        "单位换算",
+        "汇率",
+        "超市比价",
+        "出行",
+        "中文",
+        "安卓",
+        "F-Droid",
+        "网页版"
+      ],
+      "steps": [
+        "想先试用可打开网页版 https://converter-now.web.app ；要装到手机，用 F-Droid 安装 Converter NOW（包名 com.ferrarid.converterpro），不要侧载来路不明的 APK",
+        "在超市先打开「质量」或「体积」，把包装上的盎司、磅或液盎司换成克或毫升，再用页面里的计算器做「价格÷克数」，得到每 100 克或每 100 毫升的大概单价",
+        "出行或看外币标价时再打开「货币」，查看人民币与美元、日元、港币、新元等的换算。汇率不是购汇或理财建议；国内网络若拉不到欧洲央行牌价，会用内置默认汇率"
+      ],
+      "risk": "F-Droid 建议版为 4.7.0（2026-11-20 上架），GitHub 最新正式版为 4.7.1（2026-11-20 发布）。Android 7.0+。国内 Google Play 可能打不开，建议走 F-Droid；也可直接用网页版。汇率来自欧洲央行公开接口，每日更新，不是实时牌价，也不能当作购汇、投资或理财建议；F-Droid 将其标为依赖非自由网络服务（指拉汇率），单位换算本身可离线。国内网络可能访问不到该接口，失败时使用内置默认汇率，数字可能偏旧。应用不能自动按货架价计算单位价，需要自己用计算器除一下。GPL-3.0，不要把源码并进闭源商业包。不要先去 Docker 自托管网页版。",
+      "sources": [
+        {
+          "title": "README.md",
+          "url": "https://github.com/ferraridamiano/ConverterNOW/blob/master/README.md"
+        },
+        {
+          "title": "F-Droid（com.ferrarid.converterpro，建议版 4.7.0）",
+          "url": "https://f-droid.org/en/packages/com.ferrarid.converterpro/"
+        },
+        {
+          "title": "网页版",
+          "url": "https://converter-now.web.app"
+        },
+        {
+          "title": "简体中文商店说明",
+          "url": "https://github.com/ferraridamiano/ConverterNOW/blob/master/fastlane/metadata/android/zh/full_description.txt"
+        },
+        {
+          "title": "汇率数据来源（欧洲央行 ECB 公开接口）",
+          "url": "https://github.com/ferraridamiano/ConverterNOW/blob/master/lib/models/currencies.dart"
+        }
+      ]
+    },
+    {
+      "id": "egdels-makeacopy",
+      "rank": 2,
+      "name": "MakeACopy（离线扫件）",
+      "category": "生活",
+      "summary": "开源的离线文档扫描仪：用手机拍纸质文件，自动找边并做透视校正，可导出可检索 PDF 或 JPEG；识别出的文字可在手机上逐词校对。全程在设备本地完成，不接云、无跟踪。完整版（F-Droid 与 Google Play 上的正式包）内置 PaddleOCR，含中文等语种，安装包大约 100 MB；GitHub Releases 另外提供仅拉丁字母 OCR 的 Light 版（约 42 MB），中文识别请不要下这个。Apache-2.0。应用内有简体中文（values-zh），可在设置里把语言设为跟随系统或中文。Android 10+，F-Droid 包名 de.schliweb.makeacopy。本工具只负责把纸变成可检索文件，不做证件真伪鉴定。",
+      "why": "家务/家庭琐事（家庭文件数字化，不是又一本保修台账，也不是一上来就自托管）：周末整理抽屉时，把保修卡、说明书、学校通知或缴费回执拍下来，导出带文字层的 PDF，之后能在文件里搜索品名或日期。换机或交给家人前，再把 PDF 存到自己常用的网盘或文件夹。它和此前推荐的 Warracker 是前后工序——这个负责扫清楚，台账软件负责登记到期日。可打包「家庭纸质件离线扫描」跟做——F-Droid 完整版安装、拍摄、裁切、OCR 校对和导出 PDF 的步骤；不要一上来就接 NAS 或 paperless-ngx。",
+      "url": "https://github.com/egdels/makeacopy",
+      "repo": "egdels/makeacopy",
+      "stars": 638,
+      "tags": [
+        "家务",
+        "文档扫描",
+        "OCR",
+        "离线",
+        "中文",
+        "安卓",
+        "F-Droid",
+        "家庭文件"
+      ],
+      "steps": [
+        "用 F-Droid 安装 MakeACopy（包名 de.schliweb.makeacopy，这是带中文识别的完整版，约 100 MB），不要下 GitHub 上的 Light 版，也不要侧载来路不明的 APK",
+        "允许相机权限后，先扫一张保修卡或说明书：确认边缘、必要时手动微调，再走一遍 OCR 校对，最后导出可检索 PDF",
+        "把 PDF 存到自己常用的文件夹即可。先不要开 Inbox，也不要接 NAS、Syncthing 或 paperless-ngx"
+      ],
+      "risk": "F-Droid 建议版为 4.9.2（2026-11-13 上架，完整版，arm64 约 102 MB），GitHub 最新正式版为 4.10.0（2026-11-27），但 Releases 资产主要是 Light 版（仅拉丁字母 OCR）。要识别中文，请走 F-Droid 或 Google Play 的完整版，不要下 Light 包（包名 de.schliweb.makeacopy.light）。仅 Android 10+。官方应用 ID 为 de.schliweb.makeacopy，其他同名不同包名的应用与本项目无关。应用内有简体中文，商店说明目前只有英文。首次识别要在本地跑模型，中低端机可能较慢，识别结果需人工校对，不能当证件真伪或法律效力依据。README 提到可与 SambaLite、paperless-ngx、Syncthing 组成自托管流水线，那是进阶选项，不是第一步。需要相机权限。",
+      "sources": [
+        {
+          "title": "README.md（完整版/Light 版、离线 OCR 与官方包名）",
+          "url": "https://github.com/egdels/makeacopy/blob/main/README.md"
+        },
+        {
+          "title": "F-Droid（de.schliweb.makeacopy，建议版 4.9.2）",
+          "url": "https://f-droid.org/en/packages/de.schliweb.makeacopy/"
+        },
+        {
+          "title": "英文商店说明",
+          "url": "https://github.com/egdels/makeacopy/blob/main/fastlane/metadata/android/en-US/full_description.txt"
+        },
+        {
+          "title": "简体中文界面文案（values-zh）",
+          "url": "https://github.com/egdels/makeacopy/blob/main/app/src/main/res/values-zh/strings.xml"
+        }
+      ]
+    },
+    {
+      "id": "brandonp2412-flex",
+      "rank": 3,
+      "name": "Flex（训练记录本）",
+      "category": "生活",
+      "summary": "开源的离线训练记录本：可自建训练计划，在力量动作里记下重量、次数和组数，也可记录有氧类型与时长，组间用休息计时器，事后用图表看自己的历史。无需账号、不联网也能用，无广告、无用户跟踪，数据留在本机。MIT。有简体和繁体中文（商店说明含 zh-CN）。Android 7.0+，F-Droid 包名仍是 com.presley.flexify（应用现名 Flex，由原 Flexify 更名）。本工具只做记录和回顾，不是训练处方，也不做诊断。",
+      "why": "早晨/日程效率（晨练记录，不是又一个习惯打卡或番茄钟）：把「深蹲、俯卧撑、开合跳」这类 2–3 个动作建成一个短计划，放在工作日早晨；到点打开计划，按组记录次数或重量，用组间计时器控制休息，周末再看图表里这周有没有断。它不告诉你该练什么、该加多少重量。可打包「10 分钟晨练记录」跟做——如何新建一个只含两三个动作的计划、怎么记下第一组、组间计时怎么开，必须标明不是训练处方。",
+      "url": "https://github.com/brandonp2412/Flex",
+      "repo": "brandonp2412/Flex",
+      "stars": 461,
+      "tags": [
+        "早晨",
+        "训练记录",
+        "力量",
+        "有氧",
+        "离线",
+        "中文",
+        "安卓",
+        "F-Droid",
+        "不做训练处方"
+      ],
+      "steps": [
+        "用 F-Droid 安装 Flex（包名 com.presley.flexify），不要侧载来路不明的 APK",
+        "先只建一个含 2–3 个熟悉动作的短计划（例如深蹲、俯卧撑、开合跳），完成一组并记下次数或重量，试用组间休息计时器",
+        "之后用图表回顾自己的记录即可。不要把应用里的数字当成训练处方或健康诊断"
+      ],
+      "risk": "F-Droid 建议版为 2.2.47（2026-11-20 上架），GitHub 最新正式版为 2.2.49（2026-11-26 发布）。仅记录你自己输入的组数和重量，不提供动作教学、负荷安排或康复建议，也不做诊断；有伤病或不确定能否训练时，应咨询专业人员，不要只靠这个应用。需要通知、开机自启、忽略电池优化和前台服务等权限，主要用于组间计时，可按需授予。国内 Google Play 可能打不开，建议走 F-Droid。MIT 许可。仓库约 461 星，比前两则更小，但持续有发版。",
+      "sources": [
+        {
+          "title": "README.md",
+          "url": "https://github.com/brandonp2412/Flex/blob/main/README.md"
+        },
+        {
+          "title": "F-Droid（com.presley.flexify，建议版 2.2.47）",
+          "url": "https://f-droid.org/en/packages/com.presley.flexify/"
+        },
+        {
+          "title": "简体中文商店说明",
+          "url": "https://github.com/brandonp2412/Flex/blob/main/fastlane/metadata/android/zh-CN/full_description.txt"
+        }
+      ]
+    }
+  ]
+}

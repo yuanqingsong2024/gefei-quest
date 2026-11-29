@@ -1,148 +1,142 @@
 {
-  "date": "2026-11-28",
-  "updated": "2026-11-28T10:39:48+08:00",
+  "date": "2026-11-29",
+  "updated": "2026-11-29T10:48:00+08:00",
   "weekday": "weekend",
   "items": [
     {
-      "id": "rozpierog-cofi",
+      "id": "ferraridamiano-converternow",
       "rank": 1,
-      "name": "Cofi（冲泡定时器）",
+      "name": "Converter NOW（单位与汇率换算）",
       "category": "生活",
-      "summary": "开源的咖啡（也可用于茶）冲泡计时器：按预置或自建步骤加粉、注水、等候，屏幕上按秒走完一轮。预置含「终极 V60」、法压壶、Chemex 等（其中若干默认配方来自 James Hoffmann 并获授权），也可自建步骤并按份量缩放。支持画中画、步骤提示音，可选 Wear OS 手表计时。无广告、无用户跟踪。GPL-3.0。有简体中文（应用内 zh 与商店说明）。Android 7.1+，F-Droid 包名 com.omelan.cofi。",
-      "why": "饮食/厨房（不是又一本菜谱或清库存清单）：周末在家手冲时，打开预置的「终极 V60」或「法压壶」，按屏幕步骤加粉、注水、旋动和等候，不必一边看视频一边掐表。家里有固定喝法时，把粉水比和秒数存成自己的配方，早上点一下开始；有 Wear OS 手表可在腕上计时，手机可开画中画。可打包「手冲计时跟做」——预置配方怎么用、自建步骤怎么填，不承诺「完美咖啡」。",
-      "url": "https://github.com/rozPierog/Cofi",
-      "repo": "rozPierog/Cofi",
-      "stars": 446,
+      "summary": "开源的单位与汇率换算器：边输入边实时换算出同一量的其他单位，页面内还带计算器。可换 200 多种计量单位和 30 多种货币，货币列表含人民币（CNY）、港币、新元、日元、美元、欧元等。质量（克/磅/盎司）、体积（毫升/杯/汤匙）和鞋码都在其中，适合超市比分量、看海外食谱和出行换算。汇率按日更新，数据来自欧洲央行（ECB）公开接口；当天已更新过就用本地缓存，下载失败则回退到内置默认汇率。单位换算本身不需要联网。无广告、无用户跟踪，汇率更新才需要网络。GPL-3.0。有简体与繁体中文（应用内 app_zh.arb / app_zh_TW.arb，商店说明亦有 zh）。Android 7.0+，F-Droid 包名 com.ferrarid.converterpro；也有网页版，不必先装应用。",
+      "why": "消费决策（不是又一本记账本）：在超市拿起进口麦片或洗衣液时，打开质量和体积页，先把盎司、磅、液盎司换成克或毫升，再用内置计算器做「价格÷克数」，得出每 100 克/毫升大概多少钱，再和货架上另一款比。准备出行或看海外标价时，打开货币页看人民币与美元、日元、港币、新元等的大概换算（以欧洲央行日频牌价为参考）。它不会自动算出货架单位价，也不能当理财或购汇建议。可打包「超市换算 + 出行汇率」跟做——怎么切到克/毫升、怎么用计算器算每 100 克单价，以及汇率页怎么用。",
+      "url": "https://github.com/ferraridamiano/ConverterNOW",
+      "repo": "ferraridamiano/ConverterNOW",
+      "stars": 636,
       "tags": [
-        "饮食",
-        "厨房",
-        "咖啡",
-        "冲泡计时",
-        "手冲",
+        "消费决策",
+        "单位换算",
+        "汇率",
+        "超市比价",
+        "出行",
         "中文",
         "安卓",
         "F-Droid",
-        "WearOS"
+        "网页版"
       ],
       "steps": [
-        "用 F-Droid 安装 Cofi（包名 com.omelan.cofi），不要侧载来路不明的 APK",
-        "先选一道预置配方（如「终极 V60」或「法压壶」）完整走完一轮，熟悉加粉、注水和等候步骤",
-        "再按自己的粉水比另存一条配方；有手表可再装 Wear OS 配套应用。计时器不保证更好喝"
+        "想先试用可打开网页版 https://converter-now.web.app ；要装到手机，用 F-Droid 安装 Converter NOW（包名 com.ferrarid.converterpro），不要侧载来路不明的 APK",
+        "在超市先打开「质量」或「体积」，把包装上的盎司、磅或液盎司换成克或毫升，再用页面里的计算器做「价格÷克数」，得到每 100 克或每 100 毫升的大概单价",
+        "出行或看外币标价时再打开「货币」，查看人民币与美元、日元、港币、新元等的换算。汇率不是购汇或理财建议；国内网络若拉不到欧洲央行牌价，会用内置默认汇率"
       ],
-      "risk": "F-Droid 建议版与 GitHub Releases 均停在 1.21.5（2024-05-17 发布，F-Droid 2024-05-22 上架）。仓库 changelog 写过 1.21.11（2025-02）及之后的未发布改动，最近一次推送约在 2026-06，不要指望频繁更新；对单纯计时器来说现有功能通常够用。仅 Android（可选 Wear OS）。国内 Google Play 可能无法打开，建议走 F-Droid。GPL-3.0，不要把源码并进闭源商业包。本应用只负责计时和步骤提示，不提供营养建议，也不保证咖啡更好喝。",
+      "risk": "F-Droid 建议版为 4.7.0（2026-11-20 上架），GitHub 最新正式版为 4.7.1（2026-11-20 发布）。Android 7.0+。国内 Google Play 可能打不开，建议走 F-Droid；也可直接用网页版。汇率来自欧洲央行公开接口，每日更新，不是实时牌价，也不能当作购汇、投资或理财建议；F-Droid 将其标为依赖非自由网络服务（指拉汇率），单位换算本身可离线。国内网络可能访问不到该接口，失败时使用内置默认汇率，数字可能偏旧。应用不能自动按货架价计算单位价，需要自己用计算器除一下。GPL-3.0，不要把源码并进闭源商业包。不要先去 Docker 自托管网页版。",
       "sources": [
         {
           "title": "README.md",
-          "url": "https://github.com/rozPierog/Cofi/blob/main/README.md"
+          "url": "https://github.com/ferraridamiano/ConverterNOW/blob/master/README.md"
         },
         {
-          "title": "项目主页",
-          "url": "https://rozpierog.github.io/Cofi/"
+          "title": "F-Droid（com.ferrarid.converterpro，建议版 4.7.0）",
+          "url": "https://f-droid.org/en/packages/com.ferrarid.converterpro/"
         },
         {
-          "title": "F-Droid（com.omelan.cofi，建议版 1.21.5）",
-          "url": "https://f-droid.org/en/packages/com.omelan.cofi/"
-        },
-        {
-          "title": "默认配方说明（含 Hoffmann 授权）",
-          "url": "https://github.com/rozPierog/Cofi/blob/main/docs/Contribute/Recipe.md"
+          "title": "网页版",
+          "url": "https://converter-now.web.app"
         },
         {
           "title": "简体中文商店说明",
-          "url": "https://github.com/rozPierog/Cofi/blob/main/fastlane/metadata/android/zh-CN/full_description.txt"
+          "url": "https://github.com/ferraridamiano/ConverterNOW/blob/master/fastlane/metadata/android/zh/full_description.txt"
+        },
+        {
+          "title": "汇率数据来源（欧洲央行 ECB 公开接口）",
+          "url": "https://github.com/ferraridamiano/ConverterNOW/blob/master/lib/models/currencies.dart"
         }
       ]
     },
     {
-      "id": "vmiklos-plees-tracker",
+      "id": "egdels-makeacopy",
       "rank": 2,
-      "name": "Plees Tracker（睡眠档案）",
+      "name": "MakeACopy（离线扫件）",
       "category": "生活",
-      "summary": "极简睡眠起止记录本：像秒表一样手动开始和结束，睡眠期间不做监测、不额外耗电。可查看一段时间内的场次、每日合计均值，结束后可自行打分；支持桌面小组件和快捷设置磁贴，以及 CSV 导入导出。日历同步、本机文件夹自动备份，以及 Health Connect（默认关闭，只写本应用的睡眠时段、不读取其他应用）都是可选项。MIT。建议走 F-Droid 的 foss 版本（无 Google 专有依赖，自动备份只能到本机文件夹）。最新 v26.8.2（2026-11-21 发布，F-Droid 2026-11-25 上架）。Android 7.0+。本工具只做记录和统计，不做诊断。",
-      "why": "家庭健康资料整理（睡眠档案，不是监测手环、更不是诊疗）：睡前把小组件放到床头屏，点一下开始，起床再点结束，周末补觉或工作日作息都能留下起止时间，而不靠回忆。周一打开看「过去一周」的每日合计均值（默认看板是近一周；「理想睡眠时长」只用于图表），需要换机时再导出 CSV。不要根据均值自行下诊断或改用药。可打包「床头一键睡眠档案」跟做——小组件、周统计和 CSV 备份步骤，必须标明不做诊断。",
-      "url": "https://github.com/vmiklos/plees-tracker",
-      "repo": "vmiklos/plees-tracker",
-      "stars": 241,
+      "summary": "开源的离线文档扫描仪：用手机拍纸质文件，自动找边并做透视校正，可导出可检索 PDF 或 JPEG；识别出的文字可在手机上逐词校对。全程在设备本地完成，不接云、无跟踪。完整版（F-Droid 与 Google Play 上的正式包）内置 PaddleOCR，含中文等语种，安装包大约 100 MB；GitHub Releases 另外提供仅拉丁字母 OCR 的 Light 版（约 42 MB），中文识别请不要下这个。Apache-2.0。应用内有简体中文（values-zh），可在设置里把语言设为跟随系统或中文。Android 10+，F-Droid 包名 de.schliweb.makeacopy。本工具只负责把纸变成可检索文件，不做证件真伪鉴定。",
+      "why": "家务/家庭琐事（家庭文件数字化，不是又一本保修台账，也不是一上来就自托管）：周末整理抽屉时，把保修卡、说明书、学校通知或缴费回执拍下来，导出带文字层的 PDF，之后能在文件里搜索品名或日期。换机或交给家人前，再把 PDF 存到自己常用的网盘或文件夹。它和此前推荐的 Warracker 是前后工序——这个负责扫清楚，台账软件负责登记到期日。可打包「家庭纸质件离线扫描」跟做——F-Droid 完整版安装、拍摄、裁切、OCR 校对和导出 PDF 的步骤；不要一上来就接 NAS 或 paperless-ngx。",
+      "url": "https://github.com/egdels/makeacopy",
+      "repo": "egdels/makeacopy",
+      "stars": 638,
       "tags": [
-        "家庭健康",
-        "睡眠记录",
-        "档案",
-        "不做诊断",
-        "本地",
-        "安卓",
-        "F-Droid"
-      ],
-      "steps": [
-        "用 F-Droid 安装 plees-tracker（包名 hu.vmiklos.plees_tracker）",
-        "把开始/结束小组件放到床头屏，今晚只用来手动开始和结束一晚，先不要开日历或 Health Connect",
-        "过后在看板上查看近一周统计；换机前再导出 CSV。平均值不是诊疗建议"
-      ],
-      "risk": "无完整中文界面（仓库内有捷克语、西班牙语、韩语、巴西葡萄牙语、瑞典语等）。必须手动按开始/结束，忘了就没有记录。F-Droid 列出日历、勿扰、Health Connect 等权限，默认不必全开：日历同步和 Health Connect 都是可选项，且不应当作唯一备份。foss 版自动备份只能到本机文件夹；Google Drive 备份仅在 Play 商店的 gplay 构建中提供。均值和「理想睡眠时长」都不是睡眠诊疗或用药建议。仅 Android。仓库约 241 星。README 仍写 BSD-style，LICENSE 文件为 MIT。",
-      "sources": [
-        {
-          "title": "README.md",
-          "url": "https://github.com/vmiklos/plees-tracker/blob/master/README.md"
-        },
-        {
-          "title": "用户手册：用法（手动起止、小组件、备份与 Health Connect）",
-          "url": "https://vmiklos.hu/plees-tracker/usage.html"
-        },
-        {
-          "title": "F-Droid（hu.vmiklos.plees_tracker，建议版 26.8.2）",
-          "url": "https://f-droid.org/en/packages/hu.vmiklos.plees_tracker/"
-        },
-        {
-          "title": "LICENSE（MIT）",
-          "url": "https://github.com/vmiklos/plees-tracker/blob/master/LICENSE"
-        }
-      ]
-    },
-    {
-      "id": "kylecorry31-trail-sense",
-      "rank": 3,
-      "name": "Trail Sense（郊游多工具）",
-      "category": "生活",
-      "summary": "完全离线的 Android 郊游多工具：出门前规划打包清单、日落前提醒、指南针（需设备有指南针传感器）、路径与 Backtrack 折返、把照片当作地图、手电筒等。气压计天气预测仅在手机有气压传感器时可用，且不是官方预报。应用声明永不联网，数据只存在本机。应用代码 MIT；内置生存手册另为 CC BY-SA 4.0。商店说明有简体中文。F-Droid 包名 com.kylecorry.trail_sense。GitHub 最新 8.3.0（2026-11-25）；查阅 F-Droid 页面时更新说明仍写 8.2.0，先用 F-Droid 即可使用打包和日落提醒。约 3056 星。",
-      "why": "早晨/日程效率里的周末出行准备（不是重自托管导航站，也不是生存挑战）：去公园或近郊徒步前，先用「规划行李」列出水和鞋、充电宝，出门前逐项勾掉，减少忘带。打开日落提醒（需定位，后台定位可选），方便在天黑前开始返回；若走了不熟的小路，可开 Backtrack 原路折返。可打包「周末郊游出发包」——打包模板加日落提醒步骤。不要把应用当作唯一导航或官方天气。",
-      "url": "https://github.com/kylecorry31/Trail-Sense",
-      "repo": "kylecorry31/Trail-Sense",
-      "stars": 3056,
-      "tags": [
-        "日程",
-        "周末出行",
-        "打包清单",
-        "日落提醒",
+        "家务",
+        "文档扫描",
+        "OCR",
         "离线",
+        "中文",
         "安卓",
         "F-Droid",
-        "中文说明"
+        "家庭文件"
       ],
       "steps": [
-        "用 F-Droid 安装 Trail Sense（包名 com.kylecorry.trail_sense）；想用 GitHub 上更新的 8.3.0 再自行对照签名",
-        "先只做两件事：写一份周末出门打包清单，并打开日落提醒（按需授予定位）",
-        "不要用应用内天气预测当作出行依据，也不要把它当成唯一的指南针或地图"
+        "用 F-Droid 安装 MakeACopy（包名 de.schliweb.makeacopy，这是带中文识别的完整版，约 100 MB），不要下 GitHub 上的 Light 版，也不要侧载来路不明的 APK",
+        "允许相机权限后，先扫一张保修卡或说明书：确认边缘、必要时手动微调，再走一遍 OCR 校对，最后导出可检索 PDF",
+        "把 PDF 存到自己常用的文件夹即可。先不要开 Inbox，也不要接 NAS、Syncthing 或 paperless-ngx"
       ],
-      "risk": "作者写明：这是工具，野外须有备用装备和技能，不能单独依赖它。指南针、天气功能受手机硬件限制；气压计「预测」不是气象台预警，也不是出行安全保证。中国城市的兴趣点和路径精细度可能不如常用地图，更适合公园、步道和营地。应用声明永不联网，后台定位仅用于日落提醒等本地功能。生存手册许可证（CC BY-SA 4.0）与应用 MIT 不同，不要未按许可再分发手册内容。单一开发者维护，开放议题较多。仅 Android。",
+      "risk": "F-Droid 建议版为 4.9.2（2026-11-13 上架，完整版，arm64 约 102 MB），GitHub 最新正式版为 4.10.0（2026-11-27），但 Releases 资产主要是 Light 版（仅拉丁字母 OCR）。要识别中文，请走 F-Droid 或 Google Play 的完整版，不要下 Light 包（包名 de.schliweb.makeacopy.light）。仅 Android 10+。官方应用 ID 为 de.schliweb.makeacopy，其他同名不同包名的应用与本项目无关。应用内有简体中文，商店说明目前只有英文。首次识别要在本地跑模型，中低端机可能较慢，识别结果需人工校对，不能当证件真伪或法律效力依据。README 提到可与 SambaLite、paperless-ngx、Syncthing 组成自托管流水线，那是进阶选项，不是第一步。需要相机权限。",
+      "sources": [
+        {
+          "title": "README.md（完整版/Light 版、离线 OCR 与官方包名）",
+          "url": "https://github.com/egdels/makeacopy/blob/main/README.md"
+        },
+        {
+          "title": "F-Droid（de.schliweb.makeacopy，建议版 4.9.2）",
+          "url": "https://f-droid.org/en/packages/de.schliweb.makeacopy/"
+        },
+        {
+          "title": "英文商店说明",
+          "url": "https://github.com/egdels/makeacopy/blob/main/fastlane/metadata/android/en-US/full_description.txt"
+        },
+        {
+          "title": "简体中文界面文案（values-zh）",
+          "url": "https://github.com/egdels/makeacopy/blob/main/app/src/main/res/values-zh/strings.xml"
+        }
+      ]
+    },
+    {
+      "id": "brandonp2412-flex",
+      "rank": 3,
+      "name": "Flex（训练记录本）",
+      "category": "生活",
+      "summary": "开源的离线训练记录本：可自建训练计划，在力量动作里记下重量、次数和组数，也可记录有氧类型与时长，组间用休息计时器，事后用图表看自己的历史。无需账号、不联网也能用，无广告、无用户跟踪，数据留在本机。MIT。有简体和繁体中文（商店说明含 zh-CN）。Android 7.0+，F-Droid 包名仍是 com.presley.flexify（应用现名 Flex，由原 Flexify 更名）。本工具只做记录和回顾，不是训练处方，也不做诊断。",
+      "why": "早晨/日程效率（晨练记录，不是又一个习惯打卡或番茄钟）：把「深蹲、俯卧撑、开合跳」这类 2–3 个动作建成一个短计划，放在工作日早晨；到点打开计划，按组记录次数或重量，用组间计时器控制休息，周末再看图表里这周有没有断。它不告诉你该练什么、该加多少重量。可打包「10 分钟晨练记录」跟做——如何新建一个只含两三个动作的计划、怎么记下第一组、组间计时怎么开，必须标明不是训练处方。",
+      "url": "https://github.com/brandonp2412/Flex",
+      "repo": "brandonp2412/Flex",
+      "stars": 461,
+      "tags": [
+        "早晨",
+        "训练记录",
+        "力量",
+        "有氧",
+        "离线",
+        "中文",
+        "安卓",
+        "F-Droid",
+        "不做训练处方"
+      ],
+      "steps": [
+        "用 F-Droid 安装 Flex（包名 com.presley.flexify），不要侧载来路不明的 APK",
+        "先只建一个含 2–3 个熟悉动作的短计划（例如深蹲、俯卧撑、开合跳），完成一组并记下次数或重量，试用组间休息计时器",
+        "之后用图表回顾自己的记录即可。不要把应用里的数字当成训练处方或健康诊断"
+      ],
+      "risk": "F-Droid 建议版为 2.2.47（2026-11-20 上架），GitHub 最新正式版为 2.2.49（2026-11-26 发布）。仅记录你自己输入的组数和重量，不提供动作教学、负荷安排或康复建议，也不做诊断；有伤病或不确定能否训练时，应咨询专业人员，不要只靠这个应用。需要通知、开机自启、忽略电池优化和前台服务等权限，主要用于组间计时，可按需授予。国内 Google Play 可能打不开，建议走 F-Droid。MIT 许可。仓库约 461 星，比前两则更小，但持续有发版。",
       "sources": [
         {
           "title": "README.md",
-          "url": "https://github.com/kylecorry31/Trail-Sense/blob/main/README.md"
+          "url": "https://github.com/brandonp2412/Flex/blob/main/README.md"
         },
         {
-          "title": "用户指南",
-          "url": "https://kylecorry.com/Trail-Sense/user-guide/"
-        },
-        {
-          "title": "F-Droid（com.kylecorry.trail_sense）",
-          "url": "https://f-droid.org/en/packages/com.kylecorry.trail_sense/"
+          "title": "F-Droid（com.presley.flexify，建议版 2.2.47）",
+          "url": "https://f-droid.org/en/packages/com.presley.flexify/"
         },
         {
           "title": "简体中文商店说明",
-          "url": "https://github.com/kylecorry31/Trail-Sense/blob/main/fastlane/metadata/android/zh-CN/full_description.txt"
-        },
-        {
-          "title": "GitHub Release 8.3.0",
-          "url": "https://github.com/kylecorry31/Trail-Sense/releases/tag/8.3.0"
+          "url": "https://github.com/brandonp2412/Flex/blob/main/fastlane/metadata/android/zh-CN/full_description.txt"
         }
       ]
     }
