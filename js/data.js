@@ -764,50 +764,6 @@
 
   const WEEKLY_UPDATES = [
     {
-      id: 'w-2026-10-13-b',
-      week: '2026-W42',
-      title: '新词侦察：intitle 一眼看竞争',
-      summary:
-        '搜需求词后再用 intitle:该词 看标题命中页数量。新人优先低竞争、有一点搜索量的词；尽快发布优于尽善尽美。热点词要快，但上线后仍应做 On-Page 与外链。',
-      url: 'https://new.web.cafe/tutorial/ww4r3rsllv',
-      tags: ['新词', '定词'],
-      xp: 5,
-      addedAt: '2026-10-13',
-    },
-    {
-      id: 'w-2026-10-13-c',
-      week: '2026-W42',
-      title: '托管条款与商用提醒',
-      summary:
-        '若计划 AdSense 等商用变现，上线前核对托管商条款。部分 Hobby/免费档偏非商用。空站或采集站不宜申请广告；先保证原创与可用导航。',
-      url: '',
-      tags: ['托管', '变现'],
-      xp: 5,
-      addedAt: '2026-10-13',
-    },
-    {
-      id: 'w-2026-10-16-a',
-      week: '2026-W42',
-      title: '同类方案：内容为主 + 外链质量',
-      summary:
-        '同路人（子木等）常把精力拆成：内容解决真实搜索意图为主，外链看质量不看堆量，技术做爬取/速度/移动端基建。选题前先写清受众，避免蹭无关热词把主题做散。',
-      url: 'https://bysocket.com/seo-tips-2025/',
-      tags: ['同类方案', '内容', '外链'],
-      xp: 5,
-      addedAt: '2026-10-16',
-    },
-    {
-      id: 'w-2026-10-16-b',
-      week: '2026-W42',
-      title: '同类方案：AdSense 信任页三件套',
-      summary:
-        '公开拒审复盘常提到：About / Contact / Privacy 配齐、内容像正经项目、HTTPS+移动端可用。文章数量不是唯一标准；空站或假联系方式风险高。以 AdSense 官方帮助为准。',
-      url: 'https://developer.cloud.tencent.com/article/2684092',
-      tags: ['同类方案', 'AdSense', '合规'],
-      xp: 5,
-      addedAt: '2026-10-16',
-    },
-    {
       id: 'w-2026-10-16-c',
       week: '2026-W42',
       title: '同类方案：Google / Ahrefs 三支柱',
@@ -985,6 +941,50 @@
       tags: ['GSC', '流量分析'],
       xp: 5,
       addedAt: '2026-11-16',
+    },
+    {
+      id: 'w-2026-11-23-a',
+      week: '2026-W48',
+      title: 'Search Analytics API 也能筛品牌词和多模态了',
+      summary:
+        'Search Central 于 11 月 16 日宣布，效果报告里已有的三项能力现已进入 Search Analytics API。可以用 brandedClassification 对比品牌词与非品牌词（仅符合条件的资源才有数据；不符合时接口不返回这类行），把 type 设为 webMultimodal 查看 Google 镜头、Android 圈选搜索以及在搜索中上传图片带来的表现，并用 filterLists 一次按多个国家或设备筛选。小站若只在 GSC 界面看效果报告，不必改任何设置；只有自己做报表或自动化时才需要改 API 请求。',
+      url: 'https://developers.google.com/search/blog/2026/11/search-analytics-api-update',
+      tags: ['GSC', 'API'],
+      xp: 5,
+      addedAt: '2026-11-23',
+    },
+    {
+      id: 'w-2026-11-30-a',
+      week: '2026-W49',
+      title: '11 月核心更新已结束，12 月更新已预告、尚未开始',
+      summary:
+        'Google 搜索状态看板确认，November 2026 核心更新已于 2026-11-24 06:03（美国太平洋时间，上海时间当天 22:03）推送结束，自 11 月 10 日起约两周。官方建议等推送完成后再至少看一整周的 GSC 数据再判断，大约要到 12 月初数据更齐。同一天 Google 预告了 December 2026 核心更新：重点是更好理解并排序相关内容（含更长、更复杂的问题），以及改善已开启个性化用户的结果，面向所有地区和语言；排期在 2026 年 12 月发布，目前尚未开始推送。看板里这条预告可能显示为进行中，并不等于更新已上线。小站先观察，不要做听说对 SEO 不好就删元素这类快修；是否开推以搜索状态看板为准。',
+      url: 'https://developers.google.com/search/docs/appearance/core-updates',
+      tags: ['核心更新', 'GSC'],
+      xp: 5,
+      addedAt: '2026-11-30',
+    },
+    {
+      id: 'w-2026-11-30-b',
+      week: '2026-W49',
+      title: 'GSC 里的 404，多数不用逐条修',
+      summary:
+        'Search Central 11 月 27 日把 404 排查说明写进了抓取错误指南：页面已删除且没有替代页时，应返回真正的 404 或 410。Search Console 里出现 404 很常见，通常不会触发人工处理，也不会伤害整站收录或排名，不必把每一条都修掉。已确认的 404 网址不会明显占用抓取预算；也不要在 robots.txt 里拦截它们，否则 Google 看不到 404/410，反而不容易从索引里拿掉。不要把已删除页一律跳转到首页或放占位内容，那会被当成软 404；只有存在对等的新页面时才做跳转，并从站点地图里去掉已删除网址。',
+      url: 'https://developers.google.com/search/docs/crawling-indexing/troubleshoot-crawling-errors',
+      tags: ['GSC', '404', '抓取'],
+      xp: 5,
+      addedAt: '2026-11-30',
+    },
+    {
+      id: 'w-2026-11-30-c',
+      week: '2026-W49',
+      title: '站点地图请交 XML 或 txt，HTML 导航页提交不了',
+      summary:
+        'Search Central 11 月 27 日把早期博文里仍有效的说明补进了站点地图文档：给访客看的 HTML 导航页可以帮助人和搜索引擎浏览，但不是可以在 Search Console 里提交的站点地图格式，应提交 XML 或纯文本网址列表。站点地图索引文件只能列出普通站点地图，不支持再嵌套另一份索引文件。小站通常在网站根目录放一份 XML 或 sitemap.txt 就够，使用绝对网址，并把已删除的页面从地图里拿掉。',
+      url: 'https://developers.google.com/search/docs/crawling-indexing/sitemaps/build-sitemap',
+      tags: ['GSC', '站点地图'],
+      xp: 5,
+      addedAt: '2026-11-30',
     },
 ];
 
