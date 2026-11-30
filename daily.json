@@ -2,9 +2,9 @@
   "site": "出海小站练站营",
   "url": "https://yuanqingsong2024.github.io/gefei-quest/",
   "schema": 1,
-  "generatedAt": "2026-11-28T04:40:44.030Z",
-  "latestId": 118,
-  "latestDate": "2026-11-28",
+  "generatedAt": "2026-11-30T00:43:34.866Z",
+  "latestId": 119,
+  "latestDate": "2026-11-30",
   "links": {
     "stats": "https://yuanqingsong2024.github.io/gefei-quest/#me-stats",
     "changelog": "https://yuanqingsong2024.github.io/gefei-quest/#changelog",
@@ -13,6 +13,18 @@
     "rank": "https://yuanqingsong2024.github.io/gefei-quest/#war-rank"
   },
   "entries": [
+    {
+      "id": 119,
+      "date": "2026-11-30",
+      "tag": "赚钱榜",
+      "title": "每日赚钱榜 · 2026-11-30",
+      "items": [
+        "No.1 SiteGround Affiliate：写主机或 WordPress 教程，官方联盟页写明按自然月合资格销售档支付一次性佣金：1–5单约50美元/单，6–10单约75美元/单，11–20单最高约100美元/单，21单以上可谈定制；另对非主机类其他服务可拿首年约60%（以官方页与条款为准）",
+        "No.2 Payhip：上架自己拥有版权的数字下载，官方帮助中心写明默认免费档约0美元/月、每笔另收约5%平台交易费，Plus 约29美元/月收约2%，Pro 约99美元/月不再收平台交易费；各档功能、产品数量和营收上限相同，PayPal/Stripe 仍按各自费率另计（以官方帮助为准）",
+        "No.3 Cloudflare Pages：按官方文档用免费档部署英文工具或指南小站；官方限制页写明免费档每月最多约500次构建、单站最多约2万个文件、每项目最多约100个自定义域名，账户最多约100个项目；Workers 定价页写明对静态资源的请求免费且不限次数（以官方文档为准）"
+      ],
+      "url": "https://yuanqingsong2024.github.io/gefei-quest/#war-rank"
+    },
     {
       "id": 118,
       "date": "2026-11-28",
@@ -116,41 +128,30 @@
         "No.3 Railway：按官方入门部署英文工具或指南小站；官方文档写明 Free 档约0美元/月、每月约1美元用量且无须绑卡，空闲约5–10分钟后会休眠（自定义域名须升至 Hobby，约5美元/月）"
       ],
       "url": "https://yuanqingsong2024.github.io/gefei-quest/#war-rank"
-    },
-    {
-      "id": 109,
-      "date": "2026-11-21",
-      "tag": "内容",
-      "title": "AI生活合集新增「年终账单复盘员」场景文选题",
-      "items": [
-        "「AI生活起号选题方案」合集置顶新增：让AI当年终账单复盘员——先脱敏导出流水，再问「今年喝了多少咖啡」，数字用表格核对；改预算本人定，付款别交给它；含跟做闭环、提示词两则、小红书与闲鱼跟做包角度",
-        "附凤凰WEEKLY／章鱼（凤凰网与网易）、IT Yes, OK!、慢复利、ChatExcel方法稿、三月AI、什么值得买来源口径；23笔／1106.13元是凤凰WEEKLY作者实测，ChatExcel金额为示意，《三月AI》测试账单为虚构样例，均不得写成读者账单；官方导出、本机脱敏、公式复核，不代登录导出退订，不承诺省钱；与10-28订阅刺客猎手、11-10双11购物参谋区分。SW 缓存 67"
-      ],
-      "url": "https://yuanqingsong2024.github.io/gefei-quest/#war-rank-ai-life"
     }
   ],
   "rank": {
-    "date": "2026-11-27",
+    "date": "2026-11-30",
     "url": "https://yuanqingsong2024.github.io/gefei-quest/#war-rank",
     "json": "https://yuanqingsong2024.github.io/gefei-quest/data/rank.json",
     "top3": [
       {
         "rank": 1,
-        "name": "GreenGeeks Affiliate：写主机或 WordPress 教程，官方联盟页与条款写明按自然月合资格销售档支付一次性佣金：当月第1单约50美元/单，第2至第6单分别把当月全部订单上调至约60、70、80、90、100美元/单，10单以上可谈定制；约在销售月结束后35–40天经 PayPal 发放（须审核退款期，以官方页与条款为准）",
+        "name": "SiteGround Affiliate：写主机或 WordPress 教程，官方联盟页写明按自然月合资格销售档支付一次性佣金：1–5单约50美元/单，6–10单约75美元/单，11–20单最高约100美元/单，21单以上可谈定制；另对非主机类其他服务可拿首年约60%（以官方页与条款为准）",
         "type": "联盟营销",
-        "source_url": "https://www.greengeeks.com/affiliates"
+        "source_url": "https://www.siteground.com/affiliates"
       },
       {
         "rank": 2,
-        "name": "Lulu：在官方书店上架自己拥有版权的纸质书或电子书，官方书店页与《Creator Revenue Guide》（约2026-11-24更新）写明出版上架免费；纸质书在扣除印刷和发行费用后的毛利约80%归创作者、约20%归平台，电子书毛利约90%归创作者；PayPal 满约5美元可按月打款（以官方说明为准）",
+        "name": "Payhip：上架自己拥有版权的数字下载，官方帮助中心写明默认免费档约0美元/月、每笔另收约5%平台交易费，Plus 约29美元/月收约2%，Pro 约99美元/月不再收平台交易费；各档功能、产品数量和营收上限相同，PayPal/Stripe 仍按各自费率另计（以官方帮助为准）",
         "type": "数字产品/接单",
-        "source_url": "https://www.lulu.com/sell-on-lulu"
+        "source_url": "https://help.payhip.com/article/102-billing-and-upgrading"
       },
       {
         "rank": 3,
-        "name": "Sevalla：按官方定价页用静态站点托管部署英文工具或指南小站；官方写明静态托管无月费，每个账户账期内含约100GB流量、约600分钟构建和最多约100个站点（单站约1GB），超出后流量约0.10美元/GB、构建约0.05美元/分钟，须绑卡并遵守公平使用政策",
+        "name": "Cloudflare Pages：按官方文档用免费档部署英文工具或指南小站；官方限制页写明免费档每月最多约500次构建、单站最多约2万个文件、每项目最多约100个自定义域名，账户最多约100个项目；Workers 定价页写明对静态资源的请求免费且不限次数（以官方文档为准）",
         "type": "出海小站",
-        "source_url": "https://sevalla.com/pricing/"
+        "source_url": "https://developers.cloudflare.com/pages/platform/limits/"
       }
     ]
   }
