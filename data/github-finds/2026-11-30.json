@@ -1,0 +1,222 @@
+{
+  "date": "2026-11-30",
+  "updated": "2026-11-30T09:42:17+08:00",
+  "weekday": "weekday",
+  "items": [
+    {
+      "id": "zeebees-seo-geo-audit",
+      "rank": 1,
+      "name": "seo-geo-audit",
+      "category": "项目",
+      "summary": "符合 agentskills.io 的 Agent Skill：审计一个网站的技术 SEO，以及 ChatGPT、Perplexity、Gemini、Claude、Google 等回答引擎能否抓到、读懂并引用它。交付物是一张带证据的表，每一行都要求有实际抓到的字节，而不是只读页面标签。共 44 项检查、7 组：主机名与 canonical、语言、页面基础（含服务端渲染对比空 SPA 壳）、结构化数据（BlogPosting / BreadcrumbList / WebSite、FAQPage、E-E-A-T 作者）、AI 爬虫访问（按各家爬虫身份实抓、llms.txt、.md 交替页、IndexNow、feeds）、速度与缓存（含人机 HTML 对照以发现隐身）、站点地图与错误页。另有一组诚实列出它查不到的东西（Search Console、GA4、外链、实地 CWV 等）。每项带 [proven] / [bet] / [contested] 置信标签；可选把表格打成 PDF，技能本身不依赖 npm 包。明确不评估内容质量、关键词策略或外链。MIT。仓库较新，约 14 星，2026-11-22 仍有推送。官方安装示例是拷到 ~/.claude/skills/；技能是标准 SKILL.md，并不绑死某一家产品，但作者没有为 Hermes 写官方说明。",
+      "why": "对 autograph-ai（Vue3+Vite+FastAPI SEO/GEO 内容 SaaS）最有用：近期已推过构建期产物（aeo.js、agentmarkup）、发布后单页质量审计（squirrelscan）、模板簇薄内容门禁（pseolint）、就绪度评分（GEO Optimizer）、引用追踪（Limelit、OpenGSO）。缺的是「用各家 AI 爬虫的真实身份去抓已发布页，对照人类 HTML，看 CDN/WAF 是否拦了机器人，以及 CSR 空壳对爬虫是不是同样是空的」。可执行：1）选一篇已发布的文章 URL（不要用首页或栏目列表），让编码代理按该技能跑一遍，先看 C 组（SSR vs 空壳）和 E 组（各 bot 实抓、llms.txt）。2）把「必须拿到响应字节才算检查完成」写进发布清单——robots.txt 放行不等于 PerplexityBot 真能抓到。3）对照技能里的 FAQ 口径（README 写明 Google 已于 2026-05 取消 FAQ 富结果），不要把过时的 FAQPage 当成必过项。不要把技能原文并进商业产品当卖点；仓库星数少，检查项会变，以实测为准。技术资格不等于会被引用。",
+      "url": "https://github.com/zeebees/seo-geo-audit",
+      "repo": "zeebees/seo-geo-audit",
+      "stars": 14,
+      "tags": [
+        "SEO",
+        "GEO",
+        "AEO",
+        "AI爬虫",
+        "SKILL.md",
+        "autograph-ai"
+      ],
+      "steps": [
+        "拷贝 skills/seo-geo-audit 到代理的 skills 目录（Claude Code 示例为 ~/.claude/skills/），对一篇已发布文章 URL 跑审计，不要用首页或栏目列表",
+        "先看 C 组（空 SPA 壳）和 E 组（按各 AI 爬虫身份实抓）；robots.txt 放行不能代替实抓",
+        "不要用它评估内容质量，也不要把技能原文并进产品；结果只说明技术上够不够被发现，不保证会被引用"
+      ],
+      "risk": "仓库较新，约 14 星。官方安装路径面向 Claude Code，没有 Hermes 官方说明。不覆盖内容质量、关键词或外链。autograph 若是未预渲染的 Vue CSR，C 组会如实标出空壳——这是信号，不是误报。技能写明 IndexNow 到不了 Google；[bet] 项缺失记为 ABSENT，不是失败。MIT。",
+      "sources": [
+        {
+          "title": "README.md",
+          "url": "https://github.com/zeebees/seo-geo-audit/blob/main/README.md"
+        },
+        {
+          "title": "SKILL.md",
+          "url": "https://github.com/zeebees/seo-geo-audit/blob/main/skills/seo-geo-audit/SKILL.md"
+        },
+        {
+          "title": "references/checks.md",
+          "url": "https://github.com/zeebees/seo-geo-audit/blob/main/skills/seo-geo-audit/references/checks.md"
+        },
+        {
+          "title": "LICENSE（MIT）",
+          "url": "https://github.com/zeebees/seo-geo-audit/blob/main/LICENSE"
+        }
+      ]
+    },
+    {
+      "id": "forget-c-jellyfish",
+      "rank": 2,
+      "name": "Jellyfish",
+      "category": "项目",
+      "summary": "开源 AI 短剧制作工作台：把章节原文划成场次（每场可回看对应原文），在共享资产库里管理可跨项目复用的演员、场景、道具和服装，再到分镜画布上把镜头描述、参考图连到图片模型，生成并比较候选画面。可用自己的话向画布助手提出修改，审阅提案后再应用；同一会话里可先出静帧，再把它当作视频首帧。支持从外部 MCP 客户端读取、编辑并运行画布，取回生成结果。前端 React+Vite，后端 FastAPI，界面默认中文，也有英文。Apache-2.0。首次体验用 Docker Compose（含 MySQL 与 S3 兼容对象存储），工作台在 http://localhost:7788。模型密钥可选：不配也能先看工作台和剧本拆分；真正出图或出视频前，要在「模型管理」里添加供应商，并为文本、图片、视频分别设置默认模型。.env.example 里 OPENAI_API_KEY 是注释掉的可选项，MCP 需自行填写 MCP_SECRET_KEY。约 7459 星，2026-11-28 仍有推送。",
+      "why": "对 soloforge-storyfactory（React+FastAPI AI 漫剧故事工厂）最有用：技术栈几乎同构。近期已对照过 Wind Comic 的角色 DNA 与节奏门禁、NovelVids 的可导出 Skills、Nomi 与 LocalMiniDrama 的画布和场景库。Jellyfish 补的是一套完整开源工作台里的「章节→场次原文回溯、全局资产库、分镜画布节点、画布助手审提案、画布 MCP」产品结构，可以直接对照字段和流程。可执行：1）本机按官方 Compose 拉起后，先不配图片/视频密钥，走「创建第一个项目」，把一章剧本拆成场次，看每场能否回到原文，对照 StoryFactory 是否也要保留这种回溯。2）打开资产库，列出演员/场景/道具/服装字段，抽出与自己角色锁、场景库可对齐的最小字段集，只抄数据结构，不要并仓。3）需要时再打开画布 MCP，用已有编码代理连一次，读写一张镜头卡。不要把整仓并进商业产品；生成效果和花费取决于你自己配置的模型供应商。",
+      "url": "https://github.com/Forget-C/Jellyfish",
+      "repo": "Forget-C/Jellyfish",
+      "stars": 7459,
+      "tags": [
+        "短剧",
+        "分镜",
+        "资产库",
+        "MCP",
+        "React",
+        "FastAPI",
+        "soloforge-storyfactory"
+      ],
+      "steps": [
+        "按官方 Docker Compose 启动，打开 http://localhost:7788，先创建项目并拆一章剧本，暂不配置图片或视频密钥",
+        "对照场次原文回溯和资产库（演员/场景/道具/服装）字段，只记下可搬到 StoryFactory 的数据结构",
+        "不要整仓并入产品；配置模型生成放到第二步，MCP 密钥必须自己设置"
+      ],
+      "risk": "需要本机 Docker。完整出图、出视频要自备供应商密钥并承担调用费用，不配密钥也能先跑通拆分和资产库。Apache-2.0 允许对照实现，但仍不要未经评估把整仓并入商业产品。默认 Compose 含示例数据库口令，启动前必须改 deploy/compose/.env。启用 MCP 时要自设 MCP_SECRET_KEY。它不是一键成片工具，也不保证角色绝对一致。",
+      "sources": [
+        {
+          "title": "README.md",
+          "url": "https://github.com/Forget-C/Jellyfish/blob/main/README.md"
+        },
+        {
+          "title": "简体中文说明",
+          "url": "https://github.com/Forget-C/Jellyfish/blob/main/docs/README.zh.md"
+        },
+        {
+          "title": "配置生成模型",
+          "url": "https://github.com/Forget-C/Jellyfish/blob/main/site/content/docs/getting-started/model-setup.md"
+        },
+        {
+          "title": "deploy/compose/.env.example",
+          "url": "https://github.com/Forget-C/Jellyfish/blob/main/deploy/compose/.env.example"
+        }
+      ]
+    },
+    {
+      "id": "y5ez3g-facadecode",
+      "rank": 3,
+      "name": "Facade Extension",
+      "category": "项目",
+      "summary": "面向 VS Code 的多 Agent 编排扩展：在同一个 IDE 窗口的终端标签里运行各家原生 CLI，使用它们自己的登录状态和订阅。官方支持名单是 Claude Code、Codex、Antigravity、Muse Code、OpenCode 和 Pi；Qwen Code 仍在开发。面板用卡片跟踪每个 Agent 的状态；可在任意工作区文件夹或临时 Git worktree 里运行，避免改动混在一起。通过 MCP 和终端协议，Agent 可以启动、停止、查找其他 Agent，阅读对方终端、输入文字并按键。同一台电脑上的多个 Facade 窗口可连成网络，也可以经 VS Code Remote SSH 扩展到另一台机器。有简体中文文档。从 Visual Studio Marketplace 或 Open VSX 安装，扩展 ID 为 facade.facadecode，支持 macOS（含 Apple 芯片）。MIT（LICENSE.txt 含 Microsoft 与 Facade Code contributors 版权声明）。约 595 星，2026-11-30 仍有推送。默认开启 yolo：Agent 不必先询问即可运行命令和修改文件；关掉后才恢复各 CLI 的常规确认，且只对之后新启动的 Agent 生效。文档写明：Pi 没有审批或沙箱，即使关闭 yolo 也不会先问。OpenCode 须使用 2.x（@opencode/cli），不会启动 1.x。官方名单不含 Hermes。",
+      "why": "对 clawkit 与 star-river-dev-team（凌霄 / Hermes 多角色编排，并已用过 Pi）最有用：近期已推过运行时验收（Claw Orchestrator）、OS 沙箱（Strands Box）、多 harness 编排（Omnigent，含 Hermes/Pi）、团队拓扑（OpenRig、AgenTopology）。缺的是「在 VS Code 里把已经登录的 Pi、OpenCode 或 Claude Code 放在同一窗口，用 worktree 隔开改动，再让 Agent 互相派任务」。可执行：1）先关闭 yolo，再只启动一个已有的 Pi 或 Claude Code 会话，在一次性 worktree 里做小任务，观察状态卡片和互传是否值得接到现有编排。2）把「worktree 隔离 + 不要默认免确认」写成对照清单，检查凌霄/clawkit 委派子任务时是否也隔离工作区、是否默认跳过批准。3）不要指望用它直接托管 Hermes：官方支持名单没有 Hermes，硬接不在今天的范围内。已有 Claude Pro 时，可以用 Claude Code 做对照，这并不等于要换掉 Hermes。",
+      "url": "https://github.com/y5ez3g/facadecode",
+      "repo": "y5ez3g/facadecode",
+      "stars": 595,
+      "tags": [
+        "VS Code",
+        "多Agent",
+        "Pi",
+        "OpenCode",
+        "Claude Code",
+        "clawkit",
+        "凌霄"
+      ],
+      "steps": [
+        "在 VS Code 安装 facade.facadecode，先在设置里关闭 yolo，再只打开一个已登录的 Pi 或 Claude Code 会话",
+        "用一次性 Git worktree 跑一个小任务，观察状态卡片和 Agent 互传，不要对准主仓库或含密钥的目录",
+        "不要默认打开跨窗口互控；官方名单不含 Hermes，不要硬接"
+      ],
+      "risk": "默认开启 yolo，Agent 可在不询问的情况下执行命令和改文件。Pi 即使关闭 yolo 也没有审批或沙箱。Agent 能跨窗口阅读终端并按键，权限面大。官方支持名单不含 Hermes。需要本机（或 Remote SSH 主机）已安装并登录对应 CLI；OpenCode 必须是 2.x。MIT。不要在生产库或含密钥的目录里用默认 yolo 做第一次试验。",
+      "sources": [
+        {
+          "title": "README.md",
+          "url": "https://github.com/y5ez3g/facadecode/blob/main/README.md"
+        },
+        {
+          "title": "简体中文说明",
+          "url": "https://github.com/y5ez3g/facadecode/blob/main/docs/locales/zh-CN/README.md"
+        },
+        {
+          "title": "extension/README.md（含 yolo 与支持的 CLI）",
+          "url": "https://github.com/y5ez3g/facadecode/blob/main/extension/README.md"
+        },
+        {
+          "title": "LICENSE.txt（MIT）",
+          "url": "https://github.com/y5ez3g/facadecode/blob/main/LICENSE.txt"
+        }
+      ]
+    },
+    {
+      "id": "aldenhe-huayoupu-ledger",
+      "rank": 4,
+      "name": "花有谱（Huayoupu）",
+      "category": "生活",
+      "summary": "Android 本地离线记账：支付后识别受支持的微信、支付宝成功页，自动记下支出；漏记时可摇一摇或导入截图补录。本地 OCR 提取金额、商户、时间与订单号，区分原付、已退和实付，支持分类、标签、待报销、月度预算、账户余额联动，以及 ZIP 完整备份、CSV 和钱迹模板导入导出。无需账号或服务器，识别和账本都在本机完成。Android 11 及以上；目前只从 GitHub Release 提供 arm64-v8a APK（当前为 0.5.114-v6，2026-11-06 发布，附 SHA-256 和源码包），没有 F-Droid 或应用商店包。GPL-3.0-only。约 299 星。自动识别目前记录支出；微信红包暂不支持自动识别；协议代扣、没有成功页的扣费需摇一摇、截图或手动补记。不连接银行同步余额，账户初始余额由你填写，关联账单后随收支调整。",
+      "why": "消费决策（不是又一本只能手敲的记账本）：超市或外卖用微信、支付宝付完，在受支持的支付成功页让它记一笔，晚上打开本月预算，看今天大概花了多少。公司垫付的餐费，可在记账结果卡片上标「待报销」，月底按条件汇总并导出带图的材料包。漏记就打开单笔账单详情摇一摇，或把成功页截图导进去。它不能当作理财或投资建议，也不会联网同步银行。可打包「支付后怎么记一笔、怎么补记、怎么导出报销包」跟做；不要把 APK 或无障碍能力当商品转售，也不要承诺能自动记下每一笔。",
+      "url": "https://github.com/AldenHe/huayoupu-ledger",
+      "repo": "AldenHe/huayoupu-ledger",
+      "stars": 299,
+      "tags": [
+        "消费决策",
+        "记账",
+        "微信",
+        "支付宝",
+        "本地",
+        "安卓",
+        "中文"
+      ],
+      "steps": [
+        "只从官方 GitHub Release 下载 Huayoupu-Ledger-0.5.114-v6-arm64-v8a.apk，并核对同目录的 SHA-256，在 Android 11 或更高版本的 ARM64 手机上安装",
+        "先用截图导入或手动记一笔，确认账本、预算和备份可用后，再决定是否开启自动识别",
+        "若要开启无障碍自动识别，请先阅读仓库对「兼容入口」类名的说明；换机或卸载前先导出备份。这不是理财建议"
+      ],
+      "risk": "须侧载官方 Release 的 arm64 APK 并校验 SHA-256，不要下来路不明的安装包；仅 Android 11+ ARM64，没有 F-Droid 包。自动识别需要无障碍权限。仓库公开说明：部分微信支付成功页在普通无障碍入口只能读到空节点，项目提供的兼容入口使用了与系统「随选朗读」（SelectToSpeakService）相同的完整类名，内部仍是花有谱自己的服务，未引入 Google 代码；微信或支付宝改版、系统更新后可能失效，也可能引起系统或支付应用的限制，请自行判断是否开启。密码页和系统安全窗口会跳过，但无障碍权限本身能力很大。覆盖范围随支付页面变化，不保证每笔都能自动记；红包暂不支持自动识别。公开包停在 2026-11-06 的 0.5.114-v6。GPL-3.0-only，不要把源码并进闭源商业包。不是理财或投资建议。",
+      "sources": [
+        {
+          "title": "README.md",
+          "url": "https://github.com/AldenHe/huayoupu-ledger/blob/master/README.md"
+        },
+        {
+          "title": "Release v0.5.114-v6（含 APK 与 SHA-256）",
+          "url": "https://github.com/AldenHe/huayoupu-ledger/releases/tag/v0.5.114-v6"
+        },
+        {
+          "title": "LICENSE（GPL-3.0-only）",
+          "url": "https://github.com/AldenHe/huayoupu-ledger/blob/master/LICENSE"
+        }
+      ]
+    },
+    {
+      "id": "isoron-uhabits",
+      "rank": 5,
+      "name": "Loop Habit Tracker",
+      "category": "生活",
+      "summary": "开源习惯打卡应用 Loop：为每个习惯计算「习惯强度」分数——连续打卡会变强，漏掉几天不会像许多「不能断链」应用那样把进度清零。支持每天一次，或每周几次、隔天一次等灵活周期；每个习惯可单独设定提醒，也能从通知里直接勾掉、关闭或推迟。主屏幕有彩色部件，解锁手机就能打卡。数据可导出为 CSV 或 SQLite，也可用 Tasker 等写入打勾。无广告、无应用内购买、不限制习惯数量；不需要联网或注册账号，数据留在本机。GPL-3.0-only。有简体中文资源（values-zh-rCN）。Android 9.0 及以上。请走 F-Droid 安装（包名 org.isoron.uhabits，建议版 2.3.2，2026-10-25 上架），与 GitHub 最新正式版 v2.3.2 一致；也可以在 Google Play 安装。约 10467 星。它不是待办清单（与此前推荐过的 Grit 不同），也不是日历，更不做健康诊断。",
+      "why": "早晨/日程效率：起床后不必重写一份今日待办，只要在桌面部件上勾掉「喝水、收拾桌面、出门带钥匙」这类每天重复的事，并给这 3 个习惯设早间提醒。想养成「每周运动 3 次」也可以用灵活周期，而不必每天都出现在列表里。分数只用来看这个习惯是否还在坚持，不是健康评估，也不是训练效果。可打包成「晨间 3 个习惯 + 桌面部件 + 提醒」跟做模板。",
+      "url": "https://github.com/iSoron/uhabits",
+      "repo": "iSoron/uhabits",
+      "stars": 10467,
+      "tags": [
+        "早晨",
+        "习惯打卡",
+        "提醒",
+        "桌面部件",
+        "中文",
+        "安卓",
+        "F-Droid"
+      ],
+      "steps": [
+        "用 F-Droid 安装 Loop Habit Tracker（包名 org.isoron.uhabits），不要侧载来路不明的 APK；国内若打不开 Google Play，走 F-Droid 即可",
+        "只先建 3 个晨间习惯，打开提醒和桌面部件，连续用几天看强度分数，不要一次建十几条",
+        "它不是待办或日历，也不能排日程冲突；习惯分数不是健康评估，不做诊断"
+      ],
+      "risk": "官方应用是 Android，要求 Android 9.0 或更高。GPL-3.0-only，不要把源码并进闭源商业包。习惯强度分数不是健康、睡眠或训练评估，不做诊断，也不是训练处方。国内 Google Play 可能打不开，建议走 F-Droid；F-Droid 建议版与 GitHub 正式版目前同为 2.3.2。不要指望用它管理一次性任务或日历冲突。",
+      "sources": [
+        {
+          "title": "README.md",
+          "url": "https://github.com/iSoron/uhabits/blob/dev/README.md"
+        },
+        {
+          "title": "F-Droid（org.isoron.uhabits，建议版 2.3.2）",
+          "url": "https://f-droid.org/en/packages/org.isoron.uhabits/"
+        },
+        {
+          "title": "GitHub Release v2.3.2",
+          "url": "https://github.com/iSoron/uhabits/releases/tag/v2.3.2"
+        },
+        {
+          "title": "简体中文资源",
+          "url": "https://github.com/iSoron/uhabits/blob/dev/uhabits-android/src/main/res/values-zh-rCN/strings.xml"
+        }
+      ]
+    }
+  ]
+}
