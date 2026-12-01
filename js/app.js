@@ -201,6 +201,11 @@
     applyMotionClass();
     let crumb = '';
     const sec = route.section;
+    const current = sec === 'home' ? 'home' : route.hash === 'work' || route.hash === 'work-review' ? 'work' : '';
+    document.querySelectorAll('.camp-sections [data-section]').forEach(link => {
+      if (link.dataset.section === current) link.setAttribute('aria-current', 'location');
+      else link.removeAttribute('aria-current');
+    });
     if (sec === 'home') {
       QuestHome.renderHome($('#panel-home'), state);
       $('#panel-home').querySelectorAll('[data-today-ch]').forEach((a) => a.addEventListener('click', () => { currentChapter = a.getAttribute('data-today-ch'); }));

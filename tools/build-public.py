@@ -35,6 +35,20 @@ def content(section, slug):
     return escape(lines[0][2:]), escape(lines[1]), '\n'.join(body)
 
 
+def sections(prefix='', current='', in_app=False):
+    items = [('home', '首页', '#home'), ('learn', '练站教程', OVERVIEW),
+             ('check', '上线清单', CHECKLIST), ('work', '工作台', '#work')]
+    links = []
+    for key, label, target in items:
+        if target.startswith('#'):
+            href = target if in_app else prefix + 'app.html' + target
+        else:
+            href = prefix + target
+        selected = ' aria-current="location"' if key == current else ''
+        links.append(f'<a href="{href}" data-section="{key}"{selected}>{label}</a>')
+    return '<nav class="camp-sections" aria-label="练站营栏目"><div>' + ''.join(links) + '</div></nav>'
+
+
 def page(path, title, description, body, scripts=()):
     prefix = '../' * len(Path(path).parent.parts)
     def nav(target, label):
@@ -44,8 +58,7 @@ def page(path, title, description, body, scripts=()):
         elif target == 'guides/index.html' and path.startswith('guides/'):
             current = ' aria-current="location"'
         return f'<a href="{prefix}{target}"{current}>{label}</a>'
-    links = ''.join(nav(target, label) for target, label in [
-        ('guides/index.html', '教程'), (CHECKLIST, '上线清单'), ('app.html#work', '工作台 ↗')])
+    links = sections(prefix, 'check' if path in (CHECKLIST, SERVICE) else 'learn')
     js = ''.join(f'<script defer src="{prefix}js/{name}.js"></script>' for name in ('theme',*scripts,'public'))
     themes = '<details class="public-theme"><summary>换风格</summary><div role="group" aria-label="站点风格">' + ''.join(
         f'<button type="button" data-theme-set="{key}" aria-pressed="false">{label}</button>'
@@ -55,9 +68,9 @@ def page(path, title, description, body, scripts=()):
     write(path, f'''<!doctype html>
 <html lang="zh-CN" data-theme="ink"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#fafaf8">
 <title>{title} · 出海小站练站营</title><meta name="description" content="{description}"><meta property="og:title" content="{title}"><meta property="og:description" content="{description}">
-{theme_init}<link rel="icon" href="{prefix}assets/logo.svg"><link rel="stylesheet" href="{prefix}css/public.css">{js}</head>
+{theme_init}<link rel="icon" href="{prefix}assets/logo.svg"><link rel="stylesheet" href="{prefix}css/public.css"><link rel="stylesheet" href="{prefix}css/sections.css">{js}</head>
 <body data-page="{path}" data-root="{prefix}"><a class="skip" href="#main">跳到正文</a>
-<header><div class="wrap bar"><a class="brand" href="{prefix}index.html"><img src="{prefix}assets/logo.svg" width="34" height="34" alt="">出海小站练站营</a><nav aria-label="主导航">{links}</nav>{themes}</div></header>
+<header><div class="wrap bar"><a class="brand" href="{prefix}index.html"><img src="{prefix}assets/icon-192.png" width="34" height="34" alt="">出海小站练站营</a>{themes}</div></header>{links}
 <main id="main" class="wrap">{body.replace('@root/', prefix)}</main>
 <footer><div class="wrap bar"><span>出海小站练站营</span><div>{nav('app.html#lib','资源库')}{nav('app.html#war-rank','每日榜单')}{nav(SERVICE,'上线诊断')}</div></div></footer></body></html>''')
 
@@ -79,9 +92,15 @@ hero = f'''<section class="hero"><div class="hero-copy"><h1>把你的第一个<b
 <div class="actions">{action(CHECKLIST,'打开上线清单')}<a href="#tutorials">从选词开始 ↓</a></div></div>
 <figure class="feature"><img data-art="hero-voyage" src="@root/assets/art/hero-voyage.webp" width="1280" height="720" alt="水墨插画：载着电脑的帆船驶向海上日出"><figcaption class="feature-foot"><span>练站营 · 从第一个工具出发</span></figcaption></figure></section>'''
 below = f'''<div class="columns"><section id="tutorials"><h2>从哪一步开始？</h2>{guide_rows()}</section>
-<aside><h2>我的练站工作台</h2><p>从上次停下的地方，继续选词、生成页面、记录站点和复盘。</p><a href="@root/app.html#work">进入工作台 →</a><hr><a href="@root/app.html#war-kit">生成站点 ZIP ↗</a></aside></div>'''
+<aside><h2>我的练站工作台</h2><p>从上次停下的地方，继续选词、生成页面、记录站点和复盘。</p><a href="@root/app.html#work">查看我的站点 →</a><hr><a href="@root/app.html#war-kit">生成站点 ZIP ↗</a></aside></div>'''
 # 根入口是原版练站营，app.html 继续兼容已经发出的工作台链接。
-write('index.html', (ROOT / 'app.html').read_text(encoding='utf-8'))
+shell = (ROOT / 'app.html').read_text(encoding='utf-8')
+start, end = '<!-- camp-sections -->', '<!-- /camp-sections -->'
+before, tail = shell.split(start)
+_, after = tail.split(end)
+shell = before + start + sections(current='home', in_app=True) + end + after
+write('app.html', shell)
+write('index.html', shell)
 page(OVERVIEW,'工具小站实战指南','用教程、真实工具和六项检查发布你的第一个工具小站。',hero+below)
 page('guides/index.html','建站教程','从选词、部署到上线验收的三篇操作教程。','<section class="reading"><h1>建站教程</h1>'+guide_rows()+'</section>')
 

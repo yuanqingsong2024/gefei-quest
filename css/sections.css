@@ -1,0 +1,21 @@
+/* 同一个栏目栏用于静态教程和交互工作台。 */
+.camp-sections {
+  display: block; background: var(--bg, var(--paper)); color: var(--ink);
+  border-bottom: 1px solid var(--line); position: relative;
+}
+.camp-sections > div {
+  width: min(1120px, calc(100% - 32px)); margin: auto; display: flex; gap: 1.25rem;
+}
+.camp-sections a {
+  display: inline-flex; align-items: center; min-height: 44px; padding: 0 4px;
+  color: inherit; font: 600 14px/1.4 system-ui,sans-serif;
+  text-decoration: none; border-bottom: 3px solid transparent; box-sizing: border-box;
+}
+.camp-sections a[aria-current], .camp-sections a:hover {
+  color: var(--gold-text, var(--teal)); border-color: currentColor; text-decoration: none;
+}
+@media(max-width:640px) {
+  .camp-sections > div { justify-content: space-between; gap: 4px; }
+  body[data-page] > header .bar { justify-content: space-between; }
+}
+@media print { .camp-sections { display: none; } }

@@ -474,6 +474,7 @@
     var dot = unseenCount();
     var center = SITE_NAV.filter(function (n) { return n.slot !== 'end'; });
     var mine = SITE_NAV.filter(function (n) { return n.slot === 'end'; })[0];
+    var sections = el.querySelector('.camp-sections');
     el.innerHTML = '<div class="site-nav-inner">' +
       '<a class="brand" href="#home"><img src="assets/icon-192.png" alt="" width="34" height="34" /><span>' + SITE_NAME + '</span></a>' +
       '<nav class="site-links" aria-label="主导航">' + center.map(function (n) {
@@ -484,6 +485,7 @@
       themeSwitcherHtml() +
       (mine ? mineDropHtml(mine, loc, dot) : '') +
       '<span id="offline-pill" class="offline-pill" role="status">离线模式：AI / 发布 / 数据拉取暂不可用</span></div>';
+    if (sections) el.appendChild(sections);
     bindNav(el);
     if (global.QuestTheme && QuestTheme.bind) QuestTheme.bind(el);
     if (global.QuestShell && QuestShell.syncNavH) QuestShell.syncNavH();
