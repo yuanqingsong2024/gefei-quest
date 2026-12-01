@@ -183,6 +183,7 @@
     document.body.classList.toggle('is-home', route.section === 'home');
     // 非首页的页面背景场景（css/themes.css · Phase UI-art 页面背景）：学习 / 实施 / 赚钱 / Agent / 资源 / 日志 / 我的
     document.body.setAttribute('data-bg', pageBgScene(route));
+    if (window.QuestWorkspaceUI) QuestWorkspaceUI.render(route, state);
     const panel = route.section === 'dev' ? 'guides' : route.section;
     PANELS.forEach((id) => {
       const el = document.getElementById('panel-' + id);
@@ -196,7 +197,7 @@
     if (window.QuestPWA) QuestPWA.sync();
   }
 
-  function renderAll() {
+  function renderAll({ remember = true } = {}) {
     applyMotionClass();
     let crumb = '';
     const sec = route.section;
@@ -342,13 +343,13 @@
         crumb = acc ? '账号中心' : '数据分析';
         root.innerHTML = groupTabs(route) + '<div id="wb-body"></div>';
         QuestWorkbench[acc ? 'renderAccounts' : 'renderAnalytics'](state, $('#wb-body'), toolCtx());
-        renderShell(crumb); N.fixLinks(document.getElementById('app')); scrollTopIfChanged(); afterRoute(); return;
+        renderShell(crumb); N.fixLinks(document.getElementById('app')); scrollTopIfChanged(); afterRoute(remember); return;
       }
       if (route.view === 'ai') {
         crumb = 'AI 设置';
         root.innerHTML = groupTabs(route) + '<div id="ai-body"></div>';
         QuestAI.renderSettings($('#ai-body'));
-        renderShell(crumb); N.fixLinks(document.getElementById('app')); scrollTopIfChanged(); afterRoute(); return;
+        renderShell(crumb); N.fixLinks(document.getElementById('app')); scrollTopIfChanged(); afterRoute(remember); return;
       }
       if (route.view === 'stats' || route.view === 'changelog') {
         const cl = route.view === 'changelog';
@@ -358,14 +359,14 @@
           QuestStats.renderChangelog(state, $('#stats-body'));
           if ((state.lastSeenChangelog || 0) < QuestStats.latestId()) { state.lastSeenChangelog = QuestStats.latestId(); persist(); }
         } else QuestStats.renderStats(state, $('#stats-body'));
-        renderShell(crumb); N.fixLinks(document.getElementById('app')); scrollTopIfChanged(); afterRoute(); return;
+        renderShell(crumb); N.fixLinks(document.getElementById('app')); scrollTopIfChanged(); afterRoute(remember); return;
       }
       if (route.view === 'sites') {
         crumb = '我的站点台账';
         root.innerHTML = groupTabs(route) + '<div id="sites-body"></div>';
         QuestTools.renderSites(state, $('#sites-body'), toolCtx());
         $('#sites-body').insertAdjacentHTML('afterbegin', QuestWorkbench.pipeline(state, 'sites'));
-        renderShell(crumb); N.fixLinks(document.getElementById('app')); scrollTopIfChanged(); afterRoute(); return;
+        renderShell(crumb); N.fixLinks(document.getElementById('app')); scrollTopIfChanged(); afterRoute(remember); return;
       }
       root.innerHTML = backupBar() + groupTabs(route) + `<section class="block"><h2 class="block-title">${N.iconFor('#me')}概览</h2>${statsHtml()}</section>
         <section class="block" id="me-ach-wrap"><div id="me-ach"></div></section>
@@ -429,7 +430,7 @@
         }, 30);
       }
     }
-    afterRoute();
+    afterRoute(remember);
   }
 
   function rememberRoute() {
@@ -447,8 +448,8 @@
     } catch (_) {}
   }
 
-  function afterRoute() {
-    rememberRoute();
+  function afterRoute(remember) {
+    if (remember) rememberRoute();
     if (window.QuestHints) QuestHints.mount(route);
     if (window.QuestTour) QuestTour.afterRender(route);
     if (window.QuestShell && QuestShell.mountReveal) {
@@ -465,26 +466,41 @@
     return {
       save() { QuestSave.saveSave(state); },
       rerender() { renderAll(); },
-      tickQuest(id, el) { handleToggle(id, true, null); },
+      setLaunchCheck(item, checked) {
+        const res = QuestBoard.setLaunchCheck(QuestSave.loadSave(), item, checked);
+        state = res.state;
+        persist();
+        if (res.quest?.ok) showQuestResult(res.quest, null);
+        else {
+          if (res.quest) showQuestError(res.quest.reason);
+          renderAll();
+        }
+      },
     };
   }
 
   function handleToggle(questId, checked, el) {
-    const beforeXp = state.xp;
     const res = QuestBoard.toggleQuest(state, questId, checked);
     if (!res.ok) {
       // 回滚 checkbox
       if (el) el.checked = !checked;
-      if (res.reason === 'no-energy') {
-        QuestModal.showToast('体力不足：明日再来，或在「我的进度」关闭体力系统');
-      } else if (res.reason === 'locked') {
-        QuestModal.showToast('该章节尚未解锁');
-      }
+      showQuestError(res.reason);
       return;
     }
     state = res.state;
     persist();
+    showQuestResult(res, el);
+  }
 
+  function showQuestError(reason) {
+    if (reason === 'no-energy') {
+      QuestModal.showToast('体力不足：明日再来，或在「我的进度」关闭体力系统');
+    } else if (reason === 'locked') {
+      QuestModal.showToast('该章节尚未解锁');
+    }
+  }
+
+  function showQuestResult(res, el) {
     if (res.xpDelta > 0) {
       QuestSfx.play('check', state.settings.muted);
       QuestBoard.floatXp(el, res.xpDelta, state.settings.reduceMotion);
@@ -536,8 +552,19 @@
       },
       get() { return state; },
     };
+    // 在公开清单或另一个工作台切换后同步本标签的存档。
+    window.addEventListener('storage', event => {
+      if (event.storageArea !== localStorage || (event.key !== QuestSave.SAVE_KEY && event.key !== null)) return;
+      state = QuestProgress.recomputeUnlocks(QuestRank.ensure(QuestTools.ensure(QuestSave.loadSave())));
+      // 被动同步不回写 lastRoute，否则不同路由的两个标签会不断触发彼此。
+      renderAll({ remember: false });
+    });
     onHash();
-    window.addEventListener('hashchange', () => { onHash(); renderAll(); });
+    window.addEventListener('hashchange', () => {
+      if ($('#modal-root .pm-detail-card')) QuestPlatforms.closeDetail();
+      onHash();
+      renderAll();
+    });
     QuestModal.ensureRoots();
     if (window.QuestPWA) QuestPWA.bind({ exportSave: exportSave, openImport: openImport, snooze: snoozeBackup });
     renderAll();

@@ -1,0 +1,88 @@
+"""从教程、案例和同一份清单定义生成可直接离线打开的页面。"""
+import json
+from html import escape
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+CHECKLIST = 'toolbox/launch-checklist/index.html'
+CASE = 'cases/discount-calculator/index.html'
+SERVICE = 'services/site-launch-review/index.html'
+DEMO = 'data/daily-packs/2026-11-07/stacked-discount-calculator/index.html'
+CHECKS = json.loads((ROOT / 'data/public/v1/launch-checklist.json').read_text())['items']
+GUIDES = ['choose-keyword', 'publish-static', 'check-launch']
+
+
+def content(section, slug):
+    lines = (ROOT / 'content' / section / (slug + '.md')).read_text().splitlines()
+    body = []
+    for line in lines[2:]:
+        if line.startswith('## '):
+            body.append('<h2>' + escape(line[3:]) + '</h2>')
+        elif line.strip():
+            body.append('<p>' + escape(line) + '</p>')
+    return escape(lines[0][2:]), escape(lines[1]), '\n'.join(body)
+
+
+def page(path, title, description, body, scripts=()):
+    prefix = '../' * len(Path(path).parent.parts)
+    def nav(target, label):
+        current = ''
+        if path == target:
+            current = ' aria-current="page"'
+        elif target == 'guides/index.html' and path.startswith('guides/'):
+            current = ' aria-current="location"'
+        return f'<a href="{prefix}{target}"{current}>{label}</a>'
+    links = ''.join(nav(target, label) for target, label in [
+        ('guides/index.html', '教程'), (CASE, '案例'), (CHECKLIST, '上线清单'), ('app.html#work', '工作台 ↗')])
+    js = ''.join(f'<script defer src="{prefix}js/{name}.js"></script>' for name in (*scripts,'public'))
+    legacy = ''
+    if path == 'index.html':
+        legacy = """<script>function openLegacy(){if(location.hash && !['#main','#tutorials'].includes(location.hash)){location.replace('app.html'+location.search+location.hash)}}openLegacy();addEventListener('hashchange',openLegacy)</script>"""
+    out = ROOT / path
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_text(f'''<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{title} · 出海小站练站营</title><meta name="description" content="{description}"><meta property="og:title" content="{title}"><meta property="og:description" content="{description}">
+<link rel="icon" href="{prefix}assets/logo.svg"><link rel="stylesheet" href="{prefix}css/public.css">{legacy}{js}</head>
+<body data-page="{path}" data-root="{prefix}"><a class="skip" href="#main">跳到正文</a>
+<header><div class="wrap bar"><a class="brand" href="{prefix}index.html"{' aria-current="page"' if path == 'index.html' else ''}><img src="{prefix}assets/logo.svg" width="34" height="34" alt="">出海小站练站营</a><nav aria-label="主导航">{links}</nav></div></header>
+<main id="main" class="wrap">{body.replace('@root/', prefix)}</main>
+<footer><div class="wrap bar"><span>出海小站练站营</span><div>{nav('app.html#lib','资源库')}{nav('app.html#war-rank','每日榜单')}{nav(SERVICE,'上线诊断')}</div></div></footer></body></html>''')
+
+
+def action(path, label):
+    return f'<a class="button" href="@root/{path}">{label} <span aria-hidden="true">→</span></a>'
+
+
+def guide_rows():
+    rows = []
+    for slug, category in zip(GUIDES, ['选词', '部署', '验收']):
+        title, summary, _ = content('guides', slug)
+        rows.append(f'<a class="row" href="@root/guides/{slug}/index.html"><small>{category}</small><div><h3>{title}</h3><p>{summary}</p></div><b aria-hidden="true">↗</b></a>')
+    return ''.join(rows)
+
+
+hero = f'''<section class="hero"><div class="hero-copy"><h1>把你的第一个<br><em>工具小站</em>发到网上</h1>
+<p>从一个能在本机运行的页面开始，逐项检查部署、搜索收录和访问统计。</p>
+<div class="actions">{action(CHECKLIST,'打开上线清单')}<a href="@root/{CASE}">看计算器案例 ↗</a></div></div>
+<div class="feature"><div class="stage"><div class="receipt"><div class="rhead">折扣叠加计算器<span>USD</span></div><div class="price"><span>原价</span><strong>$100.00</strong></div><div class="price"><span>先减 20%</span><strong>−$20.00</strong></div><div class="price"><span>再减 15%</span><strong>−$12.00</strong></div><div class="total"><span>最终金额</span><b>$68.00</b></div></div></div><div class="feature-foot"><span>工具示例 · 连续折扣</span><a href="@root/{DEMO}">试用计算器 ↗</a></div></div></section>'''
+below = f'''<div class="columns"><section id="tutorials"><h2>从哪一步开始？</h2>{guide_rows()}</section>
+<aside><h2>我的练站工作台</h2><p>从上次停下的地方，继续选词、生成页面、记录站点和复盘。</p><a href="@root/app.html#work">进入工作台 →</a><hr><a href="@root/app.html#war-kit">生成站点 ZIP ↗</a></aside></div>'''
+page('index.html','工具小站实战指南','用教程、真实工具和六项检查发布你的第一个工具小站。',hero+below)
+page('guides/index.html','建站教程','从选词、部署到上线验收的三篇操作教程。','<section class="reading"><h1>建站教程</h1>'+guide_rows()+'</section>')
+
+for slug, target, label in zip(GUIDES,['app.html#war-keywords','app.html#war-kit',CHECKLIST],['打开选词练习板','打开页面生成器','使用上线清单']):
+    title, desc, text = content('guides',slug)
+    page(f'guides/{slug}/index.html',title,desc,f'<article class="reading"><a href="@root/guides/index.html">← 建站教程</a><h1>{title}</h1><p class="intro">{desc}</p>{text}<div class="actions">{action(target,label)}</div></article>')
+
+title, desc, text = content('cases','discount-calculator')
+page(CASE,title,desc,f'<article class="reading"><a href="@root/index.html">← 首页</a><h1>{title}</h1><p class="intro">{desc}</p>{action(DEMO,"打开计算器")}<figure class="case-shot"><a href="@root/data/daily-packs/2026-10-31/样例-计算器.png"><img alt="已有折扣计算器样例的输入与计算结果" src="@root/data/daily-packs/2026-10-31/样例-计算器.png"></a><figcaption>早期样例界面 · 点击查看完整截图</figcaption></figure>{text}<div class="actions">{action(CHECKLIST,"检查我的工具站")}</div></article>')
+
+notes = {'https':'用另一台设备打开完整网址，再刷新一次。','tags':'打开页面源码，对照浏览器标签与正文主标题。','stats':'做一次测试访问，在所用统计服务中找到记录。','gsc':'在对应资源里确认站点所有权。','sitemap':'在站长工具中记录提交地址与处理状态。','trust':'从首页点开关于、隐私说明和联系入口。'}
+rows = ''.join('<label class="task"><input type="checkbox" disabled value="{}"><span><strong>{}</strong><small>{}</small></span></label>'.format(c['id'],escape(c['t']),notes[c['id']]) for c in CHECKS)
+(ROOT/'js/launch-checks.js').write_text('// 由 tools/build-public.py 从清单 JSON 生成。\nwindow.QuestLaunchChecks = '+json.dumps(CHECKS,ensure_ascii=False,indent=2)+';\n')
+page(CHECKLIST,'上线清单','六项可操作、可打印的上线检查。',f'''<section class="reading"><h1>上线清单</h1><p class="intro">按实际结果勾选。进度保存在本机，可回到站一实操助手继续。</p><p id="count" aria-live="polite"></p><progress id="progress" max="6" value="0"></progress><div id="tasks">{rows}</div><p id="next" role="status"></p><div class="actions"><button id="print" type="button">打印 / 保存 PDF</button><a href="@root/app.html#war-kit">站一实操助手 ↗</a></div><hr><h2>有一项始终过不去？</h2><a href="@root/{SERVICE}">查看上线诊断样例 →</a></section>''',('save','data','progress','achievements','quest','stats','launch-checks'))
+page(SERVICE,'工具小站上线诊断','查看工具小站的验收报告样例和自查步骤。','''<section class="reading"><h1>工具小站上线诊断</h1><p class="intro">已有原型？参考下面的诊断样例，写清哪里卡住、怎么验证、先改哪一项。</p>
+<details open><summary>查看诊断报告样例</summary><p>以折扣计算器为例，先复算原价 100 连续优惠后的结果，再从手机打开并测试刷新，最后记录页面标题、索引和统计状态。交付时列出证据、优先处理的三项问题及复查方法。</p></details>
+<h2>先做一次自查</h2><p>线上预约暂未开放。你可以用上线清单记录发现的问题和复查结果。</p><p><a href="@root/toolbox/launch-checklist/index.html">打开上线清单 →</a></p>
+<p id="lead-preview-note" hidden>本地测试表单：请只使用示例信息。</p><form id="lead" hidden><label>项目网址<input type="url" name="projectUrl" placeholder="https://example.com" required maxlength="500"></label><label>遇到的问题<textarea name="question" required maxlength="1000" rows="3" placeholder="例如，部署后子页面刷新时打不开"></textarea></label><label>联系方式<input name="contact" required maxlength="120" placeholder="测试邮箱或微信号"></label><button type="submit">提交测试预约</button><p role="status" id="receipt"></p></form></section>''')

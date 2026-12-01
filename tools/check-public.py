@@ -1,0 +1,203 @@
+"""公开站回归测试：python3 tools/check-public.py（需 Playwright Chromium）。"""
+import threading
+import os
+from functools import partial
+from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
+from pathlib import Path
+from tempfile import TemporaryDirectory
+
+from playwright.sync_api import expect, sync_playwright
+
+ROOT = Path(__file__).resolve().parents[1]
+SAVE = 'gefei-quest-save-v1'
+CHECKLIST = 'toolbox/launch-checklist/'
+
+
+class StaticHandler(SimpleHTTPRequestHandler):
+    def log_message(self, *_):
+        pass
+
+    def do_GET(self):
+        # Chromium 的离线模拟不一定覆盖 worker 的 fetch；服务端也暂停应答。
+        if not self.server.offline.is_set():
+            super().do_GET()
+
+    def end_headers(self):
+        self.send_header('Cache-Control', 'no-store')
+        super().end_headers()
+
+
+def check(browser, base, offline):
+    context = browser.new_context(viewport={'width': 390, 'height': 844}, java_script_enabled=False)
+    page = context.new_page()
+    for path in ('', 'guides/', 'guides/choose-keyword/', 'guides/publish-static/',
+                 'guides/check-launch/', 'cases/discount-calculator/', CHECKLIST,
+                 'services/site-launch-review/'):
+        assert page.goto(base + path).status == 200, path
+        expect(page.locator('h1')).to_be_visible()
+        assert page.evaluate('document.documentElement.scrollWidth') <= 390, path
+    context.close()
+    print('通过：8 个公开页面在 390px 无 JS 下可读且无横向溢出', flush=True)
+
+    check_workspace(browser, base)
+
+    context = browser.new_context()
+    errors = []
+    context.on('page', lambda p: p.on('pageerror', lambda error: errors.append(str(error))))
+    page = context.new_page()
+    for before, after in [
+        ('index.html?utm_source=test#war-kit', 'app.html?utm_source=test#war-kit'),
+        ('index.html#me', 'app.html#me'),
+        ('index.html#guide-station-one-playbook', 'app.html#guide-station-one-playbook'),
+        ('resources.html?utm_source=test#cat-tools', 'app.html?utm_source=test#lib-tools'),
+    ]:
+        page.goto(base + before, wait_until='domcontentloaded')
+        expect(page).to_have_url(base + after)
+        expect(page.locator('.tab-panel:not([hidden])')).to_be_visible()
+    page.goto(base + '#tutorials', wait_until='domcontentloaded')
+    expect(page).to_have_url(base + '#tutorials')
+    expect(page.locator('#tutorials')).to_be_visible()
+    print('通过：项目子路径中的旧入口、文章深链、推广参数和公开页锚点', flush=True)
+
+    page.goto(base + 'app.html#war-kit', wait_until='domcontentloaded')
+    initial = page.evaluate("""key => {
+        const state = QuestSave.getDefaultSave();
+        delete state.kit;  // 老版本存档尚未包含实操助手字段
+        state.done = ['q-p-01', 'q-p-02', 'q-p-03', 'q-p-boss'];
+        state.xp = 80;
+        localStorage.setItem(key, JSON.stringify(state));
+        return state.xp + QuestData.getQuest('q-s1-02').xp;
+    }""", SAVE)
+    page.reload(wait_until='domcontentloaded')
+    public = context.new_page()
+    public.goto(base + CHECKLIST, wait_until='domcontentloaded')
+    expect(public.locator('#tasks input')).to_have_count(6)
+    https = public.locator('#tasks [value=https]')
+    https.check()
+    expect(page.locator('[data-kc=https]')).to_be_checked()
+    page.evaluate("sel => window.QuestCompact?.revealSel(sel)", '[data-kc=tags]')
+    page.locator('[data-kc=tags]').check()
+    expect(public.locator('#tasks [value=tags]')).to_be_checked()
+    https.uncheck()
+    https.check()
+    public.reload(wait_until='domcontentloaded')
+    expect(public.locator('#count')).to_have_text('已完成 2 / 6 项')
+    saved = public.evaluate('key => JSON.parse(localStorage.getItem(key))', SAVE)
+    assert saved['done'].count('q-s1-02') == 1 and saved['xp'] == initial, saved
+
+    # 两个工作台处于不同路由时，不允许被动刷新把对方的 lastRoute 写回去。
+    other = context.new_page()
+    other.goto(base + 'app.html#me', wait_until='domcontentloaded')
+    expect(other.locator('#panel-me')).to_be_visible()
+    public.evaluate("""key => {
+        window.routeWrites = 0;
+        addEventListener('storage', e => {
+            if (e.key === key && JSON.parse(e.oldValue)?.lastRoute !== JSON.parse(e.newValue)?.lastRoute) {
+                window.routeWrites++;
+            }
+        });
+    }""", SAVE)
+    other.evaluate("location.hash = '#me-sites'")
+    expect(other).to_have_url(base + 'app.html#me-sites')
+    public.wait_for_function('window.routeWrites >= 1', polling=50, timeout=5000)
+    public.wait_for_timeout(300)
+    assert public.evaluate('window.routeWrites') == 1
+    assert not errors, errors
+    context.close()
+    print('通过：历史存档、双向清单同步、XP 只结算一次、不同标签不反复写存档', flush=True)
+
+    context = browser.new_context()
+    context.add_init_script("try { localStorage.setItem('gefei-quest-sw-test', '1'); } catch {}")
+    page = context.new_page()
+    page.goto(base, wait_until='domcontentloaded')
+    page.wait_for_function('!!navigator.serviceWorker.controller', timeout=30000)
+    offline.set()
+    context.set_offline(True)
+    page.goto(base + '?utm_source=test', wait_until='domcontentloaded')
+    expect(page.locator('h1')).to_contain_text('工具小站')
+    page.goto(base + CHECKLIST, wait_until='domcontentloaded')
+    expect(page.locator('#tasks input').first).to_be_enabled()
+    page.goto(base + 'guides/choose-keyword/?utm_source=test', wait_until='domcontentloaded')
+    expect(page.locator('article h1')).to_be_visible()
+    page.goto(base + 'index.html?old=1#work', wait_until='domcontentloaded')
+    expect(page).to_have_url(base + 'app.html?old=1#work')
+    expect(page.locator('.wk')).to_be_visible()
+    result = page.goto(base + 'guides/missing/', wait_until='domcontentloaded')
+    assert result.status == 503, (result.status, result.from_service_worker, page.url)
+    offline.clear()
+    context.set_offline(False)
+    assert page.reload(wait_until='domcontentloaded').status == 404
+    context.close()
+    print('通过：仅访问首页后断网，仍可打开教程、清单和旧工作台书签；恢复网络后缺页正常返回 404', flush=True)
+
+
+def check_workspace(browser, base):
+    context = browser.new_context(reduced_motion='reduce')
+    page = context.new_page()
+    errors = []
+    page.on('pageerror', lambda error: errors.append(str(error)))
+    page.goto(base + 'app.html', wait_until='domcontentloaded')
+    page.evaluate("location.hash = '#pm-cn-media/wechat-mp'")
+    expect(page.locator('#modal-root .pm-detail-card')).to_be_visible()
+    page.evaluate("location.hash = '#work'")
+    expect(page.locator('#workspace-route')).to_have_attribute('data-route', 'work')
+    expect(page.locator('#modal-root .pm-detail-card')).to_have_count(0)
+    routes = page.evaluate("""() => {
+        const N = QuestNav;
+        const nav = N.SITE_NAV.flatMap(group => [group.hash, ...(group.children || []).map(item => item.hash)]);
+        return [...new Set([
+            ...nav, '#geo-seo', '#weekly', '#dev', '#sitemap',
+            '#start-learn', '#start-do', '#start-earn',
+            '#war-rank-xianyu', '#war-rank-ai-life',
+            ...N.STATIONS.map(item => item.hash),
+            ...N.LIB_CATS.map(item => '#lib-' + item.id),
+            ...N.GUIDES.filter(item => !item.href).map(item => '#guide-' + item.id),
+            ...N.DEV_DOCS.map(item => '#dev-' + item.id),
+            ...QUEST_PLATFORMS.CATS.map(item => '#pm-' + item.id),
+            ...QUEST_PLATFORMS.PLATFORMS.map(item => '#pm-' + item.cat + '/' + item.id),
+        ])];
+    }""")
+    out = os.environ.get('GEFEI_SHOTS')
+    failures = []
+    for width in (390, 1440):
+        page.set_viewport_size({'width': width, 'height': 900})
+        for hash in routes:
+            # 保持同一文档，逐路由验证生产环境真实 hashchange。
+            page.evaluate('hash => { location.hash = hash; }', hash)
+            try:
+                expect(page.locator('#workspace-route')).to_have_attribute('data-route', hash[1:], timeout=2000)
+                expect(page.locator('.tab-panel:not([hidden])')).to_be_visible(timeout=2000)
+                expect(page.locator('#workspace-route .workspace-action').first).to_be_visible(timeout=2000)
+                if not hash.startswith('#pm-') or '/' not in hash:
+                    expect(page.locator('#modal-root .pm-detail-card')).to_have_count(0, timeout=2000)
+                overflow = page.evaluate('document.documentElement.scrollWidth - document.documentElement.clientWidth')
+                if overflow > 1:
+                    failures.append(f'{width}px {hash}: 横向溢出 {overflow}px')
+                if out and hash in ('#home', '#work', '#war-kit', '#geo-seo', '#war-rank', '#me'):
+                    path = Path(out) / f'{width}-{hash[1:]}.png'
+                    path.parent.mkdir(parents=True, exist_ok=True)
+                    page.screenshot(path=path)
+            except AssertionError as error:
+                failures.append(f'{width}px {hash}: {str(error).splitlines()[0]}')
+    context.close()
+    assert not errors and not failures, '\n'.join(errors + failures)
+    print(f'通过：{len(routes)} 个工作台路由在 390px 和 1440px 可见、可导航、无横向溢出', flush=True)
+
+
+if __name__ == '__main__':
+    with TemporaryDirectory(prefix='gefei-public-test-') as tmp:
+        (Path(tmp) / 'gefei-quest').symlink_to(ROOT, target_is_directory=True)
+        with ThreadingHTTPServer(('127.0.0.1', 0), partial(StaticHandler, directory=tmp)) as server:
+            server.offline = threading.Event()
+            thread = threading.Thread(target=server.serve_forever, daemon=True)
+            thread.start()
+            try:
+                with sync_playwright() as playwright:
+                    browser = playwright.chromium.launch()
+                    try:
+                        check(browser, f'http://127.0.0.1:{server.server_port}/gefei-quest/', server.offline)
+                    finally:
+                        browser.close()
+            finally:
+                server.shutdown()
+                thread.join()

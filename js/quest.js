@@ -140,5 +140,17 @@
     };
   }
 
-  global.QuestBoard = { renderBoard, toggleQuest, floatXp };
+  // 清单只是验收记录：取消检查项不撤回已完成任务。结算规则仍走任务板。
+  function setLaunchCheck(state, item, checked) {
+    const kit = state.kit || {};
+    const checks = kit.checks || {};
+    const first = checked && !global.QuestLaunchChecks.some(({ id }) => checks[id]);
+    const next = { ...state, kit: { ...kit, checks: { ...checks, [item.id]: checked } } };
+    const quest = checked && item.q && !state.done.includes(item.q)
+      ? toggleQuest(global.QuestProgress.recomputeUnlocks(next), item.q, true)
+      : null;
+    return { state: quest?.ok ? quest.state : next, quest, first };
+  }
+
+  global.QuestBoard = { renderBoard, toggleQuest, floatXp, setLaunchCheck };
 })(typeof window !== 'undefined' ? window : globalThis);

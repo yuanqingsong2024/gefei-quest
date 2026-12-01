@@ -303,8 +303,8 @@
     if (m) return isDevId(m[1]) || m[1] === 'DESIGN-SPEC' ? (m[1] === 'DESIGN-SPEC' ? 'DESIGN-SPEC.html' : '#dev-' + m[1]) : '#guide-' + m[1];
     m = href.match(/^(?:\.\.?\/)*resources\.html(?:#(.*))?$/);
     if (m) return '#' + (m[1] ? canonical(m[1]).replace(/^(?!lib)/, 'lib-') : 'lib');
-    m = href.match(/^(?:\.\.?\/)*index\.html(?:#(.*))?$/);
-    if (m) return '#' + canonical(m[1] || 'home');
+    m = href.match(/^index\.html#(.+)$/);
+    if (m && !/^(main|tutorials)$/.test(m[1])) return '#' + canonical(m[1]);
     if (href.charAt(0) === '#') return '#' + canonical(href);
     return href;
   }
@@ -475,7 +475,7 @@
     var center = SITE_NAV.filter(function (n) { return n.slot !== 'end'; });
     var mine = SITE_NAV.filter(function (n) { return n.slot === 'end'; })[0];
     el.innerHTML = '<div class="site-nav-inner">' +
-      '<a class="brand" href="#home"><img src="assets/icon-192.png" alt="" width="34" height="34" /><span>' + SITE_NAME + '</span></a>' +
+      '<a class="brand" href="index.html"><img src="assets/icon-192.png" alt="" width="34" height="34" /><span>' + SITE_NAME + '</span></a>' +
       '<nav class="site-links" aria-label="主导航">' + center.map(function (n) {
         return n.children && n.children.length ? dropHtml(n, loc, dot) : topLink(n, loc, dot);
       }).join('') + '</nav>' +

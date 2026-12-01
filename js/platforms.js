@@ -239,11 +239,11 @@
     if (sub[1]) {
       var jumpId = sub[1];
       var t = el.querySelector('#pm-p-' + jumpId);
+      var targetHash = global.location.hash;
       setTimeout(function () {
-        if (t) {
-          if (global.QuestCompact) { QuestCompact.apply(el); QuestCompact.reveal(t); }
-          scrollPastNav(t, 'auto');
-        }
+        if (global.location.hash !== targetHash || !t || !t.isConnected) return;
+        if (global.QuestCompact) { QuestCompact.apply(el); QuestCompact.reveal(t); }
+        scrollPastNav(t, 'auto');
         openPmDetail(byId(jumpId));
       }, 30);
     }
