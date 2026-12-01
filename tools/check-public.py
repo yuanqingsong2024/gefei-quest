@@ -20,7 +20,10 @@ class StaticHandler(SimpleHTTPRequestHandler):
     def do_GET(self):
         # Chromium 的离线模拟不一定覆盖 worker 的 fetch；服务端也暂停应答。
         if not self.server.offline.is_set():
-            super().do_GET()
+            try:
+                super().do_GET()
+            except (BrokenPipeError, ConnectionResetError):
+                pass  # 切换主题或路由时，浏览器可能取消旧图片请求。
 
     def end_headers(self):
         self.send_header('Cache-Control', 'no-store')
@@ -30,7 +33,7 @@ class StaticHandler(SimpleHTTPRequestHandler):
 def check(browser, base, offline):
     context = browser.new_context(viewport={'width': 390, 'height': 844}, java_script_enabled=False)
     page = context.new_page()
-    for path in ('', 'guides/', 'guides/choose-keyword/', 'guides/publish-static/',
+    for path in ('overview.html', 'guides/', 'guides/choose-keyword/', 'guides/publish-static/',
                  'guides/check-launch/', 'cases/discount-calculator/', CHECKLIST,
                  'services/site-launch-review/'):
         assert page.goto(base + path).status == 200, path
@@ -39,6 +42,7 @@ def check(browser, base, offline):
     context.close()
     print('通过：8 个公开页面在 390px 无 JS 下可读且无横向溢出', flush=True)
 
+    check_themes(browser, base)
     check_workspace(browser, base)
 
     context = browser.new_context()
@@ -46,16 +50,16 @@ def check(browser, base, offline):
     context.on('page', lambda p: p.on('pageerror', lambda error: errors.append(str(error))))
     page = context.new_page()
     for before, after in [
-        ('index.html?utm_source=test#war-kit', 'app.html?utm_source=test#war-kit'),
-        ('index.html#me', 'app.html#me'),
-        ('index.html#guide-station-one-playbook', 'app.html#guide-station-one-playbook'),
+        ('index.html?utm_source=test#war-kit', 'index.html?utm_source=test#war-kit'),
+        ('index.html#me', 'index.html#me'),
+        ('index.html#guide-station-one-playbook', 'index.html#guide-station-one-playbook'),
         ('resources.html?utm_source=test#cat-tools', 'app.html?utm_source=test#lib-tools'),
     ]:
         page.goto(base + before, wait_until='domcontentloaded')
         expect(page).to_have_url(base + after)
         expect(page.locator('.tab-panel:not([hidden])')).to_be_visible()
     page.goto(base + '#tutorials', wait_until='domcontentloaded')
-    expect(page).to_have_url(base + '#tutorials')
+    expect(page).to_have_url(base + 'overview.html#tutorials')
     expect(page.locator('#tutorials')).to_be_visible()
     print('通过：项目子路径中的旧入口、文章深链、推广参数和公开页锚点', flush=True)
 
@@ -114,13 +118,18 @@ def check(browser, base, offline):
     offline.set()
     context.set_offline(True)
     page.goto(base + '?utm_source=test', wait_until='domcontentloaded')
-    expect(page.locator('h1')).to_contain_text('工具小站')
+    expect(page.locator('h1.hero-title')).to_have_text('做英文出海小站')
+    page.locator('#theme-switcher .nav-theme-btn').click()
+    page.locator('#theme-switcher [data-theme-set=pixel]').click()
+    check_art(page, 'hero-voyage', 'pixel')
+    page.goto(base + 'overview.html', wait_until='domcontentloaded')
+    check_art(page, 'hero-voyage', 'pixel')
     page.goto(base + CHECKLIST, wait_until='domcontentloaded')
     expect(page.locator('#tasks input').first).to_be_enabled()
     page.goto(base + 'guides/choose-keyword/?utm_source=test', wait_until='domcontentloaded')
     expect(page.locator('article h1')).to_be_visible()
     page.goto(base + 'index.html?old=1#work', wait_until='domcontentloaded')
-    expect(page).to_have_url(base + 'app.html?old=1#work')
+    expect(page).to_have_url(base + 'index.html?old=1#work')
     expect(page.locator('.wk')).to_be_visible()
     result = page.goto(base + 'guides/missing/', wait_until='domcontentloaded')
     assert result.status == 503, (result.status, result.from_service_worker, page.url)
@@ -131,12 +140,81 @@ def check(browser, base, offline):
     print('通过：仅访问首页后断网，仍可打开教程、清单和旧工作台书签；恢复网络后缺页正常返回 404', flush=True)
 
 
+def check_art(page, art, theme):
+    dir_name = '' if theme == 'ink' else theme + '/'
+    page.wait_for_function(
+        """async ([name, src]) => {
+            const img = document.querySelector('img[data-art="' + name + '"]');
+            if (!img || img.getAttribute('src') !== src) return false;
+            if (!img.complete && img.loading === 'lazy') img.scrollIntoView({ block: 'nearest' });
+            if (!img.complete || !img.naturalWidth) return false;
+            try { await img.decode(); } catch { return false; }
+            return img.isConnected && getComputedStyle(img).visibility === 'visible';
+        }""", arg=[art, f'assets/art/{dir_name}{art}.webp'], timeout=10000
+    )
+
+
+def check_themes(browser, base):
+    context = browser.new_context(viewport={'width': 1440, 'height': 900}, reduced_motion='reduce')
+    page = context.new_page()
+    shots = os.environ.get('GEFEI_SHOTS')
+
+    def shot(name):
+        if shots:
+            folder = Path(shots)
+            folder.mkdir(parents=True, exist_ok=True)
+            page.evaluate('async () => { scrollTo(0, 0); await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r))); }')
+            page.screenshot(path=folder / (name + '.png'))
+
+    for width in (1440, 390):
+        page.set_viewport_size({'width': width, 'height': 900})
+        for theme in ('ink', 'ocean', 'pixel'):
+            page.goto(base, wait_until='domcontentloaded')
+            expect(page.locator('h1.hero-title')).to_have_text('做英文出海小站')
+            page.locator('#theme-switcher .nav-theme-btn').click()
+            button = page.locator(f'#theme-switcher [data-theme-set={theme}]')
+            button.click()
+            expect(page.locator('html')).to_have_attribute('data-theme', theme)
+            expect(button).to_have_attribute('aria-checked', 'true')
+            assert page.evaluate("localStorage.getItem('gefei-theme')") == theme
+            for art in ('hero-voyage', 'today-quest', 'home-mid'):
+                check_art(page, art, theme)
+            assert page.evaluate('document.documentElement.scrollWidth') <= width + 1
+            shot(f'{width}-{theme}-home')
+
+            for route, art, scene in (
+                ('war-rank', 'rank-banner', 'earn'),
+                ('war-rank-agent', 'agent-banner', 'agent'),
+            ):
+                page.evaluate('route => { location.hash = route; }', route)
+                check_art(page, art, theme)
+                header = page.locator('#section-head').evaluate('(el) => getComputedStyle(el).backgroundImage')
+                prefix = '' if theme == 'ink' else theme + '/'
+                assert f'assets/bg/page/{prefix}{scene}.webp' in header, (theme, route, header)
+                footer = page.locator('#site-footer').evaluate('(el) => getComputedStyle(el).backgroundImage')
+                assert f'assets/bg/foot/{theme}.webp' in footer, (theme, footer)
+                assert page.evaluate('document.documentElement.scrollWidth') <= width + 1
+                shot(f'{width}-{theme}-{route}')
+
+            page.goto(base + 'overview.html', wait_until='domcontentloaded')
+            check_art(page, 'hero-voyage', theme)
+            page.goto(base + 'guides/choose-keyword/', wait_until='domcontentloaded')
+            expect(page.locator('html')).to_have_attribute('data-theme', theme)
+            assert page.evaluate('document.documentElement.scrollWidth') <= width + 1
+    page.locator('.public-theme summary').click()
+    page.get_by_role('button', name='海岸青').click()
+    page.goto(base + 'index.html#home', wait_until='domcontentloaded')
+    check_art(page, 'hero-voyage', 'ocean')
+    context.close()
+    print('通过：三个主题的旧版首页图、榜单图、Agent 图、场景页头和页脚在桌面和手机加载；主题选择跨页保留', flush=True)
+
+
 def check_workspace(browser, base):
     context = browser.new_context(reduced_motion='reduce')
     page = context.new_page()
     errors = []
     page.on('pageerror', lambda error: errors.append(str(error)))
-    page.goto(base + 'app.html', wait_until='domcontentloaded')
+    page.goto(base, wait_until='domcontentloaded')
     page.evaluate("location.hash = '#pm-cn-media/wechat-mp'")
     expect(page.locator('#modal-root .pm-detail-card')).to_be_visible()
     page.evaluate("location.hash = '#work'")

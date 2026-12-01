@@ -664,7 +664,7 @@
       '</div></section>' +
       '<section class="home-benefit home-inner" data-reveal aria-label="这一站能帮你做什么">' +
       '<p>挑一条公开渠道，按步骤试一周。</p>' +
-      '<small>榜单整理公开信息，方便你开工；不构成收益承诺。</small>' +
+      '<small>榜单整理公开信息，方便你开工；不构成收益承诺。 <a class="home-public-link" href="overview.html">查看公开教程与案例 ↗</a></small>' +
       '</section>' +
       '<section class="home-band band-a home-path-band" id="home-path" data-tour="path" data-reveal>' +
       '<div class="home-inner home-path-layout">' +

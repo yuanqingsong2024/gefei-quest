@@ -2,14 +2,28 @@
 import json
 from html import escape
 from pathlib import Path
+from tempfile import NamedTemporaryFile
 
 ROOT = Path(__file__).resolve().parents[1]
+OVERVIEW = 'overview.html'
 CHECKLIST = 'toolbox/launch-checklist/index.html'
 CASE = 'cases/discount-calculator/index.html'
 SERVICE = 'services/site-launch-review/index.html'
 DEMO = 'data/daily-packs/2026-11-07/stacked-discount-calculator/index.html'
 CHECKS = json.loads((ROOT / 'data/public/v1/launch-checklist.json').read_text())['items']
 GUIDES = ['choose-keyword', 'publish-static', 'check-launch']
+
+
+def write(path, content):
+    out = ROOT / path
+    out.parent.mkdir(parents=True, exist_ok=True)
+    if out.is_file() and out.read_text(encoding='utf-8') == content:
+        return
+    with NamedTemporaryFile(dir=out.parent, mode='w', encoding='utf-8', delete=False) as tmp:
+        tmp.write(content)
+    temp = Path(tmp.name)
+    temp.chmod(0o644)
+    temp.replace(out)
 
 
 def content(section, slug):
@@ -34,18 +48,18 @@ def page(path, title, description, body, scripts=()):
         return f'<a href="{prefix}{target}"{current}>{label}</a>'
     links = ''.join(nav(target, label) for target, label in [
         ('guides/index.html', '教程'), (CASE, '案例'), (CHECKLIST, '上线清单'), ('app.html#work', '工作台 ↗')])
-    js = ''.join(f'<script defer src="{prefix}js/{name}.js"></script>' for name in (*scripts,'public'))
-    legacy = ''
-    if path == 'index.html':
-        legacy = """<script>function openLegacy(){if(location.hash && !['#main','#tutorials'].includes(location.hash)){location.replace('app.html'+location.search+location.hash)}}openLegacy();addEventListener('hashchange',openLegacy)</script>"""
-    out = ROOT / path
-    out.parent.mkdir(parents=True, exist_ok=True)
-    out.write_text(f'''<!doctype html>
-<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+    js = ''.join(f'<script defer src="{prefix}js/{name}.js"></script>' for name in ('theme',*scripts,'public'))
+    themes = '<details class="public-theme"><summary>换风格</summary><div role="group" aria-label="站点风格">' + ''.join(
+        f'<button type="button" data-theme-set="{key}" aria-pressed="false">{label}</button>'
+        for key, label in [('ink', '水墨纸'), ('ocean', '海岸青'), ('pixel', '像素暖沙')]
+    ) + '</div></details>'
+    theme_init = """<script>try{const t=localStorage.getItem('gefei-theme');if(['ink','ocean','pixel'].includes(t))document.documentElement.dataset.theme=t}catch{}</script>"""
+    write(path, f'''<!doctype html>
+<html lang="zh-CN" data-theme="ink"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#fafaf8">
 <title>{title} · 出海小站练站营</title><meta name="description" content="{description}"><meta property="og:title" content="{title}"><meta property="og:description" content="{description}">
-<link rel="icon" href="{prefix}assets/logo.svg"><link rel="stylesheet" href="{prefix}css/public.css">{legacy}{js}</head>
+{theme_init}<link rel="icon" href="{prefix}assets/logo.svg"><link rel="stylesheet" href="{prefix}css/public.css">{js}</head>
 <body data-page="{path}" data-root="{prefix}"><a class="skip" href="#main">跳到正文</a>
-<header><div class="wrap bar"><a class="brand" href="{prefix}index.html"{' aria-current="page"' if path == 'index.html' else ''}><img src="{prefix}assets/logo.svg" width="34" height="34" alt="">出海小站练站营</a><nav aria-label="主导航">{links}</nav></div></header>
+<header><div class="wrap bar"><a class="brand" href="{prefix}index.html"><img src="{prefix}assets/logo.svg" width="34" height="34" alt="">出海小站练站营</a><nav aria-label="主导航">{links}</nav>{themes}</div></header>
 <main id="main" class="wrap">{body.replace('@root/', prefix)}</main>
 <footer><div class="wrap bar"><span>出海小站练站营</span><div>{nav('app.html#lib','资源库')}{nav('app.html#war-rank','每日榜单')}{nav(SERVICE,'上线诊断')}</div></div></footer></body></html>''')
 
@@ -65,10 +79,12 @@ def guide_rows():
 hero = f'''<section class="hero"><div class="hero-copy"><h1>把你的第一个<br><em>工具小站</em>发到网上</h1>
 <p>从一个能在本机运行的页面开始，逐项检查部署、搜索收录和访问统计。</p>
 <div class="actions">{action(CHECKLIST,'打开上线清单')}<a href="@root/{CASE}">看计算器案例 ↗</a></div></div>
-<div class="feature"><div class="stage"><div class="receipt"><div class="rhead">折扣叠加计算器<span>USD</span></div><div class="price"><span>原价</span><strong>$100.00</strong></div><div class="price"><span>先减 20%</span><strong>−$20.00</strong></div><div class="price"><span>再减 15%</span><strong>−$12.00</strong></div><div class="total"><span>最终金额</span><b>$68.00</b></div></div></div><div class="feature-foot"><span>工具示例 · 连续折扣</span><a href="@root/{DEMO}">试用计算器 ↗</a></div></div></section>'''
+<figure class="feature"><img data-art="hero-voyage" src="@root/assets/art/hero-voyage.webp" width="1280" height="720" alt="水墨插画：载着电脑的帆船驶向海上日出"><figcaption class="feature-foot"><span>练站营 · 从第一个工具出发</span><a href="@root/{DEMO}">试用计算器 ↗</a></figcaption></figure></section>'''
 below = f'''<div class="columns"><section id="tutorials"><h2>从哪一步开始？</h2>{guide_rows()}</section>
 <aside><h2>我的练站工作台</h2><p>从上次停下的地方，继续选词、生成页面、记录站点和复盘。</p><a href="@root/app.html#work">进入工作台 →</a><hr><a href="@root/app.html#war-kit">生成站点 ZIP ↗</a></aside></div>'''
-page('index.html','工具小站实战指南','用教程、真实工具和六项检查发布你的第一个工具小站。',hero+below)
+# 根入口是原版练站营，app.html 继续兼容已经发出的工作台链接。
+write('index.html', (ROOT / 'app.html').read_text(encoding='utf-8'))
+page(OVERVIEW,'工具小站实战指南','用教程、真实工具和六项检查发布你的第一个工具小站。',hero+below)
 page('guides/index.html','建站教程','从选词、部署到上线验收的三篇操作教程。','<section class="reading"><h1>建站教程</h1>'+guide_rows()+'</section>')
 
 for slug, target, label in zip(GUIDES,['app.html#war-keywords','app.html#war-kit',CHECKLIST],['打开选词练习板','打开页面生成器','使用上线清单']):
@@ -76,11 +92,11 @@ for slug, target, label in zip(GUIDES,['app.html#war-keywords','app.html#war-kit
     page(f'guides/{slug}/index.html',title,desc,f'<article class="reading"><a href="@root/guides/index.html">← 建站教程</a><h1>{title}</h1><p class="intro">{desc}</p>{text}<div class="actions">{action(target,label)}</div></article>')
 
 title, desc, text = content('cases','discount-calculator')
-page(CASE,title,desc,f'<article class="reading"><a href="@root/index.html">← 首页</a><h1>{title}</h1><p class="intro">{desc}</p>{action(DEMO,"打开计算器")}<figure class="case-shot"><a href="@root/data/daily-packs/2026-10-31/样例-计算器.png"><img alt="已有折扣计算器样例的输入与计算结果" src="@root/data/daily-packs/2026-10-31/样例-计算器.png"></a><figcaption>早期样例界面 · 点击查看完整截图</figcaption></figure>{text}<div class="actions">{action(CHECKLIST,"检查我的工具站")}</div></article>')
+page(CASE,title,desc,f'<article class="reading"><a href="@root/{OVERVIEW}">← 公开教程与案例</a><h1>{title}</h1><p class="intro">{desc}</p>{action(DEMO,"打开计算器")}<figure class="case-shot"><a href="@root/data/daily-packs/2026-10-31/样例-计算器.png"><img alt="已有折扣计算器样例的输入与计算结果" src="@root/data/daily-packs/2026-10-31/样例-计算器.png"></a><figcaption>早期样例界面 · 点击查看完整截图</figcaption></figure>{text}<div class="actions">{action(CHECKLIST,"检查我的工具站")}</div></article>')
 
 notes = {'https':'用另一台设备打开完整网址，再刷新一次。','tags':'打开页面源码，对照浏览器标签与正文主标题。','stats':'做一次测试访问，在所用统计服务中找到记录。','gsc':'在对应资源里确认站点所有权。','sitemap':'在站长工具中记录提交地址与处理状态。','trust':'从首页点开关于、隐私说明和联系入口。'}
 rows = ''.join('<label class="task"><input type="checkbox" disabled value="{}"><span><strong>{}</strong><small>{}</small></span></label>'.format(c['id'],escape(c['t']),notes[c['id']]) for c in CHECKS)
-(ROOT/'js/launch-checks.js').write_text('// 由 tools/build-public.py 从清单 JSON 生成。\nwindow.QuestLaunchChecks = '+json.dumps(CHECKS,ensure_ascii=False,indent=2)+';\n')
+write('js/launch-checks.js', '// 由 tools/build-public.py 从清单 JSON 生成。\nwindow.QuestLaunchChecks = '+json.dumps(CHECKS,ensure_ascii=False,indent=2)+';\n')
 page(CHECKLIST,'上线清单','六项可操作、可打印的上线检查。',f'''<section class="reading"><h1>上线清单</h1><p class="intro">按实际结果勾选。进度保存在本机，可回到站一实操助手继续。</p><p id="count" aria-live="polite"></p><progress id="progress" max="6" value="0"></progress><div id="tasks">{rows}</div><p id="next" role="status"></p><div class="actions"><button id="print" type="button">打印 / 保存 PDF</button><a href="@root/app.html#war-kit">站一实操助手 ↗</a></div><hr><h2>有一项始终过不去？</h2><a href="@root/{SERVICE}">查看上线诊断样例 →</a></section>''',('save','data','progress','achievements','quest','stats','launch-checks'))
 page(SERVICE,'工具小站上线诊断','查看工具小站的验收报告样例和自查步骤。','''<section class="reading"><h1>工具小站上线诊断</h1><p class="intro">已有原型？参考下面的诊断样例，写清哪里卡住、怎么验证、先改哪一项。</p>
 <details open><summary>查看诊断报告样例</summary><p>以折扣计算器为例，先复算原价 100 连续优惠后的结果，再从手机打开并测试刷新，最后记录页面标题、索引和统计状态。交付时列出证据、优先处理的三项问题及复查方法。</p></details>

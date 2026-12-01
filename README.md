@@ -2,9 +2,9 @@
 
 ## 新版网站本地预览
 
-双击根目录的 `index.html` 可离线查看新首页、教程、计算器案例、上线清单和工作台。文件模式中的预约仅生成模拟回执；浏览器可能把不同文件的存档隔离。要验证清单和工作台共用进度，或体验预约入库，macOS 可双击 `本地预览.command`，也可在项目目录运行 `python3 tools/preview-local.py --open`。默认地址为 `http://127.0.0.1:8765/`；退出服务按 Ctrl+C。本地 SQLite 数据文件位于启动时打印的临时目录，只用示例资料测试。
+双击根目录的 `index.html` 进入原版练站营首页，保留水墨纸、海岸青和像素暖沙；公开教程、案例和清单总入口位于 `overview.html`。文件模式中的预约仅生成模拟回执；浏览器可能把不同文件的存档隔离。要验证清单和工作台共用进度，或体验预约入库，macOS 可双击 `本地预览.command`，也可在项目目录运行 `python3 tools/preview-local.py --open`。默认地址为 `http://127.0.0.1:8765/`；退出服务按 Ctrl+C。本地 SQLite 数据文件位于启动时打印的临时目录，只用示例资料测试。
 
-修改 `content/` 的文章或 `data/public/v1/launch-checklist.json` 后运行 `python3 tools/build-public.py`，同步公开 HTML 和工作台的离线清单。工作台入口为 `app.html#work`；旧书签如 `index.html#war-kit` 也可继续使用。线上诊断页只展示自查样例；测试预约表单只在本机可用，不提交线上个人资料。
+修改 `content/` 的文章、`data/public/v1/launch-checklist.json` 或练站营页面壳 `app.html` 后，运行 `python3 tools/build-public.py`，同步公开 HTML、根入口 `index.html` 和离线清单。工作台入口为 `app.html#work`；旧书签如 `index.html#war-kit` 也可继续使用。线上诊断页只展示自查样例；测试预约表单只在本机可用，不提交线上个人资料。
 
 工作台的场景提示和下一步入口由 `js/workspace-ui.js` 管理，页面路由仍由 `js/nav.js` 定义。运行 `python3 tools/check-public.py` 可验证 390/1440px 工作台全路由、390px 公开页、旧链接、存档同步和断网恢复（需 Python Playwright 及 Chromium）。设置 `GEFEI_SHOTS` 可同时生成代表页面的桌面和手机截图。
 
@@ -20,8 +20,8 @@
 
 | 栏目 | 路由 | 内容 |
 |---|---|---|
-| 公开首页 | `index.html` | 教程、案例、上线清单和工作台入口 |
-| 工作台首页 | `app.html#home` | 六个栏目、五步路线、资源分类、手册、FAQ |
+| 练站营首页 | `index.html#home` 或 `app.html#home` | 六个栏目、五步路线、资源分类、手册、FAQ |
+| 公开教程与案例 | `overview.html` | 教程、案例、上线清单和工作台入口 |
 | 学习路线 | `#path`（关卡地图）· `#path-quests`（任务清单） | 六个章节依次解锁，勾选即线下完成 |
 | 实战作战室 | `#war` `#war-s2` `#war-s3` `#war-m` `#war-x` · `#war-kit` · `#war-keywords` | 站一 / 站二 / 站三 / 变现 / 放大，每站 Day1–7；站一实操助手；选词练习板 |
 | 资源库 | `#lib`、`#lib-tools` `#lib-hosting` `#lib-monetize` `#lib-paths` `#lib-xianyu` `#lib-tips` `#lib-peers` | 筛选 + 搜索 |
@@ -45,7 +45,7 @@
 
 ## 首页枢纽
 
-打开 [`index.html`](./index.html) 进入公开首页；原来的卡片目录迁到 [`app.html#home`](./app.html#home)，仍串起地图 / 作战室五站 / 资源库（羊毛+闲鱼）/ Starter / 手册 / MASTER 与 Phase 文档。
+打开 [`index.html`](./index.html) 进入原版练站营首页，仍串起地图 / 作战室五站 / 资源库（羊毛+闲鱼）/ Starter / 手册 / MASTER 与 Phase 文档。公开教程与案例的入口为 [`overview.html`](./overview.html)。
 
 ## 资源库
 
@@ -163,7 +163,7 @@ python3 -m http.server 8765
 - 不做账号 / 云同步 / 排行榜（MVP）。
 
 ## Phase 7 · 首页与视觉
-原 Phase 7 落地页现位于 `app.html#home`：五步路线、功能卡、进度快照、资源入口、手册、FAQ。旧 hash（`#war`、`#map`…）从原入口跳转至工作台。资源：`assets/`（图标、hero 背景）、`manifest.webmanifest`。
+原 Phase 7 落地页仍可从默认首页和 `app.html#home` 访问：五步路线、功能卡、进度快照、资源入口、手册、FAQ。旧 hash（`#war`、`#map`…）继续直达相应面板。资源：`assets/`（图标、主题插画和背景）、`manifest.webmanifest`。
 
 ## 更新日志与 daily.json
 新增更新：在 `js/changelog.js` 最前面加一条（id 递增），然后运行 `node tools/build-daily.js` 生成 `daily.json`，再运行 `python3 tools/build-guides.py`。

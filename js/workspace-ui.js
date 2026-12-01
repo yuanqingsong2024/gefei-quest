@@ -43,7 +43,7 @@
   const publicLabels = {
     'toolbox/launch-checklist/index.html': '打开上线清单',
     'guides/index.html': '阅读公开教程',
-    'index.html': '返回公开首页',
+    'index.html': '返回练站营首页',
   };
   function linkLabel(href, N) {
     if (publicLabels[href]) return publicLabels[href];
@@ -70,7 +70,6 @@
       (route.section === 'home' ? '<span class="workspace-route-count">已完成 <b>' + done + '</b> 项</span>' : '');
     root.dataset.family = key;
     root.dataset.route = route.hash;
-    document.body.dataset.workspaceFamily = key;
     if (root.innerHTML !== html) root.innerHTML = html;
     root.hidden = false;
   }

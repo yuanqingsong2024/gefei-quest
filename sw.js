@@ -6,12 +6,13 @@
  * 图片和字体走缓存优先。只缓存同源 GET 且 status === 200 的响应。
  * 新版本 install 后自动 skipWaiting；页面在 controllerchange 时刷新一次。
  * 仍接受页面 postMessage {type:'SKIP_WAITING'}。 */
-const CACHE_VERSION = 73;
+const CACHE_VERSION = 74;
 const CACHE_NAME = 'gefei-quest-v' + CACHE_VERSION;
 
 const PRECACHE = [
   './index.html',
   './app.html',
+  './overview.html',
   './resources.html',
   './guides/index.html',
   './guides/choose-keyword/index.html',
@@ -111,6 +112,12 @@ const PRECACHE = [
   './assets/art/home-mid.webp',
   './assets/art/rank-banner.webp',
   './assets/art/agent-banner.webp',
+  ...['ocean', 'pixel'].flatMap((theme) => [
+    './assets/bg/foot/' + theme + '.webp',
+    './assets/bg/nav/' + theme + '.webp',
+    ...['learn', 'build', 'earn', 'agent', 'library', 'me', 'log'].map((scene) => './assets/bg/page/' + theme + '/' + scene + '.webp'),
+    ...['hero-voyage', 'today-quest', 'home-mid', 'rank-banner', 'agent-banner'].map((art) => './assets/art/' + theme + '/' + art + '.webp'),
+  ]),
   './assets/icons/ink/flag.webp',
   './assets/icons/ink/map.webp',
   './assets/icons/ink/calendar-check.webp',
