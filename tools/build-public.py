@@ -35,7 +35,17 @@ def content(section, slug):
     return escape(lines[0][2:]), escape(lines[1]), '\n'.join(body)
 
 
-def sections(prefix='', current='', in_app=False):
+def sections(prefix='', current='', in_app=False, mobile=False):
+    icons = {
+        'home': 'M2 10l10-8 10 8 M5 9v12h5v-6h4v6h5V9',
+        'learn': 'M12 5v16 M12 5c-3-2-6-3-10-2v15c4-1 7 0 10 3 3-3 6-4 10-3V3c-4-1-7 0-10 2',
+        'check': 'M8 4H5v17h14V4h-3 M8 2h8v5H8z M8 13l3 3 5-6',
+        'work': 'M2 9h20v12H2z M7 9V4h10v5 M2 13h20 M10 13v2h4v-2',
+        'more': 'M4 12h.01 M12 12h.01 M20 12h.01',
+    }
+
+    def icon(key):
+        return f'<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="{icons[key]}"/></svg>'
     items = [('home', '首页', '#home'), ('learn', '练站教程', OVERVIEW),
              ('check', '上线清单', CHECKLIST), ('work', '工作台', '#work')]
     links = []
@@ -45,8 +55,16 @@ def sections(prefix='', current='', in_app=False):
         else:
             href = prefix + target
         selected = ' aria-current="location"' if key == current else ''
-        links.append(f'<a href="{href}" data-section="{key}"{selected}>{label}</a>')
-    return '<nav class="camp-sections" aria-label="练站营栏目"><div>' + ''.join(links) + '</div></nav>'
+        text = icon(key) + f'<span>{label}</span>' if mobile else label
+        links.append(f'<a href="{href}" data-section="{key}"{selected}>{text}</a>')
+    if not mobile:
+        return '<nav class="camp-sections" aria-label="练站营栏目"><div>' + ''.join(links) + '</div></nav>'
+    app = '' if in_app else prefix + 'app.html'
+    extras = [('start', '新手引导'), ('path', '学习路线'), ('war', '实施日程'),
+              ('war-rank', '每日赚钱榜'), ('me', '我的记录')]
+    menu = ''.join(f'<a href="{app}#{key}">{label}</a>' for key, label in extras)
+    more = '<details class="camp-more"><summary>' + icon('more') + '<span>更多</span></summary><div>' + menu + '</div></details>'
+    return '<nav id="bottom-bar" class="camp-mobile" aria-label="手机栏目">' + ''.join(links) + more + '</nav>'
 
 
 def page(path, title, description, body, scripts=()):
@@ -58,7 +76,9 @@ def page(path, title, description, body, scripts=()):
         elif target == 'guides/index.html' and path.startswith('guides/'):
             current = ' aria-current="location"'
         return f'<a href="{prefix}{target}"{current}>{label}</a>'
-    links = sections(prefix, 'check' if path in (CHECKLIST, SERVICE) else 'learn')
+    current = 'check' if path in (CHECKLIST, SERVICE) else 'learn'
+    links = sections(prefix, current)
+    bottom = sections(prefix, current, mobile=True)
     js = ''.join(f'<script defer src="{prefix}js/{name}.js"></script>' for name in ('theme',*scripts,'public'))
     themes = '<details class="public-theme"><summary>换风格</summary><div role="group" aria-label="站点风格">' + ''.join(
         f'<button type="button" data-theme-set="{key}" aria-pressed="false">{label}</button>'
@@ -66,13 +86,13 @@ def page(path, title, description, body, scripts=()):
     ) + '</div></details>'
     theme_init = """<script>try{const t=localStorage.getItem('gefei-theme');if(['ink','ocean','pixel'].includes(t))document.documentElement.dataset.theme=t}catch{}</script>"""
     write(path, f'''<!doctype html>
-<html lang="zh-CN" data-theme="ink"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#fafaf8">
+<html lang="zh-CN" data-theme="ink"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#fafaf8">
 <title>{title} · 出海小站练站营</title><meta name="description" content="{description}"><meta property="og:title" content="{title}"><meta property="og:description" content="{description}">
 {theme_init}<link rel="icon" href="{prefix}assets/logo.svg"><link rel="stylesheet" href="{prefix}css/public.css"><link rel="stylesheet" href="{prefix}css/sections.css">{js}</head>
 <body data-page="{path}" data-root="{prefix}"><a class="skip" href="#main">跳到正文</a>
 <header><div class="wrap bar"><a class="brand" href="{prefix}index.html"><img src="{prefix}assets/icon-192.png" width="34" height="34" alt="">出海小站练站营</a>{themes}</div></header>{links}
 <main id="main" class="wrap">{body.replace('@root/', prefix)}</main>
-<footer><div class="wrap bar"><span>出海小站练站营</span><div>{nav('app.html#lib','资源库')}{nav('app.html#war-rank','每日榜单')}{nav(SERVICE,'上线诊断')}</div></div></footer></body></html>''')
+<footer><div class="wrap bar"><span>出海小站练站营</span><div>{nav('app.html#lib','资源库')}{nav('app.html#war-rank','每日榜单')}{nav(SERVICE,'上线诊断')}</div></div></footer>{bottom}</body></html>''')
 
 
 def action(path, label):
@@ -95,10 +115,11 @@ below = f'''<div class="columns"><section id="tutorials"><h2>从哪一步开始�
 <aside><h2>我的练站工作台</h2><p>从上次停下的地方，继续选词、生成页面、记录站点和复盘。</p><a href="@root/app.html#work">查看我的站点 →</a><hr><a href="@root/app.html#war-kit">生成站点 ZIP ↗</a></aside></div>'''
 # 根入口是原版练站营，app.html 继续兼容已经发出的工作台链接。
 shell = (ROOT / 'app.html').read_text(encoding='utf-8')
-start, end = '<!-- camp-sections -->', '<!-- /camp-sections -->'
-before, tail = shell.split(start)
-_, after = tail.split(end)
-shell = before + start + sections(current='home', in_app=True) + end + after
+for slot, mobile in [('camp-sections', False), ('camp-mobile', True)]:
+    start, end = f'<!-- {slot} -->', f'<!-- /{slot} -->'
+    before, tail = shell.split(start)
+    _, after = tail.split(end)
+    shell = before + start + sections(current='home', in_app=True, mobile=mobile) + end + after
 write('app.html', shell)
 write('index.html', shell)
 page(OVERVIEW,'工具小站实战指南','用教程、真实工具和六项检查发布你的第一个工具小站。',hero+below)
