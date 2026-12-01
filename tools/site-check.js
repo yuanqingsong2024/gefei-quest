@@ -192,10 +192,12 @@ const OLD = { '':'home', map:'path', quest:'path-quests', quests:'path-quests', 
   await visit('guides');
   T11(await p.evaluate(() => document.querySelectorAll('.card-ico svg.ico[class*="tone-"]').length > 10), 'badges use tone family');
   const mm = await b.newPage({ viewport: { width: 390, height: 844 } }); cx(mm);
-  await mm.goto(BASE + 'app.html#war-kit'); await mm.waitForTimeout(300);
-  T11(await mm.evaluate(() => getComputedStyle(document.getElementById('bottom-bar')).display === 'grid' && document.querySelector('#bottom-bar a.active').dataset.bb === 'do'), 'mobile bottom bar visible, 实施 active');
-  await mm.click('#bottom-bar a[data-bb="learn"]'); await mm.waitForTimeout(250);
-  T11(await mm.evaluate(() => location.hash === '#path' && document.querySelector('#bottom-bar a.active').dataset.bb === 'learn'), 'bottom bar navigates');
+  await mm.goto(BASE + 'app.html#work'); await mm.waitForTimeout(300);
+  T11(await mm.evaluate(() => getComputedStyle(document.getElementById('bottom-bar')).display === 'grid' && document.querySelector('#bottom-bar [aria-current]').dataset.section === 'work'), 'mobile bottom bar visible, 工作台 active');
+  await mm.click('#bottom-bar a[data-section="learn"]');
+  T11(await mm.evaluate(() => location.pathname.endsWith('/overview.html') && document.querySelector('#bottom-bar [aria-current]').dataset.section === 'learn'), 'bottom bar navigates to 教程 with active state');
+  await mm.goBack();
+  await mm.locator('#panel-war .wk').waitFor();
   const searchAt390 = await mm.evaluate(() => {
     const b = document.querySelector('#site-nav .nav-search');
     if (!b) return null;
@@ -1341,11 +1343,11 @@ const OLD = { '':'home', map:'path', quest:'path-quests', quests:'path-quests', 
     await pg.waitForTimeout(300);
     const mob = await pg.evaluate(() => {
       const bar = document.getElementById('bottom-bar');
-      const labels = bar ? [...bar.querySelectorAll('a span, button span')].map((s) => s.textContent.trim()) : [];
+      const labels = bar ? [...bar.querySelectorAll(':scope > a span, summary span')].map((s) => s.textContent.trim()) : [];
       const br = bar ? bar.getBoundingClientRect() : { left: 0, right: 0 };
       return {
         sw: document.documentElement.scrollWidth,
-        n: bar ? bar.querySelectorAll('a, button').length : 0,
+        n: bar ? bar.querySelectorAll(':scope > a, summary').length : 0,
         labels,
         barRight: Math.round(br.right),
         barLeft: Math.round(br.left),
@@ -1354,7 +1356,7 @@ const OLD = { '':'home', map:'path', quest:'path-quests', quests:'path-quests', 
       };
     });
     T20a(mob.sw <= 390, '390px #start scrollWidth ' + mob.sw);
-    T20a(mob.n === 6 && mob.labels.join(',') === '首页,新手,学习,实施,赚钱,我的' && mob.labels.indexOf('新手引导') < 0 && mob.barScroll <= mob.barClient + 1 && mob.barRight <= 391 && mob.barLeft >= -1, 'bottom bar ' + JSON.stringify(mob));
+    T20a(mob.n === 5 && mob.labels.join(',') === '首页,练站教程,上线清单,工作台,更多' && mob.labels.indexOf('新手引导') < 0 && mob.barScroll <= mob.barClient + 1 && mob.barRight <= 391 && mob.barLeft >= -1, 'bottom bar ' + JSON.stringify(mob));
     await pg.evaluate(() => QuestTour.start());
     await pg.waitForSelector('#tour-card');
     await pg.click('#tour-next');
@@ -1569,10 +1571,10 @@ const OLD = { '':'home', map:'path', quest:'path-quests', quests:'path-quests', 
         sw: document.documentElement.scrollWidth,
         rows,
         bar: !!(bar && br && br.height > 20 && br.bottom <= window.innerHeight + 2 && br.left >= -1 && br.right <= document.documentElement.clientWidth + 1),
-        n: bar ? bar.querySelectorAll('a, button').length : 0,
+        n: bar ? bar.querySelectorAll(':scope > a, summary').length : 0,
       };
     });
-    T20b(mob.sw <= 390 && mob.rows >= 1 && mob.bar && mob.n === 6, '390px ' + JSON.stringify(mob));
+    T20b(mob.sw <= 390 && mob.rows >= 1 && mob.bar && mob.n === 5, '390px ' + JSON.stringify(mob));
     const mobClean = await pg.evaluate(() => {
       const rows = [...document.querySelectorAll('#home-rank .home-rank-row')];
       return {
@@ -2468,7 +2470,7 @@ const OLD = { '':'home', map:'path', quest:'path-quests', quests:'path-quests', 
     const ownBad = [];
     const uiBad = [];
     for (const row of cases) {
-      const hash = row[0], parent = row[1], item = row[2], bottom = row[3], h1 = row[4], crumb = row[5], title = row[6];
+      const hash = row[0], parent = row[1], item = row[2], bottom = hash === 'home' ? '首页' : /^(work|work-review)$/.test(hash) ? '工作台' : '', h1 = row[4], crumb = row[5], title = row[6];
       if (hash !== 'sitemap' && hash !== 'dev') {
         const owners = await pg.evaluate((h) => QuestNav.pagesOwning(h).map((p) => p.id), hash);
         if (owners.length !== 1) ownBad.push(hash + ':' + owners.join('|'));
@@ -2479,7 +2481,7 @@ const OLD = { '':'home', map:'path', quest:'path-quests', quests:'path-quests', 
       const ui = await pg.evaluate(() => {
         const p = document.querySelector('a.nav-top.active span');
         const it = document.querySelector('.nav-menu a.active b');
-        const b = document.querySelector('#bottom-bar a.active span');
+        const b = document.querySelector('#bottom-bar a[aria-current] span');
         const titleEl = document.querySelector('h1.sh-title');
         const hero = document.querySelector('h1.hero-title');
         const crumbs = [...document.querySelectorAll('.crumbs > a, .crumbs > [aria-current]')].map((el) => el.textContent.trim());
@@ -2617,13 +2619,13 @@ const OLD = { '':'home', map:'path', quest:'path-quests', quests:'path-quests', 
     await quiet();
     const mob = await pg.evaluate(() => {
       const bar = document.getElementById('bottom-bar');
-      const labels = bar ? [...bar.querySelectorAll('a span')].map((s) => s.textContent.trim()) : [];
+      const labels = bar ? [...bar.querySelectorAll(':scope > a span, summary span')].map((s) => s.textContent.trim()) : [];
       const b = document.querySelector('#site-nav .nav-search');
       const r = b ? b.getBoundingClientRect() : null;
       const s = b ? getComputedStyle(b) : null;
       return { sw: document.documentElement.scrollWidth, labels: labels.join(','), search: !!(b && s.display !== 'none' && r.width > 20 && r.left >= -1 && r.right <= 391) };
     });
-    T25(mob.sw <= 390 && mob.labels === '首页,新手,学习,实施,赚钱,我的' && mob.search, '390 bottom + search ' + JSON.stringify(mob));
+    T25(mob.sw <= 390 && mob.labels === '首页,练站教程,上线清单,工作台,更多' && mob.search, '390 bottom + search ' + JSON.stringify(mob));
     await pg.screenshot({ path: shot25 + '/p25-mobile-390.png' });
     await pg.setViewportSize({ width: 1280, height: 900 });
     await pg.goto(BASE + 'icons.html', { waitUntil: 'domcontentloaded' });

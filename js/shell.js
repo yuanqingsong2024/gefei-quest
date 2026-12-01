@@ -1,4 +1,4 @@
-/** Phase 11 · 网站外壳增强：顶栏收缩 · 回到顶部 · 底部 Tab 栏 · 全站搜索（/ 与 Ctrl/⌘+K）· 页面淡入 */
+/** Phase 11 · 网站外壳增强：顶栏收缩 · 回到顶部 · 全站搜索（/ 与 Ctrl/⌘+K）· 页面淡入 */
 (function (global) {
   var doc = document;
   function N() { return global.QuestNav; }
@@ -50,19 +50,6 @@
     doc.body.appendChild(b);
   }
   function reduced() { return doc.documentElement.classList.contains('reduce-motion') || (global.matchMedia && global.matchMedia('(prefers-reduced-motion: reduce)').matches); }
-
-  /* ---------- 底部 Tab 栏（≤640px 由 CSS 显示）。5 项：首页/学习/实施/赚钱/我的。搜索留在顶栏。 ---------- */
-  function renderBottomBar() {
-    var el = doc.getElementById('bottom-bar');
-    if (!el) { el = doc.createElement('nav'); el.id = 'bottom-bar'; el.className = 'bottom-bar'; el.setAttribute('aria-label', '底部导航'); doc.body.appendChild(el); }
-    var Nv = N();
-    var loc = Nv.locate ? Nv.locate(String(location.hash || '').replace(/^#/, '')) : { group: null };
-    var items = (Nv.SITE_NAV || []).filter(function (n) { return n.id !== 'start'; });
-    el.innerHTML = items.map(function (n) {
-      var on = loc.group && loc.group.id === n.id;
-      return '<a href="' + n.hash + '" data-bb="' + n.id + '"' + (on ? ' class="active" aria-current="page"' : '') + '>' + I(n.icon) + '<span>' + esc(n.short || n.label) + '</span></a>';
-    }).join('');
-  }
 
   /* ---------- 页面淡入 ---------- */
   function fade(panelId) {
@@ -262,5 +249,5 @@
   }
   if (doc.readyState === 'loading') doc.addEventListener('DOMContentLoaded', init); else init();
 
-  global.QuestShell = { renderBottomBar: renderBottomBar, fade: fade, fadeWithReveal: fadeWithReveal, mountReveal: mountReveal, openSearch: openSearch, closeSearch: closeSearch, search: search, resetIndex: resetIndex, scrollToEl: scrollToEl, syncNavH: syncNavH };
+  global.QuestShell = { fade: fade, fadeWithReveal: fadeWithReveal, mountReveal: mountReveal, openSearch: openSearch, closeSearch: closeSearch, search: search, resetIndex: resetIndex, scrollToEl: scrollToEl, syncNavH: syncNavH };
 })(typeof window !== 'undefined' ? window : globalThis);

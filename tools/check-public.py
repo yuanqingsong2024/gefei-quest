@@ -40,6 +40,8 @@ def check(browser, base, offline):
         expect(page.locator('a[href*=discount-calculator]')).to_have_count(0)
         expect(page.locator('h1')).to_be_visible()
         assert page.evaluate('document.documentElement.scrollWidth') <= 390, path
+        expect(page.locator('.camp-sections')).to_be_hidden()
+        expect(page.locator('.camp-mobile')).to_be_visible()
     context.close()
     print('通过：7 个公开页面在 390px 无 JS 下可读且无横向溢出', flush=True)
 
@@ -234,8 +236,15 @@ def check_themes(browser, base):
                 assert page.evaluate('document.documentElement.scrollWidth') <= width + 1
                 shot(f'{width}-{theme}-{route}')
 
-            page.goto(base + 'overview.html', wait_until='domcontentloaded')
-            check_art(page, 'hero-voyage', theme)
+            nav = page.locator('.camp-mobile' if width == 390 else '.camp-sections')
+            for section in ('home', 'learn', 'check', 'work'):
+                nav.locator(f'[data-section="{section}"]').click()
+                expect(nav.locator('[aria-current]')).to_have_attribute('data-section', section)
+                expect(page.locator('html')).to_have_attribute('data-theme', theme)
+                assert page.evaluate('document.documentElement.scrollWidth') <= width + 1
+                if section == 'learn':
+                    check_art(page, 'hero-voyage', theme)
+                shot(f'{width}-{theme}-journey-{section}')
             page.goto(base + 'guides/choose-keyword/', wait_until='domcontentloaded')
             expect(page.locator('html')).to_have_attribute('data-theme', theme)
             assert page.evaluate('document.documentElement.scrollWidth') <= width + 1
@@ -251,14 +260,27 @@ def check_work_actions(browser, base):
     context = browser.new_context(viewport={'width': 390, 'height': 844}, reduced_motion='reduce')
     page = context.new_page()
     page.goto(base + 'app.html#work')
-    nav = page.get_by_role('navigation', name='练站营栏目')
+    nav = page.get_by_role('navigation', name='手机栏目')
     for key in ('learn', 'check', 'work'):
         nav.locator(f'[data-section="{key}"]').click()
         expect(nav.locator('[aria-current]')).to_have_attribute('data-section', key)
-        expect(nav.locator('a')).to_have_text(['首页', '练站教程', '上线清单', '工作台'])
+        expect(nav.locator('a[data-section]')).to_have_text(['首页', '练站教程', '上线清单', '工作台'])
+        expect(page.locator('.camp-sections')).to_be_hidden()
+        assert nav.evaluate("el => Math.abs(el.getBoundingClientRect().bottom - innerHeight) < 1")
+        assert nav.evaluate("el => parseFloat(getComputedStyle(document.body).paddingBottom) >= el.offsetHeight")
     page.go_back()
     expect(nav.locator('[aria-current]')).to_have_text('上线清单')
+    page.evaluate('scrollTo(0, document.documentElement.scrollHeight)')
+    assert page.locator('footer').evaluate("(el) => el.getBoundingClientRect().bottom <= document.querySelector('.camp-mobile').getBoundingClientRect().top + 1")
     page.go_forward()
+    expect(nav.locator('[aria-current]')).to_have_text('工作台')
+    nav.locator('summary').focus()
+    page.keyboard.press('Enter')
+    expect(nav.get_by_role('link', name='学习路线')).to_be_visible()
+    nav.get_by_role('link', name='学习路线').click()
+    expect(page).to_have_url(base + 'app.html#path')
+    expect(nav.locator('details')).not_to_have_attribute('open', '')
+    nav.get_by_role('link', name='工作台').click()
     expect(nav.locator('[aria-current]')).to_have_text('工作台')
     work = page.locator('.wk')
     expect(work.locator('.wb-pipe, #g-bar, .wk-week')).to_have_count(0)
@@ -329,6 +351,11 @@ def check_workspace(browser, base):
             try:
                 expect(page.locator('#workspace-route')).to_have_attribute('data-route', hash[1:], timeout=2000)
                 expect(page.locator('.tab-panel:not([hidden])')).to_be_visible(timeout=2000)
+                if width == 390:
+                    expect(page.locator('.camp-mobile')).to_be_visible(timeout=2000)
+                else:
+                    expect(page.locator('.camp-mobile')).to_be_hidden(timeout=2000)
+                    expect(page.locator('.camp-sections')).to_be_visible(timeout=2000)
                 if hash == '#work':
                     expect(page.locator('#workspace-route')).to_be_hidden()
                 else:

@@ -61,7 +61,7 @@ h2 {font-size:24px;line-height:1.4;margin-bottom:12px}
 .row small {color:var(--teal);font-weight:bold}
 h3 {font-size:18px}
 .row p,aside p,footer,.task small {color:var(--muted)}
-aside,details {padding:22px;border-radius:8px;background:var(--sea)}
+aside,.reading details {padding:22px;border-radius:8px;background:var(--sea)}
 aside p {margin:12px 0}
 hr {border:0;border-top:1px solid var(--line);margin:22px 0}
 footer {border-top:1px solid var(--line);font-size:14px;background:linear-gradient(90deg,var(--surface),color-mix(in srgb,var(--surface) 68%,transparent)),var(--foot-art) center / cover}
