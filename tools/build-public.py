@@ -78,8 +78,8 @@ def guide_rows():
 
 hero = f'''<section class="hero"><div class="hero-copy"><h1>把你的第一个<br><em>工具小站</em>发到网上</h1>
 <p>从一个能在本机运行的页面开始，逐项检查部署、搜索收录和访问统计。</p>
-<div class="actions">{action(CHECKLIST,'打开上线清单')}<a href="@root/{CASE}">看计算器案例 ↗</a></div></div>
-<figure class="feature"><img data-art="hero-voyage" src="@root/assets/art/hero-voyage.webp" width="1280" height="720" alt="水墨插画：载着电脑的帆船驶向海上日出"><figcaption class="feature-foot"><span>练站营 · 从第一个工具出发</span><a href="@root/{DEMO}">试用计算器 ↗</a></figcaption></figure></section>'''
+<div class="actions">{action(CHECKLIST,'打开上线清单')}<a href="@root/{CASE}">看建站案例：折扣计算器 ↗</a></div></div>
+<figure class="feature"><img data-art="hero-voyage" src="@root/assets/art/hero-voyage.webp" width="1280" height="720" alt="水墨插画：载着电脑的帆船驶向海上日出"><figcaption class="feature-foot"><span>练站营 · 从第一个工具出发</span><a href="@root/{DEMO}">试算优惠后的价格 ↗</a></figcaption></figure></section>'''
 below = f'''<div class="columns"><section id="tutorials"><h2>从哪一步开始？</h2>{guide_rows()}</section>
 <aside><h2>我的练站工作台</h2><p>从上次停下的地方，继续选词、生成页面、记录站点和复盘。</p><a href="@root/app.html#work">进入工作台 →</a><hr><a href="@root/app.html#war-kit">生成站点 ZIP ↗</a></aside></div>'''
 # 根入口是原版练站营，app.html 继续兼容已经发出的工作台链接。

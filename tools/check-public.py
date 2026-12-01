@@ -44,6 +44,7 @@ def check(browser, base, offline):
 
     check_fallback(browser, base)
     check_themes(browser, base)
+    check_work_actions(browser, base)
     check_workspace(browser, base)
 
     context = browser.new_context()
@@ -245,6 +246,51 @@ def check_themes(browser, base):
     print('通过：三个主题的旧版首页图、榜单图、Agent 图、场景页头和页脚在桌面和手机加载；主题选择跨页保留', flush=True)
 
 
+def check_work_actions(browser, base):
+    context = browser.new_context(viewport={'width': 390, 'height': 844}, reduced_motion='reduce')
+    page = context.new_page()
+    page.goto(base + 'app.html#work')
+    work = page.locator('.wk')
+    expect(work.locator('.wb-pipe, #g-bar, .wk-week')).to_have_count(0)
+    work.get_by_role('link', name='登记第一个站点').click()
+    expect(page.locator('#site-form')).to_be_visible()
+    page.locator('#site-name').fill('我的第一个工具站')
+    page.locator('#site-form button[type=submit]').click()
+    page.evaluate("location.hash='#work'")
+    expect(work.locator('.wk-next a')).to_have_attribute('href', '#war-keywords')
+    work.locator('.wk-progress summary').click()
+    expect(work.locator('.wk-steps a')).to_have_count(6)
+    expect(work.locator('.wk-steps a').last).to_be_visible()
+
+    # 模拟既有多站台账和一个有域名的建页草稿；不写入用户浏览器。
+    page.evaluate("""key => {
+      const state = JSON.parse(localStorage.getItem(key));
+      state.kit = {...state.kit, keyword:'calculator', intro:'Calculate', domain:'draft.example'};
+      state.sites.items.push({id:'draft',name:'草稿站',domain:'draft.example',status:'筹备',logs:[]},
+        {id:'live',name:'上线站',kw:'demo',status:'已上线',logs:[]},
+        {id:'paused',name:'暂停站',status:'暂停',logs:[]});
+      localStorage.setItem(key,JSON.stringify(state));
+    }""", SAVE)
+    page.reload()
+    expect(work.locator('.wk-card').first.locator('.wk-next a')).to_have_attribute('href', '#war-keywords')
+    expect(work.locator('[data-site=draft] .wk-next a')).to_have_attribute('href', '#war-publish')
+    expect(work.locator('[data-site=live] .wk-next a')).to_have_attribute('href', '#war-share')
+    expect(work.locator('[data-site=paused] .wk-next')).to_have_count(0)
+    expect(work.locator('.wk-week a')).to_have_attribute('href', '#work-review')
+    page.goto(base + 'cases/discount-calculator/')
+    expect(page.locator('.intro')).to_contain_text('不是工作台里的必做任务')
+    page.get_by_role('link', name='打开计算器').click()
+    expect(page.locator('#out .big')).to_have_text('$68.00')
+    row = page.locator('#discounts .row')
+    row.nth(0).locator('input').fill('10')
+    row.nth(0).locator('select').select_option('amt')
+    row.nth(1).locator('input').fill('20')
+    page.get_by_role('button', name='Calculate', exact=True).click()
+    expect(page.locator('#out .big')).to_have_text('$72.00')
+    context.close()
+    print('通过：手机登记站点、多站草稿隔离、上线与暂停状态、展开六步；案例实算 68 / 72', flush=True)
+
+
 def check_workspace(browser, base):
     context = browser.new_context(reduced_motion='reduce')
     page = context.new_page()
@@ -281,7 +327,10 @@ def check_workspace(browser, base):
             try:
                 expect(page.locator('#workspace-route')).to_have_attribute('data-route', hash[1:], timeout=2000)
                 expect(page.locator('.tab-panel:not([hidden])')).to_be_visible(timeout=2000)
-                expect(page.locator('#workspace-route .workspace-action').first).to_be_visible(timeout=2000)
+                if hash == '#work':
+                    expect(page.locator('#workspace-route')).to_be_hidden()
+                else:
+                    expect(page.locator('#workspace-route .workspace-action').first).to_be_visible(timeout=2000)
                 if not hash.startswith('#pm-') or '/' not in hash:
                     expect(page.locator('#modal-root .pm-detail-card')).to_have_count(0, timeout=2000)
                 overflow = page.evaluate('document.documentElement.scrollWidth - document.documentElement.clientWidth')

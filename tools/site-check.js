@@ -601,7 +601,7 @@ const OLD = { '':'home', map:'path', quest:'path-quests', quests:'path-quests', 
   const w = await g.evaluate(() => { const c = document.querySelector('.wk-card[data-site="s18"]'); return c && { next: (c.querySelector('.wk-steps li.next') || {}).dataset, done: [...c.querySelectorAll('.wk-steps li.done')].map(x => x.dataset.step).join(','), kpi: c.querySelector('.wk-kpi') && c.querySelector('.wk-kpi').textContent, tab: !!document.querySelector('#panel-war .sub-tabs a[href="#work"].active, #panel-war a[href="#work"][aria-current]'), home: !!document.querySelector('#panel-war .wb-pipe-home'), steps: document.querySelectorAll('#panel-war .wb-pipe .wb-step').length }; });
   T18(w && w.next && w.next.step === 'share' && /publish/.test(w.done) && /analytics/.test(w.done), '#work: per-site steps, next = 分发 (done ' + (w && w.done) + ')');
   T18(w && /点击/.test(w.kpi) && /Google API/.test(w.kpi), '#work: 28-day KPIs from API data');
-  T18(w && w.steps === 6, '#work: 6-step pipeline 选词→实操助手→发布→分发→数据→复盘');
+  T18(w && w.steps === 0 && await g.locator('.wk-card[data-site="s18"] .wk-progress .wk-steps li').count() === 6, '#work: six steps on site card, no duplicate global pipeline');
   if (SHOTS) await g.screenshot({ path: `${SHOTS}/p18-work.png`, fullPage: true });
   // 复盘
   await g.goto(BASE + 'app.html#work-review'); await g.waitForTimeout(400);

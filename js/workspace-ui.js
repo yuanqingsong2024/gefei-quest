@@ -54,6 +54,13 @@
   function render(route, state) {
     const root = document.getElementById('workspace-route');
     if (!root) return;
+    // 工作台卡片已有针对当前站点的行动，不再显示通用的「下一步」。
+    if (route.hash === 'work') {
+      root.dataset.route = route.hash;
+      root.hidden = true;
+      root.replaceChildren();
+      return;
+    }
     const N = global.QuestNav;
     const loc = N.locate(route.hash);
     const [key, advice, ...hrefs] = pages[loc.page?.id] || pages.home;

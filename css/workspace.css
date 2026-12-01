@@ -29,3 +29,8 @@
 html[data-theme="pixel"] .workspace-route { border-radius: 3px; }
 .home-public-link { text-decoration: underline; text-underline-offset: 3px; }
 @media print { .workspace-route { display: none; } }
+
+.wk .wk-progress summary { color: var(--gold-text); cursor: pointer; padding: 6px 0; }
+.wk .wk-progress[open] summary { margin-bottom: 4px; }
+.wk .wk-next p { margin: 0; }
+.wk .wk-next b { color: var(--gold-text); }
