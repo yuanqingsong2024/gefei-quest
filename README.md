@@ -4,6 +4,8 @@
 
 双击根目录的 `index.html` 进入原版练站营首页，保留水墨纸、海岸青和像素暖沙；公开教程、案例和清单总入口位于 `overview.html`。文件模式中的预约仅生成模拟回执；浏览器可能把不同文件的存档隔离。要验证清单和工作台共用进度，或体验预约入库，macOS 可双击 `本地预览.command`，也可在项目目录运行 `python3 tools/preview-local.py --open`。默认地址为 `http://127.0.0.1:8765/`；退出服务按 Ctrl+C。本地 SQLite 数据文件位于启动时打印的临时目录，只用示例资料测试。
 
+首页和工作台在脚本加载完成前会提供静态首屏和公开版入口；若脚本被浏览器拦截，也能先打开教程和清单，无需清除历史存档。
+
 修改 `content/` 的文章、`data/public/v1/launch-checklist.json` 或练站营页面壳 `app.html` 后，运行 `python3 tools/build-public.py`，同步公开 HTML、根入口 `index.html` 和离线清单。工作台入口为 `app.html#work`；旧书签如 `index.html#war-kit` 也可继续使用。线上诊断页只展示自查样例；测试预约表单只在本机可用，不提交线上个人资料。
 
 工作台的场景提示和下一步入口由 `js/workspace-ui.js` 管理，页面路由仍由 `js/nav.js` 定义。运行 `python3 tools/check-public.py` 可验证 390/1440px 工作台全路由、390px 公开页、旧链接、存档同步和断网恢复（需 Python Playwright 及 Chromium）。设置 `GEFEI_SHOTS` 可同时生成代表页面的桌面和手机截图。

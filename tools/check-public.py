@@ -42,6 +42,7 @@ def check(browser, base, offline):
     context.close()
     print('通过：8 个公开页面在 390px 无 JS 下可读且无横向溢出', flush=True)
 
+    check_fallback(browser, base)
     check_themes(browser, base)
     check_workspace(browser, base)
 
@@ -138,6 +139,41 @@ def check(browser, base, offline):
     assert page.reload(wait_until='domcontentloaded').status == 404
     context.close()
     print('通过：仅访问首页后断网，仍可打开教程、清单和旧工作台书签；恢复网络后缺页正常返回 404', flush=True)
+
+
+def check_fallback(browser, base):
+    context = browser.new_context(viewport={'width': 390, 'height': 844}, java_script_enabled=False)
+    page = context.new_page()
+    for path in ('', 'app.html#work'):
+        page.goto(base + path)
+        expect(page.locator('#app-fallback h1')).to_have_text('做英文出海小站')
+        assert page.evaluate('document.documentElement.scrollWidth') <= 390
+    page.get_by_role('link', name='打开公开教程与案例').click()
+    expect(page).to_have_url(base + 'overview.html')
+    context.close()
+
+    context = browser.new_context()
+    page = context.new_page()
+    page.route('**/js/app.js', lambda route: route.abort())
+    page.goto(base + 'app.html#work', wait_until='domcontentloaded')
+    expect(page.locator('#app-fallback h1')).to_be_visible()
+    page.get_by_role('link', name='查看上线清单').click()
+    expect(page).to_have_url(base + 'toolbox/launch-checklist/index.html')
+    context.close()
+
+    context = browser.new_context()
+    page = context.new_page()
+    pending = []
+    page.route('**/js/app.js', lambda route: pending.append(route))
+    page.goto(base + 'app.html#work', wait_until='commit')
+    expect(page.locator('#app-fallback h1')).to_be_visible()
+    page.wait_for_function("document.readyState === 'interactive'")
+    assert len(pending) == 1
+    pending[0].continue_()
+    expect(page.locator('#app-fallback')).to_have_count(0)
+    expect(page.locator('.wk')).to_be_visible()
+    context.close()
+    print('通过：关闭 JS、拦截主脚本或主脚本仍在加载都显示静态首屏；恢复加载后正常进入工作台', flush=True)
 
 
 def check_art(page, art, theme):

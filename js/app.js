@@ -568,6 +568,8 @@
     QuestModal.ensureRoots();
     if (window.QuestPWA) QuestPWA.bind({ exportSave: exportSave, openImport: openImport, snooze: snoozeBackup });
     renderAll();
+    const fallback = $('#app-fallback');
+    if (fallback) fallback.remove();
   }
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
