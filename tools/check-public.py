@@ -34,13 +34,14 @@ def check(browser, base, offline):
     context = browser.new_context(viewport={'width': 390, 'height': 844}, java_script_enabled=False)
     page = context.new_page()
     for path in ('overview.html', 'guides/', 'guides/choose-keyword/', 'guides/publish-static/',
-                 'guides/check-launch/', 'cases/discount-calculator/', CHECKLIST,
+                 'guides/check-launch/', CHECKLIST,
                  'services/site-launch-review/'):
         assert page.goto(base + path).status == 200, path
+        expect(page.locator('a[href*=discount-calculator]')).to_have_count(0)
         expect(page.locator('h1')).to_be_visible()
         assert page.evaluate('document.documentElement.scrollWidth') <= 390, path
     context.close()
-    print('通过：8 个公开页面在 390px 无 JS 下可读且无横向溢出', flush=True)
+    print('通过：7 个公开页面在 390px 无 JS 下可读且无横向溢出', flush=True)
 
     check_fallback(browser, base)
     check_themes(browser, base)
@@ -149,7 +150,7 @@ def check_fallback(browser, base):
         page.goto(base + path)
         expect(page.locator('#app-fallback h1')).to_have_text('做英文出海小站')
         assert page.evaluate('document.documentElement.scrollWidth') <= 390
-    page.get_by_role('link', name='打开公开教程与案例').click()
+    page.get_by_role('link', name='打开公开教程与清单').click()
     expect(page).to_have_url(base + 'overview.html')
     context.close()
 
@@ -277,18 +278,10 @@ def check_work_actions(browser, base):
     expect(work.locator('[data-site=live] .wk-next a')).to_have_attribute('href', '#war-share')
     expect(work.locator('[data-site=paused] .wk-next')).to_have_count(0)
     expect(work.locator('.wk-week a')).to_have_attribute('href', '#work-review')
-    page.goto(base + 'cases/discount-calculator/')
-    expect(page.locator('.intro')).to_contain_text('不是工作台里的必做任务')
-    page.get_by_role('link', name='打开计算器').click()
-    expect(page.locator('#out .big')).to_have_text('$68.00')
-    row = page.locator('#discounts .row')
-    row.nth(0).locator('input').fill('10')
-    row.nth(0).locator('select').select_option('amt')
-    row.nth(1).locator('input').fill('20')
-    page.get_by_role('button', name='Calculate', exact=True).click()
-    expect(page.locator('#out .big')).to_have_text('$72.00')
+    for retired in ('cases/discount-calculator/', 'data/daily-packs/2026-11-07/stacked-discount-calculator/index.html'):
+        assert page.request.get(base + retired).status == 404, retired
     context.close()
-    print('通过：手机登记站点、多站草稿隔离、上线与暂停状态、展开六步；案例实算 68 / 72', flush=True)
+    print('通过：手机登记站点、多站草稿隔离、上线与暂停状态、展开六步；旧案例和工具地址返回 404', flush=True)
 
 
 def check_workspace(browser, base):

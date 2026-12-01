@@ -1,4 +1,4 @@
-"""从教程、案例和同一份清单定义生成可直接离线打开的页面。"""
+"""从教程和同一份清单定义生成可直接离线打开的页面。"""
 import json
 from html import escape
 from pathlib import Path
@@ -7,9 +7,7 @@ from tempfile import NamedTemporaryFile
 ROOT = Path(__file__).resolve().parents[1]
 OVERVIEW = 'overview.html'
 CHECKLIST = 'toolbox/launch-checklist/index.html'
-CASE = 'cases/discount-calculator/index.html'
 SERVICE = 'services/site-launch-review/index.html'
-DEMO = 'data/daily-packs/2026-11-07/stacked-discount-calculator/index.html'
 CHECKS = json.loads((ROOT / 'data/public/v1/launch-checklist.json').read_text())['items']
 GUIDES = ['choose-keyword', 'publish-static', 'check-launch']
 
@@ -47,7 +45,7 @@ def page(path, title, description, body, scripts=()):
             current = ' aria-current="location"'
         return f'<a href="{prefix}{target}"{current}>{label}</a>'
     links = ''.join(nav(target, label) for target, label in [
-        ('guides/index.html', '教程'), (CASE, '案例'), (CHECKLIST, '上线清单'), ('app.html#work', '工作台 ↗')])
+        ('guides/index.html', '教程'), (CHECKLIST, '上线清单'), ('app.html#work', '工作台 ↗')])
     js = ''.join(f'<script defer src="{prefix}js/{name}.js"></script>' for name in ('theme',*scripts,'public'))
     themes = '<details class="public-theme"><summary>换风格</summary><div role="group" aria-label="站点风格">' + ''.join(
         f'<button type="button" data-theme-set="{key}" aria-pressed="false">{label}</button>'
@@ -78,8 +76,8 @@ def guide_rows():
 
 hero = f'''<section class="hero"><div class="hero-copy"><h1>把你的第一个<br><em>工具小站</em>发到网上</h1>
 <p>从一个能在本机运行的页面开始，逐项检查部署、搜索收录和访问统计。</p>
-<div class="actions">{action(CHECKLIST,'打开上线清单')}<a href="@root/{CASE}">看建站案例：折扣计算器 ↗</a></div></div>
-<figure class="feature"><img data-art="hero-voyage" src="@root/assets/art/hero-voyage.webp" width="1280" height="720" alt="水墨插画：载着电脑的帆船驶向海上日出"><figcaption class="feature-foot"><span>练站营 · 从第一个工具出发</span><a href="@root/{DEMO}">试算优惠后的价格 ↗</a></figcaption></figure></section>'''
+<div class="actions">{action(CHECKLIST,'打开上线清单')}<a href="#tutorials">从选词开始 ↓</a></div></div>
+<figure class="feature"><img data-art="hero-voyage" src="@root/assets/art/hero-voyage.webp" width="1280" height="720" alt="水墨插画：载着电脑的帆船驶向海上日出"><figcaption class="feature-foot"><span>练站营 · 从第一个工具出发</span></figcaption></figure></section>'''
 below = f'''<div class="columns"><section id="tutorials"><h2>从哪一步开始？</h2>{guide_rows()}</section>
 <aside><h2>我的练站工作台</h2><p>从上次停下的地方，继续选词、生成页面、记录站点和复盘。</p><a href="@root/app.html#work">进入工作台 →</a><hr><a href="@root/app.html#war-kit">生成站点 ZIP ↗</a></aside></div>'''
 # 根入口是原版练站营，app.html 继续兼容已经发出的工作台链接。
@@ -91,14 +89,11 @@ for slug, target, label in zip(GUIDES,['app.html#war-keywords','app.html#war-kit
     title, desc, text = content('guides',slug)
     page(f'guides/{slug}/index.html',title,desc,f'<article class="reading"><a href="@root/guides/index.html">← 建站教程</a><h1>{title}</h1><p class="intro">{desc}</p>{text}<div class="actions">{action(target,label)}</div></article>')
 
-title, desc, text = content('cases','discount-calculator')
-page(CASE,title,desc,f'<article class="reading"><a href="@root/{OVERVIEW}">← 公开教程与案例</a><h1>{title}</h1><p class="intro">{desc}</p>{action(DEMO,"打开计算器")}<figure class="case-shot"><a href="@root/data/daily-packs/2026-10-31/样例-计算器.png"><img alt="已有折扣计算器样例的输入与计算结果" src="@root/data/daily-packs/2026-10-31/样例-计算器.png"></a><figcaption>早期样例界面 · 点击查看完整截图</figcaption></figure>{text}<div class="actions">{action(CHECKLIST,"检查我的工具站")}</div></article>')
-
 notes = {'https':'用另一台设备打开完整网址，再刷新一次。','tags':'打开页面源码，对照浏览器标签与正文主标题。','stats':'做一次测试访问，在所用统计服务中找到记录。','gsc':'在对应资源里确认站点所有权。','sitemap':'在站长工具中记录提交地址与处理状态。','trust':'从首页点开关于、隐私说明和联系入口。'}
 rows = ''.join('<label class="task"><input type="checkbox" disabled value="{}"><span><strong>{}</strong><small>{}</small></span></label>'.format(c['id'],escape(c['t']),notes[c['id']]) for c in CHECKS)
 write('js/launch-checks.js', '// 由 tools/build-public.py 从清单 JSON 生成。\nwindow.QuestLaunchChecks = '+json.dumps(CHECKS,ensure_ascii=False,indent=2)+';\n')
 page(CHECKLIST,'上线清单','六项可操作、可打印的上线检查。',f'''<section class="reading"><h1>上线清单</h1><p class="intro">按实际结果勾选。进度保存在本机，可回到站一实操助手继续。</p><p id="count" aria-live="polite"></p><progress id="progress" max="6" value="0"></progress><div id="tasks">{rows}</div><p id="next" role="status"></p><div class="actions"><button id="print" type="button">打印 / 保存 PDF</button><a href="@root/app.html#war-kit">站一实操助手 ↗</a></div><hr><h2>有一项始终过不去？</h2><a href="@root/{SERVICE}">查看上线诊断样例 →</a></section>''',('save','data','progress','achievements','quest','stats','launch-checks'))
 page(SERVICE,'工具小站上线诊断','查看工具小站的验收报告样例和自查步骤。','''<section class="reading"><h1>工具小站上线诊断</h1><p class="intro">已有原型？参考下面的诊断样例，写清哪里卡住、怎么验证、先改哪一项。</p>
-<details open><summary>查看诊断报告样例</summary><p>以折扣计算器为例，先复算原价 100 连续优惠后的结果，再从手机打开并测试刷新，最后记录页面标题、索引和统计状态。交付时列出证据、优先处理的三项问题及复查方法。</p></details>
+<details open><summary>查看诊断报告样例</summary><p>例如，首页能打开，但从手机直接访问教程页却显示 404。先记录出错的网址，再核对发布目录，修复后从新标签页重新访问。交付时列出证据、优先处理的三项问题及复查方法。</p></details>
 <h2>先做一次自查</h2><p>线上预约暂未开放。你可以用上线清单记录发现的问题和复查结果。</p><p><a href="@root/toolbox/launch-checklist/index.html">打开上线清单 →</a></p>
 <p id="lead-preview-note" hidden>本地测试表单：请只使用示例信息。</p><form id="lead" hidden><label>项目网址<input type="url" name="projectUrl" placeholder="https://example.com" required maxlength="500"></label><label>遇到的问题<textarea name="question" required maxlength="1000" rows="3" placeholder="例如，部署后子页面刷新时打不开"></textarea></label><label>联系方式<input name="contact" required maxlength="120" placeholder="测试邮箱或微信号"></label><button type="submit">提交测试预约</button><p role="status" id="receipt"></p></form></section>''')

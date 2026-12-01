@@ -7,30 +7,13 @@
   "primary": [
     "闲鱼 公众号文章排版与配图 · 上架 1 条（续 11/04 素材）"
   ],
-  "side": [
-    "Stacked Discount Calculator 复核/部署（黑五约20天；仅主线完成后）"
-  ],
+  "side": [],
   "deferred": [
     "本周榜新闲鱼位（简历优化等）— 首条未上架不换",
     "海外联盟/店铺（Shopify/Lemon/Etsy/YouTube/Canva/Semrush）",
     "HN 新词对照（站未起）"
   ],
   "files": [
-    {
-      "path": "stacked-discount-calculator/_redirects",
-      "kind": "deploy-helper",
-      "note": "可选"
-    },
-    {
-      "path": "stacked-discount-calculator/index.html",
-      "kind": "page-draft",
-      "note": "黑五倒计时约20天；无跟踪"
-    },
-    {
-      "path": "stacked-discount-calculator/render-static-notes.md",
-      "kind": "deploy-notes",
-      "note": "Render 静态站；有地址则只复核"
-    },
     {
       "path": "开闲鱼新号卖原创方案-当天清单.md",
       "kind": "checklist",

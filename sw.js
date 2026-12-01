@@ -6,7 +6,7 @@
  * 图片和字体走缓存优先。只缓存同源 GET 且 status === 200 的响应。
  * 新版本 install 后自动 skipWaiting；页面在 controllerchange 时刷新一次。
  * 仍接受页面 postMessage {type:'SKIP_WAITING'}。 */
-const CACHE_VERSION = 76;
+const CACHE_VERSION = 77;
 const CACHE_NAME = 'gefei-quest-v' + CACHE_VERSION;
 
 const PRECACHE = [
@@ -18,12 +18,9 @@ const PRECACHE = [
   './guides/choose-keyword/index.html',
   './guides/publish-static/index.html',
   './guides/check-launch/index.html',
-  './cases/discount-calculator/index.html',
   './toolbox/launch-checklist/index.html',
   './services/site-launch-review/index.html',
   './data/public/v1/launch-checklist.json',
-  './data/daily-packs/2026-11-07/stacked-discount-calculator/index.html',
-  './data/daily-packs/2026-10-31/样例-计算器.png',
   './css/public.css',
   './js/public.js',
   './js/launch-checks.js',

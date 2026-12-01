@@ -2,13 +2,12 @@
   "date": "2026-11-02",
   "timezone": "Asia/Shanghai",
   "updated": "2026-11-02T09:26:52+08:00",
-  "title": "每日执行包｜闲鱼Notion工作区搭建培训 + Netlify计算器续作 + 选词备忘",
+  "title": "每日执行包｜闲鱼Notion工作区搭建培训 + 选词备忘",
   "source": "attachments/2026-11-02",
   "primary": [
     "闲鱼 Notion 工作区搭建与使用培训（榜单 No.7）"
   ],
   "side": [
-    "Netlify 英文工具小站续作 Stacked Discount Calculator（榜单 No.3）",
     "轻量选词备忘 how-to/对比（呼应榜单 No.8）"
   ],
   "deferred": [
@@ -37,21 +36,6 @@
       "path": "闲鱼-Notion工作区搭建培训交付包.xlsx",
       "kind": "xianyu-sheet",
       "note": "八表+样例内容日历工作区（青松内容工作室虚构）"
-    },
-    {
-      "path": "stacked-discount-calculator/index.html",
-      "kind": "page-draft",
-      "note": "黑五2026倒计时约25天/动态天数；含About/Privacy/FAQ；无跟踪"
-    },
-    {
-      "path": "stacked-discount-calculator/_redirects",
-      "kind": "deploy-helper",
-      "note": "静态站占位，可选"
-    },
-    {
-      "path": "stacked-discount-calculator/netlify-notes.md",
-      "kind": "deploy-notes",
-      "note": "Netlify Drop/CLI/Git 中文简述；已有CF/Vercel则无痕复核"
     },
     {
       "path": "选词备忘-how-to对比.md",

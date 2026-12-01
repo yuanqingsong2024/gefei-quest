@@ -87,7 +87,3 @@ form input,textarea {display:block;width:100%;background:white;color:var(--ink);
  .columns {padding:28px 0} .row {gap:10px} .feature-foot {flex-wrap:wrap}
 }
 @media print {header,footer,.actions,.skip,form,#next {display:none}.reading {padding:0}.wrap {width:100%}}
-
-.case-shot {margin:28px 0}
-.case-shot img {display:block;width:100%;height:clamp(170px,34vw,310px);object-fit:cover;object-position:top;border:1px solid var(--line);border-radius:8px}
-.case-shot figcaption {font-size:14px;color:var(--muted);margin-top:6px}

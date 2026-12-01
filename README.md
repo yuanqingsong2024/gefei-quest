@@ -2,7 +2,7 @@
 
 ## 新版网站本地预览
 
-双击根目录的 `index.html` 进入原版练站营首页，保留水墨纸、海岸青和像素暖沙；公开教程、案例和清单总入口位于 `overview.html`。文件模式中的预约仅生成模拟回执；浏览器可能把不同文件的存档隔离。要验证清单和工作台共用进度，或体验预约入库，macOS 可双击 `本地预览.command`，也可在项目目录运行 `python3 tools/preview-local.py --open`。默认地址为 `http://127.0.0.1:8765/`；退出服务按 Ctrl+C。本地 SQLite 数据文件位于启动时打印的临时目录，只用示例资料测试。
+双击根目录的 `index.html` 进入原版练站营首页，保留水墨纸、海岸青和像素暖沙；公开教程和上线清单总入口位于 `overview.html`。文件模式中的预约仅生成模拟回执；浏览器可能把不同文件的存档隔离。要验证清单和工作台共用进度，或体验预约入库，macOS 可双击 `本地预览.command`，也可在项目目录运行 `python3 tools/preview-local.py --open`。默认地址为 `http://127.0.0.1:8765/`；退出服务按 Ctrl+C。本地 SQLite 数据文件位于启动时打印的临时目录，只用示例资料测试。
 
 首页和工作台在脚本加载完成前会提供静态首屏和公开版入口；若脚本被浏览器拦截，也能先打开教程和清单，无需清除历史存档。
 
@@ -23,7 +23,7 @@
 | 栏目 | 路由 | 内容 |
 |---|---|---|
 | 练站营首页 | `index.html#home` 或 `app.html#home` | 六个栏目、五步路线、资源分类、手册、FAQ |
-| 公开教程与案例 | `overview.html` | 教程、案例、上线清单和工作台入口 |
+| 公开教程与清单 | `overview.html` | 教程、上线清单和工作台入口 |
 | 学习路线 | `#path`（关卡地图）· `#path-quests`（任务清单） | 六个章节依次解锁，勾选即线下完成 |
 | 实战作战室 | `#war` `#war-s2` `#war-s3` `#war-m` `#war-x` · `#war-kit` · `#war-keywords` | 站一 / 站二 / 站三 / 变现 / 放大，每站 Day1–7；站一实操助手；选词练习板 |
 | 资源库 | `#lib`、`#lib-tools` `#lib-hosting` `#lib-monetize` `#lib-paths` `#lib-xianyu` `#lib-tips` `#lib-peers` | 筛选 + 搜索 |
@@ -47,7 +47,7 @@
 
 ## 首页枢纽
 
-打开 [`index.html`](./index.html) 进入原版练站营首页，仍串起地图 / 作战室五站 / 资源库（羊毛+闲鱼）/ Starter / 手册 / MASTER 与 Phase 文档。公开教程与案例的入口为 [`overview.html`](./overview.html)。
+打开 [`index.html`](./index.html) 进入原版练站营首页，仍串起地图 / 作战室五站 / 资源库（羊毛+闲鱼）/ Starter / 手册 / MASTER 与 Phase 文档。公开教程与清单的入口为 [`overview.html`](./overview.html)。
 
 ## 资源库
 

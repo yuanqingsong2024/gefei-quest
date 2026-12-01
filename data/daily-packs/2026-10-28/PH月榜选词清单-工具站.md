@@ -1,5 +1,7 @@
 # Product Hunt 月榜选词清单｜出海工具站（配套 No.6）
 
+> 归档说明：文中折扣计算器及其配套文件已下线，请跳过相关步骤。其他材料仍可使用。
+
 日期：2026-10-28（周三，Asia/Shanghai）  
 配套：榜单 **No.6 出海新词（PH 月榜）** + 主推 **No.7 Cloudflare Pages 英文工具小站（Stacked Discount Calculator）**  
 成功标准：**今天打开月榜并手填 3–5 行即可**；不强制换题。

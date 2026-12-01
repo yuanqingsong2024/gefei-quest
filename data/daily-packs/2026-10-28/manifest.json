@@ -2,10 +2,9 @@
   "date": "2026-10-28",
   "timezone": "Asia/Shanghai",
   "updated": "2026-10-28T10:38:00+08:00",
-  "title": "每日执行包｜Cloudflare Pages 工具站续作 + 闲鱼 Notion/飞书模板",
+  "title": "每日执行包｜PH 月榜选词 + 闲鱼 Notion/飞书模板",
   "source": "赚钱项目实施官 attachments/2026-10-28",
   "primary": [
-    "Cloudflare Pages 英文工具小站（Stacked Discount Calculator）",
     "Product Hunt 月榜选词手填"
   ],
   "side": [
@@ -39,26 +38,6 @@
       "path": "闲鱼Notion飞书模板定制-交付与接单清单.xlsx",
       "kind": "xianyu-sheet",
       "note": "接单字段清单"
-    },
-    {
-      "path": "stacked-discount-calculator/index.html",
-      "kind": "tool-draft",
-      "note": "英文单页工具草稿"
-    },
-    {
-      "path": "stacked-discount-calculator/wrangler-notes.md",
-      "kind": "deploy-notes",
-      "note": "CF Pages 部署备忘"
-    },
-    {
-      "path": "stacked-discount-calculator/netlify-notes.md",
-      "kind": "deploy-notes",
-      "note": "Netlify 备选备忘"
-    },
-    {
-      "path": "stacked-discount-calculator/_redirects",
-      "kind": "deploy-notes",
-      "note": "Netlify redirects"
     }
   ],
   "excluded": [

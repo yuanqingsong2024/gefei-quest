@@ -2,10 +2,9 @@
   "date": "2026-10-29",
   "timezone": "Asia/Shanghai",
   "updated": "2026-10-29T09:26:51+08:00",
-  "title": "每日执行包｜Vercel 工具站续作 + Trends 选词 + 闲鱼封面定制",
+  "title": "每日执行包｜Trends 选词 + 闲鱼封面定制",
   "source": "attachments/2026-10-29",
   "primary": [
-    "Vercel 英文工具小站（Stacked Discount Calculator）",
     "Google Trends 上升查询选词手填"
   ],
   "side": [
@@ -40,36 +39,6 @@
       "path": "闲鱼封面信息图定制-交付与接单清单.xlsx",
       "kind": "xianyu-sheet",
       "note": "封面/信息图接单字段清单"
-    },
-    {
-      "path": "stacked-discount-calculator/index.html",
-      "kind": "tool-draft",
-      "note": "英文单页工具草稿（Vercel 向改动）"
-    },
-    {
-      "path": "stacked-discount-calculator/vercel-notes.md",
-      "kind": "deploy-notes",
-      "note": "Vercel 部署备忘（今日主推）"
-    },
-    {
-      "path": "stacked-discount-calculator/vercel.json",
-      "kind": "deploy-notes",
-      "note": "极简静态托管配置"
-    },
-    {
-      "path": "stacked-discount-calculator/wrangler-notes.md",
-      "kind": "deploy-notes",
-      "note": "CF Pages 备选备忘"
-    },
-    {
-      "path": "stacked-discount-calculator/netlify-notes.md",
-      "kind": "deploy-notes",
-      "note": "Netlify 备选备忘"
-    },
-    {
-      "path": "stacked-discount-calculator/_redirects",
-      "kind": "deploy-notes",
-      "note": "Netlify redirects"
     }
   ],
   "excluded": [

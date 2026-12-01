@@ -577,7 +577,7 @@
     groups.push({ title: '开始', links: fresh([
       { href: '#home', label: '首页' },
       { href: START_PAGE.hash, label: START_PAGE.label },
-      { href: 'overview.html', label: '公开教程与案例' },
+      { href: 'overview.html', label: '公开教程与清单' },
       { href: 'toolbox/launch-checklist/index.html', label: '上线清单' },
     ]) });
     SITE_NAV.forEach(function (g) {
@@ -606,7 +606,7 @@
       '<div class="foot-about"><div class="foot-brand"><img src="assets/icon-192.png" alt="" width="44" height="44" /><div><b>' + SITE_NAME + '</b><span>出海建站 · SEO · 练习营</span></div></div>' +
       '<p class="foot-desc"><b>关于本站</b>：跟着公开的方法做英文出海小站，并把靠谱渠道收成每天更新的赚钱榜。非官方，不含付费社群内容。不承诺收益。进度只保存在你的浏览器里。</p></div>' +
       '<div class="foot-cols">' +
-      '<div><h4>开始</h4>' + footA('#home', '首页') + footA('#start', '新手引导') + footA('#weekly', '每周补给') + footA('overview.html', '公开教程与案例') +
+      '<div><h4>开始</h4>' + footA('#home', '首页') + footA('#start', '新手引导') + footA('#weekly', '每周补给') + footA('overview.html', '公开教程与清单') +
       '<button type="button" id="foot-tour" data-tour="replay" title="再看一遍首页聚光灯导览">重播新手导览</button><small class="foot-replay-note">再看一遍首页聚光灯导览</small>' +
       footA('#sitemap', '网站地图') + footA('#dev', DEV_SECTION.label) + '</div>' +
       '<div><h4>学习</h4>' + footChildren('learn') + '</div>' +
