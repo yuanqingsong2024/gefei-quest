@@ -1,0 +1,212 @@
+{
+  "date": "2026-12-02",
+  "updated": "2026-12-02T09:50:00+08:00",
+  "weekday": "weekday",
+  "items": [
+    {
+      "id": "alexjcomeau-marmalade",
+      "rank": 1,
+      "name": "Marmalade",
+      "category": "项目",
+      "summary": "开源的 AI 可见度（AEO/GEO）追踪工具：通过 Treg 的一个密钥，把买家会问的问题发给 ChatGPT、Gemini、Perplexity、Google AI Mode / AI Overviews、Copilot（Claude 默认关闭，因为单条费用高于其他六个引擎之和），把完整回答存在本机，再算出可见度、引用份额、平均名次，并给出该写或该改哪些页面的计划。作者将其定位为 Profound、Peec AI、Jam 一类托管追踪的开源替代。MIT。用 pipx install marmalade-ai 或 uv tool install marmalade-ai 安装，需 Python 3.12 或更高，官方写明安装包无其它依赖。当前正式版 v0.6.0（发布于 2026-12-02 07:51，上海时间）。约 78 星，2026-12-01 仍有推送。仓库提供简体中文 README。Marmalade 本身没有账户和遥测；付费扫描走 Treg。",
+      "why": "对 autograph-ai（Vue3+Vite+FastAPI SEO/GEO 内容 SaaS）最有用。近期已推过构建期产物（aeo.js、agentmarkup）、发布后审计（squirrelscan）、爬虫实抓（seo-geo-audit）、技术就绪度评分（GEO Optimizer）、发布合同（The Website Specification）和引用/Markdown 双胞胎（Limelit、OpenGSO）。缺的是「用买家问题去问各家回答引擎，看它们会不会点名你、引用你，并得到按页排的修补计划」，而不是再做一次技术审计。可执行：1）先对已发布的 autograph 站点跑免费的 marmalade audit <域名>（无需密钥、无需项目），只看 AI 爬虫是否被挡，不要一上来扫描。2）需要看「谁被点名」时再注册 Treg，用 marmalade start <域名> 做初步查看（文档估算约 5 美分；2026-11-26 时新验证 Treg 账户有 1 美元免费额度，以 Treg 当时说明为准），在项目文件夹的 marmalade.toml 里改掉判断错的竞争对手和没有买家会问的问题，确认费用后再决定是否 marmalade run。3）用 marmalade init 或 connect 把 MCP 接到编码代理（Registry 名 io.github.AlexjComeau/marmalade），对照计划里的页面简报做选题和改写；所有 MCP 工具本身不花钱，付费命令会先报价并需你确认。可见度数字带噪声区间，区间内波动不要当成趋势，也不保证会被引用或带来排名。",
+      "url": "https://github.com/AlexjComeau/marmalade",
+      "repo": "AlexjComeau/marmalade",
+      "stars": 78,
+      "tags": [
+        "AEO",
+        "GEO",
+        "AI可见度",
+        "MCP",
+        "Treg",
+        "autograph-ai"
+      ],
+      "steps": [
+        "先对已发布站点跑 marmalade audit <域名>，无需 Treg 密钥，只看 AI 爬虫能否读取",
+        "若要看各引擎会不会点名你，再注册 Treg 并运行 marmalade start <域名>，先接受约 5 美分的初步查看，并改好 marmalade.toml",
+        "不要把可见度数字当成会被引用的承诺；完整扫描前看报价和 max_cost，Claude 引擎默认关闭"
+      ],
+      "risk": "完整扫描必须有 Treg 账号并按次付费；问题、国家和语言会经 Treg 发给各引擎，评分还会把回答、品牌名和事实文件发给 Jev。前六个引擎各 50 题约 300 条回答，文档按 2026-11-26 实测估算每次约 1.12 美元（每周一次约每月 4.80 美元）。仓库仍较新、星数不多。回答每次都会变，需连同噪声区间一起读。不保证排名或被 AI 引用。免费审计与付费扫描不是一回事。",
+      "sources": [
+        {
+          "title": "README.zh-CN.md",
+          "url": "https://github.com/AlexjComeau/marmalade/blob/main/README.zh-CN.md"
+        },
+        {
+          "title": "README.md",
+          "url": "https://github.com/AlexjComeau/marmalade/blob/main/README.md"
+        },
+        {
+          "title": "Release v0.6.0",
+          "url": "https://github.com/AlexjComeau/marmalade/releases/tag/v0.6.0"
+        },
+        {
+          "title": "Treg",
+          "url": "https://treg.to"
+        }
+      ]
+    },
+    {
+      "id": "aqm857886159-nomi",
+      "rank": 2,
+      "name": "Nomi",
+      "category": "项目",
+      "summary": "本地优先的开源 AI 视频工作台（Electron 桌面应用）：用你自己接入的模型，把故事拆成镜头、生成关键帧和视频，排到可编辑时间轴并导出 MP4。项目是硬盘上的一个文件夹。无需 Nomi 账号；默认不上报数据，可在设置里自愿开匿名统计。支持 Seedance、可灵、Wan、海螺、Nano Banana、GPT Image 等，可走 APIMart、Kie.ai、火山方舟、魔搭社区、即梦会员、任意 OpenAI 兼容接口，或本地 ComfyUI。自带 MCP 服务（24 个工具），Claude Code、Codex、Cursor 可直接驱动生成与编排。当前正式版 v0.24.1（发布于 2026-11-07 03:07，上海时间），仓库在 2026-12-01 仍有推送。约 677 星。有简体中文 README。提供 macOS（Apple 芯片 / Intel）和 Windows 10/11 x64 安装包；暂无 Linux、Windows arm64 和 macOS 通用版。当前版本许可证为 AGPL-3.0-only；此前以 Apache-2.0 发布的历史版本保留原许可证。",
+      "why": "对 soloforge-storyfactory（React+FastAPI AI 漫剧故事工厂）最有用。近期已推过 ArcReel、LocalMiniDrama、Wind Comic、AI Canvas Tauri、Jellyfish 和漫剧老李等完整工作台或投喂/机检技能。Nomi 的差异是「本机桌面时间轴 + 用你已有的 Claude Code / Cursor 经 MCP 导演」，并且官方点名支持 Seedance。不要并仓，也不要把 AGPL 代码并进商业产品。可执行：1）只从 GitHub Releases 或官网下载对应 Mac 架构的官方包，先接一个已有的 Seedance 或中转 Key，用一小段现成剧本跑通「拆镜→关键帧→一镜视频→时间轴导出」，对照 StoryFactory 的分镜字段。2）按文档把 MCP 接到 Cursor 或 Claude Code，让代理只导演 Nomi 画布，不要改 StoryFactory 仓库。3）对照「角色/场景参考卡锁定」和「同一镜换模型再拍」，看哪些字段值得收进自己的分镜表；实现要自己写。生成费用付给模型供应商，Nomi 不代扣、不加成；花钱的生成会先询问。",
+      "url": "https://github.com/aqm857886159/Nomi",
+      "repo": "aqm857886159/Nomi",
+      "stars": 677,
+      "tags": [
+        "AI视频",
+        "分镜",
+        "MCP",
+        "Seedance",
+        "AGPL",
+        "soloforge-storyfactory"
+      ],
+      "steps": [
+        "只从 GitHub Releases 或 Nomi 官网下载对应 Mac 架构的官方 DMG，不要用来路不明的安装包",
+        "接一个已有的模型 Key，用一段现成短剧本跑通拆镜、生成和导出 MP4，先不要接到 StoryFactory 仓库",
+        "不要把 AGPL-3.0 代码并进商业产品；对照分镜字段时只学习，自己实现"
+      ],
+      "risk": "AGPL-3.0-only，把代码并入闭源商业产品会有开源义务；作者可提供合规定制，但不提供隐瞒源码的闭源发行版。当前 macOS 安装包没有 Apple Developer ID 签名，也未经 Apple 公证，第一次打开可能被系统拦截；只需用来自官方链接的包，不要全局关闭 Gatekeeper。Windows 包暂无 Authenticode 签名。正式版 v0.24.1 与仓库最新提交之间有间隔，功能以你安装的 Release 为准。暂无 Linux 包。接错中转或重复下单会花钱。",
+      "sources": [
+        {
+          "title": "README.zh-CN.md",
+          "url": "https://github.com/aqm857886159/Nomi/blob/main/README.zh-CN.md"
+        },
+        {
+          "title": "README.md",
+          "url": "https://github.com/aqm857886159/Nomi/blob/main/README.md"
+        },
+        {
+          "title": "Release v0.24.1",
+          "url": "https://github.com/aqm857886159/Nomi/releases/tag/v0.24.1"
+        },
+        {
+          "title": "让你的 AI 接入 Nomi",
+          "url": "https://github.com/aqm857886159/Nomi/blob/main/docs/integrate-with-your-agent-en.md"
+        }
+      ]
+    },
+    {
+      "id": "ordewell-ordewell",
+      "rank": 3,
+      "name": "Ordewell",
+      "category": "项目",
+      "summary": "开源智能体编排器：把一个目标变成可编辑的任务计划，由你已登录的编码代理并行执行；在 git 仓库里，每个任务在自己的分支和 worktree 中进行，凭证据（代理报告或脚本成功退出）才算通过，然后由你审 diff 再合并。默认不自动执行、不自动合并。Apache-2.0（Ordewell 名称与 logo 除外，见 NOTICE）。可用桌面应用、终端界面、VS Code / Cursor 扩展或 CLI，它们驱动同一套计划和 runner。无需 Ordewell 账号。官方文档支持的 runner 包括 Claude Code、Codex、OpenCode、Pi、GitHub Copilot CLI、Qwen Code、Cline、Gemini CLI 和 Cursor CLI；名单中没有 Hermes 或 OpenClaw。当前最新正式版为 v0.14.18（发布于 2026-11-29 05:33，上海时间）。README 描述过 0.14.19，但截至此次检索 GitHub Releases 尚无该标签，安装以正式版为准。约 217 星，2026-12-02 仍有推送。项目仍是 pre-1.0，小版本可能包含破坏性变更。官方桌面安装包有签名，macOS 构建经 Apple 公证。",
+      "why": "对 clawkit 与 star-river-dev-team（以及本地 Hermes「凌霄」所在的编排栈）最有用。昨天刚推过 OpenSpec（规格驱动开发），11-30 推过 Facade Extension（在 VS Code 里编排已登录的代理）。Ordewell 补的是「一个目标 → 可编辑计划 → 多个 runner 在独立 worktree 里并行，用证据门禁，再人工合并」，且官方支持 OpenCode 和 Pi（clawkit 栈里已有这两样）。不要指望官方 Hermes 教程，也不要并仓。可执行：1）安装官方 v0.14.18（桌面端或 brew install ordewell/tap/ordewell），打开 clawkit 或一个非关键小仓库，确认它能发现已登录的 OpenCode 或 Pi，不要用生产环境密钥做第一次实验。2）只下一条小目标，先审计划再运行，观察分支/worktree 和通过条件；保持自动合并关闭。3）对照计划字段、依赖和证据门禁，决定自己的编排要抄哪些流程。没有 git 或关闭隔离时，任务会直接改工作目录。提交默认带 Planned-with: Ordewell 尾注，可用 ordewell trailer off 关闭。",
+      "url": "https://github.com/ordewell/ordewell",
+      "repo": "ordewell/ordewell",
+      "stars": 217,
+      "tags": [
+        "智能体编排",
+        "OpenCode",
+        "Pi",
+        "worktree",
+        "clawkit",
+        "star-river-dev-team"
+      ],
+      "steps": [
+        "安装官方正式版 v0.14.18（不要追踪未打标签的 README 版本号），在非关键仓库里打开它",
+        "确认能发现已登录的 OpenCode 或 Pi，对一个小目标生成计划，先审再跑，不要开自动合并",
+        "官方名单没有 Hermes / OpenClaw；无 git 时任务会直接改工作目录，第一次实验不要用生产密钥"
+      ],
+      "risk": "官方支持名单没有 Hermes 和 OpenClaw。pre-1.0，升级前要读 changelog。Full / Guarded 模式下，任务代理能接触到你能接触到的东西（包括 Ordewell 自己的本地 daemon），详见 SECURITY.md。每日版本检查会向 ordewell.ai 发送版本号和一个随机安装 ID（可设 ORDEWELL_NO_VERSION_CHECK=1 或 DO_NOT_TRACK=1 关闭）；模型目录会请求 models.dev（可设 ORDEWELL_NO_MODELS_DEV=1 关闭）。",
+      "sources": [
+        {
+          "title": "README.md",
+          "url": "https://github.com/ordewell/ordewell/blob/main/README.md"
+        },
+        {
+          "title": "官方文档（含 runner 名单）",
+          "url": "https://ordewell.ai/docs"
+        },
+        {
+          "title": "Release v0.14.18",
+          "url": "https://github.com/ordewell/ordewell/releases/tag/v0.14.18"
+        },
+        {
+          "title": "SECURITY.md",
+          "url": "https://github.com/ordewell/ordewell/blob/main/SECURITY.md"
+        }
+      ]
+    },
+    {
+      "id": "monkopedia-health-disconnect",
+      "rank": 4,
+      "name": "Health Disconnect",
+      "category": "生活",
+      "summary": "在本机查看和绘制 Android Health Connect 中已有健康数据的应用：不联网、无账号、无广告、无网络权限。可浏览 35 项以上指标（步数、心率、体重、睡眠、血压、营养等），自定义图表和桌面部件，把汇总或原始条目导出为 CSV，也可导出图表图片。Apache-2.0。F-Droid 建议版 1.2.4（2026-10-25 上架，versionCode 14），需 Android 8.0 或更新，包名 com.monkopedia.healthdisconnect。仓库 README 主要是构建与数据层说明，面向用户的能力以 F-Droid 页面和仓库简介为准。约 22 星，2026-12-01 仍有推送。应用不存储健康测量值，测量值留在 Health Connect；若开启系统备份，会备份视图名称、图表设置和所选记录类型，可在系统备份设置里关闭。",
+      "why": "对齐「家庭健康资料整理（非诊疗）」：把手机里已经有的体重、血压、睡眠、步数等记录，收成可看、可钉在桌面、可导出的档案，方便就医时带资料或做家庭复盘——只整理，不做诊断。可执行：1）在已经开通 Health Connect 且有数据的 Android 手机上，用 F-Droid 安装建议版，授权只读你需要的数据类型，先做一个体重或血压的「本周/本月」视图，试着导出 CSV 存到家庭文件夹。2）把常用视图钉到桌面部件，每天扫一眼趋势，而不用打开好几个品牌健康 App。它不是体检 PDF、化验单或问诊清单的文件柜，也替代不了医生或体检结论。",
+      "url": "https://github.com/Monkopedia/health-disconnect",
+      "repo": "Monkopedia/health-disconnect",
+      "stars": 22,
+      "tags": [
+        "家庭健康",
+        "Health Connect",
+        "F-Droid",
+        "不做诊断",
+        "CSV导出"
+      ],
+      "steps": [
+        "在已有 Health Connect 数据的 Android 8+ 手机上，用 F-Droid 安装建议版 1.2.4（包名 com.monkopedia.healthdisconnect）",
+        "授权只读需要的数据类型，先做一个体重或血压的周视图，并试导出 CSV",
+        "图表和导出只用于整理档案，不做诊断；不要把它当成体检报告或问诊清单工具"
+      ],
+      "risk": "不做诊断，也不能代替体检结论或医嘱。必须先有 Health Connect 且其中已有数据；国内部分没有 Google 服务的手机可能没有 Health Connect，或可用数据源很少。不负责 PDF 化验单、病历照片或问诊清单的归档。仓库星数不多；F-Droid 说明为英文，界面可能无完整中文。建议只走 F-Droid，不要混用不同签名来源的安装包。开启系统备份时会备份视图配置（不含测量值）。",
+      "sources": [
+        {
+          "title": "GitHub 仓库",
+          "url": "https://github.com/Monkopedia/health-disconnect"
+        },
+        {
+          "title": "F-Droid：Health Disconnect",
+          "url": "https://f-droid.org/packages/com.monkopedia.healthdisconnect/"
+        },
+        {
+          "title": "Release v1.2.4",
+          "url": "https://github.com/Monkopedia/health-disconnect/releases/tag/v1.2.4"
+        }
+      ]
+    },
+    {
+      "id": "buildsbyben-shopping-list-calc",
+      "rank": 5,
+      "name": "Shopping List Calculator",
+      "category": "生活",
+      "summary": "离线 Android 购物清单计算器：先列清单、设预算和税率，边买边填价格和数量（支持按磅、千克、盎司、克计价），实时显示小计、税、合计和剩余预算。可把常用清单存成模板，下次加载时既可追加也可替换；默认证品名，也可选择连价格、数量和计重方式一起保存，勾选状态不会被保存。MIT。无需账号，无广告、无分析、无联网权限、无第三方应用依赖，数据只留在本机。F-Droid 页面当前建议版为 2.3（2026-10-25 上架）；仓库最新标签是 v2.4（发布于 2026-12-02 06:28，上海时间）。约 7 星，但已进入官方 F-Droid 且为可复现构建。需 Android 6.0 或更新，包名 io.github.buildsbyben.shoppinglistcalc。预置货币包括美元、欧元、英镑、日元，也可用自定义格式（符号位置、小数位、分隔符）表示人民币等。应用关闭了 Android 备份；目前没有导出功能，卸载即丢失本地数据。",
+      "why": "对齐「消费决策 / 轻理财」里的到店预算，而不是事后记账（与近日的花有谱、蜜蜂记账不同），也不是到店比价本（与 My Price Log 不同）。可执行：1）去超市前先建或加载一份「常买」模板，设好这次预算，国内货架价一般已含税，税率先设 0；在货架边录入价格，剩余预算一眼能看到，减少临时加购。2）按货架顺序拖拽清单；下次出发前可清空价格和勾选、保留品名再出发。这不是理财建议，也不能承诺能省多少钱。",
+      "url": "https://github.com/buildsbyben/shopping-list-calc",
+      "repo": "buildsbyben/shopping-list-calc",
+      "stars": 7,
+      "tags": [
+        "消费决策",
+        "购物清单",
+        "预算",
+        "F-Droid",
+        "离线"
+      ],
+      "steps": [
+        "用 F-Droid 安装当前建议版（拉取时为 2.3，包名 io.github.buildsbyben.shoppinglistcalc），不要把 GitHub APK 和 F-Droid 包混装",
+        "新建常买模板，把税率设为 0（国内货架价一般已含税），设好本次预算，下次采购时边买边录入",
+        "应用目前没有导出，卸载会丢失清单；不是理财建议，也不做比价"
+      ],
+      "risk": "GitHub 星数很少，请以官方 F-Droid 建议版为准。F-Droid 建议版仍是 2.3 时，仓库已有 v2.4：不同来源签名不同，混装可能要先卸载，而应用无导出且关闭了系统备份，卸载会丢数据。文档和 F-Droid 元数据为英文，界面可能无完整中文。不是理财建议，也不提供比价或云同步。",
+      "sources": [
+        {
+          "title": "README.md",
+          "url": "https://github.com/buildsbyben/shopping-list-calc/blob/main/README.md"
+        },
+        {
+          "title": "F-Droid：Shopping List Calculator",
+          "url": "https://f-droid.org/packages/io.github.buildsbyben.shoppinglistcalc/"
+        },
+        {
+          "title": "Release v2.4",
+          "url": "https://github.com/buildsbyben/shopping-list-calc/releases/tag/v2.4"
+        }
+      ]
+    }
+  ]
+}
