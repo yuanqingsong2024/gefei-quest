@@ -2,9 +2,9 @@
   "site": "出海小站练站营",
   "url": "https://yuanqingsong2024.github.io/gefei-quest/",
   "schema": 1,
-  "generatedAt": "2026-12-01T04:30:35.350Z",
-  "latestId": 120,
-  "latestDate": "2026-12-01",
+  "generatedAt": "2026-12-02T00:46:10.681Z",
+  "latestId": 121,
+  "latestDate": "2026-12-02",
   "links": {
     "stats": "https://yuanqingsong2024.github.io/gefei-quest/#me-stats",
     "changelog": "https://yuanqingsong2024.github.io/gefei-quest/#changelog",
@@ -13,6 +13,18 @@
     "rank": "https://yuanqingsong2024.github.io/gefei-quest/#war-rank"
   },
   "entries": [
+    {
+      "id": 121,
+      "date": "2026-12-02",
+      "tag": "赚钱榜",
+      "title": "每日赚钱榜 · 2026-12-02",
+      "items": [
+        "No.1 hosting.com（原 A2 Hosting）Affiliate：写主机或 WordPress 教程，官方联盟页写明合资格托管产品按客户首张发票金额的约50%支付一次性佣金、单笔上限约400美元，合资格纯域名订单最高约20%；官方联盟政策写明新单约有45天审核期、核准佣金满约100美元后于次月15日经 PayPal 发放（电汇同样约100美元起，以官方联盟页与政策为准）",
+        "No.2 Lemon Squeezy：上架自己拥有版权的数字下载、课程或订阅，官方定价页写明电商功能无月费、每笔约收5%加0.50美元；官方费用文档写明美国以外交易约加1.5%、PayPal 约加1.5%、订阅付款约加0.5%，并由 Lemon Squeezy 作为商户（Merchant of Record）代收代缴销售税或增值税（以官方定价页与费用文档为准）",
+        "No.3 DigitalOcean App Platform 免费档：按官方定价页用最多约3个仅含静态站点组件的应用部署英文工具或指南小站做验证；官方定价页与文档写明免费档约0美元/月，每个应用约含1GiB出站流量，第4个及以后的静态应用约3美元/月，超额流量约0.02美元/GiB，并含自定义域名、自动 HTTPS 和全球 CDN（以官方定价页为准）"
+      ],
+      "url": "https://yuanqingsong2024.github.io/gefei-quest/#war-rank"
+    },
     {
       "id": 120,
       "date": "2026-12-01",
@@ -115,42 +127,30 @@
         "附 IT之家／潞源、每日经济新闻／李宇彤、第一财经／吕倩、界面新闻、网易转载蓝鲸新闻，以及 IT Yes, OK! 11-17/11-16/11-03 方法稿来源口径；小豆为邀请制公测钩子不是测评，商店页「购物售后」不是记者逐单实测；申请、寄件、退款须本人在官方页面操作，不代申请、不代寄件、不代投诉，不承诺一定退成；与已进站「退货寄件助理」、11-10 购物参谋、11-21 年终账单复盘区分。SW 缓存 68"
       ],
       "url": "https://yuanqingsong2024.github.io/gefei-quest/#war-rank-ai-life"
-    },
-    {
-      "id": 111,
-      "date": "2026-11-24",
-      "tag": "赚钱榜",
-      "title": "每日赚钱榜 · 2026-11-24",
-      "items": [
-        "No.1 FastComet Affiliate：写主机或云主机选型教程，官方联盟页按月销量列出一次性佣金，例如1–5单时共享主机约50美元/单、VPS约75美元/单、独立服务器约100美元/单，更高档位递增且同页写明最高约200美元/单（须审核；每月约15日经 PayPal 发放，以官方页与条款为准）",
-        "No.2 Memberful：在自有站点卖会员订阅、课程或数字下载，官方定价页写明可免费试用至正式收款，标准档上线后约49美元/月另加约4.9%交易费（企业档定制，以官方说明为准）",
-        "No.3 Fly.io：按官方定价页用 Free 档部署英文工具或指南小站；官方文档写明新账户先享约1美元试用额度且无须绑卡（约7天），绑卡后每月约5美元用量、约0美元月费，超出将转入按量计费且当月全部按标准价结算（最多约3台 Machines，以官方说明为准）"
-      ],
-      "url": "https://yuanqingsong2024.github.io/gefei-quest/#war-rank"
     }
   ],
   "rank": {
-    "date": "2026-11-30",
+    "date": "2026-12-02",
     "url": "https://yuanqingsong2024.github.io/gefei-quest/#war-rank",
     "json": "https://yuanqingsong2024.github.io/gefei-quest/data/rank.json",
     "top3": [
       {
         "rank": 1,
-        "name": "SiteGround Affiliate：写主机或 WordPress 教程，官方联盟页写明按自然月合资格销售档支付一次性佣金：1–5单约50美元/单，6–10单约75美元/单，11–20单最高约100美元/单，21单以上可谈定制；另对非主机类其他服务可拿首年约60%（以官方页与条款为准）",
+        "name": "hosting.com（原 A2 Hosting）Affiliate：写主机或 WordPress 教程，官方联盟页写明合资格托管产品按客户首张发票金额的约50%支付一次性佣金、单笔上限约400美元，合资格纯域名订单最高约20%；官方联盟政策写明新单约有45天审核期、核准佣金满约100美元后于次月15日经 PayPal 发放（电汇同样约100美元起，以官方联盟页与政策为准）",
         "type": "联盟营销",
-        "source_url": "https://www.siteground.com/affiliates"
+        "source_url": "https://hosting.com/about/affiliate-program/"
       },
       {
         "rank": 2,
-        "name": "Payhip：上架自己拥有版权的数字下载，官方帮助中心写明默认免费档约0美元/月、每笔另收约5%平台交易费，Plus 约29美元/月收约2%，Pro 约99美元/月不再收平台交易费；各档功能、产品数量和营收上限相同，PayPal/Stripe 仍按各自费率另计（以官方帮助为准）",
+        "name": "Lemon Squeezy：上架自己拥有版权的数字下载、课程或订阅，官方定价页写明电商功能无月费、每笔约收5%加0.50美元；官方费用文档写明美国以外交易约加1.5%、PayPal 约加1.5%、订阅付款约加0.5%，并由 Lemon Squeezy 作为商户（Merchant of Record）代收代缴销售税或增值税（以官方定价页与费用文档为准）",
         "type": "数字产品/接单",
-        "source_url": "https://help.payhip.com/article/102-billing-and-upgrading"
+        "source_url": "https://www.lemonsqueezy.com/pricing"
       },
       {
         "rank": 3,
-        "name": "Cloudflare Pages：按官方文档用免费档部署英文工具或指南小站；官方限制页写明免费档每月最多约500次构建、单站最多约2万个文件、每项目最多约100个自定义域名，账户最多约100个项目；Workers 定价页写明对静态资源的请求免费且不限次数（以官方文档为准）",
+        "name": "DigitalOcean App Platform 免费档：按官方定价页用最多约3个仅含静态站点组件的应用部署英文工具或指南小站做验证；官方定价页与文档写明免费档约0美元/月，每个应用约含1GiB出站流量，第4个及以后的静态应用约3美元/月，超额流量约0.02美元/GiB，并含自定义域名、自动 HTTPS 和全球 CDN（以官方定价页为准）",
         "type": "出海小站",
-        "source_url": "https://developers.cloudflare.com/pages/platform/limits/"
+        "source_url": "https://www.digitalocean.com/pricing/app-platform"
       }
     ]
   }
