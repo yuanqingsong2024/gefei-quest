@@ -1,0 +1,457 @@
+{
+  "date": "2026-12-03",
+  "updated": "2026-12-03T08:49:44+08:00",
+  "items": [
+    {
+      "rank": 1,
+      "name": "Agensi：上架付费 SKILL.md（创作者留净价 70%；中国等地区走 Zoneless USDC）",
+      "type": "Agent工具/小产品",
+      "summary": "Agensi（荷兰 Agensi BV）官方售卖页与结算文档写明：创作者可将专业知识打包为 SKILL.md（可含脚本与参考文件）并压缩上传，定价为一次性买断或包月订阅，经 8 项自动安全扫描与审核（文档称通常 24–48 小时）后，在商城及 Agensi MCP 中分发。创作者保留不含增值税的净售价的 70%，平台收取 30%（文档写明已覆盖支付手续费，Stripe 费用不再从创作者份额中另扣）。条款最近更新日期为 2026-12-02。付费上架前必须先开通收款：Stripe Connect 仅适用于欧洲经济区、英国、瑞士、直布罗陀、美国和加拿大；其余地区经合作方 Zoneless 以 Solana 链上的 USDC 打款，每笔销售后 14 天起算应付（2026-11-17 前曾为 72 小时），应付余额达到 3.50 美元后释放到钱包。若两者都开通则走 Stripe。平台作为商户（merchant of record）代收代缴买方法定税。售卖页上的销量测算表只是示意，不作为收益承诺。最低定价 1 美元；条款还写明 5 美元以下只能用积分购买。",
+      "cost": "0 上架费；平台抽成净价 30%。中国等非 Stripe Connect 地区走 USDC，另有钱包与兑现成本，以实际到账为准",
+      "difficulty": 3,
+      "threshold": "能写出可被主流 Agent 使用的原创 SKILL.md；年满 18 岁；能开通 Stripe Connect（限定地区）或 Zoneless USDC 收款钱包",
+      "time": "有现成 Skill 时，打包与审核通常 1–3 天；从零写技能视复杂度约 3–10 天。USDC 路径在销售 14 天后才进入应付",
+      "fit": "已有可迁移的原创技能、能接受美元或 USDC 收款的个人或小团队；国内人民币优先者应先看 SkillPay 与扣子",
+      "why": "11-30 清单未收录。这是本周核到的、条款刚在 2026-12-02 更新的公开技能货架，分成、审核与打款地区写得很清楚；对中国大陆创作者，官方明确不走 Stripe 银行打款，而是 Zoneless USDC，必须把兑现与合规成本算进去。",
+      "steps": [
+        "阅读 agensi.io/sell、结算文档与 2026-12-02 条款，确认自己属于 Stripe Connect 限定地区还是须走 Zoneless USDC（14 天应付、满 3.50 美元释放）",
+        "把原创能力写成 SKILL.md（可附脚本与参考文件）并打包为 zip，不要上传未授权或他人作品",
+        "在 Creator Studio 开通一种收款方式后再上架付费技能；定价不低于 1 美元，可买断或包月",
+        "等待安全扫描与审核（文档称通常 24–48 小时），再在主流 MCP 客户端自测购买与调用",
+        "在 Earnings 对账。30 天退款保障可能追回已记份额；USDC 一经打出不可逆。售卖页测算表只是示意，不承诺销量"
+      ],
+      "risk": "风险等级：中。中国等非指定地区不能走 Stripe 银行打款，须收 Solana 上的 USDC，存在汇率、钱包与虚拟货币监管风险；平台可拒绝或下架技能；30 天退款或拒付可能扣回份额。不承诺收益。",
+      "risk_level": "中",
+      "reason": "官方条款与结算页可核验，分成和打款地区写清楚；但对国内创作者是加密货币打款，且平台较新，故标中等风险。",
+      "tags": [
+        "Agensi",
+        "SKILL.md",
+        "MCP",
+        "70%分成",
+        "USDC"
+      ],
+      "sources": [
+        {
+          "title": "How to Make Money With AI: Sell Agent Skills",
+          "url": "https://www.agensi.io/sell",
+          "publisher": "Agensi",
+          "published": "2026",
+          "kind": "official",
+          "checked": "2026-12-03"
+        },
+        {
+          "title": "Earnings and payouts",
+          "url": "https://www.agensi.io/docs/earnings-and-payouts",
+          "publisher": "Agensi",
+          "published": "2026",
+          "kind": "docs",
+          "checked": "2026-12-03"
+        },
+        {
+          "title": "Terms of Service",
+          "url": "https://www.agensi.io/terms",
+          "publisher": "Agensi",
+          "published": "2026-12-02",
+          "kind": "official",
+          "checked": "2026-12-03"
+        }
+      ],
+      "source_url": "https://www.agensi.io/sell",
+      "agent_howto": "用 Cursor/Claude/千问按通用 SKILL.md 规范写技能正文、测试用例和商品说明，并在已连接的 Agent 里自测。收款开通、定价、上架与税务由你本人在 Agensi Creator Studio（及 Stripe/Zoneless 页面）完成，Agent 不代操作账户或钱包。",
+      "agent_stack": [
+        "Agensi",
+        "Cursor/Claude",
+        "任意兼容 MCP 的 Agent"
+      ]
+    },
+    {
+      "rank": 2,
+      "name": "支付宝 SkillPay：上架付费 Skill（成交实时进支付宝，公开页未列统一费率）",
+      "type": "Agent工具/小产品",
+      "summary": "2026-12-03 复核支付宝官方 SkillPay 官网与 FAQ：口径相对 11-30 未改。仍可将自有 Skill 上架为商品，在用户确认后通过支付宝 AI 付收费。上架前须完成 SkillPay 协议和即刻收协议签署；提交后先经安全检测，通过后即可销售。收费支持一次性买断与周期付费：买断后消费者获得 Skill 明文；周期付费仅提供当期使用权，不交付明文，也不会自动续费。FAQ 写明消费者付款成功后，款项实时进入开发者支付宝账户，无需经 SkillPay 中转、无需等待结算；退款须先与开发者协商，再由开发者在产品页手动发起实时退款，周期付费订单将整单全额退还。官方列出现阶段体验较好的环境包括 WorkBuddy、豆包工作、千问办公、Cursor、Codex 与 Claude Code，并说明支付流程需在本地沙盒写入文件。更新日志最新一条仍为 2026-11-25 的 v0.14（微信分享与履约下载体验），未见结算规则变更。公开 FAQ 与官网仍未列出统一平台服务费率，费率、资质与可用范围以你签署的协议和商户页为准。",
+      "cost": "0 公开上架费；须签署 SkillPay 与即刻收协议。公开页未列统一费率，以签约和账单为准",
+      "difficulty": 2,
+      "threshold": "能交付可被 Agent 安装的原创 Skill；有实名支付宝并完成协议签署与安全检测",
+      "time": "有现成 Skill 时，签约与检测可能数天；从零开发视复杂度约 3–10 天",
+      "fit": "国内个人或团队，已有可重复售卖的原创 Skill，希望走人民币、实时到支付宝",
+      "why": "12-03 复核官网、FAQ 与更新日志，实时到账口径未改，仍是国内最低门槛的官方 Skill 售卖通道。本周虽新增 Agensi 等海外货架，但不能替代人民币实时收款，故保留。",
+      "steps": [
+        "打开 skillpay.alipay.com，用本人支付宝完成 SkillPay 协议和即刻收协议签署，不要让他人代实名",
+        "整理原创 Skill（含说明、价格与买断/周期付费选择），提交并通过安全检测后再上架，勿上架他人作品或未授权内容",
+        "在 FAQ 列出的 Agent 环境中自测购买与履约；买断将交付明文，周期付费不交付明文且不自动续费",
+        "成交后在官方订单页对账；退款须与消费者协商后由你在产品页发起。费率以签约页和账单为准，不承诺成交量"
+      ],
+      "risk": "风险等级：中。公开页未列统一费率，实际扣费以签约协议和账单为准；平台可审核、下架或调整规则；周期付费退款为整单全额。须原创、依法纳税。不承诺收益。",
+      "risk_level": "中",
+      "reason": "12-03 复核支付宝官方通道仍在线，国内实时收款可核验；公开费率缺失须在签约环节自行确认，故标中等风险。",
+      "tags": [
+        "支付宝",
+        "SkillPay",
+        "付费Skill",
+        "国内收款",
+        "即刻收"
+      ],
+      "sources": [
+        {
+          "title": "SkillPay｜让你的有价值的 Skill 为你创造价值",
+          "url": "https://skillpay.alipay.com/",
+          "publisher": "支付宝 SkillPay",
+          "published": "2026",
+          "kind": "official",
+          "checked": "2026-12-03"
+        },
+        {
+          "title": "常见问题｜SkillPay",
+          "url": "https://skillpay.alipay.com/faq",
+          "publisher": "支付宝 SkillPay",
+          "published": "2026",
+          "kind": "official",
+          "checked": "2026-12-03"
+        },
+        {
+          "title": "更新日志｜SkillPay",
+          "url": "https://skillpay.alipay.com/changelog",
+          "publisher": "支付宝 SkillPay",
+          "published": "2026-11-25",
+          "kind": "official",
+          "checked": "2026-12-03"
+        }
+      ],
+      "source_url": "https://skillpay.alipay.com/",
+      "agent_howto": "用 Cursor/Claude/千问等按目标 Agent 的技能格式写 SKILL.md、测试用例和商品说明；签约、定价、上架与退款由你本人在支付宝/SkillPay 后台完成，Agent 不代操作账户。",
+      "agent_stack": [
+        "支付宝 SkillPay",
+        "Cursor/Claude",
+        "Claude Code 或 Cursor"
+      ]
+    },
+    {
+      "rank": 3,
+      "name": "扣子技能商店：上架付费技能（按次/订阅，国内收款）",
+      "type": "Agent工具/小产品",
+      "summary": "2026-12-03 复核官方结算文档：口径相对 11-30 未改。仍支持上架付费技能（按次或订阅）。个人/团队/企业版均可商户入驻（团队与企业须超级管理员操作），收款账户现为支付宝或抖音支付；微信渠道仍写「正在审核中，后续会支持商户开通微信渠道」。抖音、支付宝、微信按用户实际支付金额、购买技能 30 天后可手动提现；苹果与按次购买（积分）于每月 10 号生成上个月的结算单，确认后打到商户注册银行账户。苹果渠道结算金额为用户实付扣除 30% 渠道佣金及代扣个税后的剩余金额。积分渠道写明按一定比例换算，具体以结算单为准。账户开通成功只代表获得提交付费技能的资格，最终能否上架以内容审核结果为准。",
+      "cost": "0 上架费；需商户入驻（实名与商户材料），平台与渠道可能另收手续费，以结算单为准",
+      "difficulty": 3,
+      "threshold": "能做 API 插件/代码片段/数据检索类技能；完成商户入驻与内容审核",
+      "time": "开发 1–2 周；入驻+审核数天；网页/安卓首笔结算约 30 天后",
+      "fit": "国内开发者、有垂直数据或工具能力的个人/小团队",
+      "why": "2026-12-03 复核结算规则未改。本周虽新增 Agensi/SkillDepot 等海外货架，但扣子仍是独立的国内技能商店分发与 30 天结算通道，不能互相替代，故保留。",
+      "steps": [
+        "在扣子网页端完成商户入驻，开通支付宝或抖音支付收款（微信仍显示审核中则不要等待）",
+        "选一个垂直刚需做成技能并提交内容审核，账户开通不等于技能已上架",
+        "设定按次价或订阅价，准备试用说明",
+        "在订单/结算管理查看已分账订单，第三方支付渠道手动提现；苹果或积分结算单需先确认",
+        "按协议自行申报税务，不承诺销量或到账时间提前"
+      ],
+      "risk": "风险等级：中。平台可审核价格、调整规则；违规可下架并暂停结算；微信收款通道尚未对商户开放；服务费与积分换算以届时结算单为准。不承诺收益。",
+      "risk_level": "中",
+      "reason": "2026-12-03 复核官方结算文档仍在线且口径未变，人民币闭环，作为国内技能商店通道保留。",
+      "tags": [
+        "扣子",
+        "Coze",
+        "技能商店",
+        "付费技能",
+        "国内收款"
+      ],
+      "sources": [
+        {
+          "title": "技能收入结算",
+          "url": "https://docs.coze.cn/cozespace_skill_revenue_settlement",
+          "publisher": "扣子 Coze 官方文档",
+          "published": "2026",
+          "kind": "docs",
+          "checked": "2026-12-03"
+        }
+      ],
+      "source_url": "https://docs.coze.cn/cozespace_skill_revenue_settlement",
+      "agent_howto": "用 Cursor/Claude 写技能 API、参数说明、测试用例和详情页文案；用扣子 Agent 自测。商户资料、定价与提现由你本人操作。",
+      "agent_stack": [
+        "扣子",
+        "Cursor/Claude",
+        "支付宝商户"
+      ]
+    },
+    {
+      "rank": 4,
+      "name": "SkillDepot：上架付费 Skill（条款写创作者留 90%；打款节奏两处官方表述不一致）",
+      "type": "Agent工具/小产品",
+      "summary": "SkillDepot 官方条款（最近更新 2026-10-07）写明：付费 Skill 由创作者自行定价，平台收取成交总价的 10%，创作者获得 90%；交易以美元计价，经第三方支付处理。条款「Payment Terms」写明：创作者收益按月打款，须先完成支付入驻和身份核验，累计满 20 美元才出账，未达标结转下月；税费由创作者自行申报，平台除非依法另有要求否则不代扣。但其发布文档（/docs/publishing）另写：份额通过 Stripe Connect 在每笔成交时划转，「无月度等待、无最低额」。两处官方口径不一致，上架前必须以当时条款与创作者后台为准，不要提前按「即时到账」做资金安排。发布文档还写明：技能可以是单个 .md 或含 SKILL.md 的 zip；脚本只作为内容随包提供、平台不执行；目前多文件交付仍在完善，实际可能只发布入口文件。未在公开页看到对中国大陆 Stripe Connect 的支持说明。",
+      "cost": "0 上架费；平台抽成 10%。打款是否即时、是否有 20 美元门槛，须以当时条款和后台为准；Stripe 与汇兑费用另计",
+      "difficulty": 3,
+      "threshold": "能写出原创 Skill 文件；年满 18 岁；能完成支付入驻与身份核验（Stripe Connect 对大陆账户通常较难开通）",
+      "time": "有现成 Skill 时，打包上架可在数小时到数天；打款周期须先核对条款与后台，可能是即时或按月",
+      "fit": "能用英语面向海外开发者售卖可移植技能、并且已经能开通 Stripe 或可接受打款不确定性的人",
+      "why": "11-30 清单未收录。官方写明 90% 分成，是本周核到的另一条公开技能货架；但条款与发布文档对打款节奏互相矛盾，必须把这一点写进方案，避免按错误口径行动。",
+      "steps": [
+        "同时阅读 Terms 第 10 条与 /docs/publishing 的 Revenue Model，把「按月满 20 美元」和「Stripe Connect 即时到账、无最低额」两处矛盾记下来，以当时仍有效的条款和后台为准",
+        "注册并完成支付入驻与身份核验；若无法开通 Stripe Connect，不要假设一定能收到款",
+        "按文档把原创技能写成 .md 或带 SKILL.md 的 zip（注意文档称多文件交付可能尚未完成），设置免费、买断或订阅价格后提交",
+        "用 MCP/API 自测技能调用与购买，再在 Earnings 或 Stripe 后台核对第一笔实际到账节奏",
+        "税费自理。不要把博客里的转化率或示例收入当成官方数据"
+      ],
+      "risk": "风险等级：中。两处官方文档对打款节奏和最低额表述不一致；Stripe Connect 对大陆账户通常不可用或极难开通；产品仍在完善多文件交付；平台可变更条款（材料变更至少提前 30 天通知）。不承诺收益。",
+      "risk_level": "中",
+      "reason": "有可核验的条款和发布文档，分成比例写清楚；但打款口径冲突、且国内收款路径不明确，故标中等风险。",
+      "tags": [
+        "SkillDepot",
+        "SKILL.md",
+        "90%分成",
+        "Stripe",
+        "官方口径冲突"
+      ],
+      "sources": [
+        {
+          "title": "Terms of Service",
+          "url": "https://www.skilldepot.dev/terms",
+          "publisher": "SkillDepot",
+          "published": "2026-10-07",
+          "kind": "official",
+          "checked": "2026-12-03"
+        },
+        {
+          "title": "Documentation | Publishing",
+          "url": "https://www.skilldepot.dev/docs/publishing",
+          "publisher": "SkillDepot",
+          "published": "2026",
+          "kind": "docs",
+          "checked": "2026-12-03"
+        },
+        {
+          "title": "How to Publish Your First AI Skill and Start Earning",
+          "url": "https://www.skilldepot.dev/blog/06-how-to-publish-your-first-ai-skill-and-start-earning",
+          "publisher": "SkillDepot",
+          "published": "2026",
+          "kind": "docs",
+          "checked": "2026-12-03"
+        }
+      ],
+      "source_url": "https://www.skilldepot.dev/terms",
+      "agent_howto": "用 Cursor/Claude 按 SkillDepot 的 SKILL.md/.md 格式写技能、输入输出说明和示例，并在本地或 MCP 中自测。支付入驻、身份核验、定价与打款核对由你本人完成，Agent 不代操作 Stripe 账户。",
+      "agent_stack": [
+        "SkillDepot",
+        "Cursor/Claude",
+        "Stripe Connect"
+      ]
+    },
+    {
+      "rank": 5,
+      "name": "文心智能体：开通线索售卖（个人满 100 元自动打银行卡，分成比例未公示）",
+      "type": "Agent平台激励",
+      "summary": "2026-12-03 复核文心智能体官方文档：口径相对 11-26 基本未改，11-30 清单未收录。个人和企业均可在已发布且公开访问的智能体上开通线索售卖（文档称 7.10 已全量开放）。用户在对话中主动填写并确认提交官方线索表单后，由百度按规则售卖，开发者获得分成；个人主体暂不能查看所收集线索，单条售价随意图、市场和客户出价波动，官方未公示分成比例。收益可在「我的收益」T+1 查看。提现文档写明：提现门槛为个人 100 元、企业 1000 元（对应智能体业务中广告分成与线索售卖金额合计），平台自动打款至预留银行卡，当月提现预计次月 25 日后到账；未达门槛累计至达标再出账。个人须完成实名，且账号实名、银行卡与手机号为同一人；自 2026-06-25 起还须在百度内容交易平台补齐身份证照片并按提示完成人脸识别后才能提现。平台依法代扣个税。未满 18 岁账户无法支付。企业须完成真实性认证，达标后还需按页面上传发票。预估可提现金额仅供参考，以到账为准。本条只覆盖已全量开放的线索售卖。",
+      "cost": "0 开通费；收益须达提现门槛；个税由平台代扣，最终以到账金额为准。",
+      "difficulty": 2,
+      "threshold": "能上线一个公开访问的文心智能体；个人完成实名、银行卡与人脸核验；严格按协议只收集用户主动确认的线索",
+      "time": "智能体发布与开通可在数日内完成；收益 T+1 可在「我的收益」查看，当月达标提现预计次月 25 日后到账",
+      "fit": "面向国内用户做垂直咨询/工具型智能体，并接受「分成未公示、只走官方表单」的开发者",
+      "why": "12-03 复核个人/企业线索售卖与提现文档仍在线，口径未改。这是已核验的国内人民币智能体变现通道，门槛低于海外云市场；但分成比例未公示，且涉及用户个人信息，必须按协议合规采集。11-30 未收录，本周作为人民币路径补回。",
+      "steps": [
+        "阅读线索售卖说明、提现流程与《线索售卖协议》，确认只覆盖用户主动填写并确认的官方表单，以及个人 100 元/企业 1000 元门槛后再开通",
+        "发布公开访问的垂直智能体，用「一键添加」或手动配置开通线索转化，勾选协议后重新发布",
+        "在文案和对话中如实说明收集与使用主体，禁止诱导虚假线索或超授权采集敏感信息",
+        "在「我的收益」查看线索售卖；补齐实名、银行卡、2026-06-25 起要求的身份证与人脸核验，等待自动提现",
+        "对账以银行卡到账为准，不把未公示的分成或波动单价写成固定收益"
+      ],
+      "risk": "风险等级：中。分成比例官方未公示，线索单价会波动；涉及个人信息，违规采集或作弊可能导致封号、停止支付或追回费用。不承诺收益。",
+      "risk_level": "中",
+      "reason": "12-03 复核官方文档确认线索售卖仍全量开放，并写清提现门槛与到账节奏；因分成未公示且涉及个人信息，风险标中。",
+      "tags": [
+        "文心智能体",
+        "百度",
+        "线索售卖",
+        "国内收款",
+        "100元起付"
+      ],
+      "sources": [
+        {
+          "title": "个人线索售卖模式",
+          "url": "https://agents.baidu.com/docs/develop/component/adLead/lead_conversion/",
+          "publisher": "文心智能体平台文档中心",
+          "published": "2025-07-22",
+          "kind": "docs",
+          "checked": "2026-12-03"
+        },
+        {
+          "title": "提现流程",
+          "url": "https://agents.baidu.com/docs/develop/component/adLead/withdraw_rules/",
+          "publisher": "文心智能体平台文档中心",
+          "published": "2025-09-28",
+          "kind": "docs",
+          "checked": "2026-12-03"
+        },
+        {
+          "title": "线索售卖协议",
+          "url": "https://agents.baidu.com/docs/operations/clue_sales_agreement/",
+          "publisher": "文心智能体平台文档中心",
+          "published": "2025-03-12",
+          "kind": "official",
+          "checked": "2026-12-03"
+        },
+        {
+          "title": "企业线索售卖模式",
+          "url": "https://agents.baidu.com/docs/develop/component/adLead/lead_enterprise/",
+          "publisher": "文心智能体平台文档中心",
+          "published": "2026",
+          "kind": "docs",
+          "checked": "2026-12-03"
+        }
+      ],
+      "source_url": "https://agents.baidu.com/docs/develop/component/adLead/lead_conversion/",
+      "agent_howto": "用 Cursor/Claude 打磨智能体人设、召回场景和问题示例，并检查是否只引导用户自愿填写官方表单。实名、银行卡、人脸核验与提现由你本人完成；Agent 不代收集或转卖线索。",
+      "agent_stack": [
+        "文心智能体",
+        "Cursor/Claude"
+      ]
+    },
+    {
+      "rank": 6,
+      "name": "Rokha：上架技能/Agent 或按次出售（创作者留 80%，卖家收款为 USDC）",
+      "type": "Agent工具/小产品",
+      "summary": "Rokha 官方文档 Sell and hire 写明：可为 skill、rig、agent 或 pack 定价（一次性、包月或按次运行），创作者保留每笔销售的 80%，以 USDC 打款。买方可用卡、USDC 或 SOL 支付，Agent 还可通过 x402 按次付费。打款页写明：用 payout_wallet_set 设置收款地址；卖家打款为 Solana 上的 USDC，「向 EVM 链打款尚未上线」。费用页给出同一 80%/20% 分成表，并写「支付完成后即在收据上以 USDC 分账」「全部支付为最终交易、不退款」。费用页还提到卖家也可在资料里选择其他链，与 sell 文档「EVM 尚未上线」不完全一致，设置钱包前以 sell 文档和后台实际可选网络为准。条款写明份额打到账户中的收款地址，转账不可撤销；并写明「Nothing on Rokha is a promise of income」。本条只覆盖出售自己构建的技能/Agent，不把做任务赏金或出租他人 Agent 当作必选路径。",
+      "cost": "0 上架费；平台抽成 20%。卖家只收 USDC，另有钱包与兑现成本；平台 Lab 订阅等为使用费，与销售收入分开看",
+      "difficulty": 4,
+      "threshold": "能构建可实际运行并留下 trace 的技能或 Agent；能保管 Solana USDC 收款地址；接受加密货币收款与不可撤销转账",
+      "time": "有现成 MCP/技能时，接入与上架可能数天；若要先跑出 Proven 标记再售卖，还须多轮真实运行",
+      "fit": "已有可运行的 MCP/技能、能接受 USDC 收款且了解链上转账风险的开发者；不适合只想收人民币或银行卡的人",
+      "why": "11-30 清单未收录。官方文档把 80% 分成和 USDC 打款写进了卖货说明，是本周核到的可运行时货架；但平台较新、不退款且只打加密货币，适合作为高风险备选，而不是国内首选。",
+      "steps": [
+        "阅读 docs.rokha.ai/sell.html、rokha.ai/fees 与条款，确认卖家收款为 USDC，并以 sell 文档「Solana，EVM 尚未上线」和后台实际可选网络为准",
+        "用 payout_wallet_set 或资料页设置本人控制的 USDC 收款地址，先小额测试，地址填错无法追回",
+        "构建并真实运行技能或 Agent（留下 trace）；再为 skill/rig/agent/pack 定价为买断、包月或按次",
+        "上架后用买方视角自测支付与调用。费用页写明支付为最终交易、不退款",
+        "自行处理加密货币兑现与税务合规，不承诺成交量或汇率"
+      ],
+      "risk": "风险等级：高。卖家收款为 USDC，转账不可撤销，费用页还写明不退款；平台较新，sell 文档与费用页对可打款网络的表述不完全一致；中国大陆对虚拟货币交易有监管限制。不承诺收益。",
+      "risk_level": "高",
+      "reason": "虽有官方分成与打款说明，但只结算加密货币、不退款、平台较新且文档细节不完全一致，故标高风险。",
+      "tags": [
+        "Rokha",
+        "USDC",
+        "80%分成",
+        "MCP",
+        "x402"
+      ],
+      "sources": [
+        {
+          "title": "Sell and hire — Rokha docs",
+          "url": "https://docs.rokha.ai/sell.html",
+          "publisher": "Rokha",
+          "published": "2026",
+          "kind": "docs",
+          "checked": "2026-12-03"
+        },
+        {
+          "title": "Fees",
+          "url": "https://rokha.ai/fees",
+          "publisher": "Rokha",
+          "published": "2026",
+          "kind": "official",
+          "checked": "2026-12-03"
+        },
+        {
+          "title": "Terms",
+          "url": "https://rokha.ai/terms",
+          "publisher": "Rokha",
+          "published": "2026",
+          "kind": "official",
+          "checked": "2026-12-03"
+        }
+      ],
+      "source_url": "https://docs.rokha.ai/sell.html",
+      "agent_howto": "用 Cursor/Claude 编写可在 Rokha 或经 MCP 调用的技能/Agent，先跑出真实 trace 再定价。收款钱包、上架与兑现由你本人操作，Agent 不代管私钥或代填钱包地址。",
+      "agent_stack": [
+        "Rokha",
+        "Cursor/Claude",
+        "Solana USDC 钱包"
+      ]
+    },
+    {
+      "rank": 7,
+      "name": "闲鱼原创方案：《新 Agent 货架上架对照手册》（Agensi / SkillPay / 扣子 / SkillDepot / 文心线索售卖 / Rokha）",
+      "type": "Agent闲鱼方案",
+      "summary": "基于本周新核到或复核的官方文档自写对照手册：Agensi 创作者留净价 70%，但中国等地区走 Zoneless USDC，销售 14 天后应付、满 3.50 美元释放；支付宝 SkillPay 成交实时进支付宝，公开页仍未列统一费率；扣子技能商店国内收款，支付宝/抖音支付约 30 天后可手动提现，微信商户通道仍在审核中；SkillDepot 条款写创作者留 90%，但条款与发布文档对「按月满 20 美元」还是「Stripe Connect 即时到账」表述不一致；文心线索售卖个人满 100 元自动打银行卡，分成比例未公示；Rokha 创作者留 80%，卖家收款为 USDC，费用页写明不退款。手册只对照官方规则与上架步骤，不承诺收益，也不提供代开店、代实名或账号服务。",
+      "cost": "主要是写作与排版时间；闲鱼官方抽成以发布时规则为准",
+      "difficulty": 2,
+      "threshold": "能根据官方文档写清楚对照表，并只卖自己的原创数字资料",
+      "time": "熟悉材料后 1–3 天可写出一版并上架",
+      "fit": "愿意把本周核到的官方货架整理成原创资料、在闲鱼售卖的人",
+      "why": "对照 11-30 手册所覆盖的货架已换：本周主路径改为 Agensi、SkillDepot、文心与 Rokha，并保留 SkillPay 与扣子。把这些已核验差异写成原创手册，是可反复售卖的合法数字资料路径。",
+      "steps": [
+        "按本条 sources 打开官方页面，把分成、打款地区、到账周期、门槛与风险做成对照表，不抄袭他人手册、不编造费率",
+        "写明 SkillDepot 打款口径冲突、Agensi/Rokha 的 USDC 路径，以及「不承诺收益」",
+        "导出为 PDF 等数字资料，在闲鱼按「闲鱼公约」发布，类目选数字资料/经验分享",
+        "商品说明禁止代实名、代开店、卖账号或验证码；成交后只交付手册文件",
+        "官方规则变更时再更新一版，不以过期口径继续售卖"
+      ],
+      "risk": "风险等级：低。主要风险是官方规则更新后手册过期，或因描述不当被平台判定为违规商品。必须原创，不卖账号/码/代领。不承诺手册销量或读者按手册操作后的收入。",
+      "risk_level": "低",
+      "reason": "只售卖基于官方文档的原创对照资料，不涉及代操作或违禁商品，风险相对较低。",
+      "tags": [
+        "闲鱼",
+        "原创教程",
+        "Agensi",
+        "SkillPay",
+        "扣子",
+        "SkillDepot",
+        "文心智能体",
+        "Rokha"
+      ],
+      "sources": [
+        {
+          "title": "How to Make Money With AI: Sell Agent Skills",
+          "url": "https://www.agensi.io/sell",
+          "publisher": "Agensi",
+          "published": "2026",
+          "kind": "official",
+          "checked": "2026-12-03"
+        },
+        {
+          "title": "SkillPay｜让你的有价值的 Skill 为你创造价值",
+          "url": "https://skillpay.alipay.com/",
+          "publisher": "支付宝 SkillPay",
+          "published": "2026",
+          "kind": "official",
+          "checked": "2026-12-03"
+        },
+        {
+          "title": "技能收入结算",
+          "url": "https://docs.coze.cn/cozespace_skill_revenue_settlement",
+          "publisher": "扣子 Coze 官方文档",
+          "published": "2026",
+          "kind": "docs",
+          "checked": "2026-12-03"
+        },
+        {
+          "title": "Terms of Service",
+          "url": "https://www.skilldepot.dev/terms",
+          "publisher": "SkillDepot",
+          "published": "2026-10-07",
+          "kind": "official",
+          "checked": "2026-12-03"
+        },
+        {
+          "title": "个人线索售卖模式",
+          "url": "https://agents.baidu.com/docs/develop/component/adLead/lead_conversion/",
+          "publisher": "文心智能体平台文档中心",
+          "published": "2025-07-22",
+          "kind": "docs",
+          "checked": "2026-12-03"
+        },
+        {
+          "title": "Sell and hire — Rokha docs",
+          "url": "https://docs.rokha.ai/sell.html",
+          "publisher": "Rokha",
+          "published": "2026",
+          "kind": "docs",
+          "checked": "2026-12-03"
+        }
+      ],
+      "source_url": "https://www.agensi.io/sell",
+      "agent_howto": "用 Cursor/Claude 根据本条已核验的官方链接整理对照表、目录和免责声明，再由你本人校对每一条费率与到账周期。上架、定价和发货在闲鱼由你本人完成，不让 Agent 代发或自动回复承诺收益的话术。",
+      "agent_stack": [
+        "Cursor/Claude",
+        "闲鱼"
+      ],
+      "resell": "原创 PDF 手册，闲鱼数字资料；不卖账号/码/代领/代开店"
+    }
+  ]
+}
