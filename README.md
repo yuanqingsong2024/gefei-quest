@@ -201,8 +201,8 @@ python3 -m http.server 8765
    - 每条：`id`、`rank`、`name`、`category`（`项目`|`生活`）、`summary`、`why`、`url`；可选 `repo`、`stars`、`tags`、`steps`、`risk`、`sources[{title,url}]`
    - 工作日典型 3 项目 + 2 生活；周末典型 3 生活。正式数据不要带 `sample` /「【样例】」。
 2. 发布：`node tools/publish-github-finds.js /path/to/day.json`
-   - 校验后写入 `data/github-finds/<date>.json`、`latest.json`，并同步 `js/github-finds-data.js` 内嵌兜底
-3. 推送：`git add data/github-finds/ js/github-finds-data.js && git commit -m "github-finds YYYY-MM-DD" && git push origin HEAD:main`
+   - 校验后写入 `data/github-finds/<date>.json`、`latest.json`，扫描目录重建 `index.json`（`dates` newest-first，只含真实存在的 `YYYY-MM-DD.json`），并同步 `js/github-finds-data.js` 内嵌兜底
+3. 推送：`git add data/github-finds/YYYY-MM-DD.json data/github-finds/latest.json data/github-finds/index.json js/github-finds-data.js && git commit -m "github-finds YYYY-MM-DD" && git push origin HEAD:main`
 4. 约 1 分钟后打开 `#war-tools` 强刷核对。不承诺收益。
 
 ## 分支与协作流程（2026-10-17 起）

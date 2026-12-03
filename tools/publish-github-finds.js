@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // Usage: node tools/publish-github-finds.js <file.json>
 // Validates schema, writes data/github-finds/YYYY-MM-DD.json + latest.json,
-// and syncs js/github-finds-data.js embedded fallback.
+// rebuilds data/github-finds/index.json, and syncs js/github-finds-data.js embedded fallback.
 const fs = require('fs');
 const path = require('path');
 const root = path.join(__dirname, '..');
@@ -58,6 +58,32 @@ const dayPath = path.join(dir, data.date + '.json');
 const latestPath = path.join(dir, 'latest.json');
 fs.writeFileSync(dayPath, pretty);
 fs.writeFileSync(latestPath, pretty);
+function shanghaiIsoNow() {
+  const parts = new Intl.DateTimeFormat('en-CA', {
+    timeZone: 'Asia/Shanghai',
+    year: 'numeric',
+    month: '2-digit',
+    day: '2-digit',
+    hour: '2-digit',
+    minute: '2-digit',
+    second: '2-digit',
+    hourCycle: 'h23',
+  }).formatToParts(new Date());
+  const g = {};
+  parts.forEach(function (p) { g[p.type] = p.value; });
+  return g.year + '-' + g.month + '-' + g.day + 'T' + g.hour + ':' + g.minute + ':' + g.second + '+08:00';
+}
+function rebuildIndex() {
+  const dates = fs.readdirSync(dir).filter(function (f) {
+    return /^\d{4}-\d{2}-\d{2}\.json$/.test(f);
+  }).map(function (f) {
+    return f.slice(0, 10);
+  }).sort().reverse();
+  const index = { updated: shanghaiIsoNow(), dates: dates };
+  fs.writeFileSync(path.join(dir, 'index.json'), JSON.stringify(index, null, 2) + '\n');
+  return dates.length;
+}
+const nDates = rebuildIndex();
 const embed = '/** 工具发掘内嵌兜底（与 data/github-finds/latest.json 同步；file:// 可用） */\n' +
   '(function (g) {\n  g.QUEST_GITHUB_FINDS = ' + JSON.stringify(out) + ';\n' +
   '})(typeof window !== "undefined" ? window : globalThis);\n';
@@ -65,5 +91,6 @@ fs.writeFileSync(path.join(root, 'js', 'github-finds-data.js'), embed);
 console.log('published github-finds ' + data.date + ' (' + out.items.length + ' items)');
 console.log('  -> data/github-finds/' + data.date + '.json');
 console.log('  -> data/github-finds/latest.json');
+console.log('  -> data/github-finds/index.json (' + nDates + ' dates)');
 console.log('  -> js/github-finds-data.js');
 console.log('next: git add ... && git commit -m "github-finds ' + data.date + '" && git push origin HEAD:main');
