@@ -2,8 +2,8 @@
   "site": "出海小站练站营",
   "url": "https://yuanqingsong2024.github.io/gefei-quest/",
   "schema": 1,
-  "generatedAt": "2026-12-03T02:17:10.216Z",
-  "latestId": 123,
+  "generatedAt": "2026-12-03T04:41:37.652Z",
+  "latestId": 124,
   "latestDate": "2026-12-03",
   "links": {
     "stats": "https://yuanqingsong2024.github.io/gefei-quest/#me-stats",
@@ -13,6 +13,17 @@
     "rank": "https://yuanqingsong2024.github.io/gefei-quest/#war-rank"
   },
   "entries": [
+    {
+      "id": 124,
+      "date": "2026-12-03",
+      "tag": "内容",
+      "title": "AI生活合集新增「家电故障码翻译员」场景文选题",
+      "items": [
+        "「AI生活起号选题方案」合集置顶新增：让AI当家电故障码翻译员——先拍屏幕和铭牌，对照说明书再动手；燃气、拆机、带电的别自己修；含跟做闭环、提示词两则、小红书与闲鱼跟做包角度",
+        "此为常青方法稿，不要写成我方或读者实测。按原厂说明书翻译这一次的故障码，不是维修代办，也不是 JoyAI／维修 App 测评。方法依据 IT Yes, OK!（2026-11-07）与「我不加班」（2026-10-25），法规依据《城镇燃气管理条例》（2016年修订）及深圳市住建局「四步」应急页。与11-07家庭事务盯梢员、11-24售后工单整理员区分。SW 缓存 81"
+      ],
+      "url": "https://yuanqingsong2024.github.io/gefei-quest/#war-rank-ai-life"
+    },
     {
       "id": 123,
       "date": "2026-12-03",
@@ -116,17 +127,6 @@
         "No.3 Vercel：按官方条款用 Pro 档部署可商业化的英文工具或指南小站；官方服务条款写明 Hobby 档仅限个人或非商业用途，商业站点应使用 Pro（官方定价页写明约20美元/月，含更高流量与请求额度，超出按定价页计费）"
       ],
       "url": "https://yuanqingsong2024.github.io/gefei-quest/#war-rank"
-    },
-    {
-      "id": 114,
-      "date": "2026-11-25",
-      "tag": "学习",
-      "title": "AEO / GEO / SEO 专栏上线",
-      "items": [
-        "学习下新增子页：原则要点、两份练站清单内链，以及每周二、周六各一则附来源的公开资讯。",
-        "首刊两条来自 Google Search Central（生成式 AI 优化指南、SEO Starter Guide），核对时间 2026-11-25。不承诺流量、排名或引用。SW 缓存 69"
-      ],
-      "url": "https://yuanqingsong2024.github.io/gefei-quest/#geo-seo"
     }
   ],
   "rank": {
