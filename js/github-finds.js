@@ -1,5 +1,6 @@
 /** 工具发掘 · #war-tools
  *  数据：js/github-finds-data.js 内嵌兜底 → fetch data/github-finds/latest.json
+ *  往期：data/github-finds/index.json 的 dates；历史日只 fetch YYYY-MM-DD.json
  *  类别：项目 | 生活。短卡摘要 + QuestModal 大弹窗。不承诺收益。 */
 (function (global) {
   var I = function (n) { return global.QuestIcons ? global.QuestIcons.svg(n) : ''; };
@@ -8,9 +9,18 @@
       .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
   }
   var CATS = ['项目', '生活'];
-  var view = { cat: 'all' };
-  var cache = null;
-  var fetching = false;
+  var view = { cat: 'all', date: null, wantLatest: true };
+  var dayCache = {};
+  var latestDay = null;
+  var fetchedLatest = false;
+  var fetchingLatest = false;
+  var latestWaiters = [];
+  var dayWaiters = {};
+  var indexDates = [];
+  var indexOk = false;
+  var indexTried = false;
+  var indexFetching = false;
+  var indexWaiters = [];
 
   function embedded() {
     return global.QUEST_GITHUB_FINDS || null;
@@ -23,6 +33,9 @@
       '分「项目」与「生活」两类，仅供学习与自用参考。<b>不构成收益承诺，也不保证任何变现结果</b>。' +
       '请以各项目官方仓库与许可证为准。</div>';
   }
+  function introHtml() {
+    return '<p class="rank-intro">每天从 GitHub 等公开仓库里挑「项目向」与「生活向」工具，方便自学与自用。不承诺收益。</p>';
+  }
   function normalize(day) {
     if (!day || !Array.isArray(day.items)) return null;
     return {
@@ -33,29 +46,189 @@
       items: day.items.slice(),
     };
   }
-  function getDay(cb) {
+  function isDateStr(s) {
+    return typeof s === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(s);
+  }
+  function newestDate() {
+    return indexOk && indexDates.length ? indexDates[0] : '';
+  }
+  function isLatestPick(date) {
+    if (view.wantLatest || !date) return true;
+    var newest = newestDate();
+    return !!(newest && date === newest);
+  }
+
+  function getIndex(cb) {
+    if (indexTried) return cb(indexOk ? indexDates : null);
+    indexWaiters.push(cb);
+    if (indexFetching) return;
+    if (!global.fetch) {
+      indexTried = true;
+      indexOk = false;
+      indexWaiters.splice(0).forEach(function (fn) { fn(null); });
+      return;
+    }
+    indexFetching = true;
+    fetch('data/github-finds/index.json', { cache: 'no-cache' }).then(function (res) {
+      return res && res.ok ? res.json() : null;
+    }).then(function (d) {
+      indexFetching = false;
+      indexTried = true;
+      var dates = d && Array.isArray(d.dates) ? d.dates.filter(isDateStr) : [];
+      indexDates = dates;
+      indexOk = dates.length > 0;
+      indexWaiters.splice(0).forEach(function (fn) { fn(indexOk ? indexDates : null); });
+    }).catch(function () {
+      indexFetching = false;
+      indexTried = true;
+      indexOk = false;
+      indexWaiters.splice(0).forEach(function (fn) { fn(null); });
+    });
+  }
+
+  function getLatest(cb) {
     var emb = normalize(embedded());
-    if (cache) return cb(cache);
-    if (emb) {
-      cache = emb;
+    if (latestDay) cb(latestDay);
+    else if (emb) {
+      latestDay = emb;
       cb(emb);
     } else {
       cb(null);
     }
-    if (!global.fetch || fetching) return;
-    fetching = true;
+    if (fetchedLatest) return;
+    latestWaiters.push(cb);
+    if (!global.fetch) {
+      fetchedLatest = true;
+      latestWaiters = [];
+      return;
+    }
+    if (fetchingLatest) return;
+    fetchingLatest = true;
     fetch('data/github-finds/latest.json', { cache: 'no-cache' }).then(function (res) {
       return res && res.ok ? res.json() : null;
     }).then(function (d) {
-      fetching = false;
+      fetchingLatest = false;
+      fetchedLatest = true;
       var n = normalize(d);
+      var fns = latestWaiters;
+      latestWaiters = [];
       if (!n || !n.items.length) return;
       var same = false;
-      try { same = cache && JSON.stringify(cache) === JSON.stringify(n); } catch (e) { same = false; }
-      cache = n;
+      try { same = latestDay && JSON.stringify(latestDay) === JSON.stringify(n); } catch (e) { same = false; }
+      latestDay = n;
+      if (n.date) dayCache[n.date] = n;
       global.QUEST_GITHUB_FINDS = n;
-      if (!same) cb(n);
-    }).catch(function () { fetching = false; });
+      if (!same) fns.forEach(function (fn) { fn(n); });
+    }).catch(function () {
+      fetchingLatest = false;
+      latestWaiters = [];
+    });
+  }
+
+  function getHistory(date, cb) {
+    if (!isDateStr(date)) return cb(null);
+    if (dayCache[date]) return cb(dayCache[date]);
+    if (indexOk && indexDates.indexOf(date) < 0) return cb(null);
+    if (!global.fetch) return cb(null);
+    if (!dayWaiters[date]) dayWaiters[date] = [];
+    dayWaiters[date].push(cb);
+    if (dayWaiters[date].length > 1) return;
+    fetch('data/github-finds/' + date + '.json', { cache: 'no-cache' }).then(function (res) {
+      return res && res.ok ? res.json() : null;
+    }).then(function (d) {
+      var n = normalize(d);
+      if (n && n.items.length) dayCache[date] = n;
+      var fns = dayWaiters[date] || [];
+      dayWaiters[date] = null;
+      fns.forEach(function (fn) { fn(n && n.items.length ? n : null); });
+    }).catch(function () {
+      var fns = dayWaiters[date] || [];
+      dayWaiters[date] = null;
+      fns.forEach(function (fn) { fn(null); });
+    });
+  }
+
+  function loadCurrentDay(cb) {
+    if (isLatestPick(view.date)) {
+      getLatest(function (day) {
+        if (day && day.date && view.wantLatest) view.date = day.date;
+        cb(day);
+      });
+    } else {
+      getHistory(view.date, cb);
+    }
+  }
+
+  function cachedCurrentDay() {
+    if (isLatestPick(view.date)) return latestDay;
+    return (view.date && dayCache[view.date]) || null;
+  }
+
+  function dateNavHtml() {
+    if (!indexOk || !indexDates.length) return '';
+    var newest = indexDates[0];
+    var current = view.date && indexDates.indexOf(view.date) >= 0 ? view.date : newest;
+    var idx = indexDates.indexOf(current);
+    var isOldest = idx === indexDates.length - 1;
+    var isNewest = idx <= 0;
+    var opts = indexDates.map(function (d) {
+      return '<option value="' + d + '"' + (d === current ? ' selected' : '') + '>' +
+        d + (d === newest ? '（最新）' : '') + '</option>';
+    }).join('');
+    return '<div class="rank-date gf-date-nav">' +
+      '<label class="fld"><span>' + I('calendar') + '发掘日期</span>' +
+      '<select id="gf-date" aria-label="发掘日期">' + opts + '</select></label>' +
+      '<button type="button" class="btn btn-sm" id="gf-prev"' +
+        (isOldest ? ' disabled' : '') +
+        ' aria-label="上一日"' + (isOldest ? ' aria-disabled="true"' : '') + '>上一日</button>' +
+      '<button type="button" class="btn btn-sm" id="gf-next"' +
+        (isNewest ? ' disabled' : '') +
+        ' aria-label="下一日"' + (isNewest ? ' aria-disabled="true"' : '') + '>下一日</button>' +
+      '</div>';
+  }
+
+  function failHtml() {
+    var onLatest = isLatestPick(view.date);
+    var msg = onLatest
+      ? '这一天的发掘加载失败，请稍后再试。'
+      : '这一天的发掘加载失败。可以换一天，或回到最新一天。';
+    var back = (!onLatest && newestDate())
+      ? '<p><button type="button" class="btn btn-sm" id="gf-goto-latest">回到最新一天</button></p>'
+      : '';
+    return '<div class="empty-illo">' + (global.QuestIcons ? global.QuestIcons.illo('list') : '') +
+      '<p><b>' + msg + '</b></p>' + back + '</div>';
+  }
+
+  function selectDate(date, state, root, ctx) {
+    if (date && indexOk && indexDates.indexOf(date) < 0) return;
+    view.date = date || null;
+    view.wantLatest = !date || date === newestDate();
+    render(state, root, ctx);
+  }
+
+  function bindDateNav(state, root, ctx) {
+    var sel = root.querySelector('#gf-date');
+    if (sel) sel.addEventListener('change', function (e) {
+      selectDate(e.target.value, state, root, ctx);
+    });
+    var prev = root.querySelector('#gf-prev');
+    if (prev) prev.addEventListener('click', function () {
+      if (prev.disabled) return;
+      var current = view.date && indexDates.indexOf(view.date) >= 0 ? view.date : newestDate();
+      var i = indexDates.indexOf(current);
+      if (i >= 0 && i < indexDates.length - 1) selectDate(indexDates[i + 1], state, root, ctx);
+    });
+    var next = root.querySelector('#gf-next');
+    if (next) next.addEventListener('click', function () {
+      if (next.disabled) return;
+      var current = view.date && indexDates.indexOf(view.date) >= 0 ? view.date : newestDate();
+      var i = indexDates.indexOf(current);
+      if (i > 0) selectDate(indexDates[i - 1], state, root, ctx);
+    });
+    var latestBtn = root.querySelector('#gf-goto-latest');
+    if (latestBtn) latestBtn.addEventListener('click', function () {
+      selectDate(newestDate() || null, state, root, ctx);
+    });
   }
 
   function starsHtml(n) {
@@ -157,10 +330,19 @@
   }
 
   function paint(state, root, ctx, day) {
+    var nav = dateNavHtml();
     if (!day || !day.items || !day.items.length) {
-      root.innerHTML = disclaimer() +
-        '<div class="empty-illo">' + (global.QuestIcons ? global.QuestIcons.illo('list') : '') +
-        '<p><b>工具发掘还没有发布</b><br>稍后再来看看。</p></div>';
+      var virgin = !indexOk && view.wantLatest;
+      if (virgin) {
+        root.innerHTML = disclaimer() +
+          '<div class="empty-illo">' + (global.QuestIcons ? global.QuestIcons.illo('list') : '') +
+          '<p><b>工具发掘还没有发布</b><br>稍后再来看看。</p></div>';
+      } else {
+        root.innerHTML = disclaimer() + introHtml() +
+          (nav ? '<section class="rank-bar">' + nav + '</section>' : '') +
+          failHtml();
+      }
+      bindDateNav(state, root, ctx);
       if (global.QuestNav) global.QuestNav.fixLinks(root);
       return;
     }
@@ -172,9 +354,10 @@
       : '';
     var emptyB = '这个类别今天没有条目';
     root.innerHTML = disclaimer() +
-      '<p class="rank-intro">每天从 GitHub 等公开仓库里挑「项目向」与「生活向」工具，方便自学与自用。不承诺收益。</p>' +
+      introHtml() +
       sampleNote +
-      '<section class="rank-bar"><div class="chip-row rank-types" role="group" aria-label="按类别筛选">' +
+      '<section class="rank-bar">' + nav +
+      '<div class="chip-row rank-types" role="group" aria-label="按类别筛选">' +
       '<button type="button" class="chip' + (view.cat === 'all' ? ' active' : '') + '" data-gfcat="all">全部 ' + day.items.length + '</button>' +
       CATS.map(function (c) {
         var n = day.items.filter(function (i) { return i.category === c; }).length;
@@ -190,6 +373,7 @@
         : '<div class="empty-illo">' + (global.QuestIcons ? global.QuestIcons.illo('search') : '') +
           '<p><b>' + emptyB + '</b><br>切回「全部」看看。</p></div>');
 
+    bindDateNav(state, root, ctx);
     root.querySelectorAll('[data-gfcat]').forEach(function (b) {
       b.addEventListener('click', function () {
         view.cat = b.getAttribute('data-gfcat');
@@ -213,10 +397,21 @@
   function render(state, root, ctx) {
     root.innerHTML = '<div class="skeleton-doc" aria-busy="true"><i class="sk sk-title"></i><i class="sk"></i><i class="sk sk-short"></i></div>';
     var seq = (render._seq = (render._seq || 0) + 1);
-    getDay(function (day) {
+    function done(day) {
       if (seq !== render._seq) return;
       paint(state, root, ctx, day);
+    }
+    getIndex(function () {
+      if (seq !== render._seq) return;
+      if (view.wantLatest && latestDay && latestDay.date && indexDates.indexOf(latestDay.date) >= 0) {
+        view.date = latestDay.date;
+      } else if (view.wantLatest && indexOk && !view.date) {
+        view.date = indexDates[0];
+      }
+      var cached = cachedCurrentDay();
+      if (cached) done(cached);
     });
+    loadCurrentDay(done);
   }
 
   global.QuestGithubFinds = {

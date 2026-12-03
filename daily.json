@@ -2,8 +2,8 @@
   "site": "出海小站练站营",
   "url": "https://yuanqingsong2024.github.io/gefei-quest/",
   "schema": 1,
-  "generatedAt": "2026-12-03T00:39:20.263Z",
-  "latestId": 122,
+  "generatedAt": "2026-12-03T01:59:04.730Z",
+  "latestId": 123,
   "latestDate": "2026-12-03",
   "links": {
     "stats": "https://yuanqingsong2024.github.io/gefei-quest/#me-stats",
@@ -13,6 +13,17 @@
     "rank": "https://yuanqingsong2024.github.io/gefei-quest/#war-rank"
   },
   "entries": [
+    {
+      "id": 123,
+      "date": "2026-12-03",
+      "tag": "新功能",
+      "title": "工具发掘可按已发布日期翻看往期",
+      "items": [
+        "工具发掘（#war-tools）可用日期下拉和「上一日 / 下一日」翻看已发布往期；默认仍是最新一天，缺失日直接跳过",
+        "不承诺收益。SW 缓存 80"
+      ],
+      "url": "https://yuanqingsong2024.github.io/gefei-quest/#war-tools"
+    },
     {
       "id": 122,
       "date": "2026-12-03",
@@ -116,18 +127,6 @@
         "首刊两条来自 Google Search Central（生成式 AI 优化指南、SEO Starter Guide），核对时间 2026-11-25。不承诺流量、排名或引用。SW 缓存 69"
       ],
       "url": "https://yuanqingsong2024.github.io/gefei-quest/#geo-seo"
-    },
-    {
-      "id": 113,
-      "date": "2026-11-25",
-      "tag": "赚钱榜",
-      "title": "每日赚钱榜 · 2026-11-25",
-      "items": [
-        "No.1 Kinsta Affiliate：写 WordPress 托管或迁移教程，官方联盟页写明推荐合资格 Managed Hosting for WordPress 新客可拿一次性约50至500美元奖金，外加约10%按月终身分成（须审核；托管推荐有约2个月合格期，打款走 PayPal 或账户余额，以官方页、文档与条款为准）",
-        "No.2 Podia：上架课程、社群或数字下载，官方定价页写明可免费试用约14天且无须先绑卡；年付展示 Mover 约42美元/月（年付约504美元）另加约5%平台交易费，Shaker 年付展示约84美元/月、Earthquaker 约150美元/月，官方帮助中心写明后两档不再收 Podia 交易费（另计 Stripe 或 PayPal 处理费，月付标价以定价页为准）",
-        "No.3 Render：按官方定价页用 Hobby 档部署英文工具或指南小站；官方写明 Hobby 档约0美元/月另计计算资源，含约5GB流量并可绑定自定义域名，计算资源提供约0美元/月的 Free 档（约512MB内存，以官方定价页为准）"
-      ],
-      "url": "https://yuanqingsong2024.github.io/gefei-quest/#war-rank"
     }
   ],
   "rank": {
