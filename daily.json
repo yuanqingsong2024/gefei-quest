@@ -2,9 +2,9 @@
   "site": "出海小站练站营",
   "url": "https://yuanqingsong2024.github.io/gefei-quest/",
   "schema": 1,
-  "generatedAt": "2026-12-02T00:46:10.681Z",
-  "latestId": 121,
-  "latestDate": "2026-12-02",
+  "generatedAt": "2026-12-03T00:39:20.263Z",
+  "latestId": 122,
+  "latestDate": "2026-12-03",
   "links": {
     "stats": "https://yuanqingsong2024.github.io/gefei-quest/#me-stats",
     "changelog": "https://yuanqingsong2024.github.io/gefei-quest/#changelog",
@@ -13,6 +13,18 @@
     "rank": "https://yuanqingsong2024.github.io/gefei-quest/#war-rank"
   },
   "entries": [
+    {
+      "id": 122,
+      "date": "2026-12-03",
+      "tag": "赚钱榜",
+      "title": "每日赚钱榜 · 2026-12-03",
+      "items": [
+        "No.1 DreamHost Affiliate：写主机或 WordPress 教程，官方联盟页按产品与付费周期列出一次性佣金，例如 Web Hosting Launch 月付约15美元、年付约50美元，DreamPress 20 的3年付最高约1000美元；官方联盟条款写明须在点击跟踪链接后约30天内完成注册、合资格账户须保持有效付费至少约97天，核准佣金经银行转账、通常在每月最后一个工作日前发放（无最低打款门槛，以官方联盟页与条款为准）",
+        "No.2 Gumroad：上架自己拥有版权的数字下载、课程或会员，官方定价页写明无月费；经个人主页或直接购买链接成交每笔约收10%加0.50美元，经 Discover 市场成交的新客户每笔约收30%；自约2025-01-01起由 Gumroad 作为商户（Merchant of Record）代收代缴适用的销售税或增值税（以官方定价页为准）",
+        "No.3 Netlify Free 积分档：按官方定价页用每月约300积分部署英文工具或指南小站做验证；官方定价页写明免费档约0美元，含自定义域名和 SSL、全球 CDN，可从 Git 部署；生产部署每次约15积分、流量约20积分/GB、网页请求每约1万次约2积分，积分用尽后站点会暂停（以官方定价页与账单说明为准）"
+      ],
+      "url": "https://yuanqingsong2024.github.io/gefei-quest/#war-rank"
+    },
     {
       "id": 121,
       "date": "2026-12-02",
@@ -116,41 +128,30 @@
         "No.3 Render：按官方定价页用 Hobby 档部署英文工具或指南小站；官方写明 Hobby 档约0美元/月另计计算资源，含约5GB流量并可绑定自定义域名，计算资源提供约0美元/月的 Free 档（约512MB内存，以官方定价页为准）"
       ],
       "url": "https://yuanqingsong2024.github.io/gefei-quest/#war-rank"
-    },
-    {
-      "id": 112,
-      "date": "2026-11-24",
-      "tag": "内容",
-      "title": "AI生活合集新增「售后工单整理员」场景文选题",
-      "items": [
-        "「AI生活起号选题方案」合集置顶新增：让AI当售后工单整理员——先打码拍面单建清单，再整理时间线和证据；申请、寄件、退款本人点，别让它代退；含跟做闭环、提示词两则、小红书与闲鱼跟做包角度",
-        "附 IT之家／潞源、每日经济新闻／李宇彤、第一财经／吕倩、界面新闻、网易转载蓝鲸新闻，以及 IT Yes, OK! 11-17/11-16/11-03 方法稿来源口径；小豆为邀请制公测钩子不是测评，商店页「购物售后」不是记者逐单实测；申请、寄件、退款须本人在官方页面操作，不代申请、不代寄件、不代投诉，不承诺一定退成；与已进站「退货寄件助理」、11-10 购物参谋、11-21 年终账单复盘区分。SW 缓存 68"
-      ],
-      "url": "https://yuanqingsong2024.github.io/gefei-quest/#war-rank-ai-life"
     }
   ],
   "rank": {
-    "date": "2026-12-02",
+    "date": "2026-12-03",
     "url": "https://yuanqingsong2024.github.io/gefei-quest/#war-rank",
     "json": "https://yuanqingsong2024.github.io/gefei-quest/data/rank.json",
     "top3": [
       {
         "rank": 1,
-        "name": "hosting.com（原 A2 Hosting）Affiliate：写主机或 WordPress 教程，官方联盟页写明合资格托管产品按客户首张发票金额的约50%支付一次性佣金、单笔上限约400美元，合资格纯域名订单最高约20%；官方联盟政策写明新单约有45天审核期、核准佣金满约100美元后于次月15日经 PayPal 发放（电汇同样约100美元起，以官方联盟页与政策为准）",
+        "name": "DreamHost Affiliate：写主机或 WordPress 教程，官方联盟页按产品与付费周期列出一次性佣金，例如 Web Hosting Launch 月付约15美元、年付约50美元，DreamPress 20 的3年付最高约1000美元；官方联盟条款写明须在点击跟踪链接后约30天内完成注册、合资格账户须保持有效付费至少约97天，核准佣金经银行转账、通常在每月最后一个工作日前发放（无最低打款门槛，以官方联盟页与条款为准）",
         "type": "联盟营销",
-        "source_url": "https://hosting.com/about/affiliate-program/"
+        "source_url": "https://www.dreamhost.com/affiliates/"
       },
       {
         "rank": 2,
-        "name": "Lemon Squeezy：上架自己拥有版权的数字下载、课程或订阅，官方定价页写明电商功能无月费、每笔约收5%加0.50美元；官方费用文档写明美国以外交易约加1.5%、PayPal 约加1.5%、订阅付款约加0.5%，并由 Lemon Squeezy 作为商户（Merchant of Record）代收代缴销售税或增值税（以官方定价页与费用文档为准）",
+        "name": "Gumroad：上架自己拥有版权的数字下载、课程或会员，官方定价页写明无月费；经个人主页或直接购买链接成交每笔约收10%加0.50美元，经 Discover 市场成交的新客户每笔约收30%；自约2025-01-01起由 Gumroad 作为商户（Merchant of Record）代收代缴适用的销售税或增值税（以官方定价页为准）",
         "type": "数字产品/接单",
-        "source_url": "https://www.lemonsqueezy.com/pricing"
+        "source_url": "https://gumroad.com/pricing"
       },
       {
         "rank": 3,
-        "name": "DigitalOcean App Platform 免费档：按官方定价页用最多约3个仅含静态站点组件的应用部署英文工具或指南小站做验证；官方定价页与文档写明免费档约0美元/月，每个应用约含1GiB出站流量，第4个及以后的静态应用约3美元/月，超额流量约0.02美元/GiB，并含自定义域名、自动 HTTPS 和全球 CDN（以官方定价页为准）",
+        "name": "Netlify Free 积分档：按官方定价页用每月约300积分部署英文工具或指南小站做验证；官方定价页写明免费档约0美元，含自定义域名和 SSL、全球 CDN，可从 Git 部署；生产部署每次约15积分、流量约20积分/GB、网页请求每约1万次约2积分，积分用尽后站点会暂停（以官方定价页与账单说明为准）",
         "type": "出海小站",
-        "source_url": "https://www.digitalocean.com/pricing/app-platform"
+        "source_url": "https://www.netlify.com/pricing/"
       }
     ]
   }
