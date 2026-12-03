@@ -69,9 +69,11 @@
     return (ART_ALT[theme] && ART_ALT[theme][name]) || '';
   }
   function refreshArt(root) {
-    var nodes = (root || global.document).querySelectorAll('img[data-art]');
+    var doc = global.document;
+    var prefix = doc.body ? (doc.body.getAttribute('data-root') || '') : '';
+    var nodes = (root || doc).querySelectorAll('img[data-art]');
     for (var i = 0; i < nodes.length; i++) {
-      var n = nodes[i].getAttribute('data-art'), src = art(n);
+      var n = nodes[i].getAttribute('data-art'), src = prefix + art(n);
       if (nodes[i].getAttribute('src') !== src) nodes[i].setAttribute('src', src);
       nodes[i].setAttribute('alt', artAlt(n));
     }

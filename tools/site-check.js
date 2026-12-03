@@ -17,7 +17,7 @@ const OLD = { '':'home', map:'path', quest:'path-quests', quests:'path-quests', 
   const p = await b.newPage({ viewport: { width: 1280, height: 860 } }); cx(p);
   const errors = []; p.on('pageerror', e => errors.push('pageerror ' + e.message)); p.on('console', m => { if (m.type() === 'error' && !/Failed to load resource|ERR_CONNECTION_REFUSED/.test(m.text())) errors.push(m.text()); });
   const hrefs = new Set(); let fail = 0;
-  const visit = async (h) => { await p.goto(BASE + 'index.html#' + h); await p.waitForTimeout(150); };
+  const visit = async (h) => { await p.goto(BASE + 'app.html' + (h ? '#' + h : '')); await p.waitForTimeout(150); };
   const guides = await (async () => { await visit('guides'); return p.$$eval('a[href^="#guide-"]', as => [...new Set(as.map(a => a.getAttribute('href').slice(1)))]); })();
   const devs = await (async () => { await visit('dev'); return p.$$eval('a[href^="#dev-"]', as => [...new Set(as.map(a => a.getAttribute('href').slice(1)))]); })();
   for (const h of [...ROUTES, ...guides, ...devs]) {
@@ -34,7 +34,7 @@ const OLD = { '':'home', map:'path', quest:'path-quests', quests:'path-quests', 
   }
   for (const o of ['tools', 'xianyu', '']) {
     await p.goto(BASE + 'resources.html' + (o ? '#' + o : '')); await p.waitForTimeout(400);
-    const hash = await p.evaluate(() => location.pathname.split('/').pop() + location.hash); const exp = 'index.html#' + (o ? 'lib-' + o : 'lib');
+    const hash = await p.evaluate(() => location.pathname.split('/').pop() + location.hash); const exp = 'app.html#' + (o ? 'lib-' + o : 'lib');
     const ok = hash === exp; if (!ok) fail++; console.log((ok ? 'ok   ' : 'FAIL ') + 'resources.html#' + o + ' -> ' + hash);
   }
   // link check
@@ -51,15 +51,15 @@ const OLD = { '':'home', map:'path', quest:'path-quests', quests:'path-quests', 
   // ---- Phase 9 functional tests ----
   let ft = 0; const T = (ok, name) => { if (!ok) ft++; console.log((ok ? 'ok   ' : 'FAIL ') + 'P9 ' + name); };
   const OLD_SAVE = { version: 1, xp: 30, done: ['q-p-01'], unlocked: ['ch-prologue'], cleared: [], streak: 1, lastCheckIn: null, achievements: [], weeklyClaimed: [], settings: { muted: true, energyEnabled: false } };
-  await p.goto(BASE + 'index.html#home'); await p.evaluate(s => localStorage.setItem('gefei-quest-save-v1', JSON.stringify(s)), OLD_SAVE);
+  await p.goto(BASE + 'app.html#home'); await p.evaluate(s => localStorage.setItem('gefei-quest-save-v1', JSON.stringify(s)), OLD_SAVE);
   await p.reload(); await p.waitForTimeout(200);
   T(await p.evaluate(() => {
-    const a = document.querySelector('.hero-cta a.btn-primary');
-    const step = window.QuestHome.nextStep(window.QuestApp.get());
-    const hero = document.querySelector('.hero.hero-home');
-    const starts = hero ? [...hero.querySelectorAll('a,button')].filter((el) => (el.getAttribute('href') || '') === '#start') : [];
-    return !!a && a.getAttribute('href') === step.href && step.href !== '#start' && !!document.querySelector('#home-continue') && !document.getElementById('home-next') && starts.length <= 1;
-  }), 'old save (no kit/keywords/sites) loads; continue strip shown');
+    const a = document.querySelector('#home-cta');
+    const save = window.QuestApp.get();
+    const step = window.QuestHome.nextStep(save);
+    return !!a && a.getAttribute('href') === step.href && step.href !== '#start' &&
+      save.done.includes('q-p-01') && !!save.kit && !!save.keywords && !!save.sites;
+  }), 'old save (no kit/keywords/sites) loads and keeps its recommended action');
   await visit('war-keywords');
   T(await p.evaluate(() => !!document.querySelector('.tool-empty')), 'keywords empty state');
   const addKw = async (kw, vol, big, weak, intent) => { await p.fill('#kw-kw', kw); await p.selectOption('#kw-vol', vol); await p.selectOption('#kw-big', big); await p.selectOption('#kw-weak', weak); await p.selectOption('#kw-intent', intent); await p.click('#kw-save'); await p.waitForTimeout(80); };
@@ -113,26 +113,26 @@ const OLD = { '':'home', map:'path', quest:'path-quests', quests:'path-quests', 
   T(await p.evaluate(() => !!document.querySelector('a[href="#me-sites"]')), 'me overview links to 站点台账');
   console.log('P9 functional fails=' + ft); fail += ft;
   if (SHOTS) {
-    const s9 = async (h, name, pg = p) => { await pg.goto(BASE + 'index.html#' + h); await pg.waitForTimeout(400); await pg.screenshot({ path: `${SHOTS}/p9-${name}.png`, fullPage: true }); };
+    const s9 = async (h, name, pg = p) => { await pg.goto(BASE + 'app.html#' + h); await pg.waitForTimeout(400); await pg.screenshot({ path: `${SHOTS}/p9-${name}.png`, fullPage: true }); };
     await s9('war-kit', 'kit'); await s9('war-keywords', 'keywords'); await s9('me-sites', 'sites');
     const m9 = await b.newPage({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 2 }); cx(m9);
-    await m9.goto(BASE + 'index.html#home'); await m9.evaluate(() => 0);
-    for (const h of ['war-kit', 'war-keywords', 'me-sites']) { await m9.goto(BASE + 'index.html#' + h); await m9.waitForTimeout(300); const w = await m9.evaluate(() => document.documentElement.scrollWidth); console.log((w <= 390 ? 'ok   ' : 'FAIL ') + 'mobile ' + h + ' scrollWidth ' + w); if (w > 390) fail++; }
+    await m9.goto(BASE + 'app.html#home'); await m9.evaluate(() => 0);
+    for (const h of ['war-kit', 'war-keywords', 'me-sites']) { await m9.goto(BASE + 'app.html#' + h); await m9.waitForTimeout(300); const w = await m9.evaluate(() => document.documentElement.scrollWidth); console.log((w <= 390 ? 'ok   ' : 'FAIL ') + 'mobile ' + h + ' scrollWidth ' + w); if (w > 390) fail++; }
     await s9('war-keywords', 'mobile-keywords', m9);
   }
 
   // ---------- Phase 10 ----------
   let f10 = 0; const T10 = (c, m) => { console.log((c ? 'ok   ' : 'FAIL ') + 'P10 ' + m); if (!c) f10++; };
-  await p.goto(BASE + 'index.html#home'); await p.evaluate(() => localStorage.clear()); await p.reload(); await p.waitForTimeout(200);
+  await p.goto(BASE + 'app.html#home'); await p.evaluate(() => localStorage.clear()); await p.reload(); await p.waitForTimeout(200);
   T10(await p.evaluate(() => {
     const el = document.getElementById('home-today');
     const t = (document.getElementById('panel-home') || {}).textContent || '';
     return !!el && (/今日任务/.test(t) || /挖词候选卡/.test(t));
   }), 'home has #home-today and 今日任务 or 挖词候选卡');
-  T10(await p.evaluate(() => !!document.querySelector('.site-links a[data-nav="me"] .red-dot')), 'red dot on top nav for unseen changelog');
+  T10(await p.evaluate(() => !!document.querySelector('.nav-mine-btn .red-dot')), 'red dot on top nav for unseen changelog');
   await visit('changelog');
   T10(await p.evaluate(() => document.querySelectorAll('.cl-item').length >= 5 && document.querySelectorAll('.cl-item.is-new').length >= 5), 'changelog lists entries marked NEW');
-  T10(await p.evaluate(() => !document.querySelector('.site-links a[data-nav="me"] .red-dot') && JSON.parse(localStorage.getItem('gefei-quest-save-v1')).lastSeenChangelog >= 10), 'visiting changelog clears red dot + saves lastSeenChangelog');
+  T10(await p.evaluate(() => !document.querySelector('.nav-mine-btn .red-dot') && JSON.parse(localStorage.getItem('gefei-quest-save-v1')).lastSeenChangelog >= 10), 'visiting changelog clears red dot + saves lastSeenChangelog');
   await visit('home');
   T10(await p.evaluate(() => !document.querySelector('#today-changelog .red-dot')), 'home red dot gone after reading');
   // old save without new fields stays compatible
@@ -160,12 +160,12 @@ const OLD = { '':'home', map:'path', quest:'path-quests', quests:'path-quests', 
   T10(dd.latestId >= 10 && Array.isArray(dd.entries) && dd.entries[0].title, 'daily.json served + valid');
   console.log('P10 functional fails=' + f10); fail += f10;
   if (SHOTS) {
-    const s10 = async (h, name, pg = p, full = true) => { await pg.goto(BASE + 'index.html#' + h); await pg.waitForTimeout(400); await pg.screenshot({ path: `${SHOTS}/p10-${name}.png`, fullPage: full }); };
+    const s10 = async (h, name, pg = p, full = true) => { await pg.goto(BASE + 'app.html#' + h); await pg.waitForTimeout(400); await pg.screenshot({ path: `${SHOTS}/p10-${name}.png`, fullPage: full }); };
     await s10('me-stats', 'stats'); await s10('changelog', 'changelog');
     await p.evaluate(() => { const s = JSON.parse(localStorage.getItem('gefei-quest-save-v1')); s.lastSeenChangelog = 8; localStorage.setItem('gefei-quest-save-v1', JSON.stringify(s)); });
-    await p.goto(BASE + 'index.html#path-quests'); await p.reload(); await p.waitForTimeout(400); await (await p.$('#panel-path')).screenshot({ path: `${SHOTS}/p10-today.png` });
+    await p.goto(BASE + 'app.html#path-quests'); await p.reload(); await p.waitForTimeout(400); await (await p.$('#panel-path')).screenshot({ path: `${SHOTS}/p10-today.png` });
     const m10 = await b.newPage({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 2 }); cx(m10);
-    for (const h of ['home', 'me-stats', 'changelog']) { await m10.goto(BASE + 'index.html#' + h); await m10.waitForTimeout(300); const w = await m10.evaluate(() => document.documentElement.scrollWidth); console.log((w <= 390 ? 'ok   ' : 'FAIL ') + 'mobile ' + h + ' scrollWidth ' + w); if (w > 390) fail++; }
+    for (const h of ['home', 'me-stats', 'changelog']) { await m10.goto(BASE + 'app.html#' + h); await m10.waitForTimeout(300); const w = await m10.evaluate(() => document.documentElement.scrollWidth); console.log((w <= 390 ? 'ok   ' : 'FAIL ') + 'mobile ' + h + ' scrollWidth ' + w); if (w > 390) fail++; }
     await s10('me-stats', 'mobile-stats', m10); await s10('home', 'mobile-home', m10, false);
   }
 
@@ -192,10 +192,12 @@ const OLD = { '':'home', map:'path', quest:'path-quests', quests:'path-quests', 
   await visit('guides');
   T11(await p.evaluate(() => document.querySelectorAll('.card-ico svg.ico[class*="tone-"]').length > 10), 'badges use tone family');
   const mm = await b.newPage({ viewport: { width: 390, height: 844 } }); cx(mm);
-  await mm.goto(BASE + 'index.html#war-kit'); await mm.waitForTimeout(300);
-  T11(await mm.evaluate(() => getComputedStyle(document.getElementById('bottom-bar')).display === 'grid' && document.querySelector('#bottom-bar a.active').dataset.bb === 'do'), 'mobile bottom bar visible, 实施 active');
-  await mm.click('#bottom-bar a[data-bb="learn"]'); await mm.waitForTimeout(250);
-  T11(await mm.evaluate(() => location.hash === '#path' && document.querySelector('#bottom-bar a.active').dataset.bb === 'learn'), 'bottom bar navigates');
+  await mm.goto(BASE + 'app.html#work'); await mm.waitForTimeout(300);
+  T11(await mm.evaluate(() => getComputedStyle(document.getElementById('bottom-bar')).display === 'grid' && document.querySelector('#bottom-bar [aria-current]').dataset.section === 'work'), 'mobile bottom bar visible, 工作台 active');
+  await mm.click('#bottom-bar a[data-section="learn"]');
+  T11(await mm.evaluate(() => location.pathname.endsWith('/overview.html') && document.querySelector('#bottom-bar [aria-current]').dataset.section === 'learn'), 'bottom bar navigates to 教程 with active state');
+  await mm.goBack();
+  await mm.locator('#panel-war .wk').waitFor();
   const searchAt390 = await mm.evaluate(() => {
     const b = document.querySelector('#site-nav .nav-search');
     if (!b) return null;
@@ -206,7 +208,7 @@ const OLD = { '':'home', map:'path', quest:'path-quests', quests:'path-quests', 
   T11(!!searchAt390 && searchAt390.disp !== 'none' && searchAt390.vis !== 'hidden' && searchAt390.w > 20 && searchAt390.h > 20 && searchAt390.left >= -1 && searchAt390.right <= 391 && searchAt390.top >= -1, 'top search visible at 390 ' + JSON.stringify(searchAt390));
   await mm.click('#site-nav .nav-search'); await mm.waitForTimeout(100);
   T11(await mm.evaluate(() => !document.getElementById('search-modal').hidden), 'mobile search button opens search');
-  for (const h of ['home', 'war', 'lib', 'me-stats', 'guide-station-one-playbook']) { await mm.goto(BASE + 'index.html#' + h); await mm.waitForTimeout(250); const w = await mm.evaluate(() => document.documentElement.scrollWidth); T11(w <= 390, 'mobile ' + h + ' scrollWidth ' + w); }
+  for (const h of ['home', 'war', 'lib', 'me-stats', 'guide-station-one-playbook']) { await mm.goto(BASE + 'app.html#' + h); await mm.waitForTimeout(250); const w = await mm.evaluate(() => document.documentElement.scrollWidth); T11(w <= 390, 'mobile ' + h + ' scrollWidth ' + w); }
   const r11 = await p.request.get(BASE + 'icons.html'); T11(r11.status() === 200, 'icons.html overview served');
   console.log('P11 functional fails=' + f11); fail += f11;
 
@@ -237,9 +239,9 @@ const OLD = { '':'home', map:'path', quest:'path-quests', quests:'path-quests', 
   const dj12 = await (await p.request.get(BASE + 'daily.json')).json(); T12(dj12.rank && dj12.rank.top3.length === 3, 'daily.json has rank top3');
   console.log('P12 functional fails=' + f12); fail += f12;
   if (SHOTS) {
-    await p.evaluate(() => localStorage.clear()); await p.goto(BASE + 'index.html#war-rank'); await p.reload(); await p.waitForTimeout(500); await p.screenshot({ path: `${SHOTS}/p12-rank.png`, fullPage: false });
+    await p.evaluate(() => localStorage.clear()); await p.goto(BASE + 'app.html#war-rank'); await p.reload(); await p.waitForTimeout(500); await p.screenshot({ path: `${SHOTS}/p12-rank.png`, fullPage: false });
     const m12 = await b.newPage({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 2 }); cx(m12);
-    await m12.goto(BASE + 'index.html#war-rank'); await m12.waitForTimeout(500);
+    await m12.goto(BASE + 'app.html#war-rank'); await m12.waitForTimeout(500);
     const w = await m12.evaluate(() => document.documentElement.scrollWidth); console.log((w <= 390 ? 'ok   ' : 'FAIL ') + 'mobile war-rank scrollWidth ' + w); if (w > 390) fail++;
     await m12.screenshot({ path: `${SHOTS}/p12-mobile-rank.png`, fullPage: false });
   }
@@ -251,7 +253,7 @@ const OLD = { '':'home', map:'path', quest:'path-quests', quests:'path-quests', 
   const waitOut = (sel) => p.waitForFunction(s => { const e = document.querySelector(s); return e && e.textContent.trim() && !/正在/.test(e.textContent); }, sel, { timeout: 15000 });
   const waitDone = (sel) => p.waitForFunction(s => /完成|出错/.test((document.querySelector(s) || {}).textContent || ''), sel, { timeout: 15000 });
   // migration from Phase 13 single config
-  await p.goto(BASE + 'index.html#me-ai'); await p.evaluate(() => { localStorage.clear(); localStorage.setItem('gefei-quest-ai-v1', JSON.stringify({ mode: 'custom', provider: 'deepseek', baseUrl: 'http://127.0.0.1:8766/v1', apiKey: 'good', model: 'fake-model', temperature: 0.5 })); }); await p.reload(); await p.waitForTimeout(200);
+  await p.goto(BASE + 'app.html#me-ai'); await p.evaluate(() => { localStorage.clear(); localStorage.setItem('gefei-quest-ai-v1', JSON.stringify({ mode: 'custom', provider: 'deepseek', baseUrl: 'http://127.0.0.1:8766/v1', apiKey: 'good', model: 'fake-model', temperature: 0.5 })); }); await p.reload(); await p.waitForTimeout(200);
   let cfg = await aiCfg();
   T13(cfg.version === 2 && cfg.providers.length === 1 && cfg.providers[0].apiKey === 'good' && cfg.activeId === cfg.providers[0].id && cfg.baseUrl === FAKE && /迁移/.test(cfg.providers[0].name), 'P14 migrate single config -> providers[] (legacy fields kept)');
   await p.evaluate(() => localStorage.clear()); await p.reload(); await p.waitForTimeout(200);
@@ -336,12 +338,12 @@ const OLD = { '':'home', map:'path', quest:'path-quests', quests:'path-quests', 
   await p.keyboard.press('Control+k'); await p.keyboard.type('DeepSeek'); await p.waitForTimeout(150);
   T13(await p.evaluate(() => [...document.querySelectorAll('.sr-item')].some(a => a.getAttribute('href') === '#me-ai')), 'search finds AI 设置'); await p.keyboard.press('Escape');
   T13(await p.evaluate(() => !!document.querySelector('.site-footer a[href="#me-ai"]')), 'footer link');
-  const m13 = await b.newPage({ viewport: { width: 390, height: 844 } }); cx(m13); await m13.goto(BASE + 'index.html#me-ai');
+  const m13 = await b.newPage({ viewport: { width: 390, height: 844 } }); cx(m13); await m13.goto(BASE + 'app.html#me-ai');
   const cfgStr = JSON.stringify(await aiCfg());
   await m13.evaluate(s => { const c = JSON.parse(s); c.mode = 'custom'; localStorage.setItem('gefei-quest-ai-v1', JSON.stringify(c)); }, cfgStr); await m13.reload(); await m13.waitForTimeout(300);
   await m13.click('.prov [data-pact="edit"]'); await m13.waitForTimeout(150);
   const w13 = await m13.evaluate(() => document.documentElement.scrollWidth); T13(w13 <= 390, 'mobile me-ai (list + editor) scrollWidth ' + w13);
-  for (const h of ['war-keywords', 'war-rank']) { await m13.goto(BASE + 'index.html#' + h); await m13.waitForTimeout(300); const w = await m13.evaluate(() => document.documentElement.scrollWidth); T13(w <= 390, 'mobile ' + h + ' scrollWidth ' + w); }
+  for (const h of ['war-keywords', 'war-rank']) { await m13.goto(BASE + 'app.html#' + h); await m13.waitForTimeout(300); const w = await m13.evaluate(() => document.documentElement.scrollWidth); T13(w <= 390, 'mobile ' + h + ' scrollWidth ' + w); }
   fake.close();
   console.log('P13 functional fails=' + f13); fail += f13;
   // ---- P15 平台变现 ----
@@ -362,7 +364,7 @@ const OLD = { '':'home', map:'path', quest:'path-quests', quests:'path-quests', 
   T15(await p.evaluate(() => !!document.querySelector('.site-footer a[href="#pm"]')), 'footer link');
   await p.keyboard.press('Control+k'); await p.keyboard.type('红果'); await p.waitForTimeout(150);
   T15(await p.evaluate(() => [...document.querySelectorAll('.sr-item')].some(a => /^#pm-cn-drama/.test(a.getAttribute('href')))), 'search finds 红果'); await p.keyboard.press('Escape');
-  for (const h of ['pm', 'pm-cn-drama', 'pm-gl-video']) { await m13.goto(BASE + 'index.html#' + h); await m13.waitForTimeout(300); const w = await m13.evaluate(() => document.documentElement.scrollWidth); T15(w <= 390, 'mobile ' + h + ' scrollWidth ' + w); }
+  for (const h of ['pm', 'pm-cn-drama', 'pm-gl-video']) { await m13.goto(BASE + 'app.html#' + h); await m13.waitForTimeout(300); const w = await m13.evaluate(() => document.documentElement.scrollWidth); T15(w <= 390, 'mobile ' + h + ' scrollWidth ' + w); }
   console.log('P15 functional fails=' + f15); fail += f15;
   // ---- P16 实操工作台 ----
   let f16 = 0; const T16 = (c, m) => { console.log((c ? 'ok   ' : 'FAIL ') + 'P16 ' + m); if (!c) f16++; };
@@ -421,11 +423,11 @@ const OLD = { '':'home', map:'path', quest:'path-quests', quests:'path-quests', 
   const st16 = await p.evaluate(() => localStorage.getItem('gefei-quest-save-v1'));
   const acc16 = await p.evaluate(() => localStorage.getItem('gefei-quest-accounts-v1'));
   await m13.evaluate(([s, a]) => { localStorage.setItem('gefei-quest-save-v1', s); localStorage.setItem('gefei-quest-accounts-v1', a); }, [st16, acc16]); await m13.reload(); await m13.waitForTimeout(300);
-  for (const h of ['me-accounts', 'war-publish', 'me-analytics']) { await m13.goto(BASE + 'index.html#' + h); await m13.waitForTimeout(350); const w = await m13.evaluate(() => document.documentElement.scrollWidth); T16(w <= 390, 'mobile ' + h + ' scrollWidth ' + w); }
+  for (const h of ['me-accounts', 'war-publish', 'me-analytics']) { await m13.goto(BASE + 'app.html#' + h); await m13.waitForTimeout(350); const w = await m13.evaluate(() => document.documentElement.scrollWidth); T16(w <= 390, 'mobile ' + h + ' scrollWidth ' + w); }
   if (SHOTS) {
-    await m13.goto(BASE + 'index.html#me-accounts'); await m13.waitForTimeout(400); await m13.screenshot({ path: `${SHOTS}/p16-accounts.png`, fullPage: true });
-    await m13.goto(BASE + 'index.html#war-publish'); await m13.waitForTimeout(400); await m13.evaluate(() => document.querySelector('#pub-dry').click()); await m13.waitForTimeout(600); await m13.screenshot({ path: `${SHOTS}/p16-publish.png`, fullPage: true });
-    await m13.goto(BASE + 'index.html#me-analytics'); await m13.waitForTimeout(300); await m13.evaluate(() => document.querySelector('.wb-chips .chip').click()); await m13.waitForTimeout(300); await m13.screenshot({ path: `${SHOTS}/p16-analytics.png`, fullPage: true });
+    await m13.goto(BASE + 'app.html#me-accounts'); await m13.waitForTimeout(400); await m13.screenshot({ path: `${SHOTS}/p16-accounts.png`, fullPage: true });
+    await m13.goto(BASE + 'app.html#war-publish'); await m13.waitForTimeout(400); await m13.evaluate(() => document.querySelector('#pub-dry').click()); await m13.waitForTimeout(600); await m13.screenshot({ path: `${SHOTS}/p16-publish.png`, fullPage: true });
+    await m13.goto(BASE + 'app.html#me-analytics'); await m13.waitForTimeout(300); await m13.evaluate(() => document.querySelector('.wb-chips .chip').click()); await m13.waitForTimeout(300); await m13.screenshot({ path: `${SHOTS}/p16-analytics.png`, fullPage: true });
   }
   gh.close(); fake16.close();
   console.log('P16 functional fails=' + f16); fail += f16;
@@ -435,7 +437,7 @@ const OLD = { '':'home', map:'path', quest:'path-quests', quests:'path-quests', 
   await p.addInitScript(() => document.addEventListener('click', e => { const a = e.target.closest && e.target.closest('a[data-sh-open]'); if (a) { e.preventDefault(); window.__opened = (window.__opened || []).concat(a.href); } }, true));
   const aiCfg17 = await p.evaluate(() => localStorage.getItem('gefei-quest-ai-v1'));
   await p.evaluate(() => { const c = JSON.parse(localStorage.getItem('gefei-quest-ai-v1')); c.mode = 'grok'; localStorage.setItem('gefei-quest-ai-v1', JSON.stringify(c)); });
-  await p.goto(BASE + 'index.html#war-share'); await p.reload(); await p.waitForTimeout(300);
+  await p.goto(BASE + 'app.html#war-share'); await p.reload(); await p.waitForTimeout(300);
   T17(await p.evaluate(() => document.querySelectorAll('[data-src]').length === 4 && /tester\.github\.io\/pdf-merge-tool/.test(document.querySelector('.sh-src-form').textContent)), 'sources (4) + kit uses published Pages URL');
   T17(await p.evaluate(() => /模板/.test(document.querySelector('#sh-gen').textContent)), 'Grok Bot mode → template button');
   await p.evaluate(() => document.querySelectorAll('.sh-plats input').forEach(c => { if (!c.checked) c.click(); }));
@@ -479,7 +481,7 @@ const OLD = { '':'home', map:'path', quest:'path-quests', quests:'path-quests', 
   T17(await p.evaluate(() => [...document.querySelectorAll('.sr-item')].some(a => a.getAttribute('href') === '#war-share')), 'search finds 内容分发'); await p.keyboard.press('Escape');
   const st17 = await p.evaluate(() => localStorage.getItem('gefei-quest-save-v1'));
   await m13.evaluate(([s, a]) => { localStorage.setItem('gefei-quest-save-v1', s); const c = JSON.parse(a); c.mode = 'grok'; localStorage.setItem('gefei-quest-ai-v1', JSON.stringify(c)); }, [st17, aiCfg17]);
-  await m13.goto(BASE + 'index.html#war-share'); await m13.reload(); await m13.waitForTimeout(300);
+  await m13.goto(BASE + 'app.html#war-share'); await m13.reload(); await m13.waitForTimeout(300);
   await m13.evaluate(() => document.querySelector('[data-src="kit"]').click()); await m13.waitForTimeout(150); await m13.evaluate(() => document.querySelector('#sh-gen').click()); await m13.waitForTimeout(300);
   const w17 = await m13.evaluate(() => document.documentElement.scrollWidth); T17(w17 <= 390, 'mobile war-share scrollWidth ' + w17);
   if (SHOTS) await m13.screenshot({ path: `${SHOTS}/p17-share.png`, fullPage: true });
@@ -510,7 +512,7 @@ const OLD = { '':'home', map:'path', quest:'path-quests', quests:'path-quests', 
   T18(pm.tabs.length === 2 && /平台详情/.test(pm.tabs[0]) && pm.tabs[1] === '对比表' && pm.table, 'pm category: tabs 平台详情 / 对比表 (' + pm.tabs.join('|') + ')');
   T18(pm.cards >= 7 && pm.shown === 6 && pm.detail === pm.cards && pm.dlCollapse === 0, 'pm category: cards paginated 6 + detail modal buttons (' + pm.shown + '/' + pm.cards + ')');
   const lastId = await p.evaluate(() => { const c = [...document.querySelectorAll('#panel-lib .pm-card')]; return c[c.length - 1].id.replace('pm-p-', ''); });
-  await p.goto(BASE + 'index.html#pm-cn-media/' + lastId); await p.reload(); await p.waitForTimeout(400);
+  await p.goto(BASE + 'app.html#pm-cn-media/' + lastId); await p.reload(); await p.waitForTimeout(400);
   T18(await vis(p, '#pm-p-' + lastId), 'pm deep link #pm-cn-media/' + lastId + ' reveals card on page 2');
   T18(await p.evaluate(() => { const m = document.getElementById('modal-root'); return !!(m && !m.hidden && m.querySelector('.pm-detail-card')); }), 'pm deep link opens platform detail modal');
   await p.evaluate(() => { if (window.QuestPlatforms && QuestPlatforms.closeDetail) QuestPlatforms.closeDetail(); });
@@ -533,7 +535,7 @@ const OLD = { '':'home', map:'path', quest:'path-quests', quests:'path-quests', 
     rank: !!document.getElementById('home-rank'),
   }));
   T18(hm.today && !hm.grid && hm.task && hm.faq && hm.rank, 'home: today card + faq + rank; no feature grid');
-  await p.goto(BASE + 'index.html#home-faq'); await p.reload(); await p.waitForTimeout(400);
+  await p.goto(BASE + 'app.html#home-faq'); await p.reload(); await p.waitForTimeout(400);
   T18(await p.evaluate(() => !document.querySelector('#home-faq').classList.contains('cx-off')), 'home: #home-faq anchor reveals its tab');
   await visit('changelog'); await p.reload(); await p.waitForTimeout(200);
   T18(await p.evaluate(() => [...document.querySelectorAll('.cl-list > li')].filter(x => !x.classList.contains('cx-off')).length === 8 && !!document.querySelector('.cl-list + .cx-pager')), 'changelog: 8 per page + cx-pager');
@@ -543,7 +545,7 @@ const OLD = { '':'home', map:'path', quest:'path-quests', quests:'path-quests', 
   const H = {};
   await p.setViewportSize({ width: 1280, height: 800 });
   for (const r of ['home', 'lib', 'pm', 'pm-cn', 'pm-cn-media', 'war-kit', 'war-rank', 'me', 'me-accounts', 'weekly', 'changelog', 'work']) {
-    await p.goto(BASE + 'index.html#' + r); await p.reload(); await p.waitForTimeout(300);
+    await p.goto(BASE + 'app.html#' + r); await p.reload(); await p.waitForTimeout(300);
     H[r] = +(await p.evaluate(() => document.documentElement.scrollHeight / 800)).toFixed(2);
   }
   await p.setViewportSize({ width: 1280, height: 860 });
@@ -562,7 +564,7 @@ const OLD = { '':'home', map:'path', quest:'path-quests', quests:'path-quests', 
   const base18 = JSON.parse(await p.evaluate(() => localStorage.getItem('gefei-quest-save-v1')));
   base18.sites = { items: [{ id: 's18', name: 'Demo 站', domain: 'demo.example.com', kw: 'pdf merge', station: '1', launch: '2026-09-01', status: '已上线', host: 'GitHub Pages', money: 'AdSense', logs: [] }] };
   base18.shares = []; base18.reviews = [];
-  await g.goto(BASE + 'index.html#me-accounts');
+  await g.goto(BASE + 'app.html#me-accounts');
   await g.evaluate(([s, u]) => { localStorage.setItem('gefei-quest-save-v1', JSON.stringify(s)); localStorage.setItem('gefei-quest-accounts-v1', JSON.stringify({ google: { clientId: 'bad-id', apiBase: u } })); }, [base18, gUrl]);
   await g.reload(); await g.waitForTimeout(300);
   T18(await g.evaluate(() => !!document.querySelector('#g-connect') && /Google 连接/.test([...document.querySelectorAll('#panel-me .cx-tab-btn')].map(b => b.textContent).join())), 'accounts: Google 连接 tab present');
@@ -584,27 +586,27 @@ const OLD = { '':'home', map:'path', quest:'path-quests', quests:'path-quests', 
   T18(await g.evaluate(() => JSON.parse(localStorage.getItem('gefei-quest-save-v1')).imports.filter(x => x.via === 'api').length) === 4, 're-pull replaces API datasets (no duplicates)');
   // 自动刷新：上次拉取 > 6h
   await g.evaluate(() => { const c = JSON.parse(localStorage.getItem('gefei-quest-accounts-v1')); c.google.lastPull = '2026-01-01T00:00:00Z'; localStorage.setItem('gefei-quest-accounts-v1', JSON.stringify(c)); });
-  await g.goto(BASE + 'index.html#me-analytics'); await g.waitForTimeout(1000);
+  await g.goto(BASE + 'app.html#me-analytics'); await g.waitForTimeout(1000);
   const g3 = await g.evaluate(() => ({ lp: JSON.parse(localStorage.getItem('gefei-quest-accounts-v1')).google.lastPull, bar: !!document.querySelector('#g-bar'), sel: document.querySelector('#an-view') && document.querySelector('#an-view').dataset.kind }));
   T18(g3.bar && g3.lp > '2026-02', 'analytics: auto-refresh on open when >6h (lastPull ' + g3.lp + ')');
   await g.click('[data-ds]:first-child'); await g.waitForTimeout(100);
   T18(await g.evaluate(() => [...document.querySelectorAll('[data-ds]')].some(b => /API · GSC 按日期/.test(b.textContent))), 'analytics: API datasets listed');
   // 401 → 清令牌
   await g.evaluate(() => { const t = JSON.parse(sessionStorage.getItem('gefei-quest-google-token')); t.access_token = 'bad'; sessionStorage.setItem('gefei-quest-google-token', JSON.stringify(t)); });
-  await g.goto(BASE + 'index.html#me-accounts'); await g.waitForTimeout(300); await g.click('#g-pull'); await g.waitForTimeout(700);
+  await g.goto(BASE + 'app.html#me-accounts'); await g.waitForTimeout(300); await g.click('#g-pull'); await g.waitForTimeout(700);
   const e401 = await g.evaluate(() => document.querySelector('#g-msg').textContent + '|' + (sessionStorage.getItem('gefei-quest-google-token') || 'cleared'));
   T18(/401/.test(e401) && /cleared$/.test(e401), '401 → error shown + token cleared');
   await g.evaluate(() => { sessionStorage.setItem('gefei-quest-google-token', JSON.stringify({ access_token: 'ya29.test', exp: Date.now() + 3e6, scope: 'https://www.googleapis.com/auth/webmasters.readonly https://www.googleapis.com/auth/analytics.readonly https://www.googleapis.com/auth/adsense.readonly' })); });
   // 工作台
-  await g.goto(BASE + 'index.html#me-accounts'); await g.reload(); await g.waitForTimeout(300); await g.click('#g-pull'); await g.waitForTimeout(800);
-  await g.goto(BASE + 'index.html#work'); await g.reload(); await g.waitForTimeout(500);
+  await g.goto(BASE + 'app.html#me-accounts'); await g.reload(); await g.waitForTimeout(300); await g.click('#g-pull'); await g.waitForTimeout(800);
+  await g.goto(BASE + 'app.html#work'); await g.reload(); await g.waitForTimeout(500);
   const w = await g.evaluate(() => { const c = document.querySelector('.wk-card[data-site="s18"]'); return c && { next: (c.querySelector('.wk-steps li.next') || {}).dataset, done: [...c.querySelectorAll('.wk-steps li.done')].map(x => x.dataset.step).join(','), kpi: c.querySelector('.wk-kpi') && c.querySelector('.wk-kpi').textContent, tab: !!document.querySelector('#panel-war .sub-tabs a[href="#work"].active, #panel-war a[href="#work"][aria-current]'), home: !!document.querySelector('#panel-war .wb-pipe-home'), steps: document.querySelectorAll('#panel-war .wb-pipe .wb-step').length }; });
   T18(w && w.next && w.next.step === 'share' && /publish/.test(w.done) && /analytics/.test(w.done), '#work: per-site steps, next = 分发 (done ' + (w && w.done) + ')');
   T18(w && /点击/.test(w.kpi) && /Google API/.test(w.kpi), '#work: 28-day KPIs from API data');
-  T18(w && w.steps === 6, '#work: 6-step pipeline 选词→实操助手→发布→分发→数据→复盘');
+  T18(w && w.steps === 0 && await g.locator('.wk-card[data-site="s18"] .wk-progress .wk-steps li').count() === 6, '#work: six steps on site card, no duplicate global pipeline');
   if (SHOTS) await g.screenshot({ path: `${SHOTS}/p18-work.png`, fullPage: true });
   // 复盘
-  await g.goto(BASE + 'index.html#work-review'); await g.waitForTimeout(400);
+  await g.goto(BASE + 'app.html#work-review'); await g.waitForTimeout(400);
   T18(await g.evaluate(() => /分发 0 次/.test(document.querySelector('#rv-facts').textContent) && /Demo 站/.test(document.querySelector('#rv-facts').textContent)), 'review: auto facts (shares + per-site data)');
   await g.fill('#rv-did', '站一上线'); await g.fill('#rv-data', '点击小幅上涨'); await g.fill('#rv-learned', '标题要含主词'); await g.fill('#rv-next-0', '发 3 个平台'); await g.fill('#rv-next-1', '补 2 篇内页'); await g.fill('#rv-next-2', '导出一次 GSC'); await g.fill('#rv-risk', '收录慢');
   await g.click('#rv-save'); await g.waitForTimeout(200);
@@ -612,20 +614,20 @@ const OLD = { '':'home', map:'path', quest:'path-quests', quests:'path-quests', 
   T18(rv.length === 1 && rv[0].next.length === 3 && rv[0].did === '站一上线' && /^\d{4}-\d\d-\d\d$/.test(rv[0].week) && rv[0].facts.length >= 3, 'review saved to save.reviews (additive)');
   await g.click('#rv-copy'); await g.waitForTimeout(100);
   T18(await g.evaluate(() => /# 每周复盘/.test(document.querySelector('.rv').parentElement.__md || '') && /## 下周 3 件事\n1\. 发 3 个平台/.test(document.querySelector('.rv').parentElement.__md)), 'review: copy as Markdown');
-  await g.goto(BASE + 'index.html#work'); await g.reload(); await g.waitForTimeout(400);
+  await g.goto(BASE + 'app.html#work'); await g.reload(); await g.waitForTimeout(400);
   T18(await g.evaluate(() => !!document.querySelector('.wk-card .wk-steps li.done[data-step="review"]') && /已写/.test(document.querySelector('.wk-week').textContent)), '#work: review step done after save');
-  await g.goto(BASE + 'index.html#review'); await g.waitForTimeout(300);
+  await g.goto(BASE + 'app.html#review'); await g.waitForTimeout(300);
   T18(await g.evaluate(() => location.hash === '#work-review' || !!document.querySelector('#rv-form')), 'alias #review → #work-review');
   await g.keyboard.press('Control+k'); await g.keyboard.type('工作台'); await g.waitForTimeout(150);
   T18(await g.evaluate(() => [...document.querySelectorAll('.sr-item')].some(a => a.getAttribute('href') === '#work')), 'search finds 工作台'); await g.keyboard.press('Escape');
   // 断开
-  await g.goto(BASE + 'index.html#me-accounts'); await g.waitForTimeout(300); await g.click('#g-forget'); await g.waitForTimeout(150);
+  await g.goto(BASE + 'app.html#me-accounts'); await g.waitForTimeout(300); await g.click('#g-forget'); await g.waitForTimeout(150);
   T18(await g.evaluate(() => !sessionStorage.getItem('gefei-quest-google-token') && window.__gisRevoked === 'ya29.test' && !JSON.parse(localStorage.getItem('gefei-quest-accounts-v1')).google.clientId), 'forget: token revoked + cleared');
   // 390px
   const sv18 = await g.evaluate(() => localStorage.getItem('gefei-quest-save-v1'));
   await m13.evaluate(s => localStorage.setItem('gefei-quest-save-v1', s), sv18);
-  for (const r of ['work', 'work-review', 'me-accounts', 'pm-cn-media', 'war-rank', 'lib', 'home']) { await m13.goto(BASE + 'index.html#' + r); await m13.reload(); await m13.waitForTimeout(300); const ww = await m13.evaluate(() => document.documentElement.scrollWidth); T18(ww <= 390, 'mobile ' + r + ' scrollWidth ' + ww); }
-  await m13.goto(BASE + 'index.html#work'); await m13.reload(); await m13.waitForTimeout(300);
+  for (const r of ['work', 'work-review', 'me-accounts', 'pm-cn-media', 'war-rank', 'lib', 'home']) { await m13.goto(BASE + 'app.html#' + r); await m13.reload(); await m13.waitForTimeout(300); const ww = await m13.evaluate(() => document.documentElement.scrollWidth); T18(ww <= 390, 'mobile ' + r + ' scrollWidth ' + ww); }
+  await m13.goto(BASE + 'app.html#work'); await m13.reload(); await m13.waitForTimeout(300);
   if (SHOTS) await m13.screenshot({ path: `${SHOTS}/p18-work-mobile.png`, fullPage: true });
   await ctxG.close();
   fg.close();
@@ -708,7 +710,7 @@ const OLD = { '':'home', map:'path', quest:'path-quests', quests:'path-quests', 
     };
   });
   T19(modalPrev.open && modalPrev.hasFrame && modalPrev.tall && /术语表/.test(modalPrev.title), 'kit preview opens large modal (' + modalPrev.title + ')');
-  await p.click('#modal-root [data-kit-close]'); await p.waitForTimeout(150);
+  await p.click('#modal-root button.rank-detail-close[data-kit-close]'); await p.waitForTimeout(150);
   T19(await p.evaluate(() => { const r = document.querySelector('#modal-root'); return !r || r.hidden || !r.innerHTML; }), 'kit preview modal closes');
   await visit('war-kit');
   await p.click('#kit-tpl-tool'); await p.waitForTimeout(150);
@@ -744,7 +746,7 @@ const OLD = { '':'home', map:'path', quest:'path-quests', quests:'path-quests', 
   await visit('war-kit'); await p.click('#kit-tpl-compare'); await p.waitForTimeout(300);
   T19(await p.evaluate(() => document.querySelector('#kit-tpl-compare').checked), 'compare template selected for screenshot');
   if (SHOTS) await p.screenshot({ path: `${SHOTS}/p19-templates.png`, fullPage: true });
-  await m13.goto(BASE + 'index.html#war-kit'); await m13.reload(); await m13.waitForTimeout(350);
+  await m13.goto(BASE + 'app.html#war-kit'); await m13.reload(); await m13.waitForTimeout(350);
   const w19 = await m13.evaluate(() => document.documentElement.scrollWidth);
   T19(w19 <= 390, '390px #war-kit scrollWidth ' + w19);
   }
@@ -942,7 +944,7 @@ const OLD = { '':'home', map:'path', quest:'path-quests', quests:'path-quests', 
   T19b(failSafe.snip === 'Notes on fail.' && failSafe.ask === 'Ask HN: <b>fail</b> alternatives' && failSafe.askHtml.includes('&lt;b&gt;') && failSafe.noB && failSafe.noMatch, 'fail seed: wiki snippet textContent, HN title escaped (' + failSafe.ask + ' / ' + failSafe.snip + ')');
   const hist = await p.evaluate(() => { const s = JSON.parse(localStorage.getItem('gefei-quest-save-v1')); return s.ideas || null; });
   T19b(!!(hist && hist.lastSeed === 'fail' && Array.isArray(hist.history) && hist.history.length > 0 && hist.history.length <= 20 && hist.history.some(h => h.seed === 'pdf merge' && h.added === 3) && hist.history.every(h => typeof h.seed === 'string' && typeof h.at === 'number' && typeof h.added === 'number')), 'state.ideas.history recorded lastSeed=' + (hist && hist.lastSeed) + ' ' + JSON.stringify(hist && hist.history));
-  await m13.goto(BASE + 'index.html#war-keywords'); await m13.reload(); await m13.waitForTimeout(400);
+  await m13.goto(BASE + 'app.html#war-keywords'); await m13.reload(); await m13.waitForTimeout(400);
   const wKw = await m13.evaluate(() => document.documentElement.scrollWidth);
   T19b(wKw <= 390, '390px #war-keywords scrollWidth ' + wKw);
   await m13.evaluate(() => { const b = [...document.querySelectorAll('#tool-body .cx-tab-btn')].find(x => x.textContent.trim() === '关键词灵感'); if (b) b.click(); });
@@ -974,7 +976,7 @@ const OLD = { '':'home', map:'path', quest:'path-quests', quests:'path-quests', 
   pg.on('pageerror', (e) => e19.push('pageerror ' + e.message));
   pg.on('console', (m) => { if (m.type() === 'error' && !/Failed to load resource|net::ERR_|ERR_INTERNET_DISCONNECTED|ERR_CONNECTION_REFUSED/.test(m.text())) e19.push(m.text()); });
   try {
-    await pg.goto(BASE + 'index.html#work', { waitUntil: 'domcontentloaded' });
+    await pg.goto(BASE + 'app.html#work', { waitUntil: 'domcontentloaded' });
     await pg.waitForFunction(() => !!(navigator.serviceWorker && navigator.serviceWorker.controller), null, { timeout: 20000 });
     await pg.reload({ waitUntil: 'domcontentloaded' });
     await pg.waitForFunction(() => !!(navigator.serviceWorker && navigator.serviceWorker.controller), null, { timeout: 15000 });
@@ -987,7 +989,7 @@ const OLD = { '':'home', map:'path', quest:'path-quests', quests:'path-quests', 
     });
     T19c(cached.index && cached.app && /^gefei-quest-v\d+$/.test(cached.name), 'SW controlled, cache ' + cached.name + ' has index.html + js/app.js (' + cached.n + ')');
     await ctx.setOffline(true);
-    await pg.goto(BASE + 'index.html#work', { waitUntil: 'domcontentloaded' });
+    await pg.goto(BASE + 'app.html#work', { waitUntil: 'domcontentloaded' });
     await pg.waitForTimeout(400);
     const off = await pg.evaluate(() => {
       const pill = document.querySelector('#offline-pill');
@@ -1047,7 +1049,7 @@ const OLD = { '':'home', map:'path', quest:'path-quests', quests:'path-quests', 
   fp.on('pageerror', (e) => ferr.push(e.message));
   fp.on('console', (m) => { if (m.type() === 'error') ferr.push(m.text()); });
   try {
-    await fp.goto('file://' + path.resolve(__dirname, '../index.html'), { waitUntil: 'domcontentloaded' });
+    await fp.goto('file://' + path.resolve(__dirname, '../app.html'), { waitUntil: 'domcontentloaded' });
     await fp.waitForTimeout(500);
     const reg = await fp.evaluate(async () => {
       let n = -1;
@@ -1064,12 +1066,12 @@ const OLD = { '':'home', map:'path', quest:'path-quests', quests:'path-quests', 
     const sc = mf.shortcuts || [];
     const okId = mf.id === './' && sc.length === 3;
     const want = [
-      ['工作台', './index.html#work'],
-      ['选词练习板', './index.html#war-keywords'],
-      ['每日赚钱榜', './index.html#war-rank'],
+      ['工作台', './app.html#work'],
+      ['选词练习板', './app.html#war-keywords'],
+      ['每日赚钱榜', './app.html#war-rank'],
     ];
     const okSc = want.every(([name, url]) => sc.some((s) => s.name === name && s.url === url && (s.icons || []).some((i) => i.src === 'assets/icon-192.png')));
-    T19c(okId && okSc && mf.name === '出海小站练站营' && mf.start_url === './index.html#home' && mf.display === 'standalone', 'manifest id + 3 shortcuts, existing fields kept');
+    T19c(okId && okSc && mf.name === '出海小站练站营' && mf.start_url === './app.html#home' && mf.display === 'standalone', 'manifest id + 3 shortcuts, existing fields kept');
   } catch (e) {
     T19c(false, 'manifest ' + e.message);
   }
@@ -1081,7 +1083,7 @@ const OLD = { '':'home', map:'path', quest:'path-quests', quests:'path-quests', 
     }, extra);
     // 同文档只改 hash 不会重新执行脚本。loadSave 只在整页加载时读 localStorage，
     // 所以写完存档必须 reload，否则内存里仍是上一次的空进度，备份条不会出现。
-    const doc = BASE + 'index.html';
+    const doc = BASE + 'app.html';
     if (pg.url().replace(/#.*$/, '') !== doc) await pg.goto(doc + '#work', { waitUntil: 'domcontentloaded' });
     else {
       await pg.evaluate(() => { location.hash = 'work'; });
@@ -1111,7 +1113,7 @@ const OLD = { '':'home', map:'path', quest:'path-quests', quests:'path-quests', 
       return { bar: !!(el && el.getAttribute('role') === 'status' && /只保存在这个浏览器/.test(el.textContent)), exp: !!document.querySelector('#backup-export'), imp: !!document.querySelector('#backup-import'), sn: !!document.querySelector('#backup-snooze') };
     });
     T19c(onWork.bar && onWork.exp && onWork.imp && onWork.sn, '#work backup bar visible ' + JSON.stringify(onWork));
-    await pg.goto(BASE + 'index.html#me', { waitUntil: 'domcontentloaded' });
+    await pg.goto(BASE + 'app.html#me', { waitUntil: 'domcontentloaded' });
     await pg.waitForTimeout(250);
     T19c(await pg.evaluate(() => {
       const panel = document.querySelector('#panel-me');
@@ -1147,12 +1149,12 @@ const OLD = { '':'home', map:'path', quest:'path-quests', quests:'path-quests', 
     const nowSave = Object.assign({}, prog, { lastBackupAt: new Date().toISOString() });
     await putSave(nowSave);
     T19c(await pg.evaluate(() => !document.querySelector('#backup-reminder')), 'lastBackupAt = now → no bar on #work');
-    await pg.goto(BASE + 'index.html#me', { waitUntil: 'domcontentloaded' });
+    await pg.goto(BASE + 'app.html#me', { waitUntil: 'domcontentloaded' });
     await pg.waitForTimeout(200);
     T19c(await pg.evaluate(() => !document.querySelector('#backup-reminder')), 'lastBackupAt = now → no bar on #me');
     await putSave(null);
     T19c(await pg.evaluate(() => !document.querySelector('#backup-reminder')), 'empty save → no bar on #work');
-    await pg.goto(BASE + 'index.html#me', { waitUntil: 'domcontentloaded' });
+    await pg.goto(BASE + 'app.html#me', { waitUntil: 'domcontentloaded' });
     await pg.waitForTimeout(200);
     T19c(await pg.evaluate(() => !document.querySelector('#backup-reminder')), 'empty save → no bar on #me');
     await pg.evaluate(() => {
@@ -1205,7 +1207,7 @@ const OLD = { '':'home', map:'path', quest:'path-quests', quests:'path-quests', 
   pg.on('pageerror', (e) => pushErr('pageerror ' + e.message));
   pg.on('console', (m) => { if (m.type() === 'error' && !/Failed to load resource|net::ERR_|ERR_INTERNET_DISCONNECTED|ERR_CONNECTION_REFUSED/.test(m.text())) pushErr(m.text()); });
   try {
-    await pg.goto(BASE + 'index.html#start', { waitUntil: 'domcontentloaded' });
+    await pg.goto(BASE + 'app.html#start', { waitUntil: 'domcontentloaded' });
     await pg.waitForTimeout(300);
     const nav = await pg.evaluate(() => [...document.querySelectorAll('.site-links a')].map((a) => ({ t: (a.querySelector('span') || a).textContent.trim(), h: a.getAttribute('href'), on: a.classList.contains('active') })));
     T20a(nav[0] && nav[0].t === '首页' && nav[1] && nav[1].t === '新手引导' && nav[1].h === '#start' && nav[1].on, 'nav 2nd is 新手引导 ' + JSON.stringify(nav[1]));
@@ -1240,13 +1242,13 @@ const OLD = { '':'home', map:'path', quest:'path-quests', quests:'path-quests', 
     for (const h of hrefs) {
       const key = h.slice(1).split('?')[0];
       const parsed = await pg.evaluate((hash) => { const r = QuestNav.parse(hash); return r.section + ':' + r.hash; }, key);
-      await pg.goto(BASE + 'index.html' + h, { waitUntil: 'domcontentloaded' });
+      await pg.goto(BASE + 'app.html' + h, { waitUntil: 'domcontentloaded' });
       await pg.waitForTimeout(120);
       const landed = await pg.evaluate(() => location.hash + ' ' + QuestNav.parse(location.hash.replace(/^#/, '').split('?')[0]).section);
       const bad = parsed.indexOf('home:') === 0 || / #home$/.test(' ' + landed) || landed.endsWith(' home');
       T20a(!bad && !landed.endsWith(' home'), h + ' -> parse ' + parsed + ' visit ' + landed);
     }
-    await pg.goto(BASE + 'index.html#start', { waitUntil: 'domcontentloaded' });
+    await pg.goto(BASE + 'app.html#start', { waitUntil: 'domcontentloaded' });
     await pg.waitForSelector('#start-day-d1');
     await pg.check('#start-day-d1');
     await pg.check('#start-day-d3');
@@ -1262,7 +1264,7 @@ const OLD = { '':'home', map:'path', quest:'path-quests', quests:'path-quests', 
     }));
     T20a(daysAfter.d1 && daysAfter.d3 && !daysAfter.d2 && daysAfter.n === '2', 'days persist after reload ' + JSON.stringify(daysAfter));
 
-    await pg.goto(BASE + 'index.html#home', { waitUntil: 'domcontentloaded' });
+    await pg.goto(BASE + 'app.html#home', { waitUntil: 'domcontentloaded' });
     await pg.waitForSelector('#tour-root');
     const dlg = await pg.evaluate(() => {
       const r = document.getElementById('tour-root');
@@ -1291,7 +1293,7 @@ const OLD = { '':'home', map:'path', quest:'path-quests', quests:'path-quests', 
     await pg.waitForTimeout(400);
     T20a(await pg.evaluate(() => !document.getElementById('tour-root')), 'no tour after reload');
 
-    await pg.goto(BASE + 'index.html#start', { waitUntil: 'domcontentloaded' });
+    await pg.goto(BASE + 'app.html#start', { waitUntil: 'domcontentloaded' });
     await pg.waitForTimeout(200);
     await pg.click('#start-tour');
     await pg.waitForSelector('#tour-root');
@@ -1337,15 +1339,15 @@ const OLD = { '':'home', map:'path', quest:'path-quests', quests:'path-quests', 
     await pg.keyboard.press('Escape');
 
     await pg.setViewportSize({ width: 390, height: 844 });
-    await pg.goto(BASE + 'index.html#start', { waitUntil: 'domcontentloaded' });
+    await pg.goto(BASE + 'app.html#start', { waitUntil: 'domcontentloaded' });
     await pg.waitForTimeout(300);
     const mob = await pg.evaluate(() => {
       const bar = document.getElementById('bottom-bar');
-      const labels = bar ? [...bar.querySelectorAll('a span, button span')].map((s) => s.textContent.trim()) : [];
+      const labels = bar ? [...bar.querySelectorAll(':scope > a span, summary span')].map((s) => s.textContent.trim()) : [];
       const br = bar ? bar.getBoundingClientRect() : { left: 0, right: 0 };
       return {
         sw: document.documentElement.scrollWidth,
-        n: bar ? bar.querySelectorAll('a, button').length : 0,
+        n: bar ? bar.querySelectorAll(':scope > a, summary').length : 0,
         labels,
         barRight: Math.round(br.right),
         barLeft: Math.round(br.left),
@@ -1354,7 +1356,7 @@ const OLD = { '':'home', map:'path', quest:'path-quests', quests:'path-quests', 
       };
     });
     T20a(mob.sw <= 390, '390px #start scrollWidth ' + mob.sw);
-    T20a(mob.n === 6 && mob.labels.join(',') === '首页,新手,学习,实施,赚钱,我的' && mob.labels.indexOf('新手引导') < 0 && mob.barScroll <= mob.barClient + 1 && mob.barRight <= 391 && mob.barLeft >= -1, 'bottom bar ' + JSON.stringify(mob));
+    T20a(mob.n === 5 && mob.labels.join(',') === '首页,练站教程,上线清单,工作台,更多' && mob.labels.indexOf('新手引导') < 0 && mob.barScroll <= mob.barClient + 1 && mob.barRight <= 391 && mob.barLeft >= -1, 'bottom bar ' + JSON.stringify(mob));
     await pg.evaluate(() => QuestTour.start());
     await pg.waitForSelector('#tour-card');
     await pg.click('#tour-next');
@@ -1368,7 +1370,7 @@ const OLD = { '':'home', map:'path', quest:'path-quests', quests:'path-quests', 
     const filePg = await ctx.newPage();
     filePg.on('pageerror', (e) => pushErr('file pageerror ' + e.message));
     await filePg.setViewportSize({ width: 1280, height: 800 });
-    await filePg.goto('file:///workspace/gefei-quest/index.html#start', { waitUntil: 'domcontentloaded' });
+    await filePg.goto(require('url').pathToFileURL(require('path').join(__dirname, '../app.html')).href + '#start', { waitUntil: 'domcontentloaded' });
     await filePg.waitForTimeout(400);
     const fileOk = await filePg.evaluate(() => {
       const panel = document.getElementById('panel-start');
@@ -1379,7 +1381,7 @@ const OLD = { '':'home', map:'path', quest:'path-quests', quests:'path-quests', 
 
     if (SHOTS) {
       await pg.setViewportSize({ width: 1280, height: 800 });
-      await pg.goto(BASE + 'index.html#start', { waitUntil: 'domcontentloaded' });
+      await pg.goto(BASE + 'app.html#start', { waitUntil: 'domcontentloaded' });
       await pg.waitForTimeout(400);
       await pg.screenshot({ path: `${SHOTS}/p20-start.png`, fullPage: false });
       await pg.evaluate(() => {
@@ -1388,7 +1390,7 @@ const OLD = { '':'home', map:'path', quest:'path-quests', quests:'path-quests', 
         localStorage.setItem('gefei-quest-save-v1', JSON.stringify(s));
         if (window.QuestApp) QuestApp.update((st) => Object.assign({}, st, { onboarding: s.onboarding }));
       });
-      await pg.goto(BASE + 'index.html#home', { waitUntil: 'domcontentloaded' });
+      await pg.goto(BASE + 'app.html#home', { waitUntil: 'domcontentloaded' });
       await pg.reload({ waitUntil: 'domcontentloaded' });
       await pg.waitForSelector('#tour-root');
       await pg.click('#tour-next');
@@ -1413,7 +1415,7 @@ const OLD = { '':'home', map:'path', quest:'path-quests', quests:'path-quests', 
   pg.on('pageerror', (e) => { e20b.push('pageerror ' + e.message); errors.push('p20b ' + e.message); });
   pg.on('console', (m) => { if (m.type() === 'error' && !/Failed to load resource|net::ERR_|ERR_INTERNET_DISCONNECTED|ERR_CONNECTION_REFUSED/.test(m.text())) { e20b.push(m.text()); errors.push('p20b ' + m.text()); } });
   try {
-    await pg.goto(BASE + 'index.html#home', { waitUntil: 'domcontentloaded' });
+    await pg.goto(BASE + 'app.html#home', { waitUntil: 'domcontentloaded' });
     await pg.waitForSelector('#home-rank-list');
     await pg.waitForSelector('#tour-root');
     const hero = await pg.evaluate(() => {
@@ -1469,7 +1471,7 @@ const OLD = { '':'home', map:'path', quest:'path-quests', quests:'path-quests', 
     T20b(!shape.cont, 'continue strip hidden for fresh save');
     T20b(shape.howto.join(',') === '#path,#war,#war-rank' && shape.faq >= 3, 'howto + faq ' + shape.howto.join(',') + ' faq=' + shape.faq);
     for (const h of ['#start-learn', '#start-do', '#start-earn']) {
-      await pg.goto(BASE + 'index.html' + h, { waitUntil: 'domcontentloaded' });
+      await pg.goto(BASE + 'app.html' + h, { waitUntil: 'domcontentloaded' });
       await pg.waitForTimeout(80);
       const id = h.slice(7);
       const tabOk = await pg.evaluate((id) => {
@@ -1479,7 +1481,7 @@ const OLD = { '':'home', map:'path', quest:'path-quests', quests:'path-quests', 
       }, id);
       T20b(tabOk, h + ' opens start tab');
     }
-    await pg.goto(BASE + 'index.html#home-faq', { waitUntil: 'domcontentloaded' });
+    await pg.goto(BASE + 'app.html#home-faq', { waitUntil: 'domcontentloaded' });
     await pg.waitForTimeout(200);
     await pg.evaluate(() => { if (window.QuestTour && QuestTour.isOpen && QuestTour.isOpen()) QuestTour.close(); });
     const faqBefore = await pg.evaluate(() => document.querySelector('#home-faq details').open);
@@ -1488,7 +1490,7 @@ const OLD = { '':'home', map:'path', quest:'path-quests', quests:'path-quests', 
     const faqAfter = await pg.evaluate(() => document.querySelector('#home-faq details').open);
     T20b(faqBefore !== faqAfter, 'FAQ toggles ' + faqBefore + ' -> ' + faqAfter);
     await pg.setViewportSize({ width: 1280, height: 800 });
-    await pg.goto(BASE + 'index.html#home', { waitUntil: 'domcontentloaded' });
+    await pg.goto(BASE + 'app.html#home', { waitUntil: 'domcontentloaded' });
     await pg.reload({ waitUntil: 'domcontentloaded' });
     await pg.waitForTimeout(300);
     const screens = await pg.evaluate(() => document.documentElement.scrollHeight / 800);
@@ -1520,7 +1522,7 @@ const OLD = { '':'home', map:'path', quest:'path-quests', quests:'path-quests', 
         return Object.assign({}, s, { sites: { items: [{ id: 's20b', name: '新手示例站', domain: '', kw: '', station: '站一', launch: '', status: '筹备', host: '', money: '', logs: [] }] } });
       });
     });
-    await pg.goto(BASE + 'index.html#home', { waitUntil: 'domcontentloaded' });
+    await pg.goto(BASE + 'app.html#home', { waitUntil: 'domcontentloaded' });
     await pg.reload({ waitUntil: 'domcontentloaded' });
     await pg.waitForTimeout(250);
     const cont = await pg.evaluate(() => {
@@ -1539,16 +1541,16 @@ const OLD = { '':'home', map:'path', quest:'path-quests', quests:'path-quests', 
       ['home-guides', '#guides'],
     ];
     for (const pair of aliases) {
-      await pg.goto(BASE + 'index.html#' + pair[0], { waitUntil: 'domcontentloaded' });
+      await pg.goto(BASE + 'app.html#' + pair[0], { waitUntil: 'domcontentloaded' });
       await pg.waitForTimeout(120);
       const hash = await pg.evaluate(() => location.hash);
       T20b(hash === pair[1], '#' + pair[0] + ' -> ' + hash);
     }
-    await pg.goto(BASE + 'index.html#home-faq', { waitUntil: 'domcontentloaded' });
+    await pg.goto(BASE + 'app.html#home-faq', { waitUntil: 'domcontentloaded' });
     await pg.waitForTimeout(200);
     const faqStay = await pg.evaluate(() => location.hash === '#home-faq' && !!document.getElementById('home-faq'));
     T20b(faqStay, '#home-faq stays on home');
-    await pg.goto(BASE + 'index.html#home-rank', { waitUntil: 'domcontentloaded' });
+    await pg.goto(BASE + 'app.html#home-rank', { waitUntil: 'domcontentloaded' });
     await pg.waitForTimeout(200);
     const rankStay = await pg.evaluate(() => {
       const el = document.getElementById('home-rank');
@@ -1558,7 +1560,7 @@ const OLD = { '':'home', map:'path', quest:'path-quests', quests:'path-quests', 
     });
     T20b(rankStay, '#home-rank stays on home');
     await pg.setViewportSize({ width: 390, height: 844 });
-    await pg.goto(BASE + 'index.html#home', { waitUntil: 'domcontentloaded' });
+    await pg.goto(BASE + 'app.html#home', { waitUntil: 'domcontentloaded' });
     await pg.reload({ waitUntil: 'domcontentloaded' });
     await pg.waitForTimeout(300);
     const mob = await pg.evaluate(() => {
@@ -1569,10 +1571,10 @@ const OLD = { '':'home', map:'path', quest:'path-quests', quests:'path-quests', 
         sw: document.documentElement.scrollWidth,
         rows,
         bar: !!(bar && br && br.height > 20 && br.bottom <= window.innerHeight + 2 && br.left >= -1 && br.right <= document.documentElement.clientWidth + 1),
-        n: bar ? bar.querySelectorAll('a, button').length : 0,
+        n: bar ? bar.querySelectorAll(':scope > a, summary').length : 0,
       };
     });
-    T20b(mob.sw <= 390 && mob.rows >= 1 && mob.bar && mob.n === 6, '390px ' + JSON.stringify(mob));
+    T20b(mob.sw <= 390 && mob.rows >= 1 && mob.bar && mob.n === 5, '390px ' + JSON.stringify(mob));
     const mobClean = await pg.evaluate(() => {
       const rows = [...document.querySelectorAll('#home-rank .home-rank-row')];
       return {
@@ -1582,7 +1584,7 @@ const OLD = { '':'home', map:'path', quest:'path-quests', quests:'path-quests', 
     });
     T20b(mobClean.ok && mobClean.sw <= 390, '390px home rank has no cost/difficulty sw=' + mobClean.sw);
     await pg.setViewportSize({ width: 1280, height: 800 });
-    await pg.goto(BASE + 'index.html#war-rank', { waitUntil: 'domcontentloaded' });
+    await pg.goto(BASE + 'app.html#war-rank', { waitUntil: 'domcontentloaded' });
     await pg.waitForSelector('.rank-card');
     const warMeta = await pg.evaluate(() => {
       const cards = [...document.querySelectorAll('.rank-card')];
@@ -1597,13 +1599,13 @@ const OLD = { '':'home', map:'path', quest:'path-quests', quests:'path-quests', 
     if (SHOTS) {
       await pg.setViewportSize({ width: 390, height: 844 });
       await pg.evaluate(() => localStorage.removeItem('gefei-quest-save-v1'));
-      await pg.goto(BASE + 'index.html#home', { waitUntil: 'domcontentloaded' });
+      await pg.goto(BASE + 'app.html#home', { waitUntil: 'domcontentloaded' });
       await pg.reload({ waitUntil: 'domcontentloaded' });
       await pg.waitForTimeout(300);
       await pg.evaluate(() => { const t = document.getElementById('tour-root'); if (t) t.remove(); });
       await pg.screenshot({ path: `${SHOTS}/p20-home-mobile.png`, fullPage: true });
       await pg.setViewportSize({ width: 1280, height: 800 });
-      await pg.goto(BASE + 'index.html#home', { waitUntil: 'domcontentloaded' });
+      await pg.goto(BASE + 'app.html#home', { waitUntil: 'domcontentloaded' });
       await pg.reload({ waitUntil: 'domcontentloaded' });
       await pg.waitForTimeout(300);
       await pg.evaluate(() => { const t = document.getElementById('tour-root'); if (t) t.remove(); });
@@ -1628,12 +1630,12 @@ const OLD = { '':'home', map:'path', quest:'path-quests', quests:'path-quests', 
   pg.on('console', (m) => { if (m.type() === 'error' && !/Failed to load resource|net::ERR_|ERR_INTERNET_DISCONNECTED|ERR_CONNECTION_REFUSED/.test(m.text())) { e20c.push(m.text()); errors.push('p20c ' + m.text()); } });
   try {
     const hintRoutes = ['work', 'work-review', 'war', 'war-kit', 'war-keywords', 'war-rank', 'war-publish', 'war-share', 'path', 'path-quests', 'lib', 'pm', 'me', 'me-accounts', 'me-analytics', 'me-ai'];
-    await pg.goto(BASE + 'index.html#home', { waitUntil: 'domcontentloaded' });
+    await pg.goto(BASE + 'app.html#home', { waitUntil: 'domcontentloaded' });
     await pg.evaluate(() => localStorage.removeItem('gefei-quest-save-v1'));
     await pg.reload({ waitUntil: 'domcontentloaded' });
     await pg.waitForTimeout(200);
     for (const h of hintRoutes) {
-      await pg.goto(BASE + 'index.html#' + h, { waitUntil: 'domcontentloaded' });
+      await pg.goto(BASE + 'app.html#' + h, { waitUntil: 'domcontentloaded' });
       await pg.waitForTimeout(160);
       const info = await pg.evaluate(() => {
         const bar = document.querySelector('.page-hint');
@@ -1646,7 +1648,7 @@ const OLD = { '':'home', map:'path', quest:'path-quests', quests:'path-quests', 
       });
       T20c(info.ok, '#' + h + ' hint ' + (info.t || info.why || ''));
     }
-    await pg.goto(BASE + 'index.html#work', { waitUntil: 'domcontentloaded' });
+    await pg.goto(BASE + 'app.html#work', { waitUntil: 'domcontentloaded' });
     await pg.waitForSelector('.page-hint-x');
     await pg.locator('.page-hint-x').click();
     await pg.waitForTimeout(120);
@@ -1658,19 +1660,19 @@ const OLD = { '':'home', map:'path', quest:'path-quests', quests:'path-quests', 
       return { noBar: !document.querySelector('.page-hint'), dismissed: !!(s && s.hints && s.hints.dismissed && s.hints.dismissed.work === true) };
     });
     T20c(kept.noBar && kept.dismissed, 'dismiss persists after reload ' + JSON.stringify(kept));
-    await pg.goto(BASE + 'index.html#path', { waitUntil: 'domcontentloaded' });
+    await pg.goto(BASE + 'app.html#path', { waitUntil: 'domcontentloaded' });
     await pg.waitForTimeout(160);
     T20c(await pg.evaluate(() => !!document.querySelector('.page-hint[data-hint="path"]')), '#path hint still shown');
     await pg.evaluate(() => localStorage.removeItem('gefei-quest-save-v1'));
     for (const h of ['work', 'work-review', 'me-analytics']) {
-      await pg.goto(BASE + 'index.html#' + h, { waitUntil: 'domcontentloaded' });
+      await pg.goto(BASE + 'app.html#' + h, { waitUntil: 'domcontentloaded' });
       await pg.reload({ waitUntil: 'domcontentloaded' });
       await pg.waitForTimeout(220);
       const empty = await pg.evaluate(() => [...document.querySelectorAll('.tool-empty')].some((b) => !!b.querySelector('a.btn[href], button.btn')));
       T20c(empty, '#' + h + ' empty-state button');
     }
     await pg.evaluate(() => localStorage.removeItem('gefei-quest-save-v1'));
-    await pg.goto(BASE + 'index.html#home', { waitUntil: 'domcontentloaded' });
+    await pg.goto(BASE + 'app.html#home', { waitUntil: 'domcontentloaded' });
     await pg.reload({ waitUntil: 'domcontentloaded' });
     await pg.waitForSelector('#tour-root');
     const stepN = await pg.evaluate(() => (window.QuestTour && QuestTour.STEPS ? QuestTour.STEPS.length : 0));
@@ -1703,7 +1705,7 @@ const OLD = { '':'home', map:'path', quest:'path-quests', quests:'path-quests', 
   pg.on('pageerror', (e) => { e21.push('pageerror ' + e.message); errors.push('p21 ' + e.message); });
   pg.on('console', (m) => { if (m.type() === 'error' && !/Failed to load resource|net::ERR_|ERR_INTERNET_DISCONNECTED|ERR_CONNECTION_REFUSED/.test(m.text())) { e21.push(m.text()); errors.push('p21 ' + m.text()); } });
   try {
-    await pg.goto(BASE + 'index.html#home', { waitUntil: 'domcontentloaded' });
+    await pg.goto(BASE + 'app.html#home', { waitUntil: 'domcontentloaded' });
     await pg.waitForSelector('.nav-top');
     await pg.evaluate(() => { if (window.QuestTour) QuestTour.close(); });
     const tops = await pg.evaluate(() => [...document.querySelectorAll('.site-links > a.nav-top, .site-links > .nav-drop > a.nav-top')].map((a) => (a.querySelector('span') || a).textContent.trim()));
@@ -1757,7 +1759,7 @@ const OLD = { '':'home', map:'path', quest:'path-quests', quests:'path-quests', 
         T21(hash === href, g.id + ' ' + href + ' -> ' + hash);
       }
     }
-    await pg.goto(BASE + 'index.html#war-rank', { waitUntil: 'domcontentloaded' });
+    await pg.goto(BASE + 'app.html#war-rank', { waitUntil: 'domcontentloaded' });
     await pg.waitForTimeout(150);
     const parentOn = await pg.evaluate(() => {
       const a = document.querySelector('a.nav-top.active');
@@ -1765,7 +1767,7 @@ const OLD = { '':'home', map:'path', quest:'path-quests', quests:'path-quests', 
     });
     T21(parentOn === '赚钱', 'active parent on #war-rank is ' + parentOn);
     await pg.setViewportSize({ width: 1280, height: 800 });
-    await pg.goto(BASE + 'index.html#home', { waitUntil: 'domcontentloaded' });
+    await pg.goto(BASE + 'app.html#home', { waitUntil: 'domcontentloaded' });
     await pg.reload({ waitUntil: 'domcontentloaded' });
     await pg.waitForTimeout(200);
     await pg.evaluate(() => { const t = document.getElementById('tour-root'); if (t) t.remove(); });
@@ -1826,7 +1828,7 @@ const OLD = { '':'home', map:'path', quest:'path-quests', quests:'path-quests', 
         && window.QuestShell.search('实战作战室').some((x) => x.href === '#war');
       return { missing, onPage: location.hash, search };
     });
-    await pg.goto(BASE + 'index.html#sitemap', { waitUntil: 'domcontentloaded' });
+    await pg.goto(BASE + 'app.html#sitemap', { waitUntil: 'domcontentloaded' });
     await pg.waitForTimeout(150);
     const site = await pg.evaluate(() => {
       const hrefs = new Set([...document.querySelectorAll('#panel-sitemap a')].map((a) => a.getAttribute('href')));
@@ -1846,7 +1848,7 @@ const OLD = { '':'home', map:'path', quest:'path-quests', quests:'path-quests', 
     });
     T21(site.hash === '#sitemap' && site.panel && site.missing.length === 0 && site.search, 'sitemap lists SITE_NAV + search ' + JSON.stringify({ missing: site.missing, search: site.search, n: site.n }));
     await pg.setViewportSize({ width: 390, height: 844 });
-    await pg.goto(BASE + 'index.html#home', { waitUntil: 'domcontentloaded' });
+    await pg.goto(BASE + 'app.html#home', { waitUntil: 'domcontentloaded' });
     await pg.reload({ waitUntil: 'domcontentloaded' });
     await pg.waitForTimeout(200);
     await pg.evaluate(() => { const t = document.getElementById('tour-root'); if (t) t.remove(); });
@@ -1859,14 +1861,14 @@ const OLD = { '':'home', map:'path', quest:'path-quests', quests:'path-quests', 
       return { sw: document.documentElement.scrollWidth, cols, stacked: faq.top >= why.bottom - 8, h1 };
     });
     T21(mob.sw <= 390 && mob.cols === 1 && mob.stacked && mob.h1 >= 28, '390 home ' + JSON.stringify(mob));
-    await pg.goto(BASE + 'index.html#sitemap', { waitUntil: 'domcontentloaded' });
+    await pg.goto(BASE + 'app.html#sitemap', { waitUntil: 'domcontentloaded' });
     await pg.waitForTimeout(200);
     const sm = await pg.evaluate(() => document.documentElement.scrollWidth);
     T21(sm <= 390, '390 sitemap scrollWidth ' + sm);
     if (SHOTS) {
       await pg.screenshot({ path: `${SHOTS}/p21-home-mobile.png`, fullPage: true });
       await pg.setViewportSize({ width: 1280, height: 800 });
-      await pg.goto(BASE + 'index.html#home', { waitUntil: 'domcontentloaded' });
+      await pg.goto(BASE + 'app.html#home', { waitUntil: 'domcontentloaded' });
       await pg.reload({ waitUntil: 'domcontentloaded' });
       await pg.waitForTimeout(250);
       await pg.evaluate(() => { const t = document.getElementById('tour-root'); if (t) t.remove(); });
@@ -1907,7 +1909,7 @@ const OLD = { '':'home', map:'path', quest:'path-quests', quests:'path-quests', 
   });
   try {
     for (const h of ['home', 'war-keywords', 'pm', 'me']) {
-      await pg.goto(BASE + 'index.html#' + h, { waitUntil: 'domcontentloaded' });
+      await pg.goto(BASE + 'app.html#' + h, { waitUntil: 'domcontentloaded' });
       await pg.waitForTimeout(180);
       await pg.click('#qa-fab');
       const opened = await pg.evaluate(() => {
@@ -1929,7 +1931,7 @@ const OLD = { '':'home', map:'path', quest:'path-quests', quests:'path-quests', 
       });
       T23(closed, '#' + h + ' close button closes and focus returns to FAB');
     }
-    await pg.goto(BASE + 'index.html#war-keywords', { waitUntil: 'domcontentloaded' });
+    await pg.goto(BASE + 'app.html#war-keywords', { waitUntil: 'domcontentloaded' });
     await pg.waitForTimeout(180);
     const chips = await pg.evaluate(() => [...document.querySelectorAll('#qa-panel .qa-chips button')].map((b) => b.textContent));
     T23(chips.indexOf('怎么判断一个词值不值得做？') >= 0 && chips.length >= 2 && chips.length <= 4, '#war-keywords chips ' + JSON.stringify(chips));
@@ -1971,7 +1973,7 @@ const OLD = { '':'home', map:'path', quest:'path-quests', quests:'path-quests', 
     const hist = sys && sys.messages ? sys.messages.filter((m) => m.role !== 'system') : [];
     T23(streamed.text && !streamed.script && !streamed.js && sysMsg && sysMsg.role === 'system' && /当前路由：#war-keywords/.test(sysMsg.content) && hist.length >= 1 && hist.length <= 10, 'custom stream ' + JSON.stringify({ streamed, sys: !!(sysMsg && /当前路由/.test(sysMsg.content || '')), hist: hist.length }));
     await pg.setViewportSize({ width: 390, height: 844 });
-    await pg.goto(BASE + 'index.html#home', { waitUntil: 'domcontentloaded' });
+    await pg.goto(BASE + 'app.html#home', { waitUntil: 'domcontentloaded' });
     await pg.waitForTimeout(250);
     await pg.evaluate(() => QuestAssistant.close());
     const lay = await boxes();
@@ -2008,7 +2010,7 @@ const OLD = { '':'home', map:'path', quest:'path-quests', quests:'path-quests', 
   pg.on('console', (m) => { if (m.type() === 'error' && !/Failed to load resource|net::ERR_|ERR_INTERNET_DISCONNECTED|ERR_CONNECTION_REFUSED/.test(m.text())) { e23bc.push(m.text()); errors.push('p23bc ' + m.text()); } });
   const shotDir = '/workspace/gefei-quest-shots';
   try {
-    await pg.goto(BASE + 'index.html#home', { waitUntil: 'domcontentloaded' });
+    await pg.goto(BASE + 'app.html#home', { waitUntil: 'domcontentloaded' });
     await pg.evaluate(() => localStorage.removeItem('gefei-quest-save-v1'));
     await pg.reload({ waitUntil: 'domcontentloaded' });
     await pg.waitForSelector('.hero-cta a.btn-primary');
@@ -2072,7 +2074,7 @@ const OLD = { '':'home', map:'path', quest:'path-quests', quests:'path-quests', 
       s.sites = { items: [] };
       localStorage.setItem('gefei-quest-save-v1', JSON.stringify(s));
     });
-    await pg.goto(BASE + 'index.html#home', { waitUntil: 'domcontentloaded' });
+    await pg.goto(BASE + 'app.html#home', { waitUntil: 'domcontentloaded' });
     await pg.reload({ waitUntil: 'domcontentloaded' });
     await pg.waitForSelector('.hero-cta a.btn-primary');
     const partial = await pg.evaluate(() => {
@@ -2095,7 +2097,7 @@ const OLD = { '':'home', map:'path', quest:'path-quests', quests:'path-quests', 
     T23bc(partial.href === '#me-sites' && partial.href === partial.fnHref && partial.noStrip && partial.startN === 0 && partial.kw === 1 && partial.kwText === 'pdf merge for mac' && partial.sites === 0, 'partial save CTA #me-sites ' + JSON.stringify(partial));
     const pages = ['war-keywords', 'war-kit', 'me-sites', 'work'];
     for (const h of pages) {
-      await pg.goto(BASE + 'index.html#' + h, { waitUntil: 'domcontentloaded' });
+      await pg.goto(BASE + 'app.html#' + h, { waitUntil: 'domcontentloaded' });
       await pg.waitForTimeout(220);
       const info = await pg.evaluate(() => {
         const panel = document.querySelector('.tab-panel:not([hidden])');
@@ -2116,7 +2118,7 @@ const OLD = { '':'home', map:'path', quest:'path-quests', quests:'path-quests', 
         };
       });
       T23bc(info.goal && info.prog === 3 && info.cur >= 1 && info.href && info.routeHash === info.href.slice(1) && info.title && info.text.indexOf('下一步') >= 0 && info.text.indexOf('→') >= 0 && info.text.indexOf(info.title) >= 0, '#' + h + ' goal + 下一步 ' + JSON.stringify(info));
-      await pg.goto(BASE + 'index.html' + info.href, { waitUntil: 'domcontentloaded' });
+      await pg.goto(BASE + 'app.html' + info.href, { waitUntil: 'domcontentloaded' });
       await pg.waitForTimeout(220);
       const landed = await pg.evaluate((href) => {
         const panel = document.querySelector('.tab-panel:not([hidden])');
@@ -2124,7 +2126,7 @@ const OLD = { '':'home', map:'path', quest:'path-quests', quests:'path-quests', 
       }, info.href);
       T23bc(landed.hash === info.href && landed.text > 40, '#' + h + ' next renders ' + info.href + ' text=' + landed.text);
     }
-    await pg.goto(BASE + 'index.html#me-accounts', { waitUntil: 'domcontentloaded' });
+    await pg.goto(BASE + 'app.html#me-accounts', { waitUntil: 'domcontentloaded' });
     await pg.waitForSelector('.page-hint-x');
     const beforeDismiss = await pg.evaluate(() => {
       const panel = document.querySelector('.tab-panel:not([hidden])');
@@ -2147,7 +2149,7 @@ const OLD = { '':'home', map:'path', quest:'path-quests', quests:'path-quests', 
     T23bc(beforeDismiss.hint && beforeDismiss.next && !afterDismiss.hint && afterDismiss.next === '#me-ai' && afterDismiss.dismissed, 'dismiss keeps 下一步 ' + JSON.stringify({ beforeDismiss, afterDismiss }));
     await pg.setViewportSize({ width: 390, height: 844 });
     for (const h of ['home', 'war-keywords']) {
-      await pg.goto(BASE + 'index.html#' + h, { waitUntil: 'domcontentloaded' });
+      await pg.goto(BASE + 'app.html#' + h, { waitUntil: 'domcontentloaded' });
       await pg.reload({ waitUntil: 'domcontentloaded' });
       await pg.waitForTimeout(250);
       await pg.evaluate(() => {
@@ -2160,12 +2162,12 @@ const OLD = { '':'home', map:'path', quest:'path-quests', quests:'path-quests', 
     }
     await pg.setViewportSize({ width: 1280, height: 800 });
     await pg.evaluate(() => localStorage.removeItem('gefei-quest-save-v1'));
-    await pg.goto(BASE + 'index.html#home', { waitUntil: 'domcontentloaded' });
+    await pg.goto(BASE + 'app.html#home', { waitUntil: 'domcontentloaded' });
     await pg.reload({ waitUntil: 'domcontentloaded' });
     await pg.waitForSelector('.hero-cta a.btn-primary');
     await pg.evaluate(() => { const t = document.getElementById('tour-root'); if (t) t.remove(); });
     await pg.locator('.hero.hero-home').screenshot({ path: shotDir + '/p23-home-next.png' });
-    await pg.goto(BASE + 'index.html#war-keywords', { waitUntil: 'domcontentloaded' });
+    await pg.goto(BASE + 'app.html#war-keywords', { waitUntil: 'domcontentloaded' });
     await pg.waitForTimeout(200);
     await pg.evaluate(async () => { await QuestAssistant.ask('怎么判断一个词值不值得做'); });
     await pg.waitForTimeout(200);
@@ -2173,11 +2175,11 @@ const OLD = { '':'home', map:'path', quest:'path-quests', quests:'path-quests', 
     T23bc(offlineShot, 'offline answer visible for screenshot');
     await pg.locator('#qa-panel').screenshot({ path: shotDir + '/p23-assistant-offline.png' });
     await pg.evaluate(() => QuestAssistant.close());
-    await pg.goto(BASE + 'index.html#war-keywords', { waitUntil: 'domcontentloaded' });
+    await pg.goto(BASE + 'app.html#war-keywords', { waitUntil: 'domcontentloaded' });
     await pg.waitForSelector('.page-hint-goal');
     await pg.screenshot({ path: shotDir + '/p23-tool-next.png', fullPage: true });
     await pg.setViewportSize({ width: 390, height: 844 });
-    await pg.goto(BASE + 'index.html#home', { waitUntil: 'domcontentloaded' });
+    await pg.goto(BASE + 'app.html#home', { waitUntil: 'domcontentloaded' });
     await pg.waitForTimeout(200);
     await pg.evaluate(async () => { await QuestAssistant.ask('这个页面是干什么的'); });
     await pg.waitForTimeout(250);
@@ -2295,7 +2297,7 @@ const OLD = { '':'home', map:'path', quest:'path-quests', quests:'path-quests', 
     return Math.max(...ls) - Math.min(...ls) <= 2 && Math.max(...rs) - Math.min(...rs) <= 2;
   };
   try {
-    await pg.goto(BASE + 'index.html#home', { waitUntil: 'domcontentloaded' });
+    await pg.goto(BASE + 'app.html#home', { waitUntil: 'domcontentloaded' });
     await pg.evaluate(() => localStorage.removeItem('gefei-quest-save-v1'));
     await pg.reload({ waitUntil: 'domcontentloaded' });
     await pg.waitForSelector('#hero-top3 .hero-top3-row');
@@ -2350,7 +2352,7 @@ const OLD = { '':'home', map:'path', quest:'path-quests', quests:'path-quests', 
     await pg.evaluate(() => window.scrollTo(0, 0));
     await pg.screenshot({ path: shot24 + '/p24-home-1024.png', fullPage: false });
     await pg.setViewportSize({ width: 390, height: 844 });
-    await pg.goto(BASE + 'index.html#home', { waitUntil: 'domcontentloaded' });
+    await pg.goto(BASE + 'app.html#home', { waitUntil: 'domcontentloaded' });
     await pg.reload({ waitUntil: 'domcontentloaded' });
     await pg.waitForTimeout(250);
     await quiet();
@@ -2381,7 +2383,7 @@ const OLD = { '':'home', map:'path', quest:'path-quests', quests:'path-quests', 
     if (window.QuestAssistant && QuestAssistant.close) QuestAssistant.close();
   });
   try {
-    await pg.goto(BASE + 'index.html#sitemap', { waitUntil: 'domcontentloaded' });
+    await pg.goto(BASE + 'app.html#sitemap', { waitUntil: 'domcontentloaded' });
     await pg.waitForTimeout(280);
     await quiet();
     const bag = await pg.evaluate(() => {
@@ -2418,7 +2420,7 @@ const OLD = { '':'home', map:'path', quest:'path-quests', quests:'path-quests', 
         if (r.status() !== 200) linkBad.push(href + ' ' + r.status());
         continue;
       }
-      await pg.goto(BASE + 'index.html' + href, { waitUntil: 'domcontentloaded' });
+      await pg.goto(BASE + 'app.html' + href, { waitUntil: 'domcontentloaded' });
       await pg.waitForTimeout(120);
       const info = await pg.evaluate((want) => {
         const hash = location.hash.split('?')[0];
@@ -2468,18 +2470,18 @@ const OLD = { '':'home', map:'path', quest:'path-quests', quests:'path-quests', 
     const ownBad = [];
     const uiBad = [];
     for (const row of cases) {
-      const hash = row[0], parent = row[1], item = row[2], bottom = row[3], h1 = row[4], crumb = row[5], title = row[6];
+      const hash = row[0], parent = row[1], item = row[2], bottom = hash === 'home' ? '首页' : /^(work|work-review)$/.test(hash) ? '工作台' : '', h1 = row[4], crumb = row[5], title = row[6];
       if (hash !== 'sitemap' && hash !== 'dev') {
         const owners = await pg.evaluate((h) => QuestNav.pagesOwning(h).map((p) => p.id), hash);
         if (owners.length !== 1) ownBad.push(hash + ':' + owners.join('|'));
       }
-      await pg.goto(BASE + 'index.html#' + hash, { waitUntil: 'domcontentloaded' });
+      await pg.goto(BASE + 'app.html#' + hash, { waitUntil: 'domcontentloaded' });
       await pg.waitForTimeout(140);
       await quiet();
       const ui = await pg.evaluate(() => {
         const p = document.querySelector('a.nav-top.active span');
         const it = document.querySelector('.nav-menu a.active b');
-        const b = document.querySelector('#bottom-bar a.active span');
+        const b = document.querySelector('#bottom-bar a[aria-current] span');
         const titleEl = document.querySelector('h1.sh-title');
         const hero = document.querySelector('h1.hero-title');
         const crumbs = [...document.querySelectorAll('.crumbs > a, .crumbs > [aria-current]')].map((el) => el.textContent.trim());
@@ -2509,7 +2511,7 @@ const OLD = { '':'home', map:'path', quest:'path-quests', quests:'path-quests', 
     });
     T25(!!devHref, 'sitemap lists a dev doc');
     if (devHref) {
-      await pg.goto(BASE + 'index.html' + devHref, { waitUntil: 'domcontentloaded' });
+      await pg.goto(BASE + 'app.html' + devHref, { waitUntil: 'domcontentloaded' });
       await pg.waitForTimeout(180);
       const devUi = await pg.evaluate(() => {
         const crumbs = [...document.querySelectorAll('.crumbs > a, .crumbs > [aria-current]')].map((el) => el.textContent.trim());
@@ -2520,14 +2522,14 @@ const OLD = { '':'home', map:'path', quest:'path-quests', quests:'path-quests', 
     const aliases = [['rank', '#war-rank'], ['resources', '#lib'], ['ai', '#me-ai'], ['settings', '#me'], ['map', '#path'], ['quests', '#path-quests'], ['stats', '#me-stats'], ['platforms', '#pm'], ['learn', '#path'], ['do', '#war'], ['practice', '#war'], ['earn', '#war-rank'], ['money', '#war-rank'], ['res', '#lib']];
     const aliasBad = [];
     for (const pair of aliases) {
-      await pg.goto(BASE + 'index.html#' + pair[0], { waitUntil: 'domcontentloaded' });
+      await pg.goto(BASE + 'app.html#' + pair[0], { waitUntil: 'domcontentloaded' });
       await pg.waitForTimeout(70);
       const hash = await pg.evaluate(() => location.hash);
       if (hash !== pair[1]) aliasBad.push(pair[0] + '->' + hash);
     }
     T25(aliasBad.length === 0, 'aliases ' + aliasBad.join(','));
     await pg.setViewportSize({ width: 1280, height: 800 });
-    await pg.goto(BASE + 'index.html#home', { waitUntil: 'domcontentloaded' });
+    await pg.goto(BASE + 'app.html#home', { waitUntil: 'domcontentloaded' });
     await pg.waitForTimeout(200);
     await quiet();
     await pg.click('.nav-drop[data-group="learn"] .nav-caret');
@@ -2580,12 +2582,12 @@ const OLD = { '':'home', map:'path', quest:'path-quests', quests:'path-quests', 
     });
     T25(homeIco.n === 3 && homeIco.ok && homeIco.hrefs.join(',') === '#path,#war,#war-rank', 'home card icons ' + JSON.stringify(homeIco));
     await pg.locator('#home-howto').screenshot({ path: shot25 + '/p25-home-icons.png' });
-    await pg.goto(BASE + 'index.html#start', { waitUntil: 'domcontentloaded' });
+    await pg.goto(BASE + 'app.html#start', { waitUntil: 'domcontentloaded' });
     await pg.waitForTimeout(180);
     await quiet();
     const startIco = await pg.evaluate(iconTileReport, '#panel-start .card-ico, #panel-start .home-step-ico, .section-head .sh-ico');
     T25(startIco.n >= 4 && startIco.ok, 'start icon tiles centered ' + JSON.stringify(startIco));
-    await pg.goto(BASE + 'index.html#war-keywords', { waitUntil: 'domcontentloaded' });
+    await pg.goto(BASE + 'app.html#war-keywords', { waitUntil: 'domcontentloaded' });
     await pg.waitForTimeout(180);
     await quiet();
     const sh = await pg.evaluate(() => {
@@ -2605,25 +2607,25 @@ const OLD = { '':'home', map:'path', quest:'path-quests', quests:'path-quests', 
     T25(sh.ok && sh.w >= 44 && sh.w <= 52 && sh.h >= 44 && sh.h <= 52, 'section icon ' + JSON.stringify(sh));
     const kwIco = await pg.evaluate(iconTileReport, '.sh-ico, #panel-war .card-ico, #panel-war .home-step-ico');
     T25(kwIco.n >= 1 && kwIco.ok, 'keywords icon tiles centered ' + JSON.stringify(kwIco));
-    await pg.goto(BASE + 'index.html#me', { waitUntil: 'domcontentloaded' });
+    await pg.goto(BASE + 'app.html#me', { waitUntil: 'domcontentloaded' });
     await pg.waitForTimeout(180);
     await quiet();
     const meIco = await pg.evaluate(iconTileReport, '#panel-me .card-ico, .section-head .sh-ico');
     T25(meIco.n >= 5 && meIco.ok, 'me icon tiles centered ' + JSON.stringify(meIco));
     await pg.locator('.section-head').screenshot({ path: shot25 + '/p25-breadcrumb.png' });
     await pg.setViewportSize({ width: 390, height: 844 });
-    await pg.goto(BASE + 'index.html#home', { waitUntil: 'domcontentloaded' });
+    await pg.goto(BASE + 'app.html#home', { waitUntil: 'domcontentloaded' });
     await pg.waitForTimeout(250);
     await quiet();
     const mob = await pg.evaluate(() => {
       const bar = document.getElementById('bottom-bar');
-      const labels = bar ? [...bar.querySelectorAll('a span')].map((s) => s.textContent.trim()) : [];
+      const labels = bar ? [...bar.querySelectorAll(':scope > a span, summary span')].map((s) => s.textContent.trim()) : [];
       const b = document.querySelector('#site-nav .nav-search');
       const r = b ? b.getBoundingClientRect() : null;
       const s = b ? getComputedStyle(b) : null;
       return { sw: document.documentElement.scrollWidth, labels: labels.join(','), search: !!(b && s.display !== 'none' && r.width > 20 && r.left >= -1 && r.right <= 391) };
     });
-    T25(mob.sw <= 390 && mob.labels === '首页,新手,学习,实施,赚钱,我的' && mob.search, '390 bottom + search ' + JSON.stringify(mob));
+    T25(mob.sw <= 390 && mob.labels === '首页,练站教程,上线清单,工作台,更多' && mob.search, '390 bottom + search ' + JSON.stringify(mob));
     await pg.screenshot({ path: shot25 + '/p25-mobile-390.png' });
     await pg.setViewportSize({ width: 1280, height: 900 });
     await pg.goto(BASE + 'icons.html', { waitUntil: 'domcontentloaded' });
@@ -2712,7 +2714,7 @@ const OLD = { '':'home', map:'path', quest:'path-quests', quests:'path-quests', 
   pg26.on('pageerror', (e) => { e26.push('pageerror ' + e.message); errors.push('p26 ' + e.message); });
   pg26.on('console', (m) => { if (m.type() === 'error' && !/Failed to load resource|net::ERR_|ERR_INTERNET_DISCONNECTED|ERR_CONNECTION_REFUSED/.test(m.text())) { e26.push(m.text()); errors.push('p26 ' + m.text()); } });
   try {
-    await pg26.goto(BASE + 'index.html#war-rank', { waitUntil: 'domcontentloaded' });
+    await pg26.goto(BASE + 'app.html#war-rank', { waitUntil: 'domcontentloaded' });
     await pg26.waitForTimeout(350);
     await pg26.evaluate(() => { const t = document.getElementById('tour-root'); if (t) t.remove(); if (window.QuestAssistant && QuestAssistant.close) QuestAssistant.close(); });
     const rankUi = await pg26.evaluate(() => {
@@ -2786,7 +2788,7 @@ const OLD = { '':'home', map:'path', quest:'path-quests', quests:'path-quests', 
       await pg26.screenshot({ path: shot26 + '/p26-rank-sources.png' });
     });
 
-    await pg26.goto(BASE + 'index.html#home', { waitUntil: 'domcontentloaded' });
+    await pg26.goto(BASE + 'app.html#home', { waitUntil: 'domcontentloaded' });
     await pg26.waitForTimeout(280);
     await pg26.evaluate(() => { const t = document.getElementById('tour-root'); if (t) t.remove(); });
     const homeQs = await pg26.evaluate(() => {
@@ -2796,7 +2798,7 @@ const OLD = { '':'home', map:'path', quest:'path-quests', quests:'path-quests', 
     T26(homeQs.rows >= 3 && homeQs.n >= 3, 'home Top 3 compact sources rows=' + homeQs.rows + ' qs=' + homeQs.n);
     await pg26.locator('#hero-top3').screenshot({ path: shot26 + '/p26-home-top3.png' });
 
-    await pg26.goto(BASE + 'index.html#pm-cn-media', { waitUntil: 'domcontentloaded' });
+    await pg26.goto(BASE + 'app.html#pm-cn-media', { waitUntil: 'domcontentloaded' });
     await pg26.waitForTimeout(280);
     const pmQs = await pg26.evaluate(() => {
       const n = document.querySelectorAll('.pm-card .qs').length;
@@ -2837,7 +2839,7 @@ const OLD = { '':'home', map:'path', quest:'path-quests', quests:'path-quests', 
     await pg26.evaluate(() => { if (window.QuestPlatforms && QuestPlatforms.closeDetail) QuestPlatforms.closeDetail(); });
     await pg26.locator('.pm-card .qs, .pm-card').first().screenshot({ path: shot26 + '/p26-platform-sources.png' });
 
-    await pg26.goto(BASE + 'index.html#war-rank', { waitUntil: 'domcontentloaded' });
+    await pg26.goto(BASE + 'app.html#war-rank', { waitUntil: 'domcontentloaded' });
     await pg26.waitForTimeout(200);
     await pg26.evaluate(() => { if (window.QuestAssistant && QuestAssistant.close) QuestAssistant.close(); });
     const off = await pg26.evaluate(async () => {
@@ -2978,7 +2980,7 @@ const OLD = { '':'home', map:'path', quest:'path-quests', quests:'path-quests', 
   pg27.on('pageerror', (e) => { e27.push('pageerror ' + e.message); errors.push('p27 ' + e.message); });
   pg27.on('console', (m) => { if (m.type() === 'error' && !/Failed to load resource|net::ERR_|ERR_INTERNET_DISCONNECTED|ERR_CONNECTION_REFUSED/.test(m.text())) { e27.push(m.text()); errors.push('p27 ' + m.text()); } });
   try {
-    await pg27.goto(BASE + 'index.html#war-rank', { waitUntil: 'domcontentloaded' });
+    await pg27.goto(BASE + 'app.html#war-rank', { waitUntil: 'domcontentloaded' });
     await pg27.waitForSelector('.rank-card.has-resell .rank-resell', { timeout: 8000, state: 'attached' });
     await pg27.evaluate(() => { const t = document.getElementById('tour-root'); if (t) t.remove(); if (window.QuestAssistant && QuestAssistant.close) QuestAssistant.close(); });
     const block = await pg27.evaluate((y) => {
@@ -3055,7 +3057,7 @@ const OLD = { '':'home', map:'path', quest:'path-quests', quests:'path-quests', 
   pg27b.on('pageerror', (e) => { e27.push('pageerror ' + e.message); errors.push('p27 ' + e.message); });
   pg27b.on('console', (m) => { if (m.type() === 'error' && !/Failed to load resource|net::ERR_|ERR_INTERNET_DISCONNECTED|ERR_CONNECTION_REFUSED/.test(m.text())) { e27.push(m.text()); errors.push('p27 ' + m.text()); } });
   try {
-    await pg27b.goto(BASE + 'index.html#war-rank', { waitUntil: 'domcontentloaded' });
+    await pg27b.goto(BASE + 'app.html#war-rank', { waitUntil: 'domcontentloaded' });
     await pg27b.waitForSelector('.rank-card', { timeout: 8000 });
     await pg27b.evaluate(() => { const t = document.getElementById('tour-root'); if (t) t.remove(); if (window.QuestAssistant && QuestAssistant.close) QuestAssistant.close(); });
     const real27 = await pg27b.evaluate(() => {
@@ -3162,7 +3164,7 @@ const OLD = { '':'home', map:'path', quest:'path-quests', quests:'path-quests', 
     return { vw, scroll: document.documentElement.scrollWidth, bad, counts };
   });
   try {
-    await pg28.goto(BASE + 'index.html#war-rank-xianyu', { waitUntil: 'domcontentloaded' });
+    await pg28.goto(BASE + 'app.html#war-rank-xianyu', { waitUntil: 'domcontentloaded' });
     await pg28.waitForSelector('#col-grid .rank-card', { timeout: 8000 });
     await quiet28();
     const first = await pg28.evaluate(() => {
@@ -3232,7 +3234,7 @@ const OLD = { '':'home', map:'path', quest:'path-quests', quests:'path-quests', 
     T28(shotBox.w === 1366 && shotBox.inView && !shotBox.open && !shotBox.toast && shotBox.tabs.indexOf('每日赚钱榜') >= 0 && shotBox.tabs.indexOf('闲鱼零成本方案') >= 0, 'screenshot frame 1366 ' + JSON.stringify(shotBox));
     await pg28.screenshot({ path: shot28 + '/p28-xianyu.png' });
     await pg28.setViewportSize({ width: 390, height: 844 });
-    await pg28.goto(BASE + 'index.html#war-rank-xianyu', { waitUntil: 'domcontentloaded' });
+    await pg28.goto(BASE + 'app.html#war-rank-xianyu', { waitUntil: 'domcontentloaded' });
     await pg28.waitForSelector('#col-grid .rank-card', { timeout: 8000 });
     await frameRank28();
     const mob = await pg28.evaluate(() => {
@@ -3253,14 +3255,14 @@ const OLD = { '':'home', map:'path', quest:'path-quests', quests:'path-quests', 
     const edgeMob = await edge28();
     T28(mob.w <= 390 && mob.vw === 390 && mob.inView && !mob.open && !mob.toast && edgeMob.bad.length === 0 && edgeMob.counts['.rank-card'] >= 1 && edgeMob.counts['.rank-fav'] >= 1 && edgeMob.counts['.rank-rules'] >= 1 && edgeMob.scroll <= 390, '390 layout ' + JSON.stringify({ mob, edge: edgeMob }));
     await pg28.screenshot({ path: shot28 + '/p28-xianyu-390.png' });
-    await pg28.goto(BASE + 'index.html#war-rank', { waitUntil: 'domcontentloaded' });
+    await pg28.goto(BASE + 'app.html#war-rank', { waitUntil: 'domcontentloaded' });
     await pg28.waitForSelector('#panel-war .rank-grid .rank-card', { timeout: 8000 });
     await quiet28();
     await pg28.waitForTimeout(120);
     const edgeTop = await edge28();
     T28(edgeTop.vw === 390 && edgeTop.scroll <= 390 && edgeTop.bad.length === 0 && edgeTop.counts['.rank-card'] >= 1 && edgeTop.counts['.rank-fav'] >= 1, '390 layout #war-rank ' + JSON.stringify(edgeTop));
     await pg28.setViewportSize({ width: 1366, height: 900 });
-    await pg28.goto(BASE + 'index.html#war-rank-xianyu', { waitUntil: 'domcontentloaded' });
+    await pg28.goto(BASE + 'app.html#war-rank-xianyu', { waitUntil: 'domcontentloaded' });
     await pg28.waitForSelector('#col-grid .rank-card', { timeout: 8000 });
     await quiet28();
     const page1 = await pg28.evaluate(() => [...document.querySelectorAll('#col-grid .rank-card')].filter((c) => !c.classList.contains('cx-off')).length);
@@ -3421,7 +3423,7 @@ const OLD = { '':'home', map:'path', quest:'path-quests', quests:'path-quests', 
     return { vw, scroll: document.documentElement.scrollWidth, bad, counts };
   });
   try {
-    await pg29.goto(BASE + 'index.html#war-rank-ai-life', { waitUntil: 'domcontentloaded' });
+    await pg29.goto(BASE + 'app.html#war-rank-ai-life', { waitUntil: 'domcontentloaded' });
     await pg29.waitForSelector('#col-grid .rank-card', { timeout: 8000 });
     await quiet29();
     const first = await pg29.evaluate(() => {
@@ -3487,7 +3489,7 @@ const OLD = { '':'home', map:'path', quest:'path-quests', quests:'path-quests', 
     T29(shotBox.w === 1366 && shotBox.inView && !shotBox.open && !shotBox.toast && shotBox.tabs.indexOf('每日赚钱榜') >= 0 && shotBox.tabs.indexOf('闲鱼零成本方案') >= 0 && shotBox.tabs.indexOf('AI生活起号选题') >= 0, 'screenshot frame 1366 ' + JSON.stringify(shotBox));
     await pg29.screenshot({ path: shot29 + '/p29-ai-life.png' });
     await pg29.setViewportSize({ width: 390, height: 844 });
-    await pg29.goto(BASE + 'index.html#war-rank-ai-life', { waitUntil: 'domcontentloaded' });
+    await pg29.goto(BASE + 'app.html#war-rank-ai-life', { waitUntil: 'domcontentloaded' });
     await pg29.waitForSelector('#col-grid .rank-card', { timeout: 8000 });
     await frameRank29();
     const mob = await pg29.evaluate(() => {
@@ -3508,14 +3510,14 @@ const OLD = { '':'home', map:'path', quest:'path-quests', quests:'path-quests', 
     const edgeMob = await edge29();
     T29(mob.w <= 390 && mob.vw === 390 && mob.inView && !mob.open && !mob.toast && edgeMob.bad.length === 0 && edgeMob.counts['.rank-card'] >= 1 && edgeMob.counts['.rank-fav'] >= 1 && edgeMob.counts['.rank-rules'] >= 1 && edgeMob.scroll <= 390, '390 layout ' + JSON.stringify({ mob, edge: edgeMob }));
     await pg29.screenshot({ path: shot29 + '/p29-ai-life-390.png' });
-    await pg29.goto(BASE + 'index.html#war-rank', { waitUntil: 'domcontentloaded' });
+    await pg29.goto(BASE + 'app.html#war-rank', { waitUntil: 'domcontentloaded' });
     await pg29.waitForSelector('#panel-war .rank-grid .rank-card', { timeout: 8000 });
     await quiet29();
     await pg29.waitForTimeout(120);
     const edgeTop = await edge29();
     T29(edgeTop.vw === 390 && edgeTop.scroll <= 390 && edgeTop.bad.length === 0 && edgeTop.counts['.rank-card'] >= 1 && edgeTop.counts['.rank-fav'] >= 1, '390 layout #war-rank ' + JSON.stringify(edgeTop));
     await pg29.setViewportSize({ width: 1366, height: 900 });
-    await pg29.goto(BASE + 'index.html#war-rank-ai-life', { waitUntil: 'domcontentloaded' });
+    await pg29.goto(BASE + 'app.html#war-rank-ai-life', { waitUntil: 'domcontentloaded' });
     await pg29.waitForSelector('#col-grid .rank-card', { timeout: 8000 });
     await quiet29();
     const page1 = await pg29.evaluate(() => [...document.querySelectorAll('#col-grid .rank-card')].filter((c) => !c.classList.contains('cx-off')).length);
@@ -3558,7 +3560,7 @@ const OLD = { '':'home', map:'path', quest:'path-quests', quests:'path-quests', 
     await pg29.waitForFunction(() => location.hash === '#war-rank-ai-life' && !!document.querySelector('.rank-switch a.active[href="#war-rank-ai-life"]') && document.querySelectorAll('#col-grid .rank-card').length === 12, { timeout: 8000 });
     const back = await pg29.evaluate(() => ({ hash: location.hash, tab: !!document.querySelector('.rank-switch a.active[href="#war-rank-ai-life"]'), n: document.querySelectorAll('#col-grid .rank-card').length }));
     T29(back.hash === '#war-rank-ai-life' && back.tab && back.n === 12, 'switch back to AI life ' + JSON.stringify(back));
-    await pg29.goto(BASE + 'index.html#sitemap', { waitUntil: 'domcontentloaded' });
+    await pg29.goto(BASE + 'app.html#sitemap', { waitUntil: 'domcontentloaded' });
     await pg29.waitForTimeout(200);
     const idx = await pg29.evaluate(() => {
       QuestAssistant.resetIndex();
@@ -3581,10 +3583,10 @@ const OLD = { '':'home', map:'path', quest:'path-quests', quests:'path-quests', 
   console.log('P29 functional fails=' + f29); fail += f29;
   console.log(`TOTAL fails=${fail} consoleErrors=${errors.length}`);
   if (SHOTS) {
-    const shot = async (h, name, pg = p) => { await pg.goto(BASE + 'index.html#' + h); await pg.waitForTimeout(400); await pg.screenshot({ path: `${SHOTS}/p8-${name}.png`, fullPage: false }); };
+    const shot = async (h, name, pg = p) => { await pg.goto(BASE + 'app.html#' + h); await pg.waitForTimeout(400); await pg.screenshot({ path: `${SHOTS}/p8-${name}.png`, fullPage: false }); };
     await shot('home', 'home'); await shot('path', 'path'); await shot('war', 'war'); await shot('lib-xianyu', 'lib'); await shot('guide-station-one-playbook', 'guide'); await shot('weekly', 'weekly'); await shot('me', 'me');
     const m = await b.newPage({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 2 }); cx(m);
-    for (const h of ['home', 'lib', 'path', 'war', 'guide-station-one-playbook', 'me']) { await m.goto(BASE + 'index.html#' + h); await m.waitForTimeout(300); const w = await m.evaluate(() => document.documentElement.scrollWidth); console.log('mobile', h, 'scrollWidth', w); }
+    for (const h of ['home', 'lib', 'path', 'war', 'guide-station-one-playbook', 'me']) { await m.goto(BASE + 'app.html#' + h); await m.waitForTimeout(300); const w = await m.evaluate(() => document.documentElement.scrollWidth); console.log('mobile', h, 'scrollWidth', w); }
     await shot('home', 'mobile-home', m); await shot('lib', 'mobile-lib', m);
   }
   await b.close();

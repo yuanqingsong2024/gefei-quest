@@ -32,37 +32,38 @@
     var sh = state.shares.filter(function (x) { return h && hostOf(x.url) === h; });
     var data = state.imports.some(function (x) { return x.siteId === s.id; }) || (s.logs || []).length > 0;
     var live = pub.length > 0 || ['已上线', '已收录', '有点击', '有收入'].indexOf(s.status) >= 0;
+    var sameDraft = !!(h && hostOf(kit.domain) === h) || (!kit.domain && state.sites.items.length === 1);
     var rv = weekOf(state);
     return [
-      { id: 'keywords', label: '选词', done: !!(s.kw || kit.keyword), href: '#war-keywords', todo: '给这个站定一个主词：在选词练习板里比较 3–5 个候选词，把选中的写进台账「主词」。' },
-      { id: 'kit', label: '实操助手', done: !!(kit.keyword && kit.intro), href: '#war-kit', todo: '在站一实操助手里填主词和简介，生成页面并通过上线自查表。' },
-      { id: 'publish', label: '发布', done: live, href: '#war-publish', todo: '用发布上线把页面推到 GitHub Pages（先「预演」，确认后再发布），或在台账把状态改成「已上线」。' },
-      { id: 'share', label: '分发', done: sh.length > 0, href: '#war-share', todo: '在内容分发页为站点网址生成各平台文案，用官方分享链接手动发出 2–3 个平台。', n: sh.length },
-      { id: 'analytics', label: '数据', done: data, href: global.QuestGoogle && global.QuestGoogle.token() ? '#me-accounts' : '#me-analytics', todo: '上线一两周后：连接 Google 自动拉取，或从 GSC 导出「效果」CSV 导入并写入这个站。' },
-      { id: 'review', label: '复盘', done: !!rv, href: '#work-review', todo: '写本周复盘：做了什么、数据变化、学到什么、下周 3 件事。' },
+      { id: 'keywords', action: '比较候选词', label: '选词', done: !!(s.kw || (sameDraft && kit.keyword)), href: '#war-keywords', todo: '给这个站定一个主词：在选词练习板里比较 3–5 个候选词，把选中的写进台账「主词」。' },
+      { id: 'kit', action: '打开页面生成器', label: '建页', done: live || !!(sameDraft && kit.keyword && kit.intro), href: '#war-kit', todo: '在站一实操助手里填主词和简介，生成页面并通过上线自查表。' },
+      { id: 'publish', action: '预演或发布', label: '发布', done: live, href: '#war-publish', todo: '用发布上线把页面推到 GitHub Pages（先「预演」，确认后再发布），或在台账把状态改成「已上线」。' },
+      { id: 'share', action: '准备分发文案', label: '分发', done: sh.length > 0, href: '#war-share', todo: '在内容分发页为站点网址生成各平台文案，用官方分享链接手动发出 2–3 个平台。', n: sh.length },
+      { id: 'analytics', action: '查看数据工具', label: '数据', done: data, href: '#me-analytics', todo: '上线一两周后：连接 Google 自动拉取，或从 GSC 导出「效果」CSV 导入并写入这个站。' },
+      { id: 'review', action: '写本周复盘', label: '复盘', done: !!rv, href: '#work-review', todo: '写本周复盘：做了什么、数据变化、学到什么、下周 3 件事。' },
     ];
   }
 
   function renderWork(state, root, ctx) {
     ensure(state);
-    var sites = state.sites.items, G = global.QuestGoogle, pipe = global.QuestWorkbench.pipeline(state, '');
+    var sites = state.sites.items, G = global.QuestGoogle;
     var rv = weekOf(state), wk = ymd(weekStart());
     var weekShares = state.shares.filter(function (x) { return Date.parse(x.at) >= weekStart().getTime(); }).length;
+    var connected = G && G.token();
     var cards = sites.map(function (s) {
-      var st = siteSteps(state, s), nx = st.filter(function (x) { return !x.done; })[0], k = stats28(state, s);
+      var st = siteSteps(state, s), nx = st.find(function (x) { return !x.done; }), k = stats28(state, s);
+      var paused = s.status === '暂停';
       return '<article class="wk-card glass" data-site="' + esc(s.id) + '"><header><b>' + esc(s.name) + '</b>' + (s.domain ? '<small>' + esc(s.domain) + '</small>' : '') + '<span class="pill">' + esc(s.status || '筹备') + '</span></header>' +
-        '<ol class="wk-steps">' + st.map(function (x) { return '<li class="' + (x.done ? 'done' : x === nx ? 'next' : '') + '" data-step="' + x.id + '"><a href="' + x.href + '">' + (x.done ? '✓ ' : '') + esc(x.label) + '</a></li>'; }).join('') + '</ol>' +
-        (nx ? '<p class="wk-next"><b>下一步 · ' + esc(nx.label) + '</b>' + esc(nx.todo) + ' <a class="btn btn-sm btn-primary" href="' + nx.href + '">去做</a></p>' : '<p class="wk-next ok"><b>本周 6 步都完成了</b>继续按复盘里的「下周 3 件事」推进。</p>') +
-        (k ? '<div class="wk-kpi"><span><b>' + fmt(k.clicks) + '</b>点击</span><span><b>' + fmt(k.imp) + '</b>曝光</span>' + (k.usd ? '<span><b>$' + fmt(k.usd) + '</b>收入</span>' : '') + (k.pct != null ? '<span class="' + (k.pct > 0 ? 'up' : k.pct < 0 ? 'down' : '') + '"><b>' + (k.pct > 0 ? '+' : '') + k.pct + '%</b>点击环比</span>' : '') + '<small>' + esc(k.label) + ' · ' + esc(k.src) + '</small></div>' : '<p class="hint wk-nodata">还没有数据：上线后连接 Google 或导入 CSV。</p>') + '</article>';
+        (paused ? '<p class="hint">已暂停，不安排下一步。</p>' : nx ? '<div class="wk-next"><b>下一步 · ' + esc(nx.label) + '</b><p>' + esc(nx.todo) + '</p><a class="btn btn-sm btn-primary" href="' + nx.href + '">' + esc(nx.action) + '</a></div>' : '<p class="wk-next ok"><b>本周 6 步都完成了</b>继续按复盘里的「下周 3 件事」推进。</p>') +
+        '<details class="wk-progress"><summary>查看进度 · 已完成 ' + st.filter(function (x) { return x.done; }).length + ' / 6 步</summary><ol class="wk-steps">' + st.map(function (x) { return '<li class="' + (x.done ? 'done' : !paused && x === nx ? 'next' : '') + '" data-step="' + x.id + '"><a href="' + x.href + '">' + (x.done ? '✓ ' : '') + esc(x.label) + '</a></li>'; }).join('') + '</ol></details>' +
+        (k ? '<div class="wk-kpi"><span><b>' + fmt(k.clicks) + '</b>点击</span><span><b>' + fmt(k.imp) + '</b>曝光</span>' + (k.usd ? '<span><b>$' + fmt(k.usd) + '</b>收入</span>' : '') + (k.pct != null ? '<span class="' + (k.pct > 0 ? 'up' : k.pct < 0 ? 'down' : '') + '"><b>' + (k.pct > 0 ? '+' : '') + k.pct + '%</b>点击环比</span>' : '') + '<small>' + esc(k.label) + ' · ' + esc(k.src) + '</small></div>' : '') + '</article>';
     }).join('');
-    var gnx = [{ ok: sites.length > 0, t: '先在「我的站点台账」登记你的第一个站（名称、域名、主词），工作台就会按站点给出下一步。', h: '#me-sites', b: '去登记站点' }].filter(function (x) { return !x.ok; })[0];
-    root.innerHTML = '<div class="tool-wrap wb wk">' + pipe +
-      '<section class="block glass tool-card"><h2 class="block-title">' + navI('#work') + '工作台 <span class="pill">' + sites.length + ' 个站</span></h2>' +
-      '<p class="hint">选词 → 实操助手 → 发布 → 分发 → 数据 → 复盘。每个站只显示「下一步」，做完自动打勾；数据来自 Google 自动拉取、CSV 导入或台账手记，不编造数字。</p>' +
-      '<div class="wk-week"><span>本周（' + wk + ' 起）</span><span>分发 <b>' + weekShares + '</b> 次</span><span>复盘 ' + (rv ? '<b class="ok">已写</b>' : '<a href="#work-review">未写 →</a>') + '</span>' + (G ? '<span>Google：' + (G.token() ? '已授权 · 上次拉取 ' + esc(G.ago(G.cfg().google.lastPull)) : '<a href="#me-accounts">未连接</a>') + '</span>' : '') + '</div></section>' +
-      (G ? G.bar() : '') +
-      (gnx ? '<div class="tool-empty glass">' + global.QuestIcons.illo('star') + '<p>' + gnx.t + '</p><a class="btn btn-primary btn-sm" href="' + gnx.h + '">' + gnx.b + '</a></div>' : '<div class="wk-grid">' + cards + '</div>') + '</div>';
-    if (G) {
+    root.innerHTML = '<div class="tool-wrap wb wk"><section class="block glass tool-card"><h2 class="block-title">' + navI('#work') + '我的工作台</h2>' +
+      (sites.length ? '<p class="hint">共 ' + sites.length + ' 个站点 · <a href="#me-sites">管理站点台账</a></p></section><div class="wk-grid">' + cards + '</div>' :
+        '<div class="tool-empty">' + global.QuestIcons.illo('star') + '<p>先登记第一个站点。填一个名称就能开始，域名和主词可以稍后补上。</p><a class="btn btn-primary" href="#me-sites">登记第一个站点</a></div></section>') +
+      (sites.length || rv || weekShares ? '<div class="wk-week"><span>本周（' + wk + ' 起）</span>' + (weekShares ? '<span>已分发 <b>' + weekShares + '</b> 次</span>' : '') + '<a href="#work-review">' + (rv ? '查看已写的复盘' : '写本周复盘') + '</a></div>' : '') +
+      (connected ? G.bar() : '') + '</div>';
+    if (connected) {
       var again = function () { if (root.isConnected) renderWork(state, root, ctx); };
       G.bindBar(state, root, ctx, again);
       if (!renderWork._auto && G.autoRefresh(state, ctx, function () { renderWork._auto = 0; again(); })) { renderWork._auto = 1; var bm = root.querySelector('#g-bar-msg'); if (bm) bm.textContent = '自动刷新中…'; }

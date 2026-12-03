@@ -1,5 +1,7 @@
 # 选词备忘｜how-to / 对比（轻量，配套 No.3 Netlify + 呼应 No.8）
 
+> 归档说明：文中折扣计算器及其配套文件已下线，请跳过相关步骤。其他材料仍可使用。
+
 日期：2026-11-02（周一，Asia/Shanghai）  
 配套主站：`stacked-discount-calculator/`（Black Friday 2026-11-27，约 25 天）  
 今天部署以 **Netlify** 为主；本表只攒词，不换计算器选题。

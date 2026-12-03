@@ -6,11 +6,25 @@
  * 图片和字体走缓存优先。只缓存同源 GET 且 status === 200 的响应。
  * 新版本 install 后自动 skipWaiting；页面在 controllerchange 时刷新一次。
  * 仍接受页面 postMessage {type:'SKIP_WAITING'}。 */
-const CACHE_VERSION = 72;
+const CACHE_VERSION = 80;
 const CACHE_NAME = 'gefei-quest-v' + CACHE_VERSION;
 
 const PRECACHE = [
   './index.html',
+  './app.html',
+  './overview.html',
+  './resources.html',
+  './guides/index.html',
+  './guides/choose-keyword/index.html',
+  './guides/publish-static/index.html',
+  './guides/check-launch/index.html',
+  './toolbox/launch-checklist/index.html',
+  './services/site-launch-review/index.html',
+  './data/public/v1/launch-checklist.json',
+  './css/public.css',
+  './css/sections.css',
+  './js/public.js',
+  './js/launch-checks.js',
   './manifest.webmanifest',
   './daily.json',
   './data/collections/xianyu-zero-cost.json',
@@ -18,9 +32,11 @@ const PRECACHE = [
   './css/tokens.css',
   './css/ui.css',
   './css/themes.css',
+  './css/workspace.css',
   './js/icons.js',
   './js/theme.js',
   './js/nav.js',
+  './js/workspace-ui.js',
   './js/save.js',
   './js/data.js',
   './js/progress.js',
@@ -95,6 +111,12 @@ const PRECACHE = [
   './assets/art/home-mid.webp',
   './assets/art/rank-banner.webp',
   './assets/art/agent-banner.webp',
+  ...['ocean', 'pixel'].flatMap((theme) => [
+    './assets/bg/foot/' + theme + '.webp',
+    './assets/bg/nav/' + theme + '.webp',
+    ...['learn', 'build', 'earn', 'agent', 'library', 'me', 'log'].map((scene) => './assets/bg/page/' + theme + '/' + scene + '.webp'),
+    ...['hero-voyage', 'today-quest', 'home-mid', 'rank-banner', 'agent-banner'].map((art) => './assets/art/' + theme + '/' + art + '.webp'),
+  ]),
   './assets/icons/ink/flag.webp',
   './assets/icons/ink/map.webp',
   './assets/icons/ink/calendar-check.webp',
@@ -195,9 +217,13 @@ async function networkFirst(req) {
   } catch (err) {
     const hit = await cache.match(cacheKey(req)) || await cache.match(req);
     if (hit) return hit;
-    if (nav || /\.html?$/i.test(new URL(req.url).pathname)) {
-      const index = await cache.match('./index.html');
-      if (index) return index;
+    if (nav) {
+      // 匹配真实缓存页面：目录和 /index.html 等价，推广参数不影响离线内容。
+      const url = new URL(req.url);
+      url.search = '';
+      if (url.pathname.endsWith('/')) url.pathname += 'index.html';
+      const page = await cache.match(url.href);
+      if (page) return page;
     }
     return new Response('离线，且没有可用缓存', { status: 503, headers: { 'Content-Type': 'text/plain; charset=utf-8' } });
   }

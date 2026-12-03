@@ -1,5 +1,7 @@
 # Trends 选词清单｜how-to / 对比意图（配套 No.7 + No.8）
 
+> 归档说明：文中折扣计算器及其配套文件已下线，请跳过相关步骤。其他材料仍可使用。
+
 日期：2026-11-01（周日，Asia/Shanghai）  
 配套：榜单 **No.7 Cloudflare Pages 英文工具小站** + **No.8 Google Trends 出海新词**  
 主推计算器：`stacked-discount-calculator/`（黑五相关续作）

@@ -1,0 +1,62 @@
+/* 静态教程和工作台共用栏目；移动端用同一底栏替换顶部栏目。 */
+.camp-mobile { display: none; }
+.camp-sections {
+  display: block; background: var(--bg, var(--paper)); color: var(--ink);
+  border-bottom: 1px solid var(--line); position: relative;
+}
+.camp-sections > div {
+  width: min(1120px, calc(100% - 32px)); margin: auto; display: flex; gap: 1.25rem;
+}
+.camp-sections a, .camp-mobile > a, .camp-more > summary {
+  color: inherit; font: 600 14px/1.4 system-ui,sans-serif; text-decoration: none;
+}
+.camp-sections a {
+  display: inline-flex; align-items: center; min-height: 44px; padding: 0 4px;
+  border-bottom: 3px solid transparent; box-sizing: border-box;
+}
+.camp-sections a[aria-current], .camp-sections a:hover {
+  color: var(--gold-text, var(--teal)); border-color: currentColor; text-decoration: none;
+}
+@media (max-width: 640px) {
+  :root { --camp-nav-height: calc(53px + env(safe-area-inset-bottom, 0px)); }
+  body { padding-bottom: var(--camp-nav-height); }
+  html { scroll-padding-bottom: calc(var(--camp-nav-height) + 8px); }
+  .camp-sections { display: none; }
+  body[data-page] > header .bar { justify-content: space-between; }
+  .camp-mobile {
+    display: grid; grid-template-columns: repeat(5,minmax(0,1fr)); gap: 0;
+    position: fixed; inset: auto 0 0; z-index: 70;
+    box-sizing: border-box; min-height: var(--camp-nav-height);
+    padding: 4px max(4px,env(safe-area-inset-right, 0px)) calc(4px + env(safe-area-inset-bottom, 0px)) max(4px,env(safe-area-inset-left, 0px));
+    color: var(--ink); border-top: 1px solid var(--line);
+    background: linear-gradient(90deg,var(--panel,var(--surface)),transparent),
+      var(--nav-art) center / cover, var(--panel,var(--surface));
+  }
+  .camp-mobile > a, .camp-more > summary {
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    gap: 1px; min-height: 44px; border-radius: 8px; font-size: 11px;
+    white-space: nowrap; cursor: pointer;
+  }
+  .camp-mobile svg { width: 20px; height: 20px; display: block; }
+  .camp-mobile > a[aria-current], .camp-more[open] > summary {
+    color: var(--gold-text, var(--teal));
+    background: color-mix(in srgb, currentColor 12%, transparent);
+    box-shadow: inset 0 -2px currentColor;
+    text-decoration: none;
+  }
+  html[data-theme="pixel"] .camp-mobile :is(a,summary) { border-radius: 2px; }
+  .camp-more > summary { list-style: none; }
+  .camp-more > summary::-webkit-details-marker { display: none; }
+  .camp-more > div {
+    position: absolute; right: max(8px,env(safe-area-inset-right, 0px)); bottom: calc(100% + 6px);
+    background: var(--panel,var(--surface)); border: 1px solid var(--line); border-radius: 8px;
+    box-shadow: 0 8px 28px #0003; padding: 4px; width: min(200px, calc(100% - 16px));
+    max-height: calc(100dvh - var(--camp-nav-height) - 14px); overflow: auto;
+  }
+  .camp-more a { display: flex; align-items: center; min-height: 44px; padding: 0 10px; color: inherit; }
+  .camp-mobile :is(a, summary):focus-visible { outline: 2px solid currentColor; outline-offset: -3px; }
+}
+@media print {
+  .camp-sections, .camp-mobile { display: none; }
+  body { padding-bottom: 0; }
+}

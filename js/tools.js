@@ -246,14 +246,7 @@
     global.__lastDownload = { name: name, blob: blob };
   }
 
-  var CHECKS = [
-    { id: 'https', t: 'HTTPS 可以打开（换手机流量也能访问）', g: 'h-day-3-上线', q: 'q-s1-02' },
-    { id: 'tags', t: 'title 和唯一 h1 都含主词', g: 'h-替换清单-starter' },
-    { id: 'stats', t: '统计已装（GA4 或 Clarity 看到自己的访问）', g: 'h-day-4-统计', q: 'q-s1-03' },
-    { id: 'gsc', t: 'Google Search Console 已验证', g: 'h-day-5-gsc', q: 'q-s1-04' },
-    { id: 'sitemap', t: 'sitemap 已提交（或请求编入索引）', g: 'h-day-6-交地图', q: 'q-s1-05' },
-    { id: 'trust', t: '信任页：About / Privacy / 联系邮箱', g: 'h-替换清单-starter' },
-  ];
+  var CHECKS = global.QuestLaunchChecks;
 
   function tplPicker(cur) {
     return '<fieldset class="kit-tpls"><legend>起步模板</legend><div class="kit-tpl-grid">' + TEMPLATES.map(function (t) {
@@ -406,9 +399,7 @@
     root.querySelectorAll('[data-kc]').forEach(function (cb) {
       cb.addEventListener('change', function () {
         var c = CHECKS.filter(function (x) { return x.id === cb.getAttribute('data-kc'); })[0];
-        kit.checks[c.id] = cb.checked; ctx.save();
-        if (cb.checked && c.q && (state.done || []).indexOf(c.q) < 0 && ctx.tickQuest) ctx.tickQuest(c.q, cb);
-        else ctx.rerender();
+        if (c) ctx.setLaunchCheck(c, cb.checked);
       });
     });
     root.querySelectorAll('.kit-guide').forEach(function (a) {

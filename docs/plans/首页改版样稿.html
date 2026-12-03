@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>出海小站练站营 · 首页改版样稿</title>
+  <style>
+    :root { color-scheme:light; --paper:#fafaf8; --ink:#1c1917; --muted:#57534e; --navy:#1e3a5f; --line:#d6d4ce; }
+    * { box-sizing:border-box; }
+    body { margin:0; background:var(--paper); color:var(--ink); font:16px/1.65 "PingFang SC","Microsoft YaHei",system-ui,sans-serif; }
+    header, main, footer { width:min(1120px,90%); margin:auto; }
+    header, nav, .actions { display:flex; align-items:center; gap:24px; flex-wrap:wrap; }
+    header { padding:22px 0; border-bottom:1px solid var(--line); justify-content:space-between; }
+    a { color:var(--navy); text-underline-offset:4px; }
+    a:focus-visible { outline:3px solid #0f766e; outline-offset:4px; }
+    nav a,.brand { text-decoration:none; }
+    nav a:hover,.brand:hover { text-decoration:underline; }
+    .brand { font-size:20px; font-weight:750; display:flex; align-items:center; gap:10px; }
+    .hero { padding:64px 0; display:grid; grid-template-columns:1fr 1fr; align-items:center; gap:48px; border-bottom:1px solid var(--line); }
+    h1,h2,h3,p,figure { margin:0; }
+    h1 { font-size:clamp(36px,4.7vw,64px); line-height:1.18; letter-spacing:-.045em; font-weight:750; text-wrap:balance; }
+    .intro { margin:22px 0 26px; max-width:29em; font-size:18px; color:var(--muted); }
+    .button { background:var(--navy); color:white; padding:11px 19px; border-radius:8px; text-decoration:none; font-weight:650; }
+    .button:hover { background:#132d4e; }
+    .shot { display:block; overflow:hidden; aspect-ratio:1.8; border-radius:10px; border:1px solid var(--line); background:white; }
+    .shot img { width:100%; height:100%; object-fit:cover; object-position:top; display:block; }
+    figcaption { margin-top:8px; color:var(--muted); font-size:14px; }
+    .body-grid { display:grid; grid-template-columns:3fr 2fr; gap:64px; padding:38px 0 48px; }
+    h2 { font-size:23px; margin-bottom:12px; }
+    .row { display:block; padding:15px 0; border-top:1px solid var(--line); text-decoration:none; }
+    .row:hover h3 { text-decoration:underline; }
+    h3 { font-size:18px; }
+    .row p, aside p, footer { color:var(--muted); }
+    aside { align-self:start; background:#eaf1f0; padding:24px; border-radius:10px; }
+    aside a { display:inline-block; margin-top:14px; font-weight:650; }
+    footer { border-top:1px solid var(--line); padding:18px 0 32px; font-size:14px; }
+    @media(max-width:760px) {
+      header { gap:8px; padding:14px 0; }
+      nav,.actions { gap:16px; }
+      .hero,.body-grid { grid-template-columns:1fr; gap:24px; }
+      .hero { padding:32px 0; }
+      .body-grid { padding:26px 0; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <a class="brand" href="#main"><img src="../../assets/logo.svg" alt="" width="32" height="32">出海小站练站营</a>
+    <nav aria-label="主导航"><a href="#guides">教程</a><a href="../../index.html#work">工作台</a></nav>
+  </header>
+  <main id="main">
+    <section class="hero">
+      <div>
+        <h1>把你的第一个工具小站发到网上</h1>
+        <p class="intro">从一个能在本机运行的页面开始，逐项检查部署、搜索收录和访问统计。</p>
+        <div class="actions"><a class="button" href="../../index.html#war-kit">打开上线清单</a></div>
+      </div>
+      <figure><img alt="帆船驶向海上日出" src="../../assets/art/hero-voyage.webp" style="max-width:100%"><figcaption>练站营 · 从第一个工具出发</figcaption></figure>
+    </section>
+    <div class="body-grid">
+      <section id="guides">
+        <h2>从哪一步开始？</h2>
+        <a class="row" href="../../index.html#war-keywords"><h3>选出第一个值得试的关键词</h3><p>把候选词放到同一张表里，记录搜索结果和判断依据。</p></a>
+        <a class="row" href="../../index.html#guide-station-one-playbook"><h3>把本地页面部署成公开网址</h3><p>按站一手册完成部署，用手机检查页面是否能打开。</p></a>
+        <a class="row" href="../../index.html#war-kit"><h3>逐项确认上线准备</h3><p>检查标题、统计、站点地图和联系方式，记录完成进度。</p></a>
+      </section>
+      <aside><h2>已经开始练站？</h2><p>回到工作台，查看自己的站点、任务和最近一次复盘。</p><a href="../../index.html#work">进入工作台 →</a></aside>
+    </div>
+  </main>
+  <footer>出海小站练站营 · 首页设计预览</footer>
+</body>
+</html>

@@ -280,7 +280,7 @@
 - 高度（1280×800，scrollHeight/800）：ocean/ink 2.97，pixel 3.00（≤3.0）；390 scrollWidth=390。
 - 未新制图；截图 `/workspace/gefei-shots/rank-banner-final-{ocean,ink,pixel}.png`。
 
-## 竞品缺口三行卡（2026-12-01，CACHE 72 / changelog #120）
+## 竞品缺口三行卡（2026-12-01，合入时 CACHE 80 / changelog #123）
 - 首页 `#home-today` 今日任务带，`.home-dig15-slot` 之后新增 `.gap-card-slot.home-gap-slot`，`QuestGapCard.mount`。
 - 数据独立 key `gefei-gap-card-v1`，不读写 `gefei-quest-save-v1`。五栏必填，缺了 toast 不写空卡。
 - 已存条目可折叠；删除走 `QuestModal.confirmAsk`（无 `window.confirm`）。复制大纲：`目标词：` / `竞品：` / `已覆盖：` / `没写到：` / `我这一页补上：`；多卡空行 + `---`。
