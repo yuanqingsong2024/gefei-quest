@@ -279,3 +279,10 @@
 - 改动：桌面改为约 360×144 限宽高条（仍在 `.rank-bar.has-banner` 日期旁）；三主题 `object-position` 对准宝箱；figcaption small 桌面也显示；手机全宽 2:1 置顶不变。
 - 高度（1280×800，scrollHeight/800）：ocean/ink 2.97，pixel 3.00（≤3.0）；390 scrollWidth=390。
 - 未新制图；截图 `/workspace/gefei-shots/rank-banner-final-{ocean,ink,pixel}.png`。
+
+## 竞品缺口三行卡（2026-12-01，合入时 CACHE 80 / changelog #123）
+- 首页 `#home-today` 今日任务带，`.home-dig15-slot` 之后新增 `.gap-card-slot.home-gap-slot`，`QuestGapCard.mount`。
+- 数据独立 key `gefei-gap-card-v1`，不读写 `gefei-quest-save-v1`。五栏必填，缺了 toast 不写空卡。
+- 已存条目可折叠；删除走 `QuestModal.confirmAsk`（无 `window.confirm`）。复制大纲：`目标词：` / `竞品：` / `已覆盖：` / `没写到：` / `我这一页补上：`；多卡空行 + `---`。
+- 自测：`node --check`；vm 逻辑（坏 JSON、formatOne/formatAll、独立存档）；Playwright 1280/390：折叠卡、保存刷新仍在、不 fetch 竞品 URL、复制大纲、编辑、页内删除、390 scrollWidth=390。
+- 未改 site-check、nav.js、挖词卡 / 15 分钟卡 / 选词练习板既有逻辑。
