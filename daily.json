@@ -2,9 +2,9 @@
   "site": "出海小站练站营",
   "url": "https://yuanqingsong2024.github.io/gefei-quest/",
   "schema": 1,
-  "generatedAt": "2026-12-03T11:03:10.885Z",
-  "latestId": 125,
-  "latestDate": "2026-12-03",
+  "generatedAt": "2026-12-04T00:49:49.952Z",
+  "latestId": 126,
+  "latestDate": "2026-12-04",
   "links": {
     "stats": "https://yuanqingsong2024.github.io/gefei-quest/#me-stats",
     "changelog": "https://yuanqingsong2024.github.io/gefei-quest/#changelog",
@@ -13,6 +13,18 @@
     "rank": "https://yuanqingsong2024.github.io/gefei-quest/#war-rank"
   },
   "entries": [
+    {
+      "id": 126,
+      "date": "2026-12-04",
+      "tag": "赚钱榜",
+      "title": "每日赚钱榜 · 2026-12-04",
+      "items": [
+        "No.1 InMotion Hosting Affiliate：写主机或 WordPress 教程，官方联盟页写明合资格产品成交可拿一次性佣金、最高约200美元，并提供 Shared、WordPress、VPS、独立服务器和云主机等产品；跟踪 Cookie 约90天，按月打款；申请经 Impact Radius 提交，须审核通过（以官方联盟页为准）",
+        "No.2 SendOwl：上架自己拥有版权的数字下载、软件授权或会员内容，官方定价页标题写明不对营业额抽成；Launch 档展示约39美元/月（页上另列约32.50美元/月并标注2 months free，以结账页为准），滚动12个月约5000笔订单或约1万美元销售额、每月约20GB带宽，超量会通知并升级；支付走 Stripe 或 PayPal，另计支付处理费（以官方定价页为准）",
+        "No.3 AWS Amplify Basic：按官方定价页用每月约0美元的 Basic 档部署英文工具或指南小站做验证；官方写明最多约25个应用、计算约5个 vCPU 小时、内存约400个 GB 小时、流量约100GB、请求约100万次，额度用尽后该资源会暂停到下个账期，Basic 不会产生费用；有稳定需求后再考虑约20美元/月的 Pro 档，并申请 AdSense 或联盟（以官方定价页为准）"
+      ],
+      "url": "https://yuanqingsong2024.github.io/gefei-quest/#war-rank"
+    },
     {
       "id": 125,
       "date": "2026-12-03",
@@ -115,41 +127,30 @@
         "No.3 Sevalla：按官方定价页用静态站点托管部署英文工具或指南小站；官方写明静态托管无月费，每个账户账期内含约100GB流量、约600分钟构建和最多约100个站点（单站约1GB），超出后流量约0.10美元/GB、构建约0.05美元/分钟，须绑卡并遵守公平使用政策"
       ],
       "url": "https://yuanqingsong2024.github.io/gefei-quest/#war-rank"
-    },
-    {
-      "id": 116,
-      "date": "2026-11-26",
-      "tag": "内容",
-      "title": "AI生活合集新增「代打电话办生活小事」场景文选题",
-      "items": [
-        "「AI生活起号选题方案」合集置顶新增：让AI代打电话办生活小事——先写清诉求再授权，问排队、订包间、找失物、问快递；结果对照录音核对，预订和付款本人确认；含跟做闭环、提示词两则、小红书与闲鱼跟做包角度",
-        "附 IT之家／潞源、新京报贝壳财经／程子姣、每日经济新闻／可杨与李宇彤、钛媒体／字母AI 来源口径；千问Go全面开放免费是11-25媒体报道，不要写成我们的实测；每经排队咨询与耗时「与自行拨打差别不大」为记者实测，钛媒体「一两分钟」、烤鸭店未订上为作者体验，不得写成读者案例；小豆仍为邀请制公测，代打暂不支持境外与私人号码；能在官方App完成的预订和查询优先走官方入口；外呼须本人授权，打完对照录音，预订、改约、付款本人确认；不代拨私人号码，不索要验证码或支付信息，不承诺一定打通、订上或找回失物；与11-03元宝生活办事台、11-17豆包找店、11-07家庭事务盯梢员、11-24售后工单整理员区分。SW 缓存 70"
-      ],
-      "url": "https://yuanqingsong2024.github.io/gefei-quest/#war-rank-ai-life"
     }
   ],
   "rank": {
-    "date": "2026-12-03",
+    "date": "2026-12-04",
     "url": "https://yuanqingsong2024.github.io/gefei-quest/#war-rank",
     "json": "https://yuanqingsong2024.github.io/gefei-quest/data/rank.json",
     "top3": [
       {
         "rank": 1,
-        "name": "DreamHost Affiliate：写主机或 WordPress 教程，官方联盟页按产品与付费周期列出一次性佣金，例如 Web Hosting Launch 月付约15美元、年付约50美元，DreamPress 20 的3年付最高约1000美元；官方联盟条款写明须在点击跟踪链接后约30天内完成注册、合资格账户须保持有效付费至少约97天，核准佣金经银行转账、通常在每月最后一个工作日前发放（无最低打款门槛，以官方联盟页与条款为准）",
+        "name": "InMotion Hosting Affiliate：写主机或 WordPress 教程，官方联盟页写明合资格产品成交可拿一次性佣金、最高约200美元，并提供 Shared、WordPress、VPS、独立服务器和云主机等产品；跟踪 Cookie 约90天，按月打款；申请经 Impact Radius 提交，须审核通过（以官方联盟页为准）",
         "type": "联盟营销",
-        "source_url": "https://www.dreamhost.com/affiliates/"
+        "source_url": "https://www.inmotionhosting.com/affiliates"
       },
       {
         "rank": 2,
-        "name": "Gumroad：上架自己拥有版权的数字下载、课程或会员，官方定价页写明无月费；经个人主页或直接购买链接成交每笔约收10%加0.50美元，经 Discover 市场成交的新客户每笔约收30%；自约2025-01-01起由 Gumroad 作为商户（Merchant of Record）代收代缴适用的销售税或增值税（以官方定价页为准）",
+        "name": "SendOwl：上架自己拥有版权的数字下载、软件授权或会员内容，官方定价页标题写明不对营业额抽成；Launch 档展示约39美元/月（页上另列约32.50美元/月并标注2 months free，以结账页为准），滚动12个月约5000笔订单或约1万美元销售额、每月约20GB带宽，超量会通知并升级；支付走 Stripe 或 PayPal，另计支付处理费（以官方定价页为准）",
         "type": "数字产品/接单",
-        "source_url": "https://gumroad.com/pricing"
+        "source_url": "https://www.sendowl.com/pricing"
       },
       {
         "rank": 3,
-        "name": "Netlify Free 积分档：按官方定价页用每月约300积分部署英文工具或指南小站做验证；官方定价页写明免费档约0美元，含自定义域名和 SSL、全球 CDN，可从 Git 部署；生产部署每次约15积分、流量约20积分/GB、网页请求每约1万次约2积分，积分用尽后站点会暂停（以官方定价页与账单说明为准）",
+        "name": "AWS Amplify Basic：按官方定价页用每月约0美元的 Basic 档部署英文工具或指南小站做验证；官方写明最多约25个应用、计算约5个 vCPU 小时、内存约400个 GB 小时、流量约100GB、请求约100万次，额度用尽后该资源会暂停到下个账期，Basic 不会产生费用；有稳定需求后再考虑约20美元/月的 Pro 档，并申请 AdSense 或联盟（以官方定价页为准）",
         "type": "出海小站",
-        "source_url": "https://www.netlify.com/pricing/"
+        "source_url": "https://aws.amazon.com/amplify/pricing/"
       }
     ]
   }
