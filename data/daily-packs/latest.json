@@ -1,26 +1,44 @@
 {
-  "date": "2026-11-07",
+  "date": "2026-12-05",
   "timezone": "Asia/Shanghai",
-  "updated": "2026-11-07T09:17:45+08:00",
+  "updated": "2026-12-05T09:35:00+08:00",
   "title": "周末执行包｜闲鱼公众号排版首条上架（不换新项目）",
-  "source": "attachments/2026-11-07",
+  "source": "attachments/2026-12-05",
   "primary": [
-    "闲鱼 公众号文章排版与配图 · 上架 1 条（续 11/04 素材）"
+    "闲鱼 公众号文章排版与配图 · 上架 1 条（续 11/04、11/07、11/14、11/21、11/28 素材）"
   ],
-  "side": [],
+  "side": [
+    "Stacked Discount Calculator 复核/部署（黑五与网络星期一已过；圣诞约20天；仅主线完成后）"
+  ],
   "deferred": [
-    "本周榜新闲鱼位（简历优化等）— 首条未上架不换",
-    "海外联盟/店铺（Shopify/Lemon/Etsy/YouTube/Canva/Semrush）",
-    "HN 新词对照（站未起）"
+    "本周榜新闲鱼位（独立站定价页与 FAQ 英文文案定制、新 Agent 货架对照手册等）— 首条未上架不换",
+    "海外联盟/店铺（InMotion / Carrd / SendOwl / StreetLib / ComeUp / GitHub Sponsors 等）",
+    "AWS Amplify 等新托管路径 — 沿用已有 Render 备忘",
+    "twelve.tools 新品评测站、年终内容窗（Wrapped / Recap）— 不占本周末主线"
   ],
   "files": [
     {
-      "path": "开闲鱼新号卖原创方案-当天清单.md",
-      "kind": "checklist",
-      "note": "实名开号红线与首发流程备忘"
+      "path": "stacked-discount-calculator/_redirects",
+      "kind": "deploy-helper",
+      "note": "可选"
     },
     {
-      "path": "本周末执行单-2026-11-07.md",
+      "path": "stacked-discount-calculator/index.html",
+      "kind": "page-draft",
+      "note": "黑五与网络星期一已过；圣诞约20天倒计时；无跟踪"
+    },
+    {
+      "path": "stacked-discount-calculator/render-static-notes.md",
+      "kind": "deploy-notes",
+      "note": "Render 静态站；有地址则只复核；不换 Amplify"
+    },
+    {
+      "path": "开闲鱼新号卖原创方案-当天清单.md",
+      "kind": "checklist",
+      "note": "实名开号红线备忘；本周末仍只上架公众号排版 1 条"
+    },
+    {
+      "path": "本周末执行单-2026-12-05.md",
       "kind": "exec-card",
       "note": "周末2小时内步骤：先问进度、主推上架公众号排版、周复盘"
     },
