@@ -1,0 +1,149 @@
+{
+  "date": "2026-12-05",
+  "updated": "2026-12-05T10:42:03+08:00",
+  "weekday": "weekend",
+  "items": [
+    {
+      "id": "breezy-weather-breezy-weather",
+      "rank": 1,
+      "name": "Breezy Weather（出门天气看板）",
+      "category": "生活",
+      "summary": "开源的 Android 天气应用（LGPL-3.0）：可看最长 16 天的日报、小时预报、未来一小时降水、气象预警、体感温度、空气质量和花粉等，并支持桌面小组件与实时壁纸。官方写明支持 50 多种天气源；添加地点时，若支持该国官方源会优先建议。有完整简体中文界面（values-zh-rCN）。无专有依赖，GitHub Actions 构建并发布安装包。Android 5.0+（API 21）。推荐安装 standard 版（含「Mixed China sources」中国源，聚合北京气象、彩云天气和 CNEMC），不要用 F-Droid 默认仓库里的 _freenet 版——那个精简版不含中国源。包名 org.breezyweather。本工具只提供天气预报和预警信息，不能当作唯一出行依据。",
+      "why": "早晨/出门效率（不是又一个日历或习惯打卡）：起床后打开今天和未来一小时降水、预警和体感温度，决定要不要带伞、穿厚一点，或把晨跑改到室内。周末若计划晾衣或短途出行，再看未来几天的降雨和空气质量，避开明显的雨天或污染高峰。可打包「出门前 3 分钟看天气」跟做——怎么安装 standard 版、怎么添加家里和公司两个地点、怎么看短时降水和预警；不要承诺「看了就不会淋雨」。",
+      "url": "https://github.com/breezy-weather/breezy-weather",
+      "repo": "breezy-weather/breezy-weather",
+      "stars": 12230,
+      "tags": [
+        "早晨",
+        "天气",
+        "出门",
+        "预警",
+        "短时降水",
+        "中国源",
+        "中文",
+        "安卓",
+        "F-Droid"
+      ],
+      "steps": [
+        "请安装 standard 版：到 GitHub Releases 下载 breezy-weather-v6.2.2_standard.apk（也可核验证书 SHA-256：29d435f70aa9aec3c1faff7f7ffa6e15785088d87f06ecfcab9c3cc62dc269d8），或在 F-Droid 客户端添加 IzzyOnDroid（https://apt.izzysoft.de/fdroid/repo）或 Breezy 官方源（https://breezy-weather.github.io/fdroid-repo/fdroid/repo）再安装。不要用 F-Droid 默认仓库里的 _freenet 包，那一版没有中国源",
+        "打开应用，添加家里的地点；在中国一般会建议「China」源（北京气象、彩云天气、CNEMC）。再按需添加公司或常去的地点",
+        "第二天早晨先看当天预报、短时降水和预警，再决定带伞、穿衣或是否出门跑步；也可把小组件放到桌面。预报和预警不能当作唯一出行依据"
+      ],
+      "risk": "GitHub 最新正式版为 6.2.2（2026-08-23 发布），仓库此后仍有提交，请以 Releases 里带 _standard 的包为准。F-Droid 默认仓库提供的是 6.2.2_freenet，只含 Open-Meteo 等可自托管的自由网络源，不含 Mixed China sources；在中国若需要本地源，必须改走 GitHub standard、IzzyOnDroid 或 Breezy 官方 F-Droid 源，并在应用详情里锁定更新来源，避免不同风味交叉更新。中国源可提供最长 15 天日报、1 天小时报、短时临近降水、预警、空气质量和地点搜索，但不提供降水量数值、紫外线、气压等（见官方 SOURCES.md）。需要联网获取天气；预报和预警都不是保证，不能当唯一出行或户外活动依据。LGPL-3.0。不要去自托管天气源。",
+      "sources": [
+        {
+          "title": "README.md（功能、下载与证书指纹）",
+          "url": "https://github.com/breezy-weather/breezy-weather/blob/main/README.md"
+        },
+        {
+          "title": "INSTALL.md（standard / freenet 风味与安装来源）",
+          "url": "https://github.com/breezy-weather/breezy-weather/blob/main/INSTALL.md"
+        },
+        {
+          "title": "docs/SOURCES.md（China 源能力与限制）",
+          "url": "https://github.com/breezy-weather/breezy-weather/blob/main/docs/SOURCES.md"
+        },
+        {
+          "title": "GitHub Releases（请下 *_standard.apk）",
+          "url": "https://github.com/breezy-weather/breezy-weather/releases"
+        },
+        {
+          "title": "F-Droid 默认仓库（_freenet，不含中国源）",
+          "url": "https://f-droid.org/packages/org.breezyweather/"
+        }
+      ]
+    },
+    {
+      "id": "samamco-track-and-graph",
+      "rank": 2,
+      "name": "Track & Graph（家庭健康记录本）",
+      "category": "生活",
+      "summary": "开源的 Android 个人数据记录与图表应用（GPL-3.0-or-later）：可以为每类数据建一个 Tracker，记下数值、时间/时长、可选标签和备注，再用折线图、柱状图等看自己的记录。支持分组，一组里可以用快捷入口一次记下多条。无需账号、无广告、功能不设付费墙；作者声明不会把你记录的个人数据传到网上，数据默认留在本机，可自行备份。Android 7.0+，F-Droid 与 Google Play 均有，包名 com.samco.trackandgraph。作者在 README 写明目前不打算支持其他语言，界面没有简体中文。本工具只做你自己的记录和回顾，不做诊断，也不判断数值是否正常。",
+      "why": "家庭健康资料整理（不是诊疗，也不是又一个只看 Health Connect 的看板）：把家用血压计测得的收缩压、舒张压记在两个 Tracker 里，或把体重、睡眠时长（用「时间或时长」类型）放进同一分组，早上测完用分组快捷入口一次记完，周末打开折线图看自己这周记下了什么。带老人复诊时，可把记录导出或对照图表，作为「自己记下来的本子」，仍以医疗机构的测量和判断为准。可打包「家庭健康记录模板」跟做——如何建分组、建 2–4 个记录项、一次记多条、做一个折线图，以及备份；必须标明不做诊断、不解读是否正常。",
+      "url": "https://github.com/SamAmco/track-and-graph",
+      "repo": "SamAmco/track-and-graph",
+      "stars": 668,
+      "tags": [
+        "家庭健康资料",
+        "记录",
+        "图表",
+        "离线",
+        "安卓",
+        "F-Droid",
+        "不做诊断"
+      ],
+      "steps": [
+        "用 F-Droid 安装 Track & Graph（包名 com.samco.trackandgraph，建议版 10.5.1），不要侧载来路不明的 APK",
+        "先建一个分组（例如「家庭健康资料」），再加 2–4 个记录项：如收缩压、舒张压、体重，以及「时间或时长」类型的睡眠时长。只用它记下自己测得或观察到的数字，不要让应用判断正不正常",
+        "当天记下第一条后，用分组的快捷入口一次补记其余项；再做一个简单折线图看自己的记录。先不要使用 Lua 脚本或自定义函数。记完后立刻在应用内做一次备份，并把备份拷到手机之外。本工具不做诊断"
+      ],
+      "risk": "F-Droid 建议版为 10.5.1（2026-10-14 上架），与 GitHub 最新正式版 v10.5.1（2026-10-11 发布）一致。Android 7.0+。界面没有简体中文，作者明确表示目前不打算支持其他语言。只记录你输入的数字，不提供医学解释、用药建议或诊断，也不能替代医院或体检；曲线起伏不代表病情好转或恶化。F-Droid 权限列表含网络权限，但作者声明不会把追踪数据存到网上；备份若放到网盘，请自行判断风险，尤其不要把家庭健康数据传到不信任的位置。批量修改记录前应先备份，该操作不可撤销。GPL-3.0-or-later。国内 Google Play 可能打不开，建议走 F-Droid。",
+      "sources": [
+        {
+          "title": "README.md（隐私说明、许可与「暂不支持其他语言」）",
+          "url": "https://github.com/SamAmco/track-and-graph/blob/master/README.md"
+        },
+        {
+          "title": "官方文档：开始记录",
+          "url": "https://samamco.github.io/track-and-graph/tutorial/tracking/"
+        },
+        {
+          "title": "F-Droid（com.samco.trackandgraph，建议版 10.5.1）",
+          "url": "https://f-droid.org/packages/com.samco.trackandgraph/"
+        },
+        {
+          "title": "文档站点",
+          "url": "https://samamco.github.io/track-and-graph/"
+        }
+      ]
+    },
+    {
+      "id": "medvedev91-timeto-me",
+      "rank": 3,
+      "name": "timeto.me（晨间清单与限时）",
+      "category": "生活",
+      "summary": "开源的跨端个人效率应用（GPL-3.0）：用「活动」组织一天，每个活动可搭配倒计时或正计时、清单和任务。作者把自己的用法写进了 README：起床先打开 Morning，用倒计时限制晨间时长，用清单逐项做完（洗漱、出门前检查等），清单完成即标记该活动完成。也有 iOS（App Store）和 Android（Google Play / F-Droid），包名 me.timeto.app。无广告。界面目前为英文，未见简体中文。计时器按设计会一直走，没有停止键，要结束当前活动只能切换到下一个活动，从而留下全天时间记录。默认会带一套接近作者的活动设置，可先只用 Morning，不必一次搭完整套系统。本工具只帮你勾清单和限时，不保证更有效率。",
+      "why": "早晨/日程效率（晨间把事做完，不是又一个日历、习惯打卡或番茄钟）：把「喝水、洗漱、看天气、出门带钥匙/伞」写成 Morning 清单，倒计时设成 30–60 分钟，起床先点这个活动，按清单做完再出门。周末也可以另做一份更短的「周末早晨」清单，或用作者示例里的 Small Tasks，给家务留 30 分钟倒计时。可打包「一条晨间清单」跟做——如何改或新建 Morning 活动、如何写 5 条清单、如何设倒计时；须说明界面为英文，且计时器不能直接停止。",
+      "url": "https://github.com/Medvedev91/timeto.me",
+      "repo": "Medvedev91/timeto.me",
+      "stars": 741,
+      "tags": [
+        "早晨",
+        "日程效率",
+        "清单",
+        "计时",
+        "安卓",
+        "iOS",
+        "F-Droid"
+      ],
+      "steps": [
+        "用 F-Droid 安装 timeto.me（包名 me.timeto.app）；若 F-Droid 版本落后，再对照 GitHub Release v2026.12.01.627。iPhone 可用 App Store。不要侧载来路不明的 APK",
+        "先只处理 Morning 这一个活动：写 4–6 条自己每天起床后要做的事（例如喝水、洗漱、看天气、检查钥匙和伞），并把倒计时设成你觉得够用但不想再拖的时长（例如 45 分钟）",
+        "第二天起床先点 Morning，按清单做完。计时器不能直接停止，做完或要开始别的事时，再切到下一个活动。不必一开始就配置作者的全部活动"
+      ],
+      "risk": "GitHub 最新正式版为 v2026.12.01.627（2026-12-01 发布）。界面为英文，没有简体中文。计时器按设计一直运行，没有停止选项，只能靠切换活动结束当前项，也会留下全天时间记录；不需要这种 24/7 追踪就请谨慎使用，也不要把它当成必须完成的考核。应用按作者自己的效率方法设计，默认活动需要按你的生活改，不是装完就能自动规划一天。隐私政策（2026-11-15 生效）写明不收集个人数据、不使用 Cookie/SDK 追踪、不向外部服务传输数据；同时写下载时可能涉及 IP 和操作系统信息，请自行阅读 https://timeto.me/app_policy.html。GPL-3.0。国内 Google Play 可能打不开，建议 Android 走 F-Droid 或官方 Release。不承诺提高效率。",
+      "sources": [
+        {
+          "title": "README.md（Morning 清单与计时、活动设置）",
+          "url": "https://github.com/Medvedev91/timeto.me/blob/main/README.md"
+        },
+        {
+          "title": "官方网站",
+          "url": "https://timeto.me/"
+        },
+        {
+          "title": "隐私政策（2026-11-15 生效）",
+          "url": "https://timeto.me/app_policy.html"
+        },
+        {
+          "title": "F-Droid（me.timeto.app）",
+          "url": "https://f-droid.org/packages/me.timeto.app/"
+        },
+        {
+          "title": "GitHub Releases",
+          "url": "https://github.com/Medvedev91/timeto.me/releases"
+        }
+      ]
+    }
+  ]
+}
