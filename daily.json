@@ -2,9 +2,9 @@
   "site": "出海小站练站营",
   "url": "https://yuanqingsong2024.github.io/gefei-quest/",
   "schema": 1,
-  "generatedAt": "2026-12-02T00:46:10.681Z",
-  "latestId": 121,
-  "latestDate": "2026-12-02",
+  "generatedAt": "2026-12-04T00:49:49.952Z",
+  "latestId": 126,
+  "latestDate": "2026-12-04",
   "links": {
     "stats": "https://yuanqingsong2024.github.io/gefei-quest/#me-stats",
     "changelog": "https://yuanqingsong2024.github.io/gefei-quest/#changelog",
@@ -13,6 +13,63 @@
     "rank": "https://yuanqingsong2024.github.io/gefei-quest/#war-rank"
   },
   "entries": [
+    {
+      "id": 126,
+      "date": "2026-12-04",
+      "tag": "赚钱榜",
+      "title": "每日赚钱榜 · 2026-12-04",
+      "items": [
+        "No.1 InMotion Hosting Affiliate：写主机或 WordPress 教程，官方联盟页写明合资格产品成交可拿一次性佣金、最高约200美元，并提供 Shared、WordPress、VPS、独立服务器和云主机等产品；跟踪 Cookie 约90天，按月打款；申请经 Impact Radius 提交，须审核通过（以官方联盟页为准）",
+        "No.2 SendOwl：上架自己拥有版权的数字下载、软件授权或会员内容，官方定价页标题写明不对营业额抽成；Launch 档展示约39美元/月（页上另列约32.50美元/月并标注2 months free，以结账页为准），滚动12个月约5000笔订单或约1万美元销售额、每月约20GB带宽，超量会通知并升级；支付走 Stripe 或 PayPal，另计支付处理费（以官方定价页为准）",
+        "No.3 AWS Amplify Basic：按官方定价页用每月约0美元的 Basic 档部署英文工具或指南小站做验证；官方写明最多约25个应用、计算约5个 vCPU 小时、内存约400个 GB 小时、流量约100GB、请求约100万次，额度用尽后该资源会暂停到下个账期，Basic 不会产生费用；有稳定需求后再考虑约20美元/月的 Pro 档，并申请 AdSense 或联盟（以官方定价页为准）"
+      ],
+      "url": "https://yuanqingsong2024.github.io/gefei-quest/#war-rank"
+    },
+    {
+      "id": 125,
+      "date": "2026-12-03",
+      "tag": "新功能",
+      "title": "工具发掘可按已发布日期翻看往期",
+      "items": [
+        "工具发掘（#war-tools）可用日期下拉和「上一日 / 下一日」翻看已发布往期；默认仍是最新一天，缺失日直接跳过",
+        "不承诺收益。SW 缓存 82"
+      ],
+      "url": "https://yuanqingsong2024.github.io/gefei-quest/#war-tools"
+    },
+    {
+      "id": 124,
+      "date": "2026-12-03",
+      "tag": "内容",
+      "title": "AI生活合集新增「家电故障码翻译员」场景文选题",
+      "items": [
+        "「AI生活起号选题方案」合集置顶新增：让AI当家电故障码翻译员——先拍屏幕和铭牌，对照说明书再动手；燃气、拆机、带电的别自己修；含跟做闭环、提示词两则、小红书与闲鱼跟做包角度",
+        "此为常青方法稿，不要写成我方或读者实测。按原厂说明书翻译这一次的故障码，不是维修代办，也不是 JoyAI／维修 App 测评。方法依据 IT Yes, OK!（2026-11-07）与「我不加班」（2026-10-25），法规依据《城镇燃气管理条例》（2016年修订）及深圳市住建局「四步」应急页。与11-07家庭事务盯梢员、11-24售后工单整理员区分。SW 缓存 81"
+      ],
+      "url": "https://yuanqingsong2024.github.io/gefei-quest/#war-rank-ai-life"
+    },
+    {
+      "id": 123,
+      "date": "2026-12-03",
+      "tag": "新功能",
+      "title": "首页新增「竞品缺口三行卡」：上站前手写对照",
+      "items": [
+        "首页今日任务带新增可折叠「竞品缺口三行卡」：手填目标词与一条竞品标题或 URL，再写已覆盖 / 没写到 / 我这一页补上",
+        "保存为可折叠短卡，可复制单卡或全部纯文本大纲；草稿只存本机。不抓取竞品页，不调用付费接口或外部 AI。SW 缓存 80"
+      ],
+      "url": "https://yuanqingsong2024.github.io/gefei-quest/#home-today"
+    },
+    {
+      "id": 122,
+      "date": "2026-12-03",
+      "tag": "赚钱榜",
+      "title": "每日赚钱榜 · 2026-12-03",
+      "items": [
+        "No.1 DreamHost Affiliate：写主机或 WordPress 教程，官方联盟页按产品与付费周期列出一次性佣金，例如 Web Hosting Launch 月付约15美元、年付约50美元，DreamPress 20 的3年付最高约1000美元；官方联盟条款写明须在点击跟踪链接后约30天内完成注册、合资格账户须保持有效付费至少约97天，核准佣金经银行转账、通常在每月最后一个工作日前发放（无最低打款门槛，以官方联盟页与条款为准）",
+        "No.2 Gumroad：上架自己拥有版权的数字下载、课程或会员，官方定价页写明无月费；经个人主页或直接购买链接成交每笔约收10%加0.50美元，经 Discover 市场成交的新客户每笔约收30%；自约2025-01-01起由 Gumroad 作为商户（Merchant of Record）代收代缴适用的销售税或增值税（以官方定价页为准）",
+        "No.3 Netlify Free 积分档：按官方定价页用每月约300积分部署英文工具或指南小站做验证；官方定价页写明免费档约0美元，含自定义域名和 SSL、全球 CDN，可从 Git 部署；生产部署每次约15积分、流量约20积分/GB、网页请求每约1万次约2积分，积分用尽后站点会暂停（以官方定价页与账单说明为准）"
+      ],
+      "url": "https://yuanqingsong2024.github.io/gefei-quest/#war-rank"
+    },
     {
       "id": 121,
       "date": "2026-12-02",
@@ -70,87 +127,30 @@
         "No.3 Sevalla：按官方定价页用静态站点托管部署英文工具或指南小站；官方写明静态托管无月费，每个账户账期内含约100GB流量、约600分钟构建和最多约100个站点（单站约1GB），超出后流量约0.10美元/GB、构建约0.05美元/分钟，须绑卡并遵守公平使用政策"
       ],
       "url": "https://yuanqingsong2024.github.io/gefei-quest/#war-rank"
-    },
-    {
-      "id": 116,
-      "date": "2026-11-26",
-      "tag": "内容",
-      "title": "AI生活合集新增「代打电话办生活小事」场景文选题",
-      "items": [
-        "「AI生活起号选题方案」合集置顶新增：让AI代打电话办生活小事——先写清诉求再授权，问排队、订包间、找失物、问快递；结果对照录音核对，预订和付款本人确认；含跟做闭环、提示词两则、小红书与闲鱼跟做包角度",
-        "附 IT之家／潞源、新京报贝壳财经／程子姣、每日经济新闻／可杨与李宇彤、钛媒体／字母AI 来源口径；千问Go全面开放免费是11-25媒体报道，不要写成我们的实测；每经排队咨询与耗时「与自行拨打差别不大」为记者实测，钛媒体「一两分钟」、烤鸭店未订上为作者体验，不得写成读者案例；小豆仍为邀请制公测，代打暂不支持境外与私人号码；能在官方App完成的预订和查询优先走官方入口；外呼须本人授权，打完对照录音，预订、改约、付款本人确认；不代拨私人号码，不索要验证码或支付信息，不承诺一定打通、订上或找回失物；与11-03元宝生活办事台、11-17豆包找店、11-07家庭事务盯梢员、11-24售后工单整理员区分。SW 缓存 70"
-      ],
-      "url": "https://yuanqingsong2024.github.io/gefei-quest/#war-rank-ai-life"
-    },
-    {
-      "id": 115,
-      "date": "2026-11-26",
-      "tag": "赚钱榜",
-      "title": "每日赚钱榜 · 2026-11-26",
-      "items": [
-        "No.1 Hostinger Affiliate：写主机或 WordPress 教程，官方联盟协议写明合资格 Shared/Cloud/VPS 等服务的首次购买（须约12个月及以上）可拿最高约40%佣金；收入分成类报价单笔上限约300美元，一个月期、续费和升级不产生佣金（以协议与打款说明为准）",
-        "No.2 Teachable：上架课程、教练服务或数字下载，官方定价页写明可免费试用约7天并提供约30天退款保证；月付展示 Starter 约39美元/月且每笔另收约7.5%交易费，Builder 约89美元/月、Growth 约189美元/月在使用 Teachable Payments 时不再收平台交易费（另计支付处理费，促销价以定价页当时显示为准）",
-        "No.3 Vercel：按官方条款用 Pro 档部署可商业化的英文工具或指南小站；官方服务条款写明 Hobby 档仅限个人或非商业用途，商业站点应使用 Pro（官方定价页写明约20美元/月，含更高流量与请求额度，超出按定价页计费）"
-      ],
-      "url": "https://yuanqingsong2024.github.io/gefei-quest/#war-rank"
-    },
-    {
-      "id": 114,
-      "date": "2026-11-25",
-      "tag": "学习",
-      "title": "AEO / GEO / SEO 专栏上线",
-      "items": [
-        "学习下新增子页：原则要点、两份练站清单内链，以及每周二、周六各一则附来源的公开资讯。",
-        "首刊两条来自 Google Search Central（生成式 AI 优化指南、SEO Starter Guide），核对时间 2026-11-25。不承诺流量、排名或引用。SW 缓存 69"
-      ],
-      "url": "https://yuanqingsong2024.github.io/gefei-quest/#geo-seo"
-    },
-    {
-      "id": 113,
-      "date": "2026-11-25",
-      "tag": "赚钱榜",
-      "title": "每日赚钱榜 · 2026-11-25",
-      "items": [
-        "No.1 Kinsta Affiliate：写 WordPress 托管或迁移教程，官方联盟页写明推荐合资格 Managed Hosting for WordPress 新客可拿一次性约50至500美元奖金，外加约10%按月终身分成（须审核；托管推荐有约2个月合格期，打款走 PayPal 或账户余额，以官方页、文档与条款为准）",
-        "No.2 Podia：上架课程、社群或数字下载，官方定价页写明可免费试用约14天且无须先绑卡；年付展示 Mover 约42美元/月（年付约504美元）另加约5%平台交易费，Shaker 年付展示约84美元/月、Earthquaker 约150美元/月，官方帮助中心写明后两档不再收 Podia 交易费（另计 Stripe 或 PayPal 处理费，月付标价以定价页为准）",
-        "No.3 Render：按官方定价页用 Hobby 档部署英文工具或指南小站；官方写明 Hobby 档约0美元/月另计计算资源，含约5GB流量并可绑定自定义域名，计算资源提供约0美元/月的 Free 档（约512MB内存，以官方定价页为准）"
-      ],
-      "url": "https://yuanqingsong2024.github.io/gefei-quest/#war-rank"
-    },
-    {
-      "id": 112,
-      "date": "2026-11-24",
-      "tag": "内容",
-      "title": "AI生活合集新增「售后工单整理员」场景文选题",
-      "items": [
-        "「AI生活起号选题方案」合集置顶新增：让AI当售后工单整理员——先打码拍面单建清单，再整理时间线和证据；申请、寄件、退款本人点，别让它代退；含跟做闭环、提示词两则、小红书与闲鱼跟做包角度",
-        "附 IT之家／潞源、每日经济新闻／李宇彤、第一财经／吕倩、界面新闻、网易转载蓝鲸新闻，以及 IT Yes, OK! 11-17/11-16/11-03 方法稿来源口径；小豆为邀请制公测钩子不是测评，商店页「购物售后」不是记者逐单实测；申请、寄件、退款须本人在官方页面操作，不代申请、不代寄件、不代投诉，不承诺一定退成；与已进站「退货寄件助理」、11-10 购物参谋、11-21 年终账单复盘区分。SW 缓存 68"
-      ],
-      "url": "https://yuanqingsong2024.github.io/gefei-quest/#war-rank-ai-life"
     }
   ],
   "rank": {
-    "date": "2026-12-02",
+    "date": "2026-12-04",
     "url": "https://yuanqingsong2024.github.io/gefei-quest/#war-rank",
     "json": "https://yuanqingsong2024.github.io/gefei-quest/data/rank.json",
     "top3": [
       {
         "rank": 1,
-        "name": "hosting.com（原 A2 Hosting）Affiliate：写主机或 WordPress 教程，官方联盟页写明合资格托管产品按客户首张发票金额的约50%支付一次性佣金、单笔上限约400美元，合资格纯域名订单最高约20%；官方联盟政策写明新单约有45天审核期、核准佣金满约100美元后于次月15日经 PayPal 发放（电汇同样约100美元起，以官方联盟页与政策为准）",
+        "name": "InMotion Hosting Affiliate：写主机或 WordPress 教程，官方联盟页写明合资格产品成交可拿一次性佣金、最高约200美元，并提供 Shared、WordPress、VPS、独立服务器和云主机等产品；跟踪 Cookie 约90天，按月打款；申请经 Impact Radius 提交，须审核通过（以官方联盟页为准）",
         "type": "联盟营销",
-        "source_url": "https://hosting.com/about/affiliate-program/"
+        "source_url": "https://www.inmotionhosting.com/affiliates"
       },
       {
         "rank": 2,
-        "name": "Lemon Squeezy：上架自己拥有版权的数字下载、课程或订阅，官方定价页写明电商功能无月费、每笔约收5%加0.50美元；官方费用文档写明美国以外交易约加1.5%、PayPal 约加1.5%、订阅付款约加0.5%，并由 Lemon Squeezy 作为商户（Merchant of Record）代收代缴销售税或增值税（以官方定价页与费用文档为准）",
+        "name": "SendOwl：上架自己拥有版权的数字下载、软件授权或会员内容，官方定价页标题写明不对营业额抽成；Launch 档展示约39美元/月（页上另列约32.50美元/月并标注2 months free，以结账页为准），滚动12个月约5000笔订单或约1万美元销售额、每月约20GB带宽，超量会通知并升级；支付走 Stripe 或 PayPal，另计支付处理费（以官方定价页为准）",
         "type": "数字产品/接单",
-        "source_url": "https://www.lemonsqueezy.com/pricing"
+        "source_url": "https://www.sendowl.com/pricing"
       },
       {
         "rank": 3,
-        "name": "DigitalOcean App Platform 免费档：按官方定价页用最多约3个仅含静态站点组件的应用部署英文工具或指南小站做验证；官方定价页与文档写明免费档约0美元/月，每个应用约含1GiB出站流量，第4个及以后的静态应用约3美元/月，超额流量约0.02美元/GiB，并含自定义域名、自动 HTTPS 和全球 CDN（以官方定价页为准）",
+        "name": "AWS Amplify Basic：按官方定价页用每月约0美元的 Basic 档部署英文工具或指南小站做验证；官方写明最多约25个应用、计算约5个 vCPU 小时、内存约400个 GB 小时、流量约100GB、请求约100万次，额度用尽后该资源会暂停到下个账期，Basic 不会产生费用；有稳定需求后再考虑约20美元/月的 Pro 档，并申请 AdSense 或联盟（以官方定价页为准）",
         "type": "出海小站",
-        "source_url": "https://www.digitalocean.com/pricing/app-platform"
+        "source_url": "https://aws.amazon.com/amplify/pricing/"
       }
     ]
   }

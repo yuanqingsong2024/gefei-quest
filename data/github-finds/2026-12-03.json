@@ -1,0 +1,192 @@
+{
+  "date": "2026-12-03",
+  "updated": "2026-12-03T09:38:40+08:00",
+  "weekday": "weekday",
+  "items": [
+    {
+      "id": "vinpatel-aeorank",
+      "rank": 1,
+      "name": "AEOrank",
+      "category": "项目",
+      "summary": "MIT 开源的 AEO（Answer Engine Optimization）扫描与修复工具：对已发布 URL 按 12 个维度打 0–100 分，并写出 8 个可提交的 AI 可读文件。官方指定用法是 npx aeorank-cli@0.1.1 scan <url>（可加 --format json）。12 维权重分高/中/低三档，不是逐项百分比：高为 llms.txt、schema.org markup、content structure；中为 AI crawler access、answer-first、FAQ & speakable、E-E-A-T、meta descriptions、citation anchors；低为 sitemap、HTTPS & redirects、page freshness。不评分也不生成 ai.txt。8 个实际写出的文件是 llms.txt、llms-full.txt、CLAUDE.md、schema.json、robots-patch.txt、faq-blocks.html、citation-anchors.html、sitemap-ai.xml。GitHub Action（vinpatel/aeorank-action@v1）可用 fail-below 设分数门槛，并用 fail-on-crawler-block 在 robots.txt 明确拦截 GPTBot、ClaudeBot、PerplexityBot 或 Google-Extended 时让检查失败；缺少 robots.txt 记为 unknown，不算被拦截。GitHub App 可在 PR 上自动出 Check Run，但尚不支持 fail-below。框架插件覆盖 Next.js、Astro、Nuxt、Remix、SvelteKit、Gatsby、Shopify、11ty、VitePress、Docusaurus、WordPress，仓库 packages 目录里没有 Vue/Vite 插件。文档写明 llms.txt 只是 agent-docs 卫生，不保证会被引用。GitHub 最新标签 v1.0.0（2026-04-20）不在 npm 上，README 写明以 npm 的 aeorank-cli@0.1.1 为准，二进制 -V 仍可能打印 0.0.1。托管看板 app.aeorank.dev 仍是实验性（Clerk Development）：CLI 本身免费不限次数，看板免费档 1 个站每月 3 次扫描，Pro 29 美元为 5 个站每月 50 次。约 20 星，2026-12-02 仍有推送。不要把 README 里关于发现流量或转化率的营销数字当成已核实事实。",
+      "why": "对 autograph-ai（Vue3+Vite+FastAPI SEO/GEO 内容 SaaS）最有用。昨天推的 Marmalade 是用买家问题去问各引擎会不会点名你；AEOrank 补的是对已发布页做可重复的抽取能力打分，并生成可对照的 8 个修复文件，还能在 CI 里拦住把主要 AI 爬虫写进 Disallow 的改动。可执行：1）先对已上线的 autograph 站点跑 npx aeorank-cli@0.1.1 scan <url>，只看 12 维分数和 robots 是否拦截 AI 爬虫，不要去装 GitHub 的 v1.0.0 标签。2）把生成的 llms.txt、schema.json、robots-patch.txt 对照现有构建期产物（aeo.js、agentmarkup），只合并站点确实缺的部分；官方没有 Vue 插件，不要为了插件改栈。3）若要把门禁接到仓库，用 Action 的 fail-on-crawler-block 和 fail-below，不要依赖尚不支持分数门槛的 GitHub App。空 SPA 壳被爬到时分数可能偏差，分数高也不等于会被引用或带来排名。",
+      "url": "https://github.com/vinpatel/aeorank",
+      "repo": "vinpatel/aeorank",
+      "stars": 20,
+      "tags": [
+        "AEO",
+        "GEO",
+        "llms.txt",
+        "CLI",
+        "GitHub Action",
+        "autograph-ai"
+      ],
+      "steps": [
+        "对已发布站点运行 npx aeorank-cli@0.1.1 scan <url>，不要使用 GitHub 的 v1.0.0 标签",
+        "对照生成的 8 个文件与现有构建期产物，只合并确实缺失的部分；Vue 没有官方插件",
+        "不要把分数或 llms.txt 当成会被 AI 引用的保证；托管看板仍是实验性"
+      ],
+      "risk": "仓库较新，仅约 20 星。没有 Vue/Vite 插件，必须扫已部署 URL；若爬到的是空 SPA 壳，分数会偏。GitHub v1.0.0 标签与 npm 0.1.1 不是同一发布通道。托管看板为实验性，不要当生产控制台。不保证引用或排名。README 含未独立核实的营销数字。",
+      "sources": [
+        {
+          "title": "README.md",
+          "url": "https://github.com/vinpatel/aeorank/blob/main/README.md"
+        },
+        {
+          "title": "LICENSE (MIT)",
+          "url": "https://github.com/vinpatel/aeorank/blob/main/LICENSE"
+        },
+        {
+          "title": "GitHub Action",
+          "url": "https://github.com/marketplace/actions/aeorank-aeo-scanner"
+        }
+      ]
+    },
+    {
+      "id": "whystrohm-shotkit",
+      "rank": 2,
+      "name": "Shotkit",
+      "category": "项目",
+      "summary": "Apache-2.0 的分镜与成片工作台：用一块看板规划每个镜头（时长、景别、运镜、画面文字），锁定人物/场景/光线和品牌色与字体，检查每一帧后只重做不合格的镜头，再用 Remotion 导出 16:9、9:16、4:5、1:1。可从自有照片或带字幕的长录像起步，也可用 AI 补缺镜头；生成走 fal.ai 等，每一笔报价都要等你确认。仓库提供简体中文 README。官方支持 Claude Code 插件和 Codex（可通过 MCP 连本机 Canvas）；需要 Claude Code 2.1.275 或更高。Canvas 是给 Mac 用的本机审阅界面，启动需 Python 3.10 或更高，密钥可写入 macOS 钥匙串。当前 GitHub 最新正式版是 v3.9.0（发布于 2026-12-01 22:51，上海时间），主打长片按场规划与人物/地点/道具锁定；同页 Assets 里的 Canvas 包文件名仍是 shotkit-canvas-v3.8.1.zip，须按附带 sha256 校验后再用。README 已预告 3.10「草图先行」，但 Releases 尚无 3.10 标签，下载以发布页为准。约 96 星，2026-12-02 仍有推送。许可证不授予 Shotkit 或 WhyStrohm 名称使用权。仓库不附带任何密钥。官方名单是 Claude Code 与 Codex，没有 Hermes。",
+      "why": "对 soloforge-storyfactory（React+FastAPI AI 漫剧故事工厂）最有用。昨天的 Nomi 是本机时间轴导演对照且是 AGPL；Shotkit 是 Apache-2.0 的「先规划、再锁定、只重做不合格镜头」方法，可直接对照 StoryFactory 的分镜字段、角色/场景一致性锁和多尺寸导出，不必并仓。可执行：1）先打开官方示例看板 https://whystrohm.com/shotkit/examples/whystrohm-how-we-work/board.html ，对照镜头表、锁定和检查记录，不要先填 fal.ai 密钥。2）若要在 Mac 上试用 Canvas，从 v3.9.0 发布页下载 shotkit-canvas-v3.8.1.zip 并校验 sha256，用 ./start.sh --isolated --open --port 0 只看示例；规划阶段不会生成素材。3）把「镜头锁定 + 逐帧检查只重做失败项 + 多比例导出」记成 StoryFactory 的对照清单，插件安装留到真要用 Claude Code 规划时再做。不要把 Shotkit 并进商业产品仓库，也不要用它的名称做对外品牌。",
+      "url": "https://github.com/whystrohm/shotkit",
+      "repo": "whystrohm/shotkit",
+      "stars": 96,
+      "tags": [
+        "分镜",
+        "故事板",
+        "品牌锁定",
+        "Claude Code",
+        "Canvas",
+        "soloforge-storyfactory"
+      ],
+      "steps": [
+        "先打开官方 How we work 示例看板，对照分镜、锁定和检查记录，不要先配置 fal.ai",
+        "若试用 Mac Canvas，从 v3.9.0 发布页下载并校验 shotkit-canvas-v3.8.1.zip，用 --isolated 启动",
+        "生成画面才会用到已登录的 Claude Code、仓库克隆和 fal.ai 密钥，每笔报价需确认"
+      ],
+      "risk": "Canvas 目前是 Mac + Python 3.10+；v3.9.0 与 Assets 里 Canvas 包 3.8.1 的文件名不一致，须校验后再装。README 已写 3.10，但还没有对应 Release。出图出视频要自备 fal.ai 等密钥并付费，官方支持 Claude Code/Codex，名单没有 Hermes。许可不含名称使用权。不保证生成镜头能直接用于商用成片。",
+      "sources": [
+        {
+          "title": "README.zh-CN.md",
+          "url": "https://github.com/whystrohm/shotkit/blob/main/README.zh-CN.md"
+        },
+        {
+          "title": "README.md",
+          "url": "https://github.com/whystrohm/shotkit/blob/main/README.md"
+        },
+        {
+          "title": "Release v3.9.0",
+          "url": "https://github.com/whystrohm/shotkit/releases/tag/v3.9.0"
+        }
+      ]
+    },
+    {
+      "id": "HarnessRouter-harnessrouter",
+      "rank": 3,
+      "name": "HarnessRouter",
+      "category": "项目",
+      "summary": "Apache-2.0 的 Community Edition：用一套 Unified Harness Protocol（并对齐 OpenAI Responses API）把多种编码 Agent 哈ネス接到同一接口，提供会话、流式进度、文件、取消和结构化失败处理。README 写明当前有 31 个哈ネス基座，其中包括 Hermes、Pi、OpenCode、Codex、Claude Code、DeepSeek Harness、Grok Build 等；官方支持矩阵里能看到 Hermes、Pi、OpenCode 与多模型组合的测试记录。本机自托管不需要 HarnessRouter 账号，用自己的模型供应商密钥。快速启动是 Docker：绑定 127.0.0.1:3000，命名卷约需 4 GB 磁盘；首次启动会安装已启用的哈ネス CLI，日志出现 ready on :3000 后再打开控制台。默认用户名 harnessrouter，初始密码用 docker exec harnessrouter cat /data/selfhost-initial-password 读取，随后在 Profile 里改成自己的密码；改密会短暂重启控制台。控制台里的供应商密钥和用于产品集成的 HarnessRouter API 密钥是两套。Community Edition 关闭了控制台产品分析管道。云托管是另一条路径，不是起步必选项。Starter Kits 的许可与 Community Edition 不同。哈ネス CLI 在首次启动时安装，仍受各自上游许可约束。最新正式版 v0.43.8（发布于 2026-12-03 08:20，上海时间），约 4634 星，同日仍有推送。README 列出的 31 个基座名称里没有 OpenClaw（有 ZeroClaw、CheetahClaws 等相近名，不要当成同一产品）。",
+      "why": "对 clawkit 与 star-river-dev-team / 凌霄（Hermes 多角色研发编排）最有用。近期 Ordewell、Facade、OpenSpec 等有的官方名单不含 Hermes，有的只做规格或 IDE 编排；HarnessRouter 把 Hermes、Pi、OpenCode 放进同一套自托管 API，便于在 clawkit 里先对照「换哈ネス、保留同一任务接口」。可执行：1）本机用官方 docker run，必须保持 127.0.0.1 绑定，读出初始密码并立刻在 Profile 改密，不要对公网暴露。2）在控制台用已有供应商密钥接上模型，先各跑一条 Hermes 和一条 OpenCode 任务，看会话、流式输出和失败信息是否可被 clawkit 复用。3）若要接到自己的产品后端，再用控制台签发的 API 密钥走 Responses 兼容接口，并用 metadata.harness_id 指定哈ネス；先不要上传到 HarnessRouter Cloud。不要加 --user 启动（官方写明 entrypoint 需要 root 来管理会话用户）。",
+      "url": "https://github.com/HarnessRouter/harnessrouter",
+      "repo": "HarnessRouter/harnessrouter",
+      "stars": 4634,
+      "tags": [
+        "Hermes",
+        "OpenCode",
+        "Pi",
+        "UHP",
+        "Docker",
+        "clawkit"
+      ],
+      "steps": [
+        "本机 Docker 以 127.0.0.1:3000 启动 Community Edition，读取初始密码并在 Profile 改密",
+        "用自己的供应商密钥先跑通一条 Hermes 或 OpenCode 任务，不要对公网暴露",
+        "需要产品集成时再签发本机 API 密钥；Starter Kits 许可与 CE 不同，先不要上 Cloud"
+      ],
+      "risk": "接入成本中等：要 Docker、约 4 GB 磁盘和供应商密钥，首次启动还要安装各哈ネス CLI。切勿在改密前把端口绑到公网。官方点名支持 Hermes/Pi/OpenCode，但没有把 OpenClaw 写进 31 个基座名单。云服务与 Community Edition 不是一回事。各哈ネス仍受上游许可约束。自托管组件会在容器里以会话用户跑 Agent，需按官方安全说明使用。",
+      "sources": [
+        {
+          "title": "README.md",
+          "url": "https://github.com/HarnessRouter/harnessrouter/blob/main/README.md"
+        },
+        {
+          "title": "docs/support-matrix.md",
+          "url": "https://github.com/HarnessRouter/harnessrouter/blob/main/docs/support-matrix.md"
+        },
+        {
+          "title": "Release v0.43.8",
+          "url": "https://github.com/HarnessRouter/harnessrouter/releases/tag/v0.43.8"
+        }
+      ]
+    },
+    {
+      "id": "Jiayu-zheng1-EveryDay_Food",
+      "rank": 4,
+      "name": "每日食光",
+      "category": "生活",
+      "summary": "开源中文食谱与三餐搭配网站（MIT）：仓库 README 写明 1500 道菜，含家常 902、小吃 218、烘焙 96、食疗食补 58，以及减脂/增肌/维持/营养等分类；可按菜系和食材搜索（「冰箱搜菜」），生成今日三餐、家宴桌席，并把菜放进「我的餐桌」后合并购物清单（按货架分组，可复制文本或导出 Markdown）。纯前端 SPA + PWA，线上 https://meirishiguang.com ，不必注册，餐桌和目标数据存在浏览器本地，断网也可打开。营养数据在仓库里统一标记 nutritionQuality: 'estimated'，页面会显示估算提示；部分做法改编自 HowToCook（Unlicense），营养自检是热量与三大营养素的算术一致性，不是实验室或临床测量。约 16 星，2026-12-01 仍有推送。站点首页营销文案更强（例如「0 热量焦虑」「科学减脂」），且页脚仍写「1090+ 道菜谱」，与 README 的 1500 道不一致，以仓库数据说明为准。页脚和首次公告可打开微信/支付宝赞助，不是使用前提。不做营养诊疗，也不是减肥或食疗方案。",
+      "why": "饮食/厨房清库存。打开网站就能用中文菜谱解决「冰箱里有什么、今晚吃什么、购物清单怎么列」。可执行：1）打开 meirishiguang.com，在菜谱库用食材关键词做「冰箱搜菜」，把能做的菜加进餐桌并生成购物清单，去超市前按分组打卡。2）用「今日三餐搭配」按人数换份量，单道不合适就只换那一道；把热量、BMI、减脂/食疗分类只当估算标签，不要当减肥或治疗依据。适合做成「打开网站→按存货搜菜→生成清单」的跟做图文，不要包装成减肥或食疗课程。",
+      "url": "https://github.com/Jiayu-zheng1/EveryDay_Food",
+      "repo": "Jiayu-zheng1/EveryDay_Food",
+      "stars": 16,
+      "tags": [
+        "饮食",
+        "中文菜谱",
+        "购物清单",
+        "PWA",
+        "清库存"
+      ],
+      "steps": [
+        "打开 https://meirishiguang.com ，用食材关键词搜菜并生成购物清单，无需账号",
+        "热量、BMI 与减脂/食疗分类只是估算标签，不做营养诊疗，也不是减肥建议",
+        "站点营销文案和菜谱数量与 README 不完全一致，以仓库说明和 estimated 标记为准"
+      ],
+      "risk": "仓库较新，仅约 16 星。营养和热量为估算，不是检测或医嘱；「食疗食补」「减脂餐」只是分类名，不能当诊疗或减肥方案。线上文案有夸张营销，菜谱数量与 README 也不完全一致。数据存在本机浏览器，换设备不会自动同步。赞助码可忽略。",
+      "sources": [
+        {
+          "title": "README.md",
+          "url": "https://github.com/Jiayu-zheng1/EveryDay_Food/blob/main/README.md"
+        },
+        {
+          "title": "线上站点",
+          "url": "https://meirishiguang.com"
+        }
+      ]
+    },
+    {
+      "id": "Etar-Group-Etar-Calendar",
+      "rank": 5,
+      "name": "Etar Calendar",
+      "category": "生活",
+      "summary": "基于 AOSP 日历增强的开源安卓日历（GPL-3.0-only）：有月、周、日和日程视图，可显示系统里已同步的日历，也支持只存在手机上的离线日历；有日程部件，1.0.58 还加入了月视图和周视图小组件，并可按部件选择要显示的日历。仓库含 values-zh-rCN 简体中文资源，日程视图译为「日程」。不内置 CalDAV，跨设备同步需另用 DAVx5 一类客户端。ICS 导入功能 README 写明不稳定，尤其当日历提供方会自动发邀请邮件时要谨慎。F-Droid 包名 ws.xsoh.etar，建议版 1.0.58（页面写 Added on Nov 25, 2026），需 Android 7.0 或更新。约 2645 星，2026-11-30 仍有推送。不要与 Google Play 包混装。它和 11-26 推荐的 Fossify Calendar 不是同一个应用：Etar 更接近 AOSP 风格的完整日历，带日程列表和多种部件。",
+      "why": "早晨/日程效率。把今天的日程摊成列表或放到桌面部件上，出门前先看冲突和下一件事。可执行：1）用 F-Droid 安装建议版 1.0.58，先创建一个离线日历，或勾选手机里已有的日历，用「日程」视图看今天、明天。2）在桌面加上日程或周视图小组件，只显示需要的日历。需要多设备同步时再另装 DAVx5，不要一上来依赖 ICS 导入。适合做成「F-Droid 安装→建本地日历或勾选已有日历→用日程视图/小组件看今天」的跟做步骤；不要写成自托管日历服务器教程。",
+      "url": "https://github.com/Etar-Group/Etar-Calendar",
+      "repo": "Etar-Group/Etar-Calendar",
+      "stars": 2645,
+      "tags": [
+        "早晨",
+        "日程",
+        "安卓",
+        "F-Droid",
+        "日历"
+      ],
+      "steps": [
+        "从 F-Droid 安装 ws.xsoh.etar 建议版 1.0.58，不要与 Play 包混装",
+        "先建离线日历或勾选已有日历，用「日程」视图或小组件查看今天",
+        "不要先依赖 ICS 导入（官方写明不稳定）；跨设备同步需另配 DAVx5，本应用不内置 CalDAV"
+      ],
+      "risk": "ICS 导入不稳定，可能触发邀请邮件，不要当主要录入方式。不内置 CalDAV。F-Droid 与 Play 不要混装。权限包含读取日历，以及可选的联系人/账户相关权限（用于嘉宾和地点建议，可拒绝）。不是通勤导航或票务工具。",
+      "sources": [
+        {
+          "title": "README.md",
+          "url": "https://github.com/Etar-Group/Etar-Calendar/blob/master/README.md"
+        },
+        {
+          "title": "F-Droid 页面（建议版 1.0.58）",
+          "url": "https://f-droid.org/packages/ws.xsoh.etar/"
+        }
+      ]
+    }
+  ]
+}
