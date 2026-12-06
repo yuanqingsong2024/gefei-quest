@@ -1,0 +1,133 @@
+{
+  "date": "2026-12-06",
+  "updated": "2026-12-06T10:38:31+08:00",
+  "weekday": "weekend",
+  "items": [
+    {
+      "id": "anduin2017-howtocook",
+      "rank": 1,
+      "name": "HowToCook（食材反查清库存）",
+      "category": "生活",
+      "summary": "开源中文家常菜谱库（Unlicense，约 104566 星）：仓库里是步骤量化的做法说明，官网 https://howtocook.aiursoft.com 目前收录约 375 道菜，可搜索、按难度/荤素分类浏览。关键能力是「食材反查」（https://howtocook.aiursoft.com/Ingredients/Index）：页面列出约 615 种食材标签，勾选冰箱里已有的（如西红柿、鸡蛋、豆腐），查看能做的菜。另有「如何选择现在吃什么」的荤素道数公式，以及「食品安全」说明（含剩菜再加热等）。浏览、搜索和食材反查不必登录；收藏等功能需要登录。官网可切换「中文 (中国大陆)」；其他语言多为 AI 翻译。可视化站点 howtocookviewer 是 MIT 许可，菜谱正文来自本仓库。不要为了用它去自建 Docker。本推荐只帮助你按现有食材选一道家常菜做完，不是营养诊疗，也不保证更好吃。",
+      "why": "饮食/厨房清库存（不是又一个收藏菜谱箱）：周末打开官网切到中文，进入「食材反查」，勾选冰箱和橱柜里已经有的食材，从结果里挑一道★或★★、大约 15 分钟能做完的（例如家里有方便面和鸡蛋，可做炒方便面），把临期蔬菜或剩蛋清掉。若今晚要做两道、家里两到三人，再用「如何选择现在吃什么」里的公式决定荤素各几道，而不是再点一份外卖。可打包「清库存三步」跟做：切中文→反查勾选→按难度选一道做完；清单模板可复用，不要把整本菜谱当独家付费内容售卖，并标明来源。不承诺「按了就不会踩坑」。",
+      "url": "https://github.com/Anduin2017/HowToCook",
+      "repo": "Anduin2017/HowToCook",
+      "stars": 104566,
+      "tags": [
+        "饮食",
+        "清库存",
+        "食材反查",
+        "菜谱",
+        "中文",
+        "网页即可用"
+      ],
+      "steps": [
+        "打开 https://howtocook.aiursoft.com ，在语言菜单选择「中文 (中国大陆)」（也可先点 https://howtocook.aiursoft.com/Culture/Set?culture=zh-CN&returnUrl=/Ingredients/Index ）",
+        "进入「食材反查」，用「搜索食材」找到并勾选冰箱里已有的几样（如西红柿、鸡蛋、豆腐、青菜），看能做的菜；浏览和反查不必登录",
+        "按★或★★挑一道今晚能做完的，按「必备原料」和步骤做；涉及四季豆、剩菜再加热等，先看站内「食品安全」。不要把卡路里数字当作营养诊疗，也不要为了用它去自建服务"
+      ],
+      "risk": "仓库最近推送约 2026-11-17（亚洲/上海）。菜谱由社区贡献，步骤和用量是经验写法，不是专业营养或食品安全鉴定；预估卡路里仅供参考，不做诊断、不构成饮食处方。官网其他语言多为 AI 翻译，用中文时请以「中文 (中国大陆)」或 GitHub 原文为准。首页在未指定语言时可能显示英文，需手动切换。收藏等功能要登录，本推荐不要求注册。不要部署官方提到的 Docker 自托管。Unlicense 允许复制使用，但闲鱼/公众号跟做应标明来源，不要把整库菜谱包装成独家付费内容，也不承诺效果。",
+      "sources": [
+        {
+          "title": "README.md（网站入口、菜谱目录与许可）",
+          "url": "https://github.com/Anduin2017/HowToCook/blob/master/README.md"
+        },
+        {
+          "title": "如何选择现在吃什么",
+          "url": "https://github.com/Anduin2017/HowToCook/blob/master/tips/%E5%A6%82%E4%BD%95%E9%80%89%E6%8B%A9%E7%8E%B0%E5%9C%A8%E5%90%83%E4%BB%80%E4%B9%88.md"
+        },
+        {
+          "title": "食品安全（含剩菜再加热等）",
+          "url": "https://github.com/Anduin2017/HowToCook/blob/master/tips/learn/%E9%A3%9F%E5%93%81%E5%AE%89%E5%85%A8.md"
+        },
+        {
+          "title": "官方可视化站·食材反查",
+          "url": "https://howtocook.aiursoft.com/Ingredients/Index"
+        }
+      ]
+    },
+    {
+      "id": "emavgl-oinkoin",
+      "rank": 2,
+      "name": "Oinkoin（离线记账与预算）",
+      "category": "生活",
+      "summary": "开源的离线记账应用（GPL-3.0-only，约 493 星）：无需账号、无广告、不做遥测，本地记录支出/收入、自定义分类与标签、钱包、预算、统计图表，并可导出 CSV 或做加密备份。有简体和繁体中文（assets/locales/zh-CN.json、zh-TW.json）。支持 Android（7.0+）、Linux 和 Windows。当前所有 Pro 功能（备份恢复、定期记账、标签、钱包、预算、多币种、PDF 导出等）都免费包含在应用里，作者写明以后可能再次对部分功能收费。官方 F-Droid 包名 com.github.emavgl.piggybankpro，建议版 1.17.2（2026-11-28 上架）；GitHub 最新正式版是 1.18.1（2026-12-04），增加了预算进度与期末预估。F-Droid / GitHub 的 pro 包已去掉 INTERNET 权限；Google Play 上的免费包名是 com.github.emavgl.piggybank，清单里仍声明了联网权限「以便将来更新使用」，请不要和 F-Droid 包混装、交叉更新。项目与任何代币或加密货币无关。本推荐只用于日常开销记录和预算对照，不是投资或理财建议。",
+      "why": "消费决策/轻理财（不是炒币或银行自动同步）：先为餐饮、交通、日用建 4–6 个分类，今天就记下 3 笔真实开销；周末打开统计看分类占比，只对「明显偏高的一类」给下周设一个预算条，用 1.18.1 的进度和预估看有没有超。可打包「一周记账分类表 + 周末三问」（这类花最多、哪笔可以下周不做、预算要不要加减）跟做模板。不承诺「记了就会省钱」。",
+      "url": "https://github.com/emavgl/oinkoin",
+      "repo": "emavgl/oinkoin",
+      "stars": 493,
+      "tags": [
+        "消费决策",
+        "轻理财",
+        "离线记账",
+        "预算",
+        "中文",
+        "安卓",
+        "F-Droid"
+      ],
+      "steps": [
+        "请安装 F-Droid 的 Oinkoin（包名 com.github.emavgl.piggybankpro，https://f-droid.org/packages/com.github.emavgl.piggybankpro/ ，建议版 1.17.2）或从 GitHub Releases 下载同包名的 pro APK（最新 1.18.1，可选 arm64 的 app-arm64-v8a-pro-release.apk）。不要安装 Play 上的 com.github.emavgl.piggybank 再与 F-Droid 包混用",
+        "打开后把界面语言设为中文，建一个日常开销钱包和 4–6 个分类（餐饮、交通、日用等），先记今天 3 笔",
+        "周末用统计看分类占比，给偏高的一类加一条预算；备份请用加密备份并自己保管密码。记录只用于日常开销对照，不是投资建议"
+      ],
+      "risk": "GitHub 最新正式版 1.18.1（2026-12-04，亚洲/上海），F-Droid 建议版仍为 1.17.2，F-Droid 更新可能滞后。F-Droid 说明里除生物识别外，还列出了前台服务、开机启动和防止休眠等权限，与 README「无需特殊权限」不完全一致，安装前请自己看权限列表。Play 免费包声明了 INTERNET，F-Droid/GitHub pro 包已去掉该权限，二者包名不同，不能交叉更新。Pro 功能目前免费，以后可能再次收费；旧版 Play 上的 Lifetime Pro 仅对当时的安装有效。部分中文字符串可能经 AI 辅助翻译，个别措辞不一定地道。应用完全离线，备份若分享到网盘即离开本机。作者明确警告：本项目与任何代币、加密货币或空投无关，不要向自称官方的人转账。GPL-3.0-only。不是投资、购汇或理财建议。",
+      "sources": [
+        {
+          "title": "README.md（离线说明、下载与中文、非加密货币警告）",
+          "url": "https://github.com/emavgl/oinkoin/blob/master/README.md"
+        },
+        {
+          "title": "F-Droid 页面（包名、1.17.2、Android 7.0+）",
+          "url": "https://f-droid.org/packages/com.github.emavgl.piggybankpro/"
+        },
+        {
+          "title": "GitHub Release 1.18.1（预算预估）",
+          "url": "https://github.com/emavgl/oinkoin/releases/tag/1.18.1"
+        },
+        {
+          "title": "Privacy Policy（数据只在本地、备份自负）",
+          "url": "https://oinkoin.com/privacy"
+        }
+      ]
+    },
+    {
+      "id": "bahaatuffaha-project-closetarchive",
+      "rank": 3,
+      "name": "Closet-Archive（衣橱与洗衣记录）",
+      "category": "生活",
+      "summary": "开源的 Android 衣橱助手（MIT，约 44 星）：把衣服按类别建档（最少填名称和类型，可加照片、颜色、尺码），记录某次活动穿过哪些衣服，避免同一场合连续穿同一套；可按穿着次数设置洗衣提醒，并把衣橱导出为 Markdown（纯文本或带图片）以便粘贴到大模型里问搭配。数据在本地导入/导出。F-Droid 包名 com.myclosetx，建议版 1.2.0（2026-07-21 上架），Android 7.0+。F-Droid 构建已去掉 INTERNET 等联网权限，APK 体积约 101 MiB。未发现简体中文语言包，界面主要是英文。本工具只做衣物台账和提醒，不是穿衣或皮肤诊断。",
+      "why": "家务/家庭琐事（装完就能用，不用搭服务器）：换季或周末洗衣前，先把本周常穿的 8 件衣服登记进衣橱（名称+类别即可），给 T 恤、内衣设一个「穿几次该洗」的阈值，到点会提醒；周末若要出门或拍照，先在事件日志里看上周同场合穿过什么，换一套再出门。也可在设置里导出 Markdown，粘贴给大模型问「这 8 件本周怎么搭配、哪些该进洗衣篮」——导出在本地完成，请自己决定是否把照片发给第三方。可打包「8 件常穿建档 + 洗衣阈值 + 导出提问模板」跟做。不承诺「用了就不会重复穿或洗坏衣服」。",
+      "url": "https://github.com/bahaaTuffaha/Project-ClosetArchive",
+      "repo": "bahaaTuffaha/Project-ClosetArchive",
+      "stars": 44,
+      "tags": [
+        "家务",
+        "衣橱",
+        "洗衣提醒",
+        "穿搭记录",
+        "安卓",
+        "F-Droid"
+      ],
+      "steps": [
+        "请从 F-Droid 安装 Closet-Archive（包名 com.myclosetx，https://f-droid.org/packages/com.myclosetx/ ，建议版 1.2.0），或使用 GitHub Releases 的同版本 APK。F-Droid 包约 101 MiB，请预留空间；优先用已去掉联网权限的 F-Droid 构建",
+        "点「+」先添加本周常穿的约 8 件衣服（最少填名称和类型，照片可选），再按需要设置每件「穿几次进入待洗衣篮」",
+        "出门或洗衣前，先在事件日志里记下今天穿过的衣服；可选：到设置导出 Markdown，自行决定是否粘贴给大模型。不要把应用输出当作穿衣或皮肤方面的诊断"
+      ],
+      "risk": "仓库与 F-Droid 目前都停在 v1.2.0（2026-07-19/21），此后未见新提交，项目较小（约 44 星），请当作品牌较新的工具使用。界面主要是英文，没有发现简体中文语言包。F-Droid 包体积约 101 MiB，并会申请通知、精确闹钟、读写共享存储（拍照建档）以及开机启动等权限。源码的 AndroidManifest 里仍留有 Firebase Messaging 服务声明，但 F-Droid 构建用 tools:node=\"remove\" 去掉了 INTERNET / 网络状态权限，请不要改用来源不明的安装包。导出给大模型若包含照片，会离开本机，请自行取舍。MIT License。只做记录和提醒，不是穿衣建议的保证，也不做任何诊断。",
+      "sources": [
+        {
+          "title": "README.md（建档、事件日志、洗衣阈值、LLM 导出）",
+          "url": "https://github.com/bahaaTuffaha/Project-ClosetArchive/blob/main/README.md"
+        },
+        {
+          "title": "F-Droid 页面（包名、1.2.0、权限与体积）",
+          "url": "https://f-droid.org/packages/com.myclosetx/"
+        },
+        {
+          "title": "License（MIT）",
+          "url": "https://github.com/bahaaTuffaha/Project-ClosetArchive/blob/main/License"
+        }
+      ]
+    }
+  ]
+}
