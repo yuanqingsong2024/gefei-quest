@@ -92,47 +92,10 @@ html[data-theme="pixel"] {
 }
 
 /* ---------- 页面底：去掉夜景灯塔 ---------- */
-html[data-theme] .page-bg,
-html[data-theme] body.is-home .page-bg {
-  filter: none;
-  background: var(--bg);
-}
 html[data-theme] .hero,
 html[data-theme] body.is-home .hero.hero-home {
   background: var(--hero-bg);
   background-image: none;
-}
-
-html[data-theme="ink"] .page-bg,
-html[data-theme="ink"] body.is-home .page-bg {
-  background-color: #fafaf8;
-  background-image:
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 220'%3E%3Cpath fill='%231e3a5f' fill-opacity='.06' d='M0 148l72-30 58 20 92-64 78 50 74-56 88 42 78-30 92 38 168-22v124H0z'/%3E%3Cpath fill='%231e3a5f' fill-opacity='.045' d='M0 176l108-24 84 18 102-42 92 30 116-26 112 22 186-18v84H0z'/%3E%3Ccircle cx='618' cy='40' r='18' fill='%231e3a5f' fill-opacity='.05'/%3E%3C/svg%3E"),
-    linear-gradient(180deg, #fafaf8 0%, #f6f3ec 100%);
-  background-repeat: no-repeat, no-repeat;
-  background-position: right bottom, center;
-  background-size: min(920px, 92vw) auto, cover;
-}
-html[data-theme="ocean"] .page-bg,
-html[data-theme="ocean"] body.is-home .page-bg {
-  background:
-    radial-gradient(120% 70% at 50% 120%, rgba(8, 145, 178, 0.18), transparent 56%),
-    radial-gradient(70% 42% at 100% 0%, rgba(255, 255, 255, 0.75), transparent 52%),
-    linear-gradient(180deg, #f0f9ff 0%, #e0f2fe 48%, #cffafe 100%);
-}
-html[data-theme="pixel"] .page-bg,
-html[data-theme="pixel"] body.is-home .page-bg {
-  background-color: #f5f0e6;
-  background-image:
-    linear-gradient(#7dd3fc, #7dd3fc),
-    linear-gradient(#f9a8d4, #f9a8d4),
-    linear-gradient(#38bdf8, #38bdf8),
-    linear-gradient(#fbcfe8, #fbcfe8),
-    linear-gradient(rgba(63, 46, 34, 0.05) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(63, 46, 34, 0.05) 1px, transparent 1px);
-  background-repeat: no-repeat, no-repeat, no-repeat, no-repeat, repeat, repeat;
-  background-position: 7% 18%, 12% 24%, 92% 14%, 86% 22%, 0 0, 0 0;
-  background-size: 10px 10px, 6px 6px, 8px 8px, 5px 5px, 16px 16px, 16px 16px;
 }
 
 /* ---------- 文字：浅色底上不再用白字 ---------- */
@@ -1256,56 +1219,8 @@ html[data-theme="ocean"] .page-banner-agent img { object-position: 70% 50%; }
   html[data-theme="pixel"] .hero-art { border-radius: 4px; }
 }
 
-/* ===== Phase UI-art · 页面背景（2026-10-30）=====
-   非首页按 body[data-bg] 场景换底图（js/app.js pageBgScene）：learn 学习 / build 实施 / earn 赚钱榜 / agent Agent·工具 / library 资源·手册 / log 周报·统计·更新日志·网站地图 / me 我的·账号·站点·AI。
-   水墨 assets/bg/page/<scene>.webp，其它主题 assets/bg/page/<theme>/<scene>.webp；图已与底色混合降对比，再叠一层半透明遮罩。 */
-html[data-theme] body:not(.is-home)[data-bg] .page-bg::before,
-html[data-theme] body:not(.is-home)[data-bg] .page-bg::after {
-  content: ""; position: absolute; inset: 0; pointer-events: none;
-}
-html[data-theme] body:not(.is-home)[data-bg] .page-bg::before {
-  background-image: var(--page-art, none);
-  background-repeat: no-repeat; background-size: cover; background-position: center bottom;
-}
-html[data-theme] body:not(.is-home)[data-bg] .page-bg::after {
-  background: linear-gradient(180deg,
-    color-mix(in srgb, var(--bg) 62%, transparent) 0%,
-    color-mix(in srgb, var(--bg) 34%, transparent) 45%,
-    color-mix(in srgb, var(--bg) 10%, transparent) 100%);
-}
-html[data-theme="pixel"] body:not(.is-home)[data-bg] .page-bg::before { image-rendering: pixelated; }
-/* 区块头带半透明，让页面背景透出一点 */
-html[data-theme] body:not(.is-home)[data-bg] .section-head {
-  background: color-mix(in srgb, var(--panel) 72%, transparent);
-  backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
-}
-@media (max-width: 640px) {
-  html[data-theme] body:not(.is-home)[data-bg] .page-bg::before { background-position: 30% bottom; }
-}
-html[data-theme="ink"] body[data-bg="learn"] { --page-art: url("../assets/bg/page/learn.webp"); }
-html[data-theme="ink"] body[data-bg="build"] { --page-art: url("../assets/bg/page/build.webp"); }
-html[data-theme="ink"] body[data-bg="earn"] { --page-art: url("../assets/bg/page/earn.webp"); }
-html[data-theme="ink"] body[data-bg="agent"] { --page-art: url("../assets/bg/page/agent.webp"); }
-html[data-theme="ink"] body[data-bg="library"] { --page-art: url("../assets/bg/page/library.webp"); }
-html[data-theme="ink"] body[data-bg="me"] { --page-art: url("../assets/bg/page/me.webp"); }
-html[data-theme="ocean"] body[data-bg="learn"] { --page-art: url("../assets/bg/page/ocean/learn.webp"); }
-html[data-theme="ocean"] body[data-bg="build"] { --page-art: url("../assets/bg/page/ocean/build.webp"); }
-html[data-theme="ocean"] body[data-bg="earn"] { --page-art: url("../assets/bg/page/ocean/earn.webp"); }
-html[data-theme="ocean"] body[data-bg="agent"] { --page-art: url("../assets/bg/page/ocean/agent.webp"); }
-html[data-theme="ocean"] body[data-bg="library"] { --page-art: url("../assets/bg/page/ocean/library.webp"); }
-html[data-theme="ocean"] body[data-bg="me"] { --page-art: url("../assets/bg/page/ocean/me.webp"); }
-html[data-theme="pixel"] body[data-bg="learn"] { --page-art: url("../assets/bg/page/pixel/learn.webp"); }
-html[data-theme="pixel"] body[data-bg="build"] { --page-art: url("../assets/bg/page/pixel/build.webp"); }
-html[data-theme="pixel"] body[data-bg="earn"] { --page-art: url("../assets/bg/page/pixel/earn.webp"); }
-html[data-theme="pixel"] body[data-bg="agent"] { --page-art: url("../assets/bg/page/pixel/agent.webp"); }
-html[data-theme="pixel"] body[data-bg="library"] { --page-art: url("../assets/bg/page/pixel/library.webp"); }
-html[data-theme="pixel"] body[data-bg="me"] { --page-art: url("../assets/bg/page/pixel/me.webp"); }
-html[data-theme="ink"] body[data-bg="log"] { --page-art: url("../assets/bg/page/log.webp"); }
-html[data-theme="ocean"] body[data-bg="log"] { --page-art: url("../assets/bg/page/ocean/log.webp"); }
-html[data-theme="pixel"] body[data-bg="log"] { --page-art: url("../assets/bg/page/pixel/log.webp"); }
-
 /* ===== Phase UI-art · 顶栏 / 页头带 / 页脚 主题化（2026-10-30）=====
-   页头带向上延伸到浮动顶栏背后，叠该页场景图（--page-art）+ 左实右透遮罩；底边主题装饰（水墨笔触 / 波浪 / 像素阶梯）；
+   页头带向上延伸到浮动顶栏背后，叠当前主题插图（--theme-vignette）+ 左实右透遮罩；底边主题装饰（水墨笔触 / 波浪 / 像素阶梯）；
    页脚加主题小景（assets/bg/foot/<theme>.webp）+ 顶边装饰。均为绝对定位/背景，不增加布局高度。 */
 html[data-theme="ink"] {
   --chrome-tint: linear-gradient(180deg, #f4efe4 0%, #faf8f2 100%);
@@ -1346,7 +1261,7 @@ html[data-theme="pixel"] .site-links > a.active,
 html[data-theme="pixel"] .site-links > a:hover { border-radius: 2px; }
 
 /* 页头带：延伸到顶栏背后 + 场景图 */
-html[data-theme] body:not(.is-home)[data-bg] .section-head {
+html[data-theme] body:not(.is-home) .section-head {
   position: relative;
   margin-top: calc(-1 * (var(--nav-float, 8px) + var(--nav-h, 56px)));
   padding-top: calc(var(--nav-float, 8px) + var(--nav-h, 56px));
@@ -1356,17 +1271,17 @@ html[data-theme] body:not(.is-home)[data-bg] .section-head {
       color-mix(in srgb, var(--panel) 82%, transparent) 34%,
       color-mix(in srgb, var(--panel) 34%, transparent) 70%,
       color-mix(in srgb, var(--panel) 8%, transparent) 100%),
-    var(--page-art, none) center 78% / cover no-repeat,
+    var(--theme-vignette) right 6% bottom / auto 88% no-repeat,
     var(--chrome-tint);
   border-bottom: 0;
   backdrop-filter: none; -webkit-backdrop-filter: none;
 }
-html[data-theme="pixel"] body:not(.is-home)[data-bg] .section-head { image-rendering: pixelated; }
-html[data-theme] body:not(.is-home)[data-bg] .section-head::after {
+html[data-theme="pixel"] body:not(.is-home) .section-head { image-rendering: pixelated; }
+html[data-theme] body:not(.is-home) .section-head::after {
   content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: var(--chrome-edge-h); pointer-events: none;
   background: var(--chrome-edge) left bottom / var(--chrome-edge-size) var(--chrome-edge-repeat);
 }
-html[data-theme] body:not(.is-home)[data-bg] .section-head .sh-title { text-shadow: 0 1px 0 color-mix(in srgb, var(--panel) 80%, transparent); }
+html[data-theme] body:not(.is-home) .section-head .sh-title { text-shadow: 0 1px 0 color-mix(in srgb, var(--panel) 80%, transparent); }
 
 /* 页脚：主题底色 + 小景 + 顶边装饰 */
 html[data-theme] .site-footer {

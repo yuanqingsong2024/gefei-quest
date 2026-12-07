@@ -38,6 +38,7 @@
           <span class="setting-actions">
             <button type="button" class="btn btn-sm" id="set-export">导出</button>
             <button type="button" class="btn btn-sm" id="set-import">导入…</button>
+            <button type="button" class="btn btn-sm" id="set-recover">恢复上次导入前的进度</button>
             <input type="file" id="set-import-file" accept="application/json,.json" hidden />
           </span>
         </div>
@@ -102,6 +103,7 @@
     if (exp && handlers.onExportSave) {
       exp.addEventListener('click', () => handlers.onExportSave());
     }
+    root.querySelector('#set-recover')?.addEventListener('click', handlers.onRestoreImport);
     const imp = root.querySelector('#set-import');
     const file = root.querySelector('#set-import-file');
     if (imp && file && handlers.onImportSave) {

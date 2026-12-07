@@ -55,7 +55,7 @@
     const root = document.getElementById('workspace-route');
     if (!root) return;
     // 工作台卡片已有针对当前站点的行动，不再显示通用的「下一步」。
-    if (route.hash === 'work') {
+    if (route.hash === 'work' || QuestProjectTools.active(route.hash)) {
       root.dataset.route = route.hash;
       root.hidden = true;
       root.replaceChildren();

@@ -141,16 +141,33 @@
   }
 
   // 清单只是验收记录：取消检查项不撤回已完成任务。结算规则仍走任务板。
-  function setLaunchCheck(state, item, checked) {
+  function setLaunchCheck(state, item, checked, siteId = null) {
     const kit = state.kit || {};
-    const checks = kit.checks || {};
+    const sites = state.sites;
+    const site = siteId !== null && Array.isArray(sites?.items) && sites.items.find(s => s.id === siteId);
+    if (siteId !== null && !site) return { state, missing: true };
+    const checks = (site ? site.launchChecks : kit.checks) || {};
     const first = checked && !global.QuestLaunchChecks.some(({ id }) => checks[id]);
-    const next = { ...state, kit: { ...kit, checks: { ...checks, [item.id]: checked } } };
+    const updated = { ...checks, [item.id]: checked };
+    const next = site ? { ...state, sites: { ...sites, items: sites.items.map(s => s === site ? { ...s, launchChecks: updated } : s) } }
+                      : { ...state, kit: { ...kit, checks: updated } };
     const quest = checked && item.q && !state.done.includes(item.q)
       ? toggleQuest(global.QuestProgress.recomputeUnlocks(next), item.q, true)
       : null;
     return { state: quest?.ok ? quest.state : next, quest, first };
   }
 
-  global.QuestBoard = { renderBoard, toggleQuest, floatXp, setLaunchCheck };
+  // 归档只合并已勾选项，不动旧记录、不重新触发任务结算。
+  function archiveLaunchChecks(state, siteId) {
+    const kit = state.kit;
+    const sites = state.sites;
+    const target = Array.isArray(sites?.items) && sites.items.find(s => s.id === siteId);
+    const checked = global.QuestLaunchChecks.filter(item => kit?.checks?.[item.id]);
+    if (!target || !checked.length || kit.checkArchive) return state;
+    const launchChecks = { ...target.launchChecks };
+    checked.forEach(item => { launchChecks[item.id] = true; });
+    return { ...state, kit: { ...kit, checkArchive: { siteId, name: target.name } },
+      sites: { ...sites, items: sites.items.map(s => s === target ? { ...s, launchChecks } : s) } };
+  }
+  global.QuestBoard = { renderBoard, toggleQuest, floatXp, setLaunchCheck, archiveLaunchChecks };
 })(typeof window !== 'undefined' ? window : globalThis);

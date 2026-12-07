@@ -76,6 +76,11 @@ footer a+a {margin-left:14px}
 .task small {display:block}
 .task:has(:checked) strong {color:var(--teal)}
 #count,#next,#receipt {color:var(--teal);font-weight:600}
+#archive-checks {border-block-start:1px solid var(--line);margin-top:32px;padding-top:16px}
+#archive-controls:not([hidden]) {display:flex;align-items:center;flex-wrap:wrap;gap:10px 18px;margin:12px 0}
+#archive-site {font:inherit;color:var(--ink);background:var(--surface);border:1px solid var(--line);padding:8px;max-width:100%}
+#archive-site:focus-visible {outline:3px solid var(--teal);outline-offset:2px}
+@media print {#archive-checks,#check-guide {display:none}}
 form label {display:block;margin:14px 0;font-weight:600}
 form input,textarea {display:block;width:100%;background:white;color:var(--ink);font:inherit;padding:10px;border:1px solid #8d9b98;border-radius:5px}
 #receipt {margin:10px 0}
@@ -87,3 +92,26 @@ form input,textarea {display:block;width:100%;background:white;color:var(--ink);
  .columns {padding:28px 0} .row {gap:10px} .feature-foot {flex-wrap:wrap}
 }
 @media print {header,footer,.actions,.skip,form,#next {display:none}.reading {padding:0}.wrap {width:100%}}
+
+/* 短教程共享章节目录。正文保持阅读宽度，移动端目录改为紧凑的章节行。 */
+.lesson-layout { display:grid; grid-template-columns:minmax(146px,200px) minmax(0,690px);
+  align-items:start; justify-content:center; gap:clamp(28px,6vw,88px); padding:clamp(24px,4vw,56px) 0; }
+.lesson-nav { display:grid; gap:0; border-block-start:2px solid var(--teal); }
+.lesson-nav a { display:flex; align-items:center; min-height:44px; gap:12px; padding:8px 10px; border-bottom:1px solid var(--line); }
+.lesson-nav a[aria-current] { color:var(--teal); background:var(--sea); text-decoration:none; }
+.lesson-nav small,.lesson-mark { font-size:.82rem; font-weight:700; color:var(--teal); }
+.lesson-nav small { font-variant-numeric:tabular-nums; }
+.lesson-layout .reading { margin:0; padding:0; min-height:0; }
+.lesson-layout .reading h1 { margin:6px 0 12px; }
+.lesson-layout .reading h2 { font-size:clamp(20px,2vw,24px); margin:1.4em 0 .4em; }
+.lesson-layout .reading p { line-height:1.85; }
+.lesson-layout .reading .intro { max-width:none; margin-bottom:22px; }
+.lesson-layout .actions { border-top:1px solid var(--line); padding-top:20px; }
+.hero-copy .lesson-mark { margin:0 0 8px; font-size:.82rem; color:var(--teal); }
+@media(max-width:760px) {
+  .lesson-layout { grid-template-columns:minmax(0,1fr); gap:18px; padding-top:18px; }
+  .lesson-nav { display:flex; flex-wrap:wrap; gap:0; }
+  .lesson-nav a { flex:auto; justify-content:center; gap:4px; padding:6px; font-size:.83rem; }
+  .public-theme>div { inset:calc(100% + 6px) 0 auto auto; }
+}
+@media print { .lesson-layout { display:block; padding:0; } .lesson-nav { display:none; } }

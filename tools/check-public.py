@@ -19,6 +19,10 @@ class StaticHandler(SimpleHTTPRequestHandler):
 
     def do_GET(self):
         # Chromium 的离线模拟不一定覆盖 worker 的 fetch；服务端也暂停应答。
+        if getattr(self.server, 'drop_art', False) and self.path.endswith('/assets/art/rank-banner.webp'):
+            self.server.dropped = True
+            self.send_error(503)
+            return
         if not self.server.offline.is_set():
             try:
                 super().do_GET()
@@ -30,10 +34,10 @@ class StaticHandler(SimpleHTTPRequestHandler):
         super().end_headers()
 
 
-def check(browser, base, offline):
+def check(browser, base, offline, server):
     context = browser.new_context(viewport={'width': 390, 'height': 844}, java_script_enabled=False)
     page = context.new_page()
-    for path in ('overview.html', 'guides/', 'guides/choose-keyword/', 'guides/publish-static/',
+    for path in ('overview.html', 'guides/', 'guides/choose-keyword/', 'guides/first-preview/', 'guides/publish-static/',
                  'guides/check-launch/', CHECKLIST,
                  'services/site-launch-review/'):
         assert page.goto(base + path).status == 200, path
@@ -43,10 +47,26 @@ def check(browser, base, offline):
         expect(page.locator('.camp-sections')).to_be_hidden()
         expect(page.locator('.camp-mobile')).to_be_visible()
     context.close()
-    print('通过：7 个公开页面在 390px 无 JS 下可读且无横向溢出', flush=True)
+    print('通过：8 个公开页面在 390px 无 JS 下可读且无横向溢出', flush=True)
 
+    for path, ready in [('index.html', '#home-cta'), ('app.html#work', '.wk')]:
+        samples = []
+        for _ in range(3):
+            cold = browser.new_context(service_workers='block', viewport={'width':1440,'height':900})
+            tab = cold.new_page()
+            tab.goto(base + path, wait_until='commit')
+            # 两次 requestAnimationFrame 包含出现后的绘制机会；新上下文不共享 HTTP 缓存。
+            samples.append(tab.evaluate('''sel => new Promise(resolve => {
+              function sample(){if(document.querySelector(sel)?.getBoundingClientRect().width)
+                requestAnimationFrame(()=>resolve(Math.round(performance.now())));
+                else requestAnimationFrame(sample);}sample();
+            })''',ready))
+            cold.close()
+        print(f'本地无缓存，首次可操作 UI（ms），{path}: {samples}',flush=True)
+    check_release_safety(browser, base)
     check_fallback(browser, base)
     check_themes(browser, base)
+    check_layout(browser, base)
     check_work_actions(browser, base)
     check_workspace(browser, base)
 
@@ -94,6 +114,66 @@ def check(browser, base, offline):
     saved = public.evaluate('key => JSON.parse(localStorage.getItem(key))', SAVE)
     assert saved['done'].count('q-s1-02') == 1 and saved['xp'] == initial, saved
 
+    # 同一训练任务已经结算；站点验收仍要独立记录。
+    public.evaluate("""key => {
+        const s = QuestSave.loadSave();
+        s.sites.items = [
+            {id:'b',name:'乙站',kw:'beta',status:'已上线',logs:[]},
+            {id:'a',name:'甲站',status:'已上线',logs:[]}];
+        QuestSave.saveSave(s);
+    }""", SAVE)
+    public.goto(base + 'app.html#work')
+    public.locator('[data-site=a] .wk-next a').click()
+    expect(public.locator('#check-scope')).to_contain_text('甲站')
+    expect(public.locator('#count')).to_have_text('已完成 0 / 6 项')
+    public.locator('#tasks [value=https]').check()
+    public.locator('#tasks [value=trust]').check()
+    public.locator('#check-guide').click()
+    expect(public.locator('article h1')).to_be_visible()
+    expect(public.locator('#guide-scope')).to_contain_text('甲站')
+    public.locator('.lesson-nav a').nth(1).click()
+    expect(public.locator('.lesson-nav a[aria-current]')).to_have_text('01选择主词')
+    public.locator('.lesson-nav a').last.click()
+    expect(public.locator('#guide-scope')).to_contain_text('甲站')
+    public.locator('article .actions a').click()
+    public.reload()
+    expect(public.locator('#count')).to_have_text('已完成 2 / 6 项')
+    public.locator('#check-back').click()
+    expect(public.locator('.wk-card').first).to_have_attribute('data-site', 'a')
+    expect(public.locator('.wk-card').first.locator('.wk-current')).to_have_text('当前项目')
+    expect(public.locator('.camp-mobile [data-section=check]')).to_have_attribute('href', 'toolbox/launch-checklist/index.html?site=a')
+    public.goto(base + 'app.html?site=a#home')
+    expect(public.locator('#home-cta')).to_have_attribute('href', 'toolbox/launch-checklist/index.html?site=a')
+    public.goto(base + 'app.html#work')
+    public.locator('[data-site=b] .wk-next a').click()
+    expect(public.locator('#count')).to_have_text('已完成 0 / 6 项')
+    public.locator('#tasks [value=https]').check()
+    public.goto(base + CHECKLIST + '?site=missing')
+    expect(public.locator('#tasks input:disabled')).to_have_count(6)
+    expect(public.locator('#check-scope')).to_contain_text('找不到')
+    saved = public.evaluate('QuestSave.loadSave()')
+    assert saved['sites']['items'][1]['launchChecks'] == {'https': True, 'trust': True}
+    assert saved['sites']['items'][0]['launchChecks'] == {'https': True}
+    assert saved['kit']['checks'] == {'https': True, 'tags': True} and saved['xp'] == initial
+    public.goto(base + CHECKLIST)
+    expect(public.locator('#check-scope')).to_contain_text('未归档')
+    expect(public.locator('#archive-do')).to_be_disabled()
+    public.select_option('#archive-site', 'a')
+    public.locator('#archive-do').click()
+    expect(public.locator('#archive-note')).to_contain_text('已归档到「甲站」')
+    public.reload()
+    expect(public.locator('#archive-controls')).to_be_hidden()
+    archived = public.evaluate('QuestSave.loadSave()')
+    assert archived['xp'] == initial and archived['kit']['checks'] == saved['kit']['checks']
+    assert archived['sites']['items'][1]['launchChecks'] == {'https': True, 'trust': True, 'tags': True}
+    assert archived['sites']['items'][0] == saved['sites']['items'][0]
+    assert public.evaluate("""() => {
+        const state = QuestSave.loadSave();
+        return QuestBoard.archiveLaunchChecks(state, 'b') === state;
+    }""")
+    print('通过：旧清单必须手选归属，合并不覆盖、不重复归档或结算 XP', flush=True)
+    print('通过：两个项目的验收、旧版勾选与 XP 隔离；教程往返、刷新、返回同站及无效链接', flush=True)
+
     # 两个工作台处于不同路由时，不允许被动刷新把对方的 lastRoute 写回去。
     other = context.new_page()
     other.goto(base + 'app.html#me', wait_until='domcontentloaded')
@@ -116,10 +196,13 @@ def check(browser, base, offline):
     print('通过：历史存档、双向清单同步、XP 只结算一次、不同标签不反复写存档', flush=True)
 
     context = browser.new_context()
+    server.drop_art = True
     context.add_init_script("try { localStorage.setItem('gefei-quest-sw-test', '1'); } catch {}")
     page = context.new_page()
     page.goto(base, wait_until='domcontentloaded')
     page.wait_for_function('!!navigator.serviceWorker.controller', timeout=30000)
+    assert getattr(server, "dropped", False), '未实际模拟装饰文件失败'
+    server.drop_art = False
     offline.set()
     context.set_offline(True)
     page.goto(base + '?utm_source=test', wait_until='domcontentloaded')
@@ -143,6 +226,124 @@ def check(browser, base, offline):
     assert page.reload(wait_until='domcontentloaded').status == 404
     context.close()
     print('通过：仅访问首页后断网，仍可打开教程、清单和旧工作台书签；恢复网络后缺页正常返回 404', flush=True)
+
+
+def check_release_safety(browser, base):
+    import json
+    from zipfile import ZipFile
+    from xml.etree import ElementTree
+    context = browser.new_context()
+    page = context.new_page()
+    errors = []
+    page.on('pageerror', lambda error: errors.append(str(error)))
+    for entry in ('index.html','app.html'):
+        page.goto(base + entry + '#home')
+        expect(page.locator('.gap-card-slot details.gap-card')).to_have_count(1)
+    expect(page.locator('#home-cta')).to_have_text('做第一个站')
+    page.evaluate("""() => QuestApp.update(s => { s.sites.items=[
+      {id:'a',name:'甲站',kw:'planner',candidates:[{word:'planner'}],status:'筹备',logs:[],pageDraft:{intro:'Plan a week'}},
+      {id:'b',name:'乙站',logs:[],status:'筹备'}]; return s; })""")
+    tab = context.new_page()
+    tab.goto(base + 'app.html#work')
+    page.goto(base + 'app.html?site=a#work-review')
+    did = page.locator('#project-step [name=did]')
+    nxt = page.locator('#project-step [name=next]')
+    did.fill('本页草稿')
+    nxt.fill('下周行动')
+    tab.evaluate("() => QuestApp.update(s=>{s.notes.audit='other';return s})")
+    page.wait_for_function("QuestApp.get().notes.audit === 'other'")
+    expect(nxt).to_be_focused()
+    expect(did).to_have_value('本页草稿')
+    save = page.locator('#project-step form button')
+    def change_remote(text):
+        tab.evaluate("""text => QuestApp.update(s=>{s.sites.items[0].weeklyNotes=[
+          {week:QuestWork.currentWeek(),did:text,next:'另一版本'}];return s})""",text)
+        expect(page.locator('[data-load-remote]')).to_be_visible()
+    change_remote('异地更新')
+    page.once('dialog',lambda d:d.dismiss())
+    save.click()
+    expect(did).to_have_value('本页草稿')
+    assert page.evaluate('QuestSave.loadSave().sites.items[0].weeklyNotes[0].did') == '异地更新'
+    page.once('dialog', lambda d:d.accept())
+    save.click()
+    expect(page.locator('#project-step [role=status]')).to_contain_text('已保存')
+    assert page.evaluate('QuestSave.loadSave().sites.items[0].weeklyNotes[0].did') == '本页草稿'
+    did.fill('尚未提交')
+    change_remote('另一页定稿')
+    page.once('dialog',lambda d:d.accept())
+    page.locator('[data-load-remote]').click()
+    expect(did).to_have_value('另一页定稿')
+    tab.close()
+    print('通过 A1：跨页不丢文字和焦点；冲突可取消、保留本稿、载入另页版本',flush=True)
+
+    page.goto(base + 'app.html#me')
+    file = page.locator('#set-import-file')
+    backup = page.evaluate('QuestSave.getDefaultSave()')
+    def upload(obj):
+        file.set_input_files(dict(name='backup.json',mimeType='application/json',buffer=json.dumps(obj).encode()))
+        page.wait_for_function("!document.querySelector('#set-import-file').value")
+    def count():
+        return page.evaluate('QuestSave.loadSave().sites.items.length')
+    def act(decision):
+        def respond(d):
+            messages.append(d.message)
+            getattr(d,decision)()
+        page.once('dialog',respond)
+    messages = []
+    act('dismiss'); upload(backup)
+    assert count()==2 and '2 → 0' in messages[-1]
+    upload({**backup,'sites':{'items':[None]}})
+    assert count()==2 and len(messages)==1
+    page.evaluate("""() => {const old=Storage.prototype.setItem; Storage.prototype.setItem=function(k,v){
+      if(k===window.blockKey)throw new DOMException('test','QuotaExceededError');return old.call(this,k,v);}}""")
+    for key in (SAVE + ':before-import', SAVE):
+        page.evaluate('k=>{window.blockKey=k}',key)
+        act('accept'); upload(backup)
+        assert count()==2
+    page.evaluate("window.blockKey=''")
+    act('accept'); upload(backup)
+    assert count()==0
+    act('accept')
+    page.locator('#set-recover').evaluate('button => button.click()')
+    assert count()==2
+    print('通过 A2：2 站→0 站的差异、取消、格式错误、两处写入失败、导入及还原',flush=True)
+
+    page.goto(base + 'app.html?site=missing#work')
+    expect(page.locator('.wk [role=status]')).to_contain_text('重新选择')
+    expect(page.locator('.wk-week a')).to_have_count(0)
+    page.locator('#wk-project').select_option('b')
+    expect(page.locator('.wk-card').first).to_have_attribute('data-site','b')
+    expect(page.locator('.wk-week a')).to_have_attribute('href','app.html?site=b#work-review')
+    page.locator('#wk-project').select_option('a')
+    page.locator('.wk-week a').click()
+    expect(page.locator('#project-step [name=did]')).to_have_value('另一页定稿')
+    page.goto(base + 'app.html?site=a#war-keywords')
+    expect(page.locator('[data-remove]').first).to_be_disabled()
+    page.locator('.camp-sections [data-section=learn]').click()
+    expect(page.locator('#overview-scope')).to_contain_text('甲站')
+    page.locator('main a[href*="first-preview"]').first.click()
+    expect(page.locator('#guide-scope')).to_contain_text('甲站')
+    page.locator('article .actions a').click()
+    expect(page).to_have_url(base+'app.html?site=a#war-kit')
+    print('通过 A3：从项目经教程总览和新教程进入同一项目生成器',flush=True)
+
+    release = page.locator('#project-release')
+    expect(page.locator('#project-zip')).to_be_enabled()
+    for invalid in ('', 'https://yourbrand.example/', 'https://u:p@my-site.org/'):
+        page.locator('#project-step [name=domain]').fill(invalid)
+        expect(release).to_be_disabled()
+    for address in ('https://my-site.org/', 'https://my-site.org/Planner/'):
+        page.locator('#project-step [name=domain]').fill(address.rstrip('/'))
+        with page.expect_download() as pending:
+            release.click()
+        with ZipFile(pending.value.path()) as archive:
+            html = archive.read('index.html').decode()
+            assert f'rel="canonical" href="{address}"' in html
+            assert 'Sitemap: '+address+'sitemap.xml' in archive.read('robots.txt').decode()
+            assert ElementTree.fromstring(archive.read('sitemap.xml')).find('.//{*}loc').text == address
+    assert not errors,errors
+    context.close()
+    print('通过 A4：正式包与练习草稿分开，解压验证根域及子目录的三个文件',flush=True)
 
 
 def check_fallback(browser, base):
@@ -222,38 +423,117 @@ def check_themes(browser, base):
             assert page.evaluate('document.documentElement.scrollWidth') <= width + 1
             shot(f'{width}-{theme}-home')
 
-            for route, art, scene in (
-                ('war-rank', 'rank-banner', 'earn'),
-                ('war-rank-agent', 'agent-banner', 'agent'),
+            canvas = page.locator('.page-bg').evaluate('el => getComputedStyle(el).backgroundImage')
+            assert f'/assets/bg/{theme}.webp' in canvas
+            for route, art in (
+                ('war-rank', 'rank-banner'),
+                ('war-rank-agent', 'agent-banner'),
             ):
                 page.evaluate('route => { location.hash = route; }', route)
                 check_art(page, art, theme)
                 header = page.locator('#section-head').evaluate('(el) => getComputedStyle(el).backgroundImage')
-                prefix = '' if theme == 'ink' else theme + '/'
-                assert f'assets/bg/page/{prefix}{scene}.webp' in header, (theme, route, header)
+                assert f'assets/theme-kit/{theme}-voyage.svg' in header, (theme, route, header)
                 footer = page.locator('#site-footer').evaluate('(el) => getComputedStyle(el).backgroundImage')
                 assert f'assets/bg/foot/{theme}.webp' in footer, (theme, footer)
                 assert page.evaluate('document.documentElement.scrollWidth') <= width + 1
                 shot(f'{width}-{theme}-{route}')
 
             nav = page.locator('.camp-mobile' if width == 390 else '.camp-sections')
-            for section in ('home', 'learn', 'check', 'work'):
+            shell_metrics = None
+            for section in ('home', 'learn', 'check', 'work', 'discover'):
                 nav.locator(f'[data-section="{section}"]').click()
-                expect(nav.locator('[aria-current]')).to_have_attribute('data-section', section)
+                expect(nav.locator('[data-section][aria-current]')).to_have_attribute('data-section', section)
                 expect(page.locator('html')).to_have_attribute('data-theme', theme)
                 assert page.evaluate('document.documentElement.scrollWidth') <= width + 1
+                assert page.locator('.page-bg').evaluate('el => getComputedStyle(el).backgroundImage') == canvas
+                icon = nav.locator('[data-section=learn] .section-icon')
+                expect(icon).to_be_visible()
+                assert f'{theme}-icons.svg' in icon.evaluate('el => getComputedStyle(el).backgroundImage')
+                metrics = page.evaluate("""() => {
+                    const boxes = ['#site-nav', '#site-nav .brand', '#site-nav .nav-search',
+                        '#site-nav .nav-theme-btn', '#site-nav .nav-mine',
+                        ...[...document.querySelectorAll('.camp-sections > a')].map(a =>
+                          (innerWidth <= 640 ? '.camp-mobile' : '.camp-sections') + ' [data-section=' + a.dataset.section + ']')];
+                    const geometry = boxes.map(s => {
+                        const r = document.querySelector(s).getBoundingClientRect();
+                        return [r.x, r.y, r.width, r.height].map(Math.round);
+                    });
+                    const title = [...document.querySelectorAll('h1')].find(h => h.getClientRects().length);
+                    return [geometry, getComputedStyle(title).fontSize];
+                }""")
+                if shell_metrics is None:
+                    shell_metrics = metrics
+                assert metrics == shell_metrics, (width, theme, section, metrics, shell_metrics)
+                if section in ('learn', 'check'):
+                    expect(page.locator('#site-nav .nav-search')).to_be_visible()
+                    if width == 1440:
+                        expect(nav.locator('.nav-top')).to_have_text(['首页','练站教程','工作台','上线清单','资源目录'])
+                        expect(nav.locator('.nav-caret')).to_have_count(0)
                 if section == 'learn':
                     check_art(page, 'hero-voyage', theme)
                 shot(f'{width}-{theme}-journey-{section}')
             page.goto(base + 'guides/choose-keyword/', wait_until='domcontentloaded')
             expect(page.locator('html')).to_have_attribute('data-theme', theme)
             assert page.evaluate('document.documentElement.scrollWidth') <= width + 1
-    page.locator('.public-theme summary').click()
-    page.get_by_role('button', name='海岸青').click()
+    # 从两层目录真正点击主菜单，不能留在静态页仅改变 hash。
+    page.set_viewport_size({'width': 1440, 'height': 900})
+    page.goto(base + CHECKLIST)
+    page.locator('.camp-sections [data-section=discover]').click()
+    directory = page.locator('.sitemap-grid')
+    directory.locator('details').filter(has=page.get_by_role('link',name='按天练习',exact=True,include_hidden=True)).first.locator('summary').first.click()
+    directory.get_by_role('link',name='按天练习',exact=True).click()
+    expect(page).to_have_url(base + 'app.html#war')
+    page.go_back()
+    page.go_back()
+    page.locator('.nav-search').click()
+    expect(page.locator('#search-input')).to_be_focused()
+    page.go_back()
+    print('通过：教程与清单共用五个直达入口；可从资源目录进入建站日程、返回并打开搜索', flush=True)
+    page.locator('#theme-switcher .nav-theme-btn').click()
+    page.get_by_role('menuitemradio', name='海岸青').click()
     page.goto(base + 'index.html#home', wait_until='domcontentloaded')
     check_art(page, 'hero-voyage', 'ocean')
     context.close()
     print('通过：三个主题的旧版首页图、榜单图、Agent 图、场景页头和页脚在桌面和手机加载；主题选择跨页保留', flush=True)
+
+
+def check_layout(browser, base):
+    ctx = browser.new_context(reduced_motion='reduce')
+    page = ctx.new_page()
+    for width in (320, 641, 768, 1024, 1440):
+        page.set_viewport_size({'width': width, 'height': 900})
+        for path in ('app.html#home', 'app.html#work', 'overview.html', 'guides/check-launch/'):
+            page.goto(base + path)
+            header = page.locator('#site-nav')
+            expect(header.locator('nav')).to_have_count(1)
+            if width > 640:
+                nav = header.get_by_role('navigation', name='主导航')
+                expect(nav.get_by_role('link', name='首页', exact=True)).to_have_count(1)
+                brand, menu, search = (node.bounding_box() for node in
+                                       (header.locator('.brand'), nav, header.locator('.nav-search')))
+                assert max(r['y'] for r in (brand,menu,search)) < min(r['y']+r['height'] for r in (brand,menu,search)), (width,path)
+                assert brand['x']+brand['width'] <= menu['x']+1 and menu['x']+menu['width'] <= search['x']+1, (width,path)
+            else:
+                expect(header.locator('nav')).to_be_hidden()
+                expect(page.locator('.camp-mobile')).to_be_visible()
+            if path.endswith('#home'):
+                expect(page.locator('.hero-cta .btn-primary')).to_have_count(1)
+                expect(page.locator('#home-cta')).to_be_in_viewport()
+            if path.endswith('#work'):
+                expect(page.locator('.wk-empty .btn')).to_be_in_viewport()
+                expect(page.locator('.wk-help .sub-tabs')).to_be_hidden()
+                page.locator('.wk-help summary').click()
+                expect(page.locator('.wk-help .sub-tabs')).to_be_visible()
+            if path.startswith('guides/'):
+                expect(page.locator('.lesson-nav a[aria-current]')).to_have_text('04上线验收')
+                nav, article = (page.locator(sel).bounding_box() for sel in ('.lesson-nav','article'))
+                if width <= 760:
+                    assert nav['y'] + nav['height'] <= article['y'] + 1
+                else:
+                    assert nav['x'] + nav['width'] <= article['x'] + 1
+            assert page.evaluate('document.documentElement.scrollWidth') <= width + 1, (width,path)
+    ctx.close()
+    print('通过：320/641/768/1024/1440px 单层导航、首页主操作、工作台折叠及教程目录布局', flush=True)
 
 
 def check_work_actions(browser, base):
@@ -263,25 +543,24 @@ def check_work_actions(browser, base):
     nav = page.get_by_role('navigation', name='手机栏目')
     for key in ('learn', 'check', 'work'):
         nav.locator(f'[data-section="{key}"]').click()
-        expect(nav.locator('[aria-current]')).to_have_attribute('data-section', key)
-        expect(nav.locator('a[data-section]')).to_have_text(['首页', '练站教程', '上线清单', '工作台'])
+        expect(nav.locator('[data-section][aria-current]')).to_have_attribute('data-section', key)
+        expect(nav.locator('a[data-section]')).to_have_text(['首页', '练站教程', '工作台', '上线清单', '资源目录'])
         expect(page.locator('.camp-sections')).to_be_hidden()
         assert nav.evaluate("el => Math.abs(el.getBoundingClientRect().bottom - innerHeight) < 1")
         assert nav.evaluate("el => parseFloat(getComputedStyle(document.body).paddingBottom) >= el.offsetHeight")
     page.go_back()
-    expect(nav.locator('[aria-current]')).to_have_text('上线清单')
+    expect(nav.locator('[data-section][aria-current]')).to_have_text('上线清单')
     page.evaluate('scrollTo(0, document.documentElement.scrollHeight)')
     assert page.locator('footer').evaluate("(el) => el.getBoundingClientRect().bottom <= document.querySelector('.camp-mobile').getBoundingClientRect().top + 1")
     page.go_forward()
-    expect(nav.locator('[aria-current]')).to_have_text('工作台')
-    nav.locator('summary').focus()
+    expect(nav.locator('[data-section][aria-current]')).to_have_text('工作台')
+    nav.get_by_role('link', name='资源目录').focus()
     page.keyboard.press('Enter')
-    expect(nav.get_by_role('link', name='学习路线')).to_be_visible()
-    nav.get_by_role('link', name='学习路线').click()
+    expect(nav.locator('[aria-current]')).to_have_text('资源目录')
+    page.locator('.sitemap-grid').get_by_role('link', name='学习路线', exact=True).click()
     expect(page).to_have_url(base + 'app.html#path')
-    expect(nav.locator('details')).not_to_have_attribute('open', '')
     nav.get_by_role('link', name='工作台').click()
-    expect(nav.locator('[aria-current]')).to_have_text('工作台')
+    expect(nav.locator('[data-section][aria-current]')).to_have_text('工作台')
     work = page.locator('.wk')
     expect(work.locator('.wb-pipe, #g-bar, .wk-week')).to_have_count(0)
     work.get_by_role('link', name='登记第一个站点').click()
@@ -289,7 +568,9 @@ def check_work_actions(browser, base):
     page.locator('#site-name').fill('我的第一个工具站')
     page.locator('#site-form button[type=submit]').click()
     page.evaluate("location.hash='#work'")
-    expect(work.locator('.wk-next a')).to_have_attribute('href', '#war-keywords')
+    first_id = work.locator('.wk-card').first.get_attribute('data-site')
+    first_href = 'app.html?site=' + first_id + '#war-keywords'
+    expect(work.locator('.wk-next a')).to_have_attribute('href', first_href)
     work.locator('.wk-progress summary').click()
     expect(work.locator('.wk-steps a')).to_have_count(6)
     expect(work.locator('.wk-steps a').last).to_be_visible()
@@ -304,11 +585,78 @@ def check_work_actions(browser, base):
       localStorage.setItem(key,JSON.stringify(state));
     }""", SAVE)
     page.reload()
-    expect(work.locator('.wk-card').first.locator('.wk-next a')).to_have_attribute('href', '#war-keywords')
-    expect(work.locator('[data-site=draft] .wk-next a')).to_have_attribute('href', '#war-publish')
-    expect(work.locator('[data-site=live] .wk-next a')).to_have_attribute('href', '#war-share')
+    expect(work.locator('.wk-card').first.locator('.wk-next a')).to_have_attribute('href', first_href)
+    expect(work.locator('[data-site=draft] .wk-next a')).to_have_attribute('href', 'app.html?site=draft#war-keywords')
+    expect(work.locator('[data-site=live] .wk-next a')).to_have_attribute('href', 'toolbox/launch-checklist/index.html?site=live')
     expect(work.locator('[data-site=paused] .wk-next')).to_have_count(0)
-    expect(work.locator('.wk-week a')).to_have_attribute('href', '#work-review')
+    expect(work.locator('.wk-week a')).to_have_attribute('href', 'app.html#work-review')
+    work.locator('[data-site=draft] .wk-next a').click()
+    editor = page.locator('.project-editor')
+    editor.get_by_label('候选词', exact=True).fill('coffee timer')
+    editor.get_by_role('button', name='加入候选').click()
+    editor.get_by_role('button', name='设为主词').click()
+    editor.get_by_text('继续建页 →').click()
+    editor.get_by_label('一句英文介绍').fill('Time a pour over.')
+    editor.get_by_label('页面模板').select_option('glossary')
+    page.reload()
+    expect(editor.get_by_label('一句英文介绍')).to_have_value('Time a pour over.')
+    editor.locator('summary').click()
+    expect(editor.frame_locator('iframe').locator('h1')).to_contain_text('coffee timer')
+    with page.expect_download() as dl:
+        editor.get_by_role('button', name='下载练习草稿 ZIP').click()
+    import zipfile
+    with zipfile.ZipFile(dl.value.path()) as archive:
+        assert b'Time a pour over.' in archive.read('index.html')
+    editor.get_by_text('部署后记录网址 →').click()
+    editor.get_by_label('公开页面完整网址').fill('https://draft.example/tool/')
+    editor.get_by_role('button', name='确认已访问并保存').click()
+    editor.get_by_text('打开本站上线清单 →').click()
+    expect(page.locator('#check-scope')).to_contain_text('草稿站')
+    data = page.evaluate('QuestSave.loadSave()')
+    assert data['kit']['keyword'] == 'calculator' and not data['keywords']['items']
+    assert data['sites']['items'][1]['publicUrl'] == 'https://draft.example/tool/'
+    assert 'pageDraft' not in data['sites']['items'][0]
+    page.goto(base + 'app.html?site=missing#war-kit')
+    expect(page.get_by_role('heading', name='找不到这个项目')).to_be_visible()
+    expect(page.locator('.project-editor, #kit-keyword')).to_have_count(0)
+    print('通过：项目选词、刷新草稿、模板预览、ZIP 内容及手动上线；未修改旧草稿和其他站', flush=True)
+    # 在同一域名的两个项目中走完运营三步，未归档的旧操作不应串入项目。
+    page.goto(base + 'app.html#work')
+    page.evaluate("""() => {
+      QuestApp.update(s => {
+        const checks = Object.fromEntries(QuestLaunchChecks.map(c => [c.id,true]));
+        for(const id of ['draft','live']) {
+          const site=s.sites.items.find(x=>x.id===id);
+          Object.assign(site,{domain:'draft.example',status:'已上线', launchChecks:checks});
+        }
+        s.sites.items.find(x=>x.id==='draft').logs=[{month:'2026-10',usd:8,note:'不覆盖'}];
+        s.shares=[{at:new Date().toISOString(),url:'https://draft.example/'}];
+        return s;
+      });
+    }""")
+    page.reload()
+    card = work.locator('[data-site=draft]')
+    card.locator('.wk-next a').click()
+    editor.get_by_label('发布渠道').fill('社区')
+    editor.get_by_label('已发布的帖子网址').fill('https://forum.example/topic/1')
+    editor.get_by_role('button', name='保存分发记录').click()
+    editor.get_by_role('link', name='项目数据').click()
+    editor.get_by_label('月份').fill('2026-10')
+    editor.get_by_label('点击', exact=True).fill('3')
+    editor.get_by_label('曝光', exact=True).fill('50')
+    editor.get_by_role('button', name='保存本站数据').click()
+    editor.get_by_role('link', name='项目周复盘').click()
+    editor.get_by_label('本周观察').fill('有三个点击')
+    editor.get_by_label('下周要验证的一件事').fill('比较两条标题')
+    editor.get_by_role('button', name='保存本站复盘').click()
+    page.reload()
+    expect(editor.get_by_label('本周观察')).to_have_value('有三个点击')
+    editor.get_by_role('link', name='返回项目工作台').click()
+    expect(card.locator('.wk-next.ok')).to_be_visible()
+    expect(work.locator('[data-site=live] .wk-next a')).to_have_attribute('href','app.html?site=live#war-share')
+    rows = page.evaluate("QuestApp.get().sites.items.find(s=>s.id==='draft').logs")
+    assert rows == [dict(month='2026-10', clicks=3, imp=50, usd=8, note='不覆盖')]
+    print('通过：同域两站分发与周复盘不串用，月度数据更新保留收入和备注',flush=True)
     for retired in ('cases/discount-calculator/', 'data/daily-packs/2026-11-07/stacked-discount-calculator/index.html'):
         assert page.request.get(base + retired).status == 404, retired
     context.close()
@@ -387,7 +735,7 @@ if __name__ == '__main__':
                 with sync_playwright() as playwright:
                     browser = playwright.chromium.launch()
                     try:
-                        check(browser, f'http://127.0.0.1:{server.server_port}/gefei-quest/', server.offline)
+                        check(browser, f'http://127.0.0.1:{server.server_port}/gefei-quest/', server.offline, server)
                     finally:
                         browser.close()
             finally:

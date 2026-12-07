@@ -83,7 +83,7 @@
     }
     Nv.SITE_NAV.forEach(addNav);
     if (Nv.START_PAGE) addNav(Nv.START_PAGE);
-    add('页面', '每周补给', '每周几张短卡片，已暂停更新。', '#weekly', '每周补给 周更 ship 知识卡', 'calendar');
+    add('页面', '历史补给', '历史卡片，可继续阅读和领取 XP。', '#weekly', '每周补给 周更 ship 知识卡', 'calendar');
     add('页面', '关键词灵感', '选词练习板里的免费联想词，勾选后加入候选', '#war-keywords', '灵感 联想', 'tag');
     if (Nv.SITEMAP) add('页面', Nv.SITEMAP.label, Nv.SITEMAP.desc || '', Nv.SITEMAP.hash, 'sitemap 站点地图', Nv.SITEMAP.icon);
     Nv.STATIONS.forEach(function (s) { add('页面', s.name, '7 天作战日程 · Day1–7', s.hash, s.hash === '#war' ? '实战作战室' : '', s.icon); });

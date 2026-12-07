@@ -193,6 +193,7 @@
           unverifiedBadge(s) +
           '<span class="qs-pub">' + esc(pub) + '</span>' +
           '<a class="qs-link" href="' + esc(s.url) + '" target="_blank" rel="noopener noreferrer">↗</a>' +
+          (!s.unverified ? '<small class="qs-checked">' + (s.checked ? '核实于 ' + esc(s.checked) : '核查日期未记录') + '</small>' : '') +
           extra +
           '</li>';
       }

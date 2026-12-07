@@ -25,22 +25,26 @@
   }
   function weekOf(state) { var ws = ymd(weekStart()); return state.reviews.filter(function (r) { return r.week === ws; })[0]; }
 
+  function checkHref(s) { return 'toolbox/launch-checklist/index.html?site=' + encodeURIComponent(s.id); }
+  function checkCount(s) { return global.QuestLaunchChecks.filter(function (item) { return s.launchChecks && s.launchChecks[item.id]; }).length; }
+
   /** 每站 6 步状态 + 下一步 */
   function siteSteps(state, s) {
-    var h = hostOf(s.domain), kit = state.kit || {};
-    var pub = state.publish.filter(function (p) { return p.ok && !p.dry && h && hostOf(p.url) === h; });
-    var sh = state.shares.filter(function (x) { return h && hostOf(x.url) === h; });
+    var h = hostOf(s.domain);
+    var uniqueHost = h && state.sites.items.filter(x => hostOf(x.domain) === h).length === 1;
+    var pub = state.publish.filter(p => p.ok && !p.dry && (p.siteId ? p.siteId === s.id : uniqueHost && hostOf(p.url) === h));
+    var sh = s.distributions || [];
     var data = state.imports.some(function (x) { return x.siteId === s.id; }) || (s.logs || []).length > 0;
     var live = pub.length > 0 || ['已上线', '已收录', '有点击', '有收入'].indexOf(s.status) >= 0;
-    var sameDraft = !!(h && hostOf(kit.domain) === h) || (!kit.domain && state.sites.items.length === 1);
-    var rv = weekOf(state);
+    var rv = (s.weeklyNotes || []).find(r => r.week === ymd(weekStart()));
     return [
-      { id: 'keywords', action: '比较候选词', label: '选词', done: !!(s.kw || (sameDraft && kit.keyword)), href: '#war-keywords', todo: '给这个站定一个主词：在选词练习板里比较 3–5 个候选词，把选中的写进台账「主词」。' },
-      { id: 'kit', action: '打开页面生成器', label: '建页', done: live || !!(sameDraft && kit.keyword && kit.intro), href: '#war-kit', todo: '在站一实操助手里填主词和简介，生成页面并通过上线自查表。' },
-      { id: 'publish', action: '预演或发布', label: '发布', done: live, href: '#war-publish', todo: '用发布上线把页面推到 GitHub Pages（先「预演」，确认后再发布），或在台账把状态改成「已上线」。' },
-      { id: 'share', action: '准备分发文案', label: '分发', done: sh.length > 0, href: '#war-share', todo: '在内容分发页为站点网址生成各平台文案，用官方分享链接手动发出 2–3 个平台。', n: sh.length },
-      { id: 'analytics', action: '查看数据工具', label: '数据', done: data, href: '#me-analytics', todo: '上线一两周后：连接 Google 自动拉取，或从 GSC 导出「效果」CSV 导入并写入这个站。' },
-      { id: 'review', action: '写本周复盘', label: '复盘', done: !!rv, href: '#work-review', todo: '写本周复盘：做了什么、数据变化、学到什么、下周 3 件事。' },
+      { id: 'keywords', action: '比较候选词', label: '选词', done: live || !!s.kw, href: QuestProjectTools.href(s.id, 'keywords'), todo: '给这个站定一个主词：在选词练习板里比较 3–5 个候选词，将最适合的设为本站主词。' },
+      { id: 'kit', action: '打开页面生成器', label: '建页', done: live || !!(s.kw && s.pageDraft?.intro?.trim()), href: QuestProjectTools.href(s.id, 'kit'), todo: '为这个站写一句英文介绍，选模板，预览并下载页面。' },
+      live ? { id: 'publish', action: '核对上线清单', label: '上线验收', done: checkCount(s) === global.QuestLaunchChecks.length, href: checkHref(s), todo: '逐项核对这个站点的公开页面、统计和收录设置。' } :
+      { id: 'publish', action: '记录上线地址', label: '发布', done: live, href: QuestProjectTools.href(s.id, 'publish'), todo: '部署这个站的页面，确认可以访问后，把实际网址记入项目。' },
+      { id: 'share', action: '记一次实际分发', label: '分发', done: sh.length > 0, href: QuestProjectTools.href(s.id, 'share'), todo: '发布后记录渠道和帖子地址。只写文案或复制链接不算已分发。', n: sh.length },
+      { id: 'analytics', action: '查看数据工具', label: '数据', done: data, href: QuestProjectTools.href(s.id, 'analytics'), todo: '查看本站已有数据，或把一个月的点击与曝光记录到台账。' },
+      { id: 'review', action: '写本周复盘', label: '复盘', done: !!rv, href: QuestProjectTools.href(s.id, 'review'), todo: '记录这个站本周的变化，并定下周要验证的一件事。' },
     ];
   }
 
@@ -48,21 +52,38 @@
     ensure(state);
     var sites = state.sites.items, G = global.QuestGoogle;
     var rv = weekOf(state), wk = ymd(weekStart());
-    var weekShares = state.shares.filter(function (x) { return Date.parse(x.at) >= weekStart().getTime(); }).length;
+    var weekShares = projectDistributions(state).filter(x => Date.parse(x.at) >= weekStart().getTime()).length;
     var connected = G && G.token();
-    var cards = sites.map(function (s) {
+    var selected = new URLSearchParams(location.search).get('site');
+    var activeSite = sites.find(s => s.id === selected);
+    var reviewHref = activeSite ? global.QuestProjectTools.href(activeSite.id,'review') : 'app.html#work-review';
+    var projectWeek = activeSite && (activeSite.weeklyNotes || []).find(n => n.week === wk);
+    var shownShares = activeSite ? (activeSite.distributions || []).filter(x => Date.parse(x.at) >= weekStart().getTime()).length : weekShares;
+    var picker = sites.length ? '<label class="fld"><span>当前项目</span><select id="wk-project"><option value="">全部项目</option>' +
+      sites.map(s => '<option value="' + esc(s.id) + '"' + (s.id === selected ? ' selected' : '') + '>' + esc(s.name) + '</option>').join('') + '</select></label>' : '';
+    var missing = selected !== null && !activeSite;
+    var ordered = sites.filter(s => selected === s.id).concat(sites.filter(s => selected !== s.id));
+    var cards = ordered.map(function (s) {
       var st = siteSteps(state, s), nx = st.find(function (x) { return !x.done; }), k = stats28(state, s);
       var paused = s.status === '暂停';
-      return '<article class="wk-card glass" data-site="' + esc(s.id) + '"><header><b>' + esc(s.name) + '</b>' + (s.domain ? '<small>' + esc(s.domain) + '</small>' : '') + '<span class="pill">' + esc(s.status || '筹备') + '</span></header>' +
+      return '<article class="wk-card glass" data-site="' + esc(s.id) + '">' + (selected === s.id ? '<strong class="wk-current">当前项目</strong>' : '') + '<header><h3>' + esc(s.name) + '</h3>' + (s.domain ? '<small>' + esc(s.domain) + '</small>' : '') + '<span class="pill">' + esc(s.status || '筹备') + '</span></header>' +
         (paused ? '<p class="hint">已暂停，不安排下一步。</p>' : nx ? '<div class="wk-next"><b>下一步 · ' + esc(nx.label) + '</b><p>' + esc(nx.todo) + '</p><a class="btn btn-sm btn-primary" href="' + nx.href + '">' + esc(nx.action) + '</a></div>' : '<p class="wk-next ok"><b>本周 6 步都完成了</b>继续按复盘里的「下周 3 件事」推进。</p>') +
         '<details class="wk-progress"><summary>查看进度 · 已完成 ' + st.filter(function (x) { return x.done; }).length + ' / 6 步</summary><ol class="wk-steps">' + st.map(function (x) { return '<li class="' + (x.done ? 'done' : !paused && x === nx ? 'next' : '') + '" data-step="' + x.id + '"><a href="' + x.href + '">' + (x.done ? '✓ ' : '') + esc(x.label) + '</a></li>'; }).join('') + '</ol></details>' +
+        (nx && nx.href === checkHref(s) && !paused ? '<small>已验收 ' + checkCount(s) + ' / ' + global.QuestLaunchChecks.length + ' 项</small>' : '<a class="wk-check-link" href="' + checkHref(s) + '">上线清单 · ' + checkCount(s) + ' / ' + global.QuestLaunchChecks.length + ' 项</a>') +
         (k ? '<div class="wk-kpi"><span><b>' + fmt(k.clicks) + '</b>点击</span><span><b>' + fmt(k.imp) + '</b>曝光</span>' + (k.usd ? '<span><b>$' + fmt(k.usd) + '</b>收入</span>' : '') + (k.pct != null ? '<span class="' + (k.pct > 0 ? 'up' : k.pct < 0 ? 'down' : '') + '"><b>' + (k.pct > 0 ? '+' : '') + k.pct + '%</b>点击环比</span>' : '') + '<small>' + esc(k.label) + ' · ' + esc(k.src) + '</small></div>' : '') + '</article>';
     }).join('');
-    root.innerHTML = '<div class="tool-wrap wb wk"><section class="block glass tool-card"><h2 class="block-title">' + navI('#work') + '我的工作台</h2>' +
+    root.innerHTML = '<div class="tool-wrap wb wk"><section class="block glass tool-card wk-heading"><h2 class="block-title">' + navI('#work') + '我的站点</h2>' +
+      picker + (missing ? '<p role="status">本机没有这个项目，请重新选择。未更改任何项目记录。</p>' : '') +
       (sites.length ? '<p class="hint">共 ' + sites.length + ' 个站点 · <a href="#me-sites">管理站点台账</a></p></section><div class="wk-grid">' + cards + '</div>' :
-        '<div class="tool-empty">' + global.QuestIcons.illo('star') + '<p>先登记第一个站点。填一个名称就能开始，域名和主词可以稍后补上。</p><a class="btn btn-primary" href="#me-sites">登记第一个站点</a></div></section>') +
-      (sites.length || rv || weekShares ? '<div class="wk-week"><span>本周（' + wk + ' 起）</span>' + (weekShares ? '<span>已分发 <b>' + weekShares + '</b> 次</span>' : '') + '<a href="#work-review">' + (rv ? '查看已写的复盘' : '写本周复盘') + '</a></div>' : '') +
+        '<div class="tool-empty wk-empty">' + global.QuestIcons.illo('star') + '<div><h3>从一个站点开始</h3><p>先登记第一个站点。填一个名称就能开始，域名和主词可以稍后补上。</p><a class="btn btn-primary" href="#me-sites">登记第一个站点</a></div></div></section>') +
+      (!missing && (sites.length || rv || weekShares) ? '<div class="wk-week"><span>' + (activeSite ? esc(activeSite.name) : '全部项目') + ' · 本周（' + wk + ' 起）</span>' + (shownShares ? '<span>已分发 <b>' + shownShares + '</b> 次</span>' : '') + '<a href="' + reviewHref + '">' + ((activeSite ? projectWeek : rv) ? '查看已写的复盘' : '写本周复盘') + '</a></div>' : '') +
       (connected ? G.bar() : '') + '</div>';
+    root.querySelector('#wk-project')?.addEventListener('change', event => {
+      const url = new URL(location.href), id = event.target.value;
+      if (id) url.searchParams.set('site', id); else url.searchParams.delete('site');
+      url.hash = 'work';
+      location.assign(url.href);
+    });
     if (connected) {
       var again = function () { if (root.isConnected) renderWork(state, root, ctx); };
       G.bindBar(state, root, ctx, again);
@@ -71,10 +92,12 @@
   }
 
   /* ---------- 每周复盘 ---------- */
+  function projectDistributions(state) { return state.sites.items.flatMap(s => s.distributions || []); }
   function facts(state) {
     var t0 = weekStart().getTime(), inWk = function (x) { return Date.parse(x.at) >= t0; };
     var f = [];
-    var sh = state.shares.filter(inWk); f.push('分发 ' + sh.length + ' 次' + (sh.length ? '（' + Array.from(new Set(sh.map(function (x) { return x.platformName || x.platform; }))).join('、') + '）' : ''));
+    var sh = projectDistributions(state).filter(inWk); f.push('项目分发 ' + sh.length + ' 次' + (sh.length ? '（' + Array.from(new Set(sh.map(x => x.channel))).join('、') + '）' : ''));
+    if (state.shares.some(inWk)) f.push('通用分发工具操作 ' + state.shares.filter(inWk).length + ' 次（复制／打开，不代表已发出）');
     var pb = state.publish.filter(function (p) { return inWk(p) && p.ok && !p.dry; }); f.push('发布 ' + pb.length + ' 次');
     var im = state.imports.filter(inWk); f.push('新数据 ' + im.length + ' 份' + (im.some(function (x) { return x.via === 'api'; }) ? '（含 Google API）' : ''));
     state.sites.items.forEach(function (s) { var k = stats28(state, s); if (k) f.push(s.name + '：' + k.label + ' 点击 ' + fmt(k.clicks) + ' · 曝光 ' + fmt(k.imp) + (k.pct != null ? '（环比 ' + (k.pct > 0 ? '+' : '') + k.pct + '%）' : '') + ' · ' + k.src); });
@@ -120,5 +143,5 @@
     });
     root.querySelectorAll('[data-week]').forEach(function (b) { b.addEventListener('click', function () { renderReview(state, root, ctx, { week: b.getAttribute('data-week') }); }); });
   }
-  global.QuestWork = { renderWork: renderWork, renderReview: renderReview, siteSteps: siteSteps, stats28: stats28, facts: facts, md: md, weekStart: weekStart };
+  global.QuestWork = { renderWork: renderWork, renderReview: renderReview, siteSteps: siteSteps, stats28: stats28, facts: facts, md: md, weekStart: weekStart, currentWeek: () => ymd(weekStart()) };
 })(typeof window !== 'undefined' ? window : globalThis);

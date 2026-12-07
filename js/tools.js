@@ -47,17 +47,28 @@
   /* ---------- 站一实操助手 ---------- */
   function slugify(t) { return String(t || '').toLowerCase().trim().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, ''); }
   function cleanDomain(d) { return String(d || '').trim().replace(/^https?:\/\//i, '').replace(/\/.*$/, '').toLowerCase(); }
+  function deployBase(value) {
+    const raw = String(value || '').trim();
+    if (!raw || /[\\\s?#]/.test(raw)) return '';
+    try {
+      const u = new URL(raw.includes('://') ? raw : 'https://' + raw);
+      if (!['https:', 'http:'].includes(u.protocol) || !u.hostname.includes('.') || u.username || u.password ||
+          u.hostname === 'yourbrand.example') return '';
+      return u.href.replace(/\/+$/, '') + '/';
+    } catch (_) { return ''; }
+  }
   function gen(kit) {
     var kw = (kit.keyword || '').trim() || 'YOURBRAND';
     var intro = (kit.intro || '').trim() || (kw + ' is a simple, free page that helps you get one job done fast.');
-    var domain = cleanDomain(kit.domain) || 'yourbrand.example';
+    var base = deployBase(kit.domain) || 'https://yourbrand.example/';
+    var domain = new URL(base).hostname;
     var email = (kit.email || '').trim() || 'you@' + domain;
     var title = kw + ' — ' + (intro.length > 40 ? 'simple free guide' : intro.replace(/\.$/, ''));
     if (title.length > 60) title = (kw + ' — simple free guide').slice(0, 60);
     var desc = intro;
     if (desc.length < 120) desc = (desc.replace(/\.?$/, '.') + ' Free, fast and beginner friendly. Learn what ' + kw + ' is and how to use it today.');
     if (desc.length > 160) desc = desc.slice(0, 157).replace(/\s+\S*$/, '') + '...';
-    return { kw: kw, intro: intro, domain: domain, email: email, title: title, desc: desc, h1: kw, slug: slugify(kw) || 'yourbrand' };
+    return { base: base, kw: kw, intro: intro, domain: domain, email: email, title: title, desc: desc, h1: kw, slug: slugify(kw) || 'yourbrand' };
   }
   function rules(g, kit) {
     var has = !!(kit.keyword || '').trim(), low = g.kw.toLowerCase();
@@ -65,7 +76,7 @@
       { ok: g.title.length <= 60 && g.title.toLowerCase().indexOf(low) >= 0 && has, t: 'title ≤60 字符且含主词（' + g.title.length + '/60）' },
       { ok: g.desc.length >= 120 && g.desc.length <= 160, t: 'description 120–160 字符（' + g.desc.length + '）' },
       { ok: has, t: '页面只有 1 个 h1，且就是主词' },
-      { ok: !!cleanDomain(kit.domain), t: '已填写域名（用于 canonical / sitemap）' },
+      { ok: !!deployBase(kit.domain), t: '已填写域名（用于 canonical / sitemap）' },
     ];
     if (templateId(kit) !== 'basic') list.push({ ok: !!kit.templateDone, t: '模板占位内容已替换（tool/compare/glossary 里的 placeholder）' });
     return list;
@@ -74,7 +85,7 @@
     var y = new Date().getFullYear();
     return '<!DOCTYPE html>\n<html lang="en">\n<head>\n<meta charset="UTF-8" />\n<meta name="viewport" content="width=device-width, initial-scale=1" />\n' +
       '<title>' + esc(g.title) + '</title>\n<meta name="description" content="' + esc(g.desc) + '" />\n' +
-      '<link rel="canonical" href="https://' + esc(g.domain) + '/" />\n<!-- Google Search Console: <meta name="google-site-verification" content="PASTE_CODE_HERE" /> -->\n' +
+      '<link rel="canonical" href="' + esc(g.base) + '" />\n<!-- Google Search Console: <meta name="google-site-verification" content="PASTE_CODE_HERE" /> -->\n' +
       '<style>:root{color-scheme:light;--bg:#fafaf8;--card:#fff;--ink:#1c1917;--muted:#57534e;--accent:#0f766e;--line:#e7e5e4}*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55}header,main,footer{max-width:720px;margin:0 auto;padding:24px 20px}header{padding-top:48px}h1{margin:0 0 8px;font-size:1.85rem}.tag{color:var(--muted)}.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px;margin:16px 0}a{color:var(--accent)}nav a{margin-right:14px}footer{color:var(--muted);font-size:.9rem;border-top:1px solid var(--line);margin-top:32px}</style>\n</head>\n<body>\n' +
       '<header>\n<nav aria-label="Primary"><a href="#what">Home</a><a href="#about">About</a><a href="#privacy">Privacy</a></nav>\n<h1>' + esc(g.h1) + '</h1>\n<p class="tag">' + esc(g.intro) + '</p>\n</header>\n<main>\n' +
       '<section class="card" id="what"><h2>What is ' + esc(g.kw) + '?</h2><p><strong>' + esc(g.kw) + '</strong> — ' + esc(g.intro) + '</p></section>\n' +
@@ -83,8 +94,8 @@
       '<section class="card" id="privacy"><h2>Privacy</h2><p>This static page does not intentionally collect personal data. If analytics or ads are added later, this section will be updated. Contact: ' + esc(g.email) + '.</p></section>\n' +
       '</main>\n<footer><p>&copy; ' + y + ' ' + esc(g.kw) + ' &middot; ' + esc(g.domain) + '</p></footer>\n<!-- Paste GA4 / Microsoft Clarity snippet here -->\n</body>\n</html>\n';
   }
-  function robotsTxt(g) { return 'User-agent: *\nAllow: /\n\nSitemap: https://' + g.domain + '/sitemap.xml\n'; }
-  function sitemapXml(g) { return '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n  <url><loc>https://' + g.domain + '/</loc><lastmod>' + new Date().toISOString().slice(0, 10) + '</lastmod></url>\n</urlset>\n'; }
+  function robotsTxt(g) { return 'User-agent: *\nAllow: /\n\nSitemap: ' + g.base + 'sitemap.xml\n'; }
+  function sitemapXml(g) { return '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n  <url><loc>' + esc(g.base) + '</loc><lastmod>' + new Date().toISOString().slice(0, 10) + '</lastmod></url>\n</urlset>\n'; }
   var BASE_STYLE = null;
   function baseStyle() {
     if (BASE_STYLE == null) {
@@ -98,7 +109,7 @@
     var y = new Date().getFullYear();
     return '<!DOCTYPE html>\n<html lang="en">\n<head>\n<meta charset="UTF-8" />\n<meta name="viewport" content="width=device-width, initial-scale=1" />\n' +
       '<title>' + esc(g.title) + '</title>\n<meta name="description" content="' + esc(g.desc) + '" />\n' +
-      '<link rel="canonical" href="https://' + esc(g.domain) + '/" />\n<!-- Google Search Console: <meta name="google-site-verification" content="PASTE_CODE_HERE" /> -->\n' +
+      '<link rel="canonical" href="' + esc(g.base) + '" />\n<!-- Google Search Console: <meta name="google-site-verification" content="PASTE_CODE_HERE" /> -->\n' +
       '<style>' + baseStyle() + EXTRA_STYLE + '</style>\n</head>\n<body>\n' +
       '<header>\n<nav aria-label="Primary">' + nav + '</nav>\n<h1>' + esc(g.h1) + '</h1>\n<p class="tag">' + esc(g.intro) + '</p>\n</header>\n<main>\n' +
       main +
@@ -291,6 +302,8 @@
         var emailBit = emailFilled ? ('联系邮箱已填：' + String(kit.email).trim()) : '联系邮箱：未填（可后补）';
         hint.innerHTML = '当前模板：<b id="kit-tpl-name">' + esc(templateMeta(kit).name) + '</b>。生成 index.html（含 title / description / h1 / canonical；' + esc(emailBit) + '）+ robots.txt + sitemap.xml，解压后整个文件夹拖到 GitHub Pages 或 Cloudflare Pages 即可。';
       }
+      if (!deployBase(kit.domain)) hint.textContent = '可预览并下载练习草稿。正式部署前请填写真实部署基址，再重新下载。';
+      root.querySelector('#kit-dl').textContent = deployBase(kit.domain) ? '下载正式发布包（ZIP）' : '下载练习草稿（ZIP）';
       var doneN = CHECKS.filter(function (c) { return kit.checks[c.id]; }).length + (extra && kit.templateDone ? 1 : 0);
       var cnt = root.querySelector('#kit-count');
       if (cnt) cnt.textContent = doneN + '/' + (CHECKS.length + (extra ? 1 : 0));
@@ -355,7 +368,7 @@
       box.innerHTML = '<dl class="kit-prev">' +
         '<dt>&lt;title&gt; <small>' + g.title.length + '/60</small></dt><dd id="kit-title">' + esc(g.title) + '</dd>' +
         '<dt>meta description <small>' + g.desc.length + ' · 建议 120–160</small></dt><dd id="kit-desc">' + esc(g.desc) + '</dd>' +
-        '<dt>h1</dt><dd id="kit-h1">' + esc(g.h1) + '</dd><dt>slug / 网址</dt><dd>https://' + esc(g.domain) + '/ <small>（内页可用 /' + esc(g.slug) + '/）</small></dd></dl>' +
+        '<dt>h1</dt><dd id="kit-h1">' + esc(g.h1) + '</dd><dt>slug / 网址</dt><dd>' + esc(g.base) + ' <small>（内页可用 /' + esc(g.slug) + '/）</small></dd></dl>' +
         '<div class="kit-preview-actions">' +
         '<p class="kit-frame-label">当前模板：<b>' + esc(meta.name) + '</b> · 主词：<b>' + esc(kw) + '</b></p>' +
         '<button type="button" class="btn btn-primary btn-sm" id="kit-open-preview">' + I('search') + '打开预览</button>' +
@@ -392,7 +405,7 @@
     });
     var tplDone = root.querySelector('#kit-tpl-done');
     if (tplDone) tplDone.addEventListener('change', function () { kit.templateDone = tplDone.checked; ctx.save(); preview(); });
-    root.querySelector('#kit-dl').addEventListener('click', function () { download('station-one-' + gen(kit).slug + '.zip', makeZip(files(kit))); global.QuestModal && QuestModal.showToast('已生成 ZIP，解压后部署即可'); });
+    root.querySelector('#kit-dl').addEventListener('click', function () { download('station-one-' + gen(kit).slug + (deployBase(kit.domain) ? '.zip' : '-draft.zip'), makeZip(files(kit))); global.QuestModal && QuestModal.showToast(deployBase(kit.domain) ? '已生成正式发布包，尚未部署' : '已生成练习草稿，未填写部署地址'); });
     root.querySelectorAll('[data-dl]').forEach(function (b) {
       b.addEventListener('click', function () { var f = files(kit).filter(function (x) { return x.name === b.getAttribute('data-dl'); })[0]; download(f.name, new Blob([f.text], { type: 'text/plain' })); });
     });
@@ -471,7 +484,11 @@
       ev.preventDefault();
       var kw = root.querySelector('#kw-kw').value.trim(); if (!kw) return;
       var data = { kw: kw, src: root.querySelector('#kw-src').value, vol: root.querySelector('#kw-vol').value, big: root.querySelector('#kw-big').value, weak: root.querySelector('#kw-weak').value, intent: root.querySelector('#kw-intent').value, note: root.querySelector('#kw-note').value.trim() };
-      if (editing) Object.assign(editing, data); else items.push(newKeyword(data));
+      if (editing) {
+        if (state.kit.keyword === editing.kw) state.kit.keyword = kw;
+        if (K.s2Target === editing.kw) K.s2Target = kw;
+        Object.assign(editing, data);
+      } else items.push(newKeyword(data));
       ctx.save(); renderKeywords(state, root, ctx);
     });
     var c = root.querySelector('#kw-cancel'); if (c) c.addEventListener('click', function () { renderKeywords(state, root, ctx); });
@@ -491,6 +508,9 @@
         }
         if (act === 'edit') { renderKeywords(state, root, ctx, id); root.querySelector('#kw-kw').focus(); return; }
         if (act === 'del') {
+          if (state.kit.keyword === k.kw || K.s2Target === k.kw) {
+            global.QuestModal && QuestModal.showToast('请先改选站一主词或站二目标词，再移除候选。'); return;
+          }
           var doDel = function () {
             var ix = items.indexOf(k);
             if (ix < 0) {
@@ -538,7 +558,7 @@
       '<div class="kw-score kw-' + L[0] + '"><b>' + s + '</b><span class="kw-label">' + L[1] + '</span></div></div>' +
       '<div class="kw-acts"><a href="https://www.google.com/search?q=' + q + '" target="_blank" rel="noopener noreferrer">Google ↗</a><a href="https://trends.google.com/trends/explore?q=' + q + '" target="_blank" rel="noopener noreferrer">Trends ↗</a><a href="https://ads.google.com/home/tools/keyword-planner/" target="_blank" rel="noopener noreferrer">Keyword Planner ↗</a>' +
       '<button type="button" class="btn btn-sm" data-kw-act="s1" data-id="' + k.id + '">设为站一主词</button><button type="button" class="btn btn-sm" data-kw-act="s2" data-id="' + k.id + '">设为站二目标词</button>' +
-      '<button type="button" class="btn btn-sm" data-kw-act="edit" data-id="' + k.id + '">编辑</button><button type="button" class="btn btn-sm btn-danger" data-kw-act="del" data-id="' + k.id + '">删除</button></div></li>';
+      '<button type="button" class="btn btn-sm" data-kw-act="edit" data-id="' + k.id + '">编辑</button><button type="button" class="btn btn-sm btn-danger" data-kw-act="del" data-id="' + k.id + '"' + (isS1 || isS2 ? ' disabled title="请先改选目标词"' : '') + '>删除</button></div></li>';
   }
   function csvDownload(name, rows) {
     var t = rows.map(function (r) { return r.map(function (c) { c = String(c == null ? '' : c); return /[",\n]/.test(c) ? '"' + c.replace(/"/g, '""') + '"' : c; }).join(','); }).join('\n');
@@ -577,7 +597,7 @@
     ensure(state); opts = opts || {};
     var items = state.sites.items, S = summary(state);
     var editing = opts.edit ? items.filter(function (x) { return x.id === opts.edit; })[0] : null;
-    var e = editing || { name: '', domain: '', kw: state.kit.keyword || '', station: '站一', launch: '', status: '筹备', host: '', money: '' };
+    var e = editing || { name: '', domain: '', kw: '', station: '站一', launch: '', status: '筹备', host: '', money: '' };
     var totalClicks = 0, totalUsd = 0; items.forEach(function (s) { (s.logs || []).forEach(function (l) { totalClicks += +l.clicks || 0; totalUsd += cny(l); }); });
     root.innerHTML = '<div class="tool-wrap">' +
       '<div class="stat-grid site-sum"><div class="stat"><span class="card-ico">' + navI('#me-sites', 'ledger') + '</span><b id="sites-count">' + items.length + '</b><small>站点数</small></div>' +
@@ -593,7 +613,7 @@
       '<div class="tool-actions fld-wide"><button type="submit" class="btn btn-primary btn-sm">' + (editing ? '保存修改' : '加入台账') + '</button>' + (editing ? '<button type="button" class="btn btn-sm" id="site-cancel">取消</button>' : '') +
       '<button type="button" class="btn btn-sm" id="site-csv"' + (items.length ? '' : ' disabled') + '>' + I('download') + '导出 CSV</button></div></form></section>' +
       (items.length ? items.map(function (s) { return siteCard(s, opts.log === s.id); }).join('') :
-        '<div class="tool-empty glass">' + global.QuestIcons.illo('star') + '<p>还没有站点。下一步：在上面填写名称、域名和主词，再点「加入台账」。上线后每月记一次曝光和点击。</p><button type="button" class="btn btn-primary btn-sm" id="sites-empty-go">去填写站点名称</button></div>') +
+        '<div class="tool-empty glass">' + global.QuestIcons.illo('star') + '<p>还没有站点。下一步：填写名称，点「加入台账」。域名和主词稍后再补。上线后每月记一次曝光和点击。</p><button type="button" class="btn btn-primary btn-sm" id="sites-empty-go">去填写站点名称</button></div>') +
       '<p class="hint">可以手动记，也可以在 <a href="#me-analytics">数据分析</a> 导入 GSC / AdSense CSV 自动按月写入。</p>' + PRIV + '</div>';
 
     var sitesGo = root.querySelector('#sites-empty-go');
@@ -643,7 +663,7 @@
     var logs = s.logs || [], ym = new Date().toISOString().slice(0, 7);
     return '<section class="block glass tool-card site-card" data-site="' + s.id + '"><div class="site-head"><div><h3>' + esc(s.name) + ' <span class="pill">' + esc(s.station) + '</span> <span class="pill pill-st">' + esc(s.status) + '</span></h3>' +
       '<p class="hint">' + [s.domain && esc(s.domain), s.kw && '主词 ' + esc(s.kw), s.launch && '上线 ' + esc(s.launch), s.host && esc(s.host), s.money && '变现 ' + esc(s.money)].filter(Boolean).join(' · ') + '</p></div>' +
-      '<div class="tool-actions">' + (s.domain ? '<a class="btn btn-sm" href="https://' + esc(s.domain) + '" target="_blank" rel="noopener noreferrer">打开 ↗</a>' : '') + '<button type="button" class="btn btn-sm" data-site-act="edit" data-id="' + s.id + '">编辑</button><button type="button" class="btn btn-sm btn-danger" data-site-act="del" data-id="' + s.id + '">删除</button></div></div>' +
+      '<div class="tool-actions"><a class="btn btn-sm" href="app.html?site=' + encodeURIComponent(s.id) + '#work">继续这个项目 →</a>' + (s.domain ? '<a class="btn btn-sm" href="https://' + esc(s.domain) + '" target="_blank" rel="noopener noreferrer">打开 ↗</a>' : '') + '<button type="button" class="btn btn-sm" data-site-act="edit" data-id="' + s.id + '">编辑</button><button type="button" class="btn btn-sm btn-danger" data-site-act="del" data-id="' + s.id + '">删除</button></div></div>' +
       (logs.length ? chart(logs) + '<div class="tbl-wrap"><table class="site-logs"><thead><tr><th>月份</th><th>曝光</th><th>点击</th><th>收入 USD</th><th>收入 CNY</th><th>备注</th><th></th></tr></thead><tbody>' +
         logs.map(function (l, i) { return '<tr><td>' + esc(l.month) + '</td><td>' + l.imp + '</td><td>' + l.clicks + '</td><td>' + l.usd + '</td><td>' + l.cny + '</td><td>' + esc(l.note) + '</td><td><button type="button" class="btn btn-sm btn-ghost" data-site-act="dellog" data-id="' + s.id + '" data-i="' + i + '" aria-label="删除这条">×</button></td></tr>'; }).join('') + '</tbody></table></div>'
         : '<p class="empty-hint">还没有月度记录。每月 1 号从 GSC「效果」抄一次上月曝光和点击就够。</p>') +
@@ -653,5 +673,5 @@
       '<label class="fld"><span>备注</span><input name="note" placeholder="例：收录 3 页" /></label><button type="submit" class="btn btn-sm btn-primary">记一笔</button></form></section>';
   }
 
-  global.QuestTools = { ensure: ensure, renderKit: renderKit, renderKeywords: renderKeywords, renderSites: renderSites, score: score, label: label, gen: gen, files: files, makeZip: makeZip, summary: summary, FORMULA: FORMULA, TEMPLATES: TEMPLATES, newKeyword: newKeyword };
+  global.QuestTools = { deployBase, ensure: ensure, renderKit: renderKit, renderKeywords: renderKeywords, renderSites: renderSites, score: score, label: label, gen: gen, files: files, makeZip: makeZip, download: download, summary: summary, FORMULA: FORMULA, TEMPLATES: TEMPLATES, newKeyword: newKeyword };
 })(typeof window !== 'undefined' ? window : globalThis);

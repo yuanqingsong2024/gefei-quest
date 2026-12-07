@@ -7,8 +7,8 @@
 
     root.innerHTML = `
       <div class="panel-head">
-        <h2>本周补给卡</h2>
-        <p class="panel-sub">读完一张卡可领一次 XP。每周一补充新卡；已有卡片仍可领取，不会影响你的存档。</p>
+        <h2>历史补给卡</h2>
+        <p class="panel-sub">读完一张卡可领一次 XP。此栏目已归档，不再更新；已有卡片仍可领取，不会影响你的存档。</p>
       </div>
       <div class="ship-list">
         ${
@@ -40,7 +40,7 @@
               </article>`;
                 })
                 .join('')
-            : '<div class="empty-illo">' + global.QuestIcons.illo('list') + '<p><b>暂无补给</b><br>周一再来看看。</p></div>'
+            : '<div class="empty-illo">' + global.QuestIcons.illo('list') + '<p><b>暂无补给</b><br>暂无历史卡片。</p></div>'
         }
       </div>`;
 

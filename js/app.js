@@ -30,29 +30,45 @@
     if (window.QuestModal) QuestModal.showToast('存档已导出');
   }
 
-  function importSave(obj) {
-    if (!QuestSave.isValidSave(obj)) {
-      QuestModal.showToast('导入失败：存档格式无效');
-      return;
+  const recoveryKey = QuestSave.SAVE_KEY + ':before-import';
+  function importSave(obj, restore = false) {
+    const sites = obj?.sites?.items;
+    const records = value => Array.isArray(value) && value.every(row => row && typeof row === 'object' && !Array.isArray(row));
+    const validSites = obj?.sites === undefined || (records(sites) && sites.every(site =>
+      typeof site.id === 'string' && /^[a-z0-9_-]+$/i.test(site.id) && typeof site.name === 'string' &&
+      (!site.pageDraft || ['domain','intro','template','email'].every(k => site.pageDraft[k] == null || typeof site.pageDraft[k] === 'string')) &&
+      ['logs','weeklyNotes','distributions','candidates'].every(k => site[k] === undefined || records(site[k]))));
+    const uniqueIds = !sites || (validSites && new Set(sites.map(s => s.id)).size === sites.length);
+    const validRows = key => obj?.[key] === undefined || records(obj[key]);
+    const collectionsOk = ['imports','publish','reviews','shares'].every(validRows);
+    if (!QuestSave.isValidSave(obj) || !validSites || !uniqueIds || !collectionsOk) {
+      QuestModal.showToast('存档格式无效，当前进度未修改'); return;
     }
-    const def = QuestSave.getDefaultSave();
-    state = {
-      ...def,
-      ...obj,
-      settings: { ...def.settings, ...(obj.settings || {}) },
-      energy: { ...def.energy, ...(obj.energy || {}) },
-      achievementDates: obj.achievementDates || {},
-      notes: obj.notes || {},
-      onboarding: QuestSave.mergeOnboarding(obj.onboarding),
-      hints: QuestSave.mergeHints(obj.hints),
-      lastRoute: typeof obj.lastRoute === 'string' ? obj.lastRoute : '',
-    };
-    state = QuestTools.ensure(state);
-    state = QuestProgress.recomputeUnlocks(state);
-    persist();
+    const previous = QuestSave.loadSave();
+    const summary = '项目：' + previous.sites.items.length + ' → ' + (sites?.length || 0) +
+      '；已完成任务：' + previous.done.length + ' → ' + obj.done.length;
+    if (!window.confirm((restore ? '恢复导入前的进度？' : '替换当前进度？不会合并。') + '\n' + summary +
+        '\n仅替换进度，不更改外部账号。取消将不写入任何数据。')) return;
+    try {
+      const def = QuestSave.getDefaultSave();
+      const candidate = QuestProgress.recomputeUnlocks(QuestRank.ensure(QuestTools.ensure({
+        ...def, ...obj, settings:{...def.settings,...obj.settings}, energy:{...def.energy,...obj.energy},
+        onboarding:QuestSave.mergeOnboarding(obj.onboarding), hints:QuestSave.mergeHints(obj.hints)
+      })));
+      if (!restore) localStorage.setItem(recoveryKey, localStorage.getItem(QuestSave.SAVE_KEY) || JSON.stringify(previous));
+      state = QuestSave.saveSave(candidate);
+    } catch (_) {
+      QuestModal.showToast('导入未完成：请检查备份格式或本机空间，原进度未替换'); return;
+    }
     currentChapter = QuestProgress.getActiveChapterId(state);
-    QuestModal.showToast('存档已导入');
-    renderAll();
+    renderAll({remember:false});
+    QuestModal.showToast(restore ? '已恢复导入前的进度' : '已导入，可在备份设置中恢复上次导入前的进度');
+  }
+  function restoreImport() {
+    try { const raw = localStorage.getItem(recoveryKey);
+      if (raw) importSave(JSON.parse(raw), true);
+      else QuestModal.showToast('本机还没有导入前的副本');
+    } catch (_) { QuestModal.showToast('无法读取恢复副本'); }
   }
 
   function openImport() {
@@ -146,7 +162,8 @@
     if (!N.locate) return '';
     const loc = N.locate((forRoute || route).hash);
     if (!loc.group || !loc.group.children || !loc.page) return '';
-    const items = loc.group.children.map((c) => ({ id: c.id, label: c.label, icon: c.icon, hash: c.hash }));
+    const contextual = ['me-accounts','me-ai'];
+    const items = loc.group.children.filter(c => !contextual.includes(c.id) || c.id === loc.page.id).map((c) => ({ id: c.id, label: c.label, icon: c.icon, hash: c.hash }));
     return subTabs(items, loc.page.id);
   }
   function ensureGroupTabs(root) {
@@ -162,27 +179,12 @@
     }).join('')}</div>`;
   }
 
-  function pageBgScene(r) {
-    var s = r.section, v = r.view;
-    if (s === 'home') return '';
-    if (s === 'start' || s === 'path' || s === 'geo-seo') return 'learn';
-    if (s === 'war') {
-      if (v === 'rank') return 'earn';
-      if (v === 'rank-agent' || v === 'rank-ai-wool' || v === 'rank-opc' || v === 'tools') return 'agent';
-      return 'build';
-    }
-    if (s === 'lib' || s === 'guides' || s === 'dev') return 'library';
-    if (s === 'weekly' || s === 'sitemap' || v === 'changelog' || v === 'stats') return 'log';
-    return 'me';
-  }
   function renderShell(extraCrumb) {
     N.renderTopNav(route.section === 'dev' ? '' : route.section);
     N.renderSectionHead(route, extraCrumb);
     N.renderFooter();
     N.titleFor(route, extraCrumb);
     document.body.classList.toggle('is-home', route.section === 'home');
-    // 非首页的页面背景场景（css/themes.css · Phase UI-art 页面背景）：学习 / 实施 / 赚钱 / Agent / 资源 / 日志 / 我的
-    document.body.setAttribute('data-bg', pageBgScene(route));
     if (window.QuestWorkspaceUI) QuestWorkspaceUI.render(route, state);
     const panel = route.section === 'dev' ? 'guides' : route.section;
     PANELS.forEach((id) => {
@@ -200,19 +202,36 @@
     applyMotionClass();
     let crumb = '';
     const sec = route.section;
-    const current = sec === 'home' ? 'home' : route.hash === 'work' || route.hash === 'work-review' ? 'work' : '';
+    const siteId = new URLSearchParams(location.search).get('site');
+    const scopedTool = siteId !== null && QuestProjectTools.isRoute(route.hash);
+    const group = N.locate(route.hash).group?.id;
+    const current = scopedTool || ['work-review', 'me-analytics'].includes(route.hash) ? 'work' : route.hash === 'sitemap' ? 'discover' :
+      ({ home: 'home', learn: 'learn', do: 'work', earn: 'discover' }[group] || '');
+    const project = scopedTool || route.hash === 'work' ? siteId : null;
     document.querySelectorAll('.camp-sections [data-section], .camp-mobile [data-section]').forEach(link => {
+      if (link.dataset.section === 'learn') link.href = 'overview.html' + (project !== null ? '?site=' + encodeURIComponent(project) : '');
+      if (link.dataset.section === 'check') {
+        link.href = 'toolbox/launch-checklist/index.html' + (project !== null ? '?site=' + encodeURIComponent(project) : '');
+      }
       if (link.dataset.section === current) link.setAttribute('aria-current', 'location');
       else link.removeAttribute('aria-current');
     });
-    if (renderAll._last !== route.hash) {
-      const more = $('.camp-more');
-      if (more) more.open = false;
-      renderAll._last = route.hash;
-    }
     if (sec === 'home') {
       QuestHome.renderHome($('#panel-home'), state);
       $('#panel-home').querySelectorAll('[data-today-ch]').forEach((a) => a.addEventListener('click', () => { currentChapter = a.getAttribute('data-today-ch'); }));
+    } else if (scopedTool) {
+      const root = $('#panel-' + sec);
+      const site = state.sites.items.find(s => s.id === siteId);
+      crumb = QuestProjectTools.title(route.view);
+      QuestProjectTools.render(root, route.view, site, function updateSite(change) {
+        const fresh = QuestSave.loadSave();
+        const target = fresh.sites.items.find(s => s.id === siteId);
+        if (target && change(target) === false) return null;
+        state = QuestRank.ensure(QuestTools.ensure(fresh));
+        if (target) persist();
+        else if (!(route.hash === 'work-review' && root.querySelector('form')?.keepDraft?.(state))) renderAll({ remember: false });
+        return target;
+      });
     } else if (sec === 'path') {
       const root = $('#panel-path');
       const quests = route.view === 'quests';
@@ -259,7 +278,10 @@
     } else if (sec === 'war' && (route.view === 'work' || route.view === 'review')) {
       const wk = route.view === 'work';
       crumb = wk ? '工作台' : '每周复盘';
-      $('#panel-war').innerHTML = (wk ? backupBar() : '') + groupTabs(route) + '<div id="tool-body"></div>';
+      const tools = groupTabs(route);
+      $('#panel-war').innerHTML = wk
+        ? backupBar() + '<div id="tool-body"></div><details class="wk-help"><summary>工作台说明与相关工具</summary>' + tools + '</details>'
+        : tools + '<div id="tool-body"></div>';
       QuestWork[wk ? 'renderWork' : 'renderReview'](state, $('#tool-body'), toolCtx());
     } else if (sec === 'war' && route.view === 'share') {
       crumb = '内容分发';
@@ -400,6 +422,7 @@
         onGotoWar(station) { go(QuestWarRoom.hashForStation(QuestWarRoom.normalizeStation(station))); },
         onExportSave() { exportSave(); },
         onImportSave(obj) { importSave(obj); },
+        onRestoreImport: restoreImport,
         onReset() {
           QuestModal.confirmReset(() => {
             QuestSave.resetSave();
@@ -565,6 +588,8 @@
     window.addEventListener('storage', event => {
       if (event.storageArea !== localStorage || (event.key !== QuestSave.SAVE_KEY && event.key !== null)) return;
       state = QuestProgress.recomputeUnlocks(QuestRank.ensure(QuestTools.ensure(QuestSave.loadSave())));
+      const review = document.querySelector('.tab-panel:not([hidden]) #project-step form');
+      if (route.hash === 'work-review' && review?.keepDraft?.(state)) return;
       // 被动同步不回写 lastRoute，否则不同路由的两个标签会不断触发彼此。
       renderAll({ remember: false });
     });
@@ -579,6 +604,12 @@
     renderAll();
     const fallback = $('#app-fallback');
     if (fallback) fallback.remove();
+    const url = new URL(location.href);
+    if (url.searchParams.get('search') === 'open') {
+      url.searchParams.delete('search');
+      history.replaceState(history.state, '', url.href);
+      QuestShell.openSearch();
+    }
   }
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);

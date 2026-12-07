@@ -210,7 +210,7 @@
     var extra = cls ? ' ' + cls : '';
     var theme = currentTheme();
     if (ILLUST_THEMES[theme] && ILLUST[name]) {
-      return '<img class="ico ico-img ico-' + name + ' ico-pack-' + theme + ' tone-' + (TONE[name] || 'slate') + extra + '" src="assets/icons/' + theme + '/' + name + '.webp" width="24" height="24" alt="" aria-hidden="true" draggable="false">';
+      return '<img class="ico ico-img ico-' + name + ' ico-pack-' + theme + ' tone-' + (TONE[name] || 'slate') + extra + '" src="' + (global.document?.body?.dataset.root || '') + 'assets/icons/' + theme + '/' + name + '.webp" width="24" height="24" alt="" aria-hidden="true" draggable="false">';
     }
     var known = !!P[name];
     var resolved = known ? name : 'compass';

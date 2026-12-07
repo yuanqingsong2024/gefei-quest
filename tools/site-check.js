@@ -601,7 +601,7 @@ const OLD = { '':'home', map:'path', quest:'path-quests', quests:'path-quests', 
   await g.goto(BASE + 'app.html#me-accounts'); await g.reload(); await g.waitForTimeout(300); await g.click('#g-pull'); await g.waitForTimeout(800);
   await g.goto(BASE + 'app.html#work'); await g.reload(); await g.waitForTimeout(500);
   const w = await g.evaluate(() => { const c = document.querySelector('.wk-card[data-site="s18"]'); return c && { next: (c.querySelector('.wk-steps li.next') || {}).dataset, done: [...c.querySelectorAll('.wk-steps li.done')].map(x => x.dataset.step).join(','), kpi: c.querySelector('.wk-kpi') && c.querySelector('.wk-kpi').textContent, tab: !!document.querySelector('#panel-war .sub-tabs a[href="#work"].active, #panel-war a[href="#work"][aria-current]'), home: !!document.querySelector('#panel-war .wb-pipe-home'), steps: document.querySelectorAll('#panel-war .wb-pipe .wb-step').length }; });
-  T18(w && w.next && w.next.step === 'share' && /publish/.test(w.done) && /analytics/.test(w.done), '#work: per-site steps, next = 分发 (done ' + (w && w.done) + ')');
+  T18(w && w.next && w.next.step === 'publish' && !/publish/.test(w.done) && /analytics/.test(w.done), '#work: per-site steps, next = 上线验收 (done ' + (w && w.done) + ')');
   T18(w && /点击/.test(w.kpi) && /Google API/.test(w.kpi), '#work: 28-day KPIs from API data');
   T18(w && w.steps === 0 && await g.locator('.wk-card[data-site="s18"] .wk-progress .wk-steps li').count() === 6, '#work: six steps on site card, no duplicate global pipeline');
   if (SHOTS) await g.screenshot({ path: `${SHOTS}/p18-work.png`, fullPage: true });
@@ -615,7 +615,7 @@ const OLD = { '':'home', map:'path', quest:'path-quests', quests:'path-quests', 
   await g.click('#rv-copy'); await g.waitForTimeout(100);
   T18(await g.evaluate(() => /# 每周复盘/.test(document.querySelector('.rv').parentElement.__md || '') && /## 下周 3 件事\n1\. 发 3 个平台/.test(document.querySelector('.rv').parentElement.__md)), 'review: copy as Markdown');
   await g.goto(BASE + 'app.html#work'); await g.reload(); await g.waitForTimeout(400);
-  T18(await g.evaluate(() => !!document.querySelector('.wk-card .wk-steps li.done[data-step="review"]') && /已写/.test(document.querySelector('.wk-week').textContent)), '#work: review step done after save');
+  T18(await g.evaluate(() => !document.querySelector('.wk-card .wk-steps li.done[data-step="review"]') && /已写/.test(document.querySelector('.wk-week').textContent)), '#work: global review does not complete project review');
   await g.goto(BASE + 'app.html#review'); await g.waitForTimeout(300);
   T18(await g.evaluate(() => location.hash === '#work-review' || !!document.querySelector('#rv-form')), 'alias #review → #work-review');
   await g.keyboard.press('Control+k'); await g.keyboard.type('工作台'); await g.waitForTimeout(150);
@@ -1420,7 +1420,7 @@ const OLD = { '':'home', map:'path', quest:'path-quests', quests:'path-quests', 
     await pg.waitForSelector('#tour-root');
     const hero = await pg.evaluate(() => {
       const primary = document.querySelector('.hero-cta a.btn-primary');
-      const secondary = document.querySelector('.hero-cta a.btn-ghost, .hero-cta a.btn-secondary');
+      const secondary = document.querySelector('.hero-cta .home-text-link');
       return {
         pHref: primary && primary.getAttribute('href'),
         pText: primary ? primary.textContent.replace(/\s+/g, '') : '',
@@ -1428,7 +1428,7 @@ const OLD = { '':'home', map:'path', quest:'path-quests', quests:'path-quests', 
         sText: secondary ? secondary.textContent.replace(/\s+/g, '') : '',
       };
     });
-    T20b(hero.pHref === '#start' && hero.pText.indexOf('我是新手') >= 0 && hero.sHref === '#home-rank' && hero.sText.indexOf('直接看今日赚钱榜') >= 0, 'hero CTAs ' + JSON.stringify(hero));
+    T20b(hero.pHref === '#start' && hero.pText.indexOf('我是新手') >= 0 && hero.sHref === 'overview.html' && hero.sText.indexOf('浏览练站教程') >= 0, 'hero CTAs ' + JSON.stringify(hero));
     const top = await pg.evaluate(() => {
       const src = (QUEST_RANK.days[QUEST_RANK.latest] && QUEST_RANK.days[QUEST_RANK.latest].items) || [];
       const expect = src.slice(0, Math.min(10, src.length));
@@ -1530,7 +1530,7 @@ const OLD = { '':'home', map:'path', quest:'path-quests', quests:'path-quests', 
       const a = el && el.querySelector('a');
       return { text: el ? el.textContent.replace(/\s+/g, '') : '', href: a && a.getAttribute('href') };
     });
-    T20b(/继续上次/.test(cont.text) && cont.text.indexOf('新手示例站') >= 0 && cont.text.indexOf('选词') >= 0 && cont.href === '#war-keywords', 'continue strip ' + JSON.stringify(cont));
+    T20b(/继续上次/.test(cont.text) && cont.text.indexOf('新手示例站') >= 0 && cont.text.indexOf('选词') >= 0 && cont.href === 'app.html?site=s20b#war-keywords', 'continue strip ' + JSON.stringify(cont));
     const aliases = [
       ['home-today', '#home-today'],
       ['home-progress', '#me'],
@@ -1649,6 +1649,7 @@ const OLD = { '':'home', map:'path', quest:'path-quests', quests:'path-quests', 
       T20c(info.ok, '#' + h + ' hint ' + (info.t || info.why || ''));
     }
     await pg.goto(BASE + 'app.html#work', { waitUntil: 'domcontentloaded' });
+    await pg.locator('.wk-help > summary').click();
     await pg.waitForSelector('.page-hint-x');
     await pg.locator('.page-hint-x').click();
     await pg.waitForTimeout(120);
@@ -1709,63 +1710,24 @@ const OLD = { '':'home', map:'path', quest:'path-quests', quests:'path-quests', 
     await pg.waitForSelector('.nav-top');
     await pg.evaluate(() => { if (window.QuestTour) QuestTour.close(); });
     const tops = await pg.evaluate(() => [...document.querySelectorAll('.site-links > a.nav-top, .site-links > .nav-drop > a.nav-top')].map((a) => (a.querySelector('span') || a).textContent.trim()));
-    T21(tops.length <= 6 && tops.join(',') === '首页,新手引导,学习,实施,赚钱,我的', 'top nav ≤6 ' + tops.join(','));
-    const learnBtn = '.nav-drop[data-group="learn"] .nav-caret';
-    await pg.click(learnBtn);
-    await pg.waitForTimeout(40);
-    const opened = await pg.evaluate(() => {
-      const b = document.querySelector('.nav-drop[data-group="learn"] .nav-caret');
-      const menu = document.getElementById('nav-menu-learn');
-      const r = menu ? menu.getBoundingClientRect() : null;
-      return { exp: b && b.getAttribute('aria-expanded'), w: r ? r.width : 0, hidden: menu ? menu.hasAttribute('hidden') : true };
-    });
-    T21(opened.exp === 'true' && !opened.hidden && opened.w > 40, 'dropdown click open ' + JSON.stringify(opened));
-    await pg.click('h1.hero-title');
-    await pg.waitForTimeout(40);
-    const closedOut = await pg.getAttribute(learnBtn, 'aria-expanded');
-    T21(closedOut === 'false', 'dropdown closes on outside click ' + closedOut);
-    await pg.focus(learnBtn);
+    T21(tops.length <= 6 && tops.join(',') === '首页,练站教程,工作台,上线清单,资源目录', 'top nav ≤6 ' + tops.join(','));
+    T21(await pg.locator('.site-links .nav-caret').count() === 0, 'primary navigation has no split controls');
+    await pg.focus('.site-links [data-section="discover"]');
     await pg.keyboard.press('Enter');
-    await pg.waitForTimeout(40);
-    const keyOpen = await pg.getAttribute(learnBtn, 'aria-expanded');
-    T21(keyOpen === 'true', 'dropdown Enter opens ' + keyOpen);
-    await pg.keyboard.press('ArrowDown');
-    await pg.keyboard.press('ArrowDown');
-    const focused = await pg.evaluate(() => {
-      const a = document.activeElement;
-      return { href: a && a.getAttribute && a.getAttribute('href'), tag: a && a.tagName };
-    });
-    T21(focused.href === '#path-quests', 'ArrowDown moves to child ' + JSON.stringify(focused));
-    await pg.keyboard.press('Escape');
-    const esc = await pg.evaluate(() => {
-      const b = document.querySelector('.nav-drop[data-group="learn"] .nav-caret');
-      return { exp: b.getAttribute('aria-expanded'), focus: document.activeElement === b };
-    });
-    T21(esc.exp === 'false' && esc.focus, 'Esc closes and returns focus ' + JSON.stringify(esc));
-    const groups = await pg.evaluate(() => [...document.querySelectorAll('.nav-drop')].map((d) => ({
-      id: d.getAttribute('data-group'),
-      hrefs: [...d.querySelectorAll('.nav-menu a')].map((a) => a.getAttribute('href')),
-    })));
-    T21(groups.length === 4 && groups.every((g) => g.hrefs.length >= 2), 'four dropdowns ' + groups.map((g) => g.id + ':' + g.hrefs.length).join(' '));
-    for (const g of groups) {
-      for (let i = 0; i < g.hrefs.length; i++) {
-        await pg.click('.nav-drop[data-group="' + g.id + '"] .nav-caret');
-        await pg.waitForTimeout(30);
-        const link = pg.locator('.nav-drop[data-group="' + g.id + '"] .nav-menu a').nth(i);
-        const href = await link.getAttribute('href');
-        await link.click();
-        await pg.waitForTimeout(90);
-        const hash = await pg.evaluate(() => location.hash);
-        T21(hash === href, g.id + ' ' + href + ' -> ' + hash);
-      }
-    }
+    await pg.waitForSelector('.sitemap-grid');
+    const records = pg.locator('.sitemap-grid section').filter({ has: pg.getByRole('heading', { name: '建站工具' }) });
+    T21(await records.locator('a[href="#work-review"]').count() === 1, 'review is grouped with project tools');
+    const branch = records.locator('details').first();
+    await branch.locator('summary').focus();
+    await pg.keyboard.press('Enter');
+    T21(await branch.locator('a').first().isVisible(), 'resource subdirectory opens with keyboard');
     await pg.goto(BASE + 'app.html#war-rank', { waitUntil: 'domcontentloaded' });
     await pg.waitForTimeout(150);
     const parentOn = await pg.evaluate(() => {
       const a = document.querySelector('a.nav-top.active');
       return a ? (a.querySelector('span') || a).textContent.trim() : '';
     });
-    T21(parentOn === '赚钱', 'active parent on #war-rank is ' + parentOn);
+    T21(parentOn === '资源目录', 'active parent on #war-rank is ' + parentOn);
     await pg.setViewportSize({ width: 1280, height: 800 });
     await pg.goto(BASE + 'app.html#home', { waitUntil: 'domcontentloaded' });
     await pg.reload({ waitUntil: 'domcontentloaded' });
@@ -2017,7 +1979,7 @@ const OLD = { '':'home', map:'path', quest:'path-quests', quests:'path-quests', 
     const emptyCard = await pg.evaluate(() => {
       const hero = document.querySelector('.hero.hero-home');
       const primary = document.querySelector('.hero-cta a.btn-primary');
-      const secondary = document.querySelector('.hero-cta a.btn-ghost, .hero-cta a.btn-secondary');
+      const secondary = document.querySelector('.hero-cta .home-text-link');
       const starts = hero ? [...hero.querySelectorAll('a, button')].filter((el) => (el.getAttribute('href') || '') === '#start') : [];
       const fn = QuestHome.nextStep(QuestSave.getDefaultSave());
       return {
@@ -2033,7 +1995,7 @@ const OLD = { '':'home', map:'path', quest:'path-quests', quests:'path-quests', 
         fnStage: fn.stage,
       };
     });
-    T23bc(emptyCard.noStrip && emptyCard.href === '#start' && emptyCard.href === emptyCard.fnHref && emptyCard.btn.indexOf('我是新手') >= 0 && emptyCard.btn.indexOf(emptyCard.fnBtn) >= 0 && emptyCard.fnStage === '学习' && emptyCard.startN === 1 && emptyCard.sHref === '#home-rank' && !emptyCard.grid && !emptyCard.cont, 'empty save CTA #start ' + JSON.stringify(emptyCard));
+    T23bc(emptyCard.noStrip && emptyCard.href === '#me-sites' && emptyCard.href === emptyCard.fnHref && emptyCard.btn.indexOf('做第一个站') >= 0 && emptyCard.btn.indexOf(emptyCard.fnBtn) >= 0 && emptyCard.fnStage === '我的项目' && emptyCard.startN === 0 && emptyCard.sHref === 'overview.html' && !emptyCard.grid && !emptyCard.cont, 'empty save CTA #me-sites ' + JSON.stringify(emptyCard));
     const branched = await pg.evaluate(() => {
       const base = QuestSave.getDefaultSave();
       const kw = JSON.parse(JSON.stringify(base));
@@ -2062,11 +2024,11 @@ const OLD = { '':'home', map:'path', quest:'path-quests', quests:'path-quests', 
         last: QuestHints.nextOf('pm'),
       };
     });
-    T23bc(branched.started.href === '#path-quests' && branched.started.stage === '学习' && /第一课/.test(branched.started.title), 'started, no lesson → #path-quests ' + branched.started.href + ' ' + branched.started.title);
-    T23bc(branched.kw.href === '#me-sites' && branched.kw.stage === '实施', 'keyword, no site → #me-sites ' + branched.kw.href);
-    T23bc(branched.draft.href === '#war-publish' && branched.draft.stage === '实施', 'site not published → #war-publish ' + branched.draft.href);
-    T23bc(branched.live.href === '#me-analytics' && branched.live.stage === '赚钱', 'published, no data → #me-analytics ' + branched.live.href);
-    T23bc(branched.data.href === '#work-review' && branched.data.stage === '赚钱', 'published with logs, no review → #work-review ' + branched.data.href);
+    T23bc(branched.started.href === '#me-sites' && branched.started.stage === '我的项目' && /第一个站/.test(branched.started.title), 'started, no site → #me-sites ' + branched.started.href + ' ' + branched.started.title);
+    T23bc(branched.kw.href === '#me-sites' && branched.kw.stage === '我的项目', 'keyword, no site → #me-sites ' + branched.kw.href);
+    T23bc(branched.draft.href === 'app.html?site=s1#war-kit' && branched.draft.stage === '我的项目', 'project with keyword → build draft ' + branched.draft.href);
+    T23bc(branched.live.href === 'toolbox/launch-checklist/index.html?site=s1', 'published → project launch checks ' + branched.live.href);
+    T23bc(branched.data.href === branched.live.href, 'data does not substitute for launch checks ' + branched.data.href);
     T23bc(branched.flow.length >= 12 && branched.flow.every((s) => s.ok && s.nextOk) && branched.last == null, 'FLOW routes exist ' + branched.flow.filter((s) => !s.ok || !s.nextOk).map((s) => s.id).join(','));
     await pg.evaluate(() => {
       const s = QuestSave.getDefaultSave();
@@ -2505,11 +2467,12 @@ const OLD = { '':'home', map:'path', quest:'path-quests', quests:'path-quests', 
     }
     T25(ownBad.length === 0, 'single owner ' + ownBad.join(','));
     T25(uiBad.length === 0, 'active + crumb + h1 ' + uiBad.slice(0, 3).join(' || '));
+    await pg.locator('#site-footer a[href="#dev"]').click();
     const devHref = await pg.evaluate(() => {
-      const a = document.querySelector('#panel-sitemap a[href^="#dev-"]');
+      const a = document.querySelector('.tab-panel:not([hidden]) a[href^="#dev-"]');
       return a ? a.getAttribute('href') : '';
     });
-    T25(!!devHref, 'sitemap lists a dev doc');
+    T25(!!devHref, 'footer links to developer index and its documents');
     if (devHref) {
       await pg.goto(BASE + 'app.html' + devHref, { waitUntil: 'domcontentloaded' });
       await pg.waitForTimeout(180);

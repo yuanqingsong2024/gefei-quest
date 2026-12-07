@@ -6,7 +6,7 @@
  * 图片和字体走缓存优先。只缓存同源 GET 且 status === 200 的响应。
  * 新版本 install 后自动 skipWaiting；页面在 controllerchange 时刷新一次。
  * 仍接受页面 postMessage {type:'SKIP_WAITING'}。 */
-const CACHE_VERSION = 83;
+const CACHE_VERSION = 91;
 const CACHE_NAME = 'gefei-quest-v' + CACHE_VERSION;
 
 const PRECACHE = [
@@ -16,13 +16,14 @@ const PRECACHE = [
   './resources.html',
   './guides/index.html',
   './guides/choose-keyword/index.html',
+  './guides/first-preview/index.html',
   './guides/publish-static/index.html',
   './guides/check-launch/index.html',
   './toolbox/launch-checklist/index.html',
   './services/site-launch-review/index.html',
   './data/public/v1/launch-checklist.json',
   './css/public.css',
-  './css/sections.css',
+  './css/sections.css?v=b6da386cb431',
   './js/public.js',
   './js/launch-checks.js',
   './manifest.webmanifest',
@@ -35,7 +36,7 @@ const PRECACHE = [
   './css/workspace.css',
   './js/icons.js',
   './js/theme.js',
-  './js/nav.js',
+  './js/nav.js?v=d43bccc8d3a7',
   './js/workspace-ui.js',
   './js/save.js',
   './js/data.js',
@@ -80,6 +81,7 @@ const PRECACHE = [
   './js/workbench.js',
   './js/share.js',
   './js/google.js',
+  './js/project-tools.js',
   './js/work.js',
   './js/ideas.js',
   './js/compact.js',
@@ -90,6 +92,12 @@ const PRECACHE = [
   './js/hints.js',
   './js/app.js',
   './js/assistant.js',
+  './assets/theme-kit/ink-icons.svg',
+  './assets/theme-kit/ink-voyage.svg',
+  './assets/theme-kit/ocean-icons.svg',
+  './assets/theme-kit/ocean-voyage.svg',
+  './assets/theme-kit/pixel-icons.svg',
+  './assets/theme-kit/pixel-voyage.svg',
   './assets/icon-192.png',
   './assets/icon-512.png',
   './assets/logo.svg',
@@ -167,9 +175,14 @@ async function precache() {
   const cache = await caches.open(CACHE_NAME);
   for (let i = 0; i < PRECACHE.length; i++) {
     const url = PRECACHE[i];
-    const res = await fetch(new Request(url, { cache: 'reload' }));
-    if (!res || res.status !== 200) throw new Error('precache ' + url + ' status ' + (res && res.status));
-    await cache.put(url, res);
+    try {
+      const res = await fetch(new Request(url, { cache: 'reload' }));
+      if (!res || res.status !== 200) throw new Error('precache ' + url + ' status ' + (res && res.status));
+      await cache.put(url, res);
+    } catch (error) {
+      if (!/^\.\/assets\/(art\/|bg\/|icons\/|theme-kit\/|hero-bg\.webp$)/.test(url)) throw error;
+      // 个别装饰素材不可用不应阻止安装；在线访问该图时会重新缓存。
+    }
   }
 }
 

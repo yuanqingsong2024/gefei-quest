@@ -30,7 +30,76 @@ html[data-theme="pixel"] .workspace-route { border-radius: 3px; }
 .home-public-link { text-decoration: underline; text-underline-offset: 3px; }
 @media print { .workspace-route { display: none; } }
 
+.wk .wk-current { color: var(--gold-text); font-size: var(--fs-sm); }
+.wk .wk-check-link { align-self: start; padding: 8px 0; text-underline-offset: 3px; }
 .wk .wk-progress summary { color: var(--gold-text); cursor: pointer; padding: 6px 0; }
 .wk .wk-progress[open] summary { margin-bottom: 4px; }
 .wk .wk-next p { margin: 0; }
 .wk .wk-next b { color: var(--gold-text); }
+
+/* 首页沿用三个主题的航行插画，只改变主操作与学习路线的层级。 */
+.home-departure .home-text-link, .home-path-side .home-text-link {
+  display: inline-flex; align-items: center; min-height: 44px;
+  color: var(--gold-text); font-weight: 650; text-underline-offset: .25em;
+}
+#panel-home .home-departure#home-continue {
+  width: fit-content; max-width: 100%; padding: 10px 16px; margin: 8px 0 0;
+}
+#panel-home .departure-site { overflow-wrap: anywhere; margin: 0 0 6px; }
+#panel-home .hero-cta { align-items: center; flex-direction: row; gap: 4px 18px; }
+#panel-home .hero-cta .btn { width: auto; }
+#panel-home .home-path-layout {
+  display: grid; grid-template-columns: minmax(0,1fr) minmax(0,2fr);
+  align-items: start; gap: 18px;
+}
+.home-map { grid-column: 1/-1; min-width: 0; }
+.home-map h2 { margin: 0 0 10px; font-size: 1.18rem; }
+.home-map .home-path { display: grid; grid-template-columns: repeat(5,minmax(0,1fr)); gap: 6px 12px; padding: 0; }
+.home-map .home-path-node { padding: 0; }
+.home-map .home-path-node::after { display: none; }
+.home-map .home-path-node a { gap: 8px; min-height: 44px; border-bottom: 2px solid var(--line); }
+.home-map .home-path-node.is-current a { border-color: var(--gold-text); }
+.home-map .home-path-label { font-size: .95rem; }
+#panel-home .home-path-rail {
+  grid-column: auto; display: grid; grid-template-columns: minmax(0,.83fr) minmax(0,1.17fr);
+  gap: 16px; align-items: start; height: auto;
+}
+#panel-home .home-path-mid { height: auto; }
+.home-mid-progress .home-mid-head { padding-right: 0; }
+.home-mid-progress { padding-inline-end: clamp(78px,8vw,102px); }
+.home-map .home-path-node.is-locked { opacity: 1; color: var(--muted); }
+.home-map .home-path-node.is-locked .home-path-label { color: var(--muted); }
+.wk-help { margin-block: 16px; border-top: 1px solid var(--line); }
+.wk-help > summary { padding: 12px 0; color: var(--gold-text); cursor: pointer; font-weight: 650; }
+.wk-help .sub-tabs { flex-wrap: wrap; }
+#panel-war:has(.wk) { background: transparent; box-shadow: none; border: 0; padding: 0; }
+.home-path-side .home-resume { margin: 4px 0 0; font-size: .85rem; }
+.wk .wk-grid { grid-template-columns: repeat(auto-fit,minmax(min(100%,350px),1fr)); align-items: start; }
+.wk .wk-card { min-width: 0; padding: clamp(16px,2vw,24px); gap: 12px; overflow-wrap: anywhere; }
+.wk .wk-card header h3 { font-size: 1.18rem; color: var(--ink); margin: 0; }
+.wk .wk-empty { align-items: start; border-color: var(--line); }
+.wk .wk-empty h3 { margin: 0 0 4px; }
+.wk .wk-empty .btn { margin-top: 12px; }
+.wk .wk-next { border: 0; border-inline-start: 3px solid var(--gold-text); background: var(--panel2); }
+.wk .wk-progress summary, .wk .wk-check-link { padding-block: 10px; }
+@media (max-width: 1000px) {
+  #panel-home .home-path-layout { grid-template-columns: minmax(0,1fr) minmax(0,1fr); }
+  #panel-home .home-path-rail { grid-template-columns: minmax(0,1fr); }
+}
+@media (max-width: 640px) {
+  #panel-home .home-path-layout { grid-template-columns: minmax(0,1fr); gap: 14px; }
+  .home-map .home-path { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .home-map .home-path-node:nth-child(odd):last-child { grid-column: auto; }
+}
+
+.project-editor { overflow-wrap:anywhere; }
+.project-editor nav,.project-words li { display:flex; flex-wrap:wrap; align-items:center; gap:8px 16px; }
+.project-editor nav a { padding:8px 0; }
+.project-editor nav [aria-current] { color:var(--gold-text); border-bottom:2px solid currentColor; font-weight:700; }
+.project-words { list-style:none; padding:0; }
+.project-words li { border-block-start:1px solid var(--line); padding-block:12px; }
+.project-words li div { flex:1 1 12em; }
+.project-words small { display:block; color:var(--muted); }
+.project-editor textarea { font:inherit; color:var(--ink); background:var(--panel2); border:1px solid var(--line); border-radius:var(--radius); padding:10px; resize:vertical; }
+.project-editor summary { cursor:pointer; padding-block:12px; }
+.project-editor iframe { width:100%; }

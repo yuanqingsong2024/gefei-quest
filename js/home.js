@@ -364,7 +364,7 @@
     work: '工作台', 'work-review': '每周复盘', war: '7 天作战日程', 'war-s2': '7 天作战日程', 'war-s3': '7 天作战日程', 'war-m': '7 天作战日程', 'war-x': '7 天作战日程',
     'war-kit': '站一实操助手', 'war-keywords': '选词练习板', 'war-rank': '每日赚钱榜', 'war-publish': '发布上线', 'war-share': '内容分发',
     path: '学习路线', 'path-quests': '任务清单', lib: '资源库', pm: '平台变现', me: '我的进度', 'me-accounts': '账号中心', 'me-analytics': '数据分析',
-    'me-ai': 'AI 设置', 'me-sites': '站点台账', 'me-stats': '学习统计', start: '新手引导', guides: '手册与模板', weekly: '每周补给', changelog: '更新日志',
+    'me-ai': 'AI 设置', 'me-sites': '站点台账', 'me-stats': '学习统计', start: '新手引导', guides: '手册与模板', weekly: '历史补给', changelog: '更新日志',
   };
   function routeLabel(h) {
     try {
@@ -385,19 +385,6 @@
     var sites = state.sites && Array.isArray(state.sites.items) ? state.sites.items : [];
     var plan = Array.isArray(state.rankPlan) ? state.rankPlan : [];
     if (!done.length && !sites.length && !plan.length) return null;
-    if (sites.length && global.QuestWork && typeof QuestWork.siteSteps === 'function') {
-      if (!Array.isArray(state.publish)) state.publish = [];
-      if (!Array.isArray(state.imports)) state.imports = [];
-      if (!Array.isArray(state.shares)) state.shares = [];
-      if (!Array.isArray(state.reviews)) state.reviews = [];
-      var i, steps, nx;
-      for (i = 0; i < sites.length; i++) {
-        steps = QuestWork.siteSteps(state, sites[i]) || [];
-        nx = steps.filter(function (x) { return !x.done; })[0];
-        if (nx) return { text: (sites[i].name || '未命名站点') + ' · ' + nx.label, href: nx.href || '#work', btn: '继续' };
-      }
-      return { text: (sites[0].name || '站点') + ' · 打开工作台接着看', href: '#work', btn: '继续' };
-    }
     var undone = plan.filter(function (p) { return p && !p.done; })[0];
     if (undone) return { text: '实操计划 · ' + (undone.name || '下一条'), href: '#war-rank', btn: '继续' };
     if (plan.length) return { text: '实操计划里的条目都勾过了', href: '#war-rank', btn: '继续' };
@@ -515,28 +502,22 @@
   }
 
   /** 学习 → 实施 → 赚钱里唯一的下一步。纯函数：只读 save，不改存档。 */
-  function nextStep(save) {
+  function nextStep(save, preferredSite) {
     save = save || {};
-    if (!visitorStarted(save)) {
-      return oneStep('学习', '从『新手引导』开始', '先看学习、实施、赚钱三条路线，再决定今天做哪一件。', '#start', '我是新手，从这里开始');
+    const sites = sitesOf(save);
+    if (sites.length && global.QuestWork) {
+      const model = { ...save, publish: asArr(save.publish), imports: asArr(save.imports),
+        shares: asArr(save.shares), reviews: asArr(save.reviews) };
+      const selected = sites.find(site => site.id === preferredSite);
+      const ordered = selected ? [selected, ...sites.filter(site => site !== selected)] : sites;
+      for (const site of ordered) {
+        if (site.status === '暂停') continue;
+        const next = QuestWork.siteSteps(model, site).find(step => !step.done);
+        if (next) return oneStep('我的项目', site.name + ' · ' + next.label, next.todo, next.href, next.action);
+      }
+      return oneStep('我的项目', '查看项目记录', '当前没有待办步骤，可在工作台查看站点与复盘。', '#work', '打开工作台');
     }
-    if (!asArr(save.done).length && !kwReady(save) && !sitesOf(save).length) return firstLesson(save);
-    if (!kwReady(save)) {
-      return oneStep('实施', '记一个候选词', '还没有候选词。在选词练习板比较几个英文词，决定值不值得做。', '#war-keywords', '去选词练习板');
-    }
-    if (!sitesOf(save).length) {
-      return oneStep('实施', '在「我的站点台账」登记站点', '已经有候选词。下一步写下站名、域名和主词。', '#me-sites', '去我的站点台账');
-    }
-    if (!isPublished(save)) {
-      return oneStep('实施', '把站点发布上线', '站点还没上线。用发布上线写进仓库，或在台账把状态改成「已上线」。', '#war-publish', '去发布上线');
-    }
-    if (!hasData(save)) {
-      return oneStep('赚钱', '看一次真实数据', '站点已上线，还没有导入或拉取的数字。到数据分析看你自己的数据。', '#me-analytics', '去数据分析');
-    }
-    if (!hasReview(save)) {
-      return oneStep('赚钱', '写本周复盘', '数据已经有了。花十分钟写下本周做了什么，以及下周 3 件事。', '#work-review', '去每周复盘');
-    }
-    return oneStep('赚钱', '打开每日赚钱榜，挑 1 条试一周', '课、站、数据和复盘都有记录了。榜单不保证收益，挑一条加入本周实操即可。', '#war-rank', '打开每日赚钱榜');
+    return oneStep('我的项目', '做第一个站', '先给项目起个名字，再选主词、预览第一页。不需要域名或账号。', '#me-sites', '做第一个站');
   }
 
   var PATH_DEFS = [
@@ -569,53 +550,35 @@
     });
   }
   
-  function homeMidHtml(state, step, nodes, next) {
+  function homeMidHtml(state, step, nodes) {
     var T = global.QuestTheme;
     var doneN = nodes.filter(function (n) { return n.done; }).length;
     var total = nodes.length || 5;
     var pct = Math.round((doneN / total) * 100);
     var current = nodes.filter(function (n) { return n.current; })[0];
     var doneLabels = nodes.filter(function (n) { return n.done; }).map(function (n) { return n.label; });
-    var upcoming = nodes.filter(function (n) { return !n.done; }).slice(0, 3);
     var shortcuts = [
-      { href: '#war-keywords', label: '选词练习板', icon: 'tag' },
-      { href: '#war', label: '做站 Day', icon: 'calendar-check' },
-      { href: '#war-rank', label: '赚钱榜', icon: 'trophy' },
-      { href: '#lib', label: '资源库', icon: 'archive' }
+      { href: '#work', label: '我的工作台', icon: 'compass' },
+      { href: '#me-sites', label: '站点台账', icon: 'list' }
     ];
-    var tip = step && step.why ? step.why : '挑一条公开渠道，按步骤试一周。不承诺收益。';
-    var actions = '';
-    if (step) {
-      actions += '<li class="home-mid-act is-now"><a href="' + esc(step.href) + '"><span class="home-mid-act-k">现在</span><span class="home-mid-act-t">' + esc(step.title) + '</span></a></li>';
-    }
-    upcoming.forEach(function (n) {
-      if (step && n.hash === step.href) return;
-      actions += '<li class="home-mid-act"><a href="' + n.hash + '"><span class="home-mid-act-k">接着</span><span class="home-mid-act-t">' + pageSvg(n.hash, n.icon) + esc(n.label) + '</span></a></li>';
-    });
-    if (next) {
-      actions += '<li class="home-mid-act is-cont"><a href="' + esc(next.href) + '"><span class="home-mid-act-k">继续</span><span class="home-mid-act-t">' + esc(next.text) + '</span></a></li>';
-    }
     var doneLine = doneLabels.length
       ? '最近完成：' + doneLabels.map(esc).join('、')
-      : '还没有完成主线节点。从左侧路径或「今天这一关」开始。';
+      : '完成第一个节点后，进度会显示在这里。';
     return '<aside class="home-path-mid" aria-label="主线进度与快捷入口">' +
       '<img class="home-mid-illo" data-art="home-mid" src="' + T.art('home-mid') + '" alt="' + T.artAlt('home-mid') + '" width="480" height="480" loading="lazy" decoding="async" />' +
       '<div class="home-mid-card home-mid-progress">' +
       '<div class="home-mid-head"><h2>主线进度</h2><span class="home-mid-frac">' + doneN + ' / ' + total + '</span></div>' +
       '<p class="home-mid-cur">当前：<b>' + esc((current && current.label) || (step && step.stage) || '主线') + '</b>' +
-      (step ? ' · ' + esc(step.title) : '') + '</p>' +
+      '</p>' +
       '<div class="bar bar-xp home-mid-bar" role="progressbar" aria-valuenow="' + pct + '" aria-valuemin="0" aria-valuemax="100"><i style="width:' + pct + '%"></i></div>' +
       '<p class="home-mid-done">' + doneLine + '</p>' +
       '</div>' +
-      '<div class="home-mid-card home-mid-actions">' +
-      '<h2>下一步行动</h2><ol class="home-mid-act-list">' + actions + '</ol></div>' +
       '<div class="home-mid-card home-mid-shortcuts">' +
       '<h2>快捷入口</h2><div class="home-mid-links">' +
       shortcuts.map(function (x) {
         return '<a class="home-mid-link" href="' + x.href + '">' + pageSvg(x.href, x.icon) + '<span>' + esc(x.label) + '</span></a>';
       }).join('') +
       '</div></div>' +
-      '<p class="home-mid-tip"><span class="home-mid-tip-k">今日提示</span> ' + esc(tip) + '</p>' +
       '</aside>';
   }
 
@@ -626,8 +589,8 @@
     var rank = global.QUEST_RANK || {};
     var items = latestRankItems();
     var date = rank.latest || '';
-    var next = continueNext(state);
-    var step = nextStep(state);
+    var resume = sitesOf(state).length ? null : continueNext(state);
+    var step = nextStep(state, new URLSearchParams(location.search).get('site'));
     var nodes = pathNodes(state);
     var nodesHtml = nodes.map(function (n) {
       var cls = 'home-path-node is-' + n.status + (n.done && n.status !== 'done' ? ' is-done' : '');
@@ -656,28 +619,24 @@
       '<div class="hero-inner home-inner hero-has-art"><div class="hero-copy">' +
       '<p class="hero-steps" aria-label="主线五步：挖词、上站、SEO、变现、放大"><span>挖词</span><i aria-hidden="true">→</i><span>上站</span><i aria-hidden="true">→</i><span>SEO</span><i aria-hidden="true">→</i><span>变现</span><i aria-hidden="true">→</i><span>放大</span></p>' +
       '<h1 class="hero-title">做英文出海小站</h1>' +
-      '<p class="hero-sub">跟着主线路径，从新手引导做到试渠道。不承诺收入。</p>' +
-      '<p class="hero-playbook"><a class="btn btn-sm" href="#guide-full-method-playbook">打开完整主线：找词→建站→收款</a></p>' +
-      (next ? '<aside class="home-continue" id="home-continue"><p>继续上次：<b>' + esc(next.text) + '</b></p><a class="btn btn-primary btn-sm" href="' + esc(next.href) + '">' + esc(next.btn) + '</a></aside>' : '') +
+      '<p class="hero-sub">从选词、建页到上线验收，每次推进一个步骤。</p>' +
+      '<div class="home-departure"' + (sitesOf(state).length ? ' id="home-continue"' : '') + ' data-tour="cta">' +
+      (sitesOf(state).length ? '<p class="departure-site">继续上次：<strong>' + esc(step.title) + '</strong></p>' : '') +
+      '<div class="hero-cta"><a class="btn btn-primary" id="home-cta" href="' + esc(step.href) + '">' + esc(step.btn) + '</a>' +
+      '<a class="home-text-link" href="overview.html">浏览练站教程 →</a></div></div>' +
       '</div>' +
       '<figure class="hero-art">' + '<img data-art="hero-voyage" src="' + T.art('hero-voyage') + '" alt="' + T.artAlt('hero-voyage') + '" width="1280" height="720" decoding="async" fetchpriority="high" />' + '</figure>' +
       '</div></section>' +
-      '<section class="home-benefit home-inner" data-reveal aria-label="这一站能帮你做什么">' +
-      '<p>挑一条公开渠道，按步骤试一周。</p>' +
-      '<small>榜单整理公开信息，方便你开工；不构成收益承诺。 <a class="home-public-link" href="overview.html">查看公开教程与清单 ↗</a></small>' +
-      '</section>' +
       '<section class="home-band band-a home-path-band" id="home-path" data-tour="path" data-reveal>' +
       '<div class="home-inner home-path-layout">' +
-      '<ol class="home-path">' + nodesHtml + '</ol>' +
-      homeMidHtml(state, step, nodes, next) +
+      '<section class="home-map"><h2>练站路线</h2><ol class="home-path">' + nodesHtml + '</ol></section>' +
+      homeMidHtml(state, step, nodes) +
       '<div class="home-path-rail" id="home-rank">' +
-      '<aside class="home-path-side" data-tour="cta" aria-label="今天这一关">' +
+      '<aside class="home-path-side" aria-label="练站手册">' +
       '<img class="home-path-illo" data-art="today-quest" src="' + T.art('today-quest') + '" alt="' + T.artAlt('today-quest') + '" width="640" height="640" loading="lazy" decoding="async" />' +
-      '<p class="home-path-kicker">' + esc(step.stage || '') + '</p>' +
-      '<h2>今天这一关</h2>' +
-      '<p class="home-path-title">' + esc(step.title) + '</p>' +
-      '<p class="home-path-why">' + esc(step.why) + '</p>' +
-      '<a class="btn btn-primary" id="home-cta" href="' + esc(step.href) + '">' + pageSvg(step.href, 'flag') + esc(step.btn || '开始') + '</a>' +
+      '<h2>练站手册</h2><p class="home-path-title">从找词到建站，再到收款。</p>' +
+      '<a class="home-text-link" href="#guide-full-method-playbook">打开完整手册 →</a>' +
+      (resume && resume.href !== step.href ? '<p class="home-resume"><a href="' + esc(resume.href) + '">上次记录：' + esc(resume.text) + '</a></p>' : '') +
       '</aside>' +
       '<aside class="hero-top3" id="hero-top3" aria-label="今日赚钱榜 Top 3">' +
       '<div class="hero-top3-head"><h2>今日赚钱榜 Top 3</h2>' +

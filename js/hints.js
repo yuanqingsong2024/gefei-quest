@@ -232,7 +232,8 @@
     var oldNext = document.querySelectorAll('.flow-next');
     for (hi = 0; hi < oldNext.length; hi++) oldNext[hi].remove();
     var panel = panelFor(route);
-    if (!panel || !route) return;
+    if (!panel || !route || QuestProjectTools.active(route.hash)) return;
+    var help = route.hash === 'work' && panel.querySelector('.wk-help');
     var key = keyFor(route);
     if (key && !dismissed(key)) {
       var spec = HINTS[key];
@@ -245,7 +246,8 @@
           (spec.goal ? '<p class="page-hint-goal">目标：' + esc(spec.goal) + '</p>' : '') +
           progHtml(stepsFor(key, readSave())) +
           '</div><a href="#start">新手引导</a><button type="button" class="page-hint-x" aria-label="关闭提示">×</button>';
-        panel.insertBefore(bar, panel.firstChild);
+        if (help) help.appendChild(bar);
+        else panel.insertBefore(bar, panel.firstChild);
       }
     }
     var nxt = nextOf(route);
@@ -253,7 +255,7 @@
     var foot = document.createElement('p');
     foot.className = 'flow-next';
     foot.innerHTML = '<a class="btn btn-primary btn-sm" href="' + esc(nxt.hash) + '">下一步 → ' + esc(nxt.title) + '</a>';
-    panel.appendChild(foot);
+    (help || panel).appendChild(foot);
   }
   function dismiss(key) {
     if (global.QuestApp && QuestApp.update) {

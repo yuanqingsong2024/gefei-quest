@@ -175,14 +175,14 @@
   function renderPublish(state, root, ctx) {
     ensure(state);
     var c = load(), g = c.github, T = global.QuestTools, kit = state.kit || {};
-    var ready = !!(kit.keyword && kit.intro), files = ready ? T.files(kit) : [], slug = ready ? T.gen(kit).slug : '';
+    var ready = !!(kit.keyword && kit.intro && T.deployBase(kit.domain)), files = ready ? T.files(kit) : [], slug = ready ? T.gen(kit).slug : '';
     var tplMeta = (T.TEMPLATES || []).filter(function (t) { return t.id === (kit.template || 'basic'); })[0];
     var tplLabel = tplMeta ? tplMeta.name : '单页介绍';
     if (!g.repo && slug) g.repo = slug;
     var hist = state.publish.slice(-5).reverse();
     root.innerHTML = '<div class="tool-wrap wb">' + pipeline(state, 'publish') +
       '<section class="block glass tool-card"><h2 class="block-title">' + navI('#war-publish') + '发布上线：把实操助手生成的站点写进你的 GitHub 仓库</h2>' +
-      (!ready ? '<div class="tool-empty"><p>还不能发布。下一步：先到站一实操助手填主词和一句话介绍，生成页面后再来。</p><a class="btn btn-primary btn-sm" href="#war-kit">去填实操助手</a></div>' :
+      (!ready ? '<div class="tool-empty"><p>还不能发布。下一步：先到站一实操助手填写主词、介绍和实际部署基址（含子目录），再预览发布。</p><a class="btn btn-primary btn-sm" href="#war-kit">去填实操助手</a></div>' :
         '<p class="hint">将发布 ' + files.length + ' 个文件：' + files.map(function (f) { return '<code>' + esc(f.name) + '</code>'; }).join(' ') + '（来自主词「' + esc(kit.keyword) + '」）。模板：' + esc(tplLabel) + '</p>') +
       (!g.token ? '<div class="tool-empty"><p>' + I('lock') + '还没连接 GitHub。下一步：到账号中心填 Fine-grained Token。</p><a class="btn btn-primary btn-sm" href="#me-accounts">去账号中心</a></div>' : '<p class="hint">已连接：<b>' + esc(g.login || '（未校验）') + '</b> · <a href="#me-accounts">管理</a></p>') +
       '<form id="pub-form" class="form-grid" autocomplete="off">' +

@@ -9,7 +9,7 @@
   /** 顶栏、下拉、底部栏、页脚、网站地图、标题和 FLOW 都从这里生成。路由 hash 不改。 */
   var START_PAGE = { id: 'start', label: '新手引导', short: '新手', icon: 'flag', hash: '#start', owns: ['start', 'start-*'],
     desc: '学习、实施、赚钱三条路线，前 7 天清单，以及可以重播的新手导览。' };
-  var WEEKLY_PAGE = { id: 'weekly', label: '每周补给', icon: 'calendar', hash: '#weekly', owns: ['weekly'],
+  var WEEKLY_PAGE = { id: 'weekly', label: '历史补给', icon: 'calendar', hash: '#weekly', owns: ['weekly'],
     desc: '每周几张短卡片，已暂停更新。' };
   var SITE_NAV = [
     { id: 'home', label: '首页', short: '首页', icon: 'home', hash: '#home', owns: ['home', 'home-*'],
@@ -81,7 +81,7 @@
           desc: '这个网站最近改了什么。' },
       ] },
   ];
-  var SITEMAP = { id: 'sitemap', label: '网站地图', icon: 'sitemap', hash: '#sitemap', desc: '顶栏四个主入口以外的全部页面。sitemap 站点地图' };
+  var SITEMAP = { id: 'sitemap', label: '资源目录', icon: 'sitemap', hash: '#sitemap', desc: '按任务查找练站资料、项目工具和选题参考。' };
   var DEV_SECTION = { id: 'dev', label: '开发者文档', icon: 'code', hash: '#dev', desc: '项目开发过程文档，供维护者查阅。' };
   /** 主线顺序。必须是 START_PAGE + SITE_NAV 从上到下的子序列。 */
   var FLOW_IDS = ['start', 'path', 'path-quests', 'war', 'war-keywords', 'war-kit', 'me-sites', 'war-publish', 'war-share', 'work', 'me-analytics', 'work-review', 'war-rank', 'pm'];
@@ -323,24 +323,6 @@
     try { return String(location.hash || '').replace(/^#/, '').split('?')[0]; } catch (_) { return ''; }
   }
   function hereLoc() { return locate(currentHash()); }
-  function topLink(n, loc, dot) {
-    var on = loc.group && loc.group.id === n.id;
-    var attr = n.dataNav || n.id;
-    return '<a class="nav-top' + (on ? ' active' : '') + '" href="' + n.hash + '" data-nav="' + attr + '"' + (on ? ' aria-current="page"' : '') + '>' + I(n.icon) + '<span>' + esc(n.label) + '</span>' + (attr === 'me' && dot ? '<span class="red-dot nav-dot" aria-label="有新更新"></span>' : '') + '</a>';
-  }
-  function dropHtml(n, loc, dot) {
-    var on = loc.group && loc.group.id === n.id;
-    var attr = n.dataNav || n.id;
-    var menuId = 'nav-menu-' + n.id;
-    var tint = n.tint ? ' tint-' + n.tint : '';
-    return '<div class="nav-drop' + (on ? ' is-active' : '') + '" data-group="' + n.id + '">' +
-      '<a class="nav-top' + (on ? ' active' : '') + '" href="' + n.hash + '" data-nav="' + attr + '">' + I(n.icon) + '<span>' + esc(n.label) + '</span>' + (attr === 'me' && dot ? '<span class="red-dot nav-dot" aria-label="有新更新"></span>' : '') + '</a>' +
-      '<button type="button" class="nav-caret" aria-expanded="false" aria-haspopup="true" aria-controls="' + menuId + '" aria-label="' + esc(n.label) + '菜单"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>' +
-      '<div class="nav-menu" id="' + menuId + '" role="menu" hidden>' + (n.children || []).map(function (c) {
-        var cur = loc.page && loc.page.id === c.id;
-        return '<a role="menuitem" href="' + c.hash + '"' + (cur ? ' class="active" aria-current="page"' : '') + '><span class="nav-ico' + tint + '">' + I(c.icon) + '</span><span class="nav-item-text"><b>' + esc(c.label) + '</b><small>' + esc(c.desc || '') + '</small></span></a>';
-      }).join('') + '</div></div>';
-  }
   function canHover() {
     try { return global.matchMedia('(hover: hover) and (min-width: 641px)').matches; } catch (_) { return false; }
   }
@@ -470,22 +452,40 @@
     var el = document.getElementById('site-nav');
     if (!el) return;
     el.setAttribute('data-tour', 'nav');
-    var loc = hereLoc();
+    var publicPage = !!document.body.dataset.page;
+    var prefix = publicPage ? document.body.dataset.root : '';
+    var loc = publicPage ? {} : hereLoc();
     var dot = unseenCount();
-    var center = SITE_NAV.filter(function (n) { return n.slot !== 'end'; });
     var mine = SITE_NAV.filter(function (n) { return n.slot === 'end'; })[0];
     var sections = el.querySelector('.camp-sections');
     el.innerHTML = '<div class="site-nav-inner">' +
-      '<a class="brand" href="#home"><img src="assets/icon-192.png" alt="" width="34" height="34" /><span>' + SITE_NAME + '</span></a>' +
-      '<nav class="site-links" aria-label="主导航">' + center.map(function (n) {
-        return n.children && n.children.length ? dropHtml(n, loc, dot) : topLink(n, loc, dot);
-      }).join('') + '</nav>' +
-      '<a class="nav-start-today" id="nav-start-today" href="#home">' + I('flag') + '<span>开始今天</span></a>' +
+      '<a class="brand" href="#home" aria-label="' + SITE_NAME + ' 首页"><img src="' + prefix + 'assets/icon-192.png" alt="" width="34" height="34" /><span>' + SITE_NAME + '</span></a>' +
       '<button type="button" class="nav-search" data-open-search aria-label="全站搜索（快捷键 / 或 Ctrl+K）" title="搜索（/ 或 Ctrl+K）">' + I('search') + '<span>搜索</span><kbd>/</kbd></button>' +
       themeSwitcherHtml() +
       (mine ? mineDropHtml(mine, loc, dot) : '') +
       '<span id="offline-pill" class="offline-pill" role="status">离线模式：AI / 发布 / 数据拉取暂不可用</span></div>';
-    if (sections) el.appendChild(sections);
+    // Enhance the same primary links that are available before JavaScript loads.
+    if (sections) {
+      sections.querySelectorAll('a[data-section]').forEach(function (link) {
+        link.classList.add('nav-top');
+        link.classList.toggle('active', link.hasAttribute('aria-current'));
+        link.dataset.nav = link.dataset.section;
+      });
+      el.querySelector('.brand').after(sections);
+    }
+    if (publicPage) {
+      const app = new URL(prefix + 'app.html', location.href);
+      const site = new URLSearchParams(location.search).get('site');
+      if (site !== null) app.searchParams.set('site', site);
+      for (const a of el.querySelectorAll('a[href^="#"]')) a.href = app.href + a.getAttribute('href');
+      const search = el.querySelector('[data-open-search]');
+      app.searchParams.set('search', 'open');
+      search.onclick = () => location.assign(app.href + '#home');
+      document.addEventListener('keydown', e => {
+        if (e.defaultPrevented || e.target.closest?.('input,textarea,select,[contenteditable=true]')) return;
+        if (e.key === '/' || ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k')) { e.preventDefault(); search.click(); }
+      }, { once: false });
+    }
     bindNav(el);
     if (global.QuestTheme && QuestTheme.bind) QuestTheme.bind(el);
     if (global.QuestShell && QuestShell.syncNavH) QuestShell.syncNavH();
@@ -517,6 +517,9 @@
     var loc = locate(route.hash);
     var page = loc.page;
     if (!page) { el.hidden = true; el.innerHTML = ''; return; }
+    if (global.QuestProjectTools?.active(route.hash)) {
+      page = { ...page, label: QuestProjectTools.title(route.view), desc: '项目内的记录只保存在当前浏览器。' };
+    }
     el.hidden = false;
     var group = loc.group;
     var docExtra = route.view === 'doc' ? extraCrumb : '';
@@ -528,7 +531,12 @@
       if (docExtra) bits.push(sep(), link('#dev', DEV_SECTION.label), sep(), cur(docExtra));
       else bits.push(sep(), cur(DEV_SECTION.label));
     } else if (group && group.children) {
-      bits.push(sep(), link(group.hash, group.label));
+      var parent = document.querySelector('#site-nav [data-section][aria-current]');
+      if (parent && parent.getAttribute('href') !== page.hash) {
+        bits.push(sep(), link(parent.getAttribute('href'), parent.textContent));
+      } else if (!parent && group.id === 'mine' && page.hash !== '#me') {
+        bits.push(sep(), link('#me', '我的'));
+      }
       if (docExtra) bits.push(sep(), link(page.hash, page.label), sep(), cur(docExtra));
       else bits.push(sep(), cur(page.label));
     } else if (docExtra) {
@@ -576,29 +584,32 @@
       return out;
     }
     var groups = [];
-    groups.push({ title: '开始', links: fresh([
+    groups.push({ title: '入门指引', links: fresh([
       { href: '#home', label: '首页' },
       { href: START_PAGE.hash, label: START_PAGE.label },
-      { href: 'overview.html', label: '公开教程与清单' },
+      { href: 'overview.html', label: '练站教程' },
       { href: 'toolbox/launch-checklist/index.html', label: '上线清单' },
     ]) });
     SITE_NAV.forEach(function (g) {
       if (!g.children) return;
-      groups.push({ title: g.label, links: fresh(g.children.map(function (c) {
-        return { href: c.hash, label: c.label, children: subsOf(c) };
+      var pages = g.children;
+      var projectRecords = ['me-analytics', 'work-review'];
+      if (g.id === 'do') pages = pages.concat(navById('earn').children.filter(function (p) { return projectRecords.includes(p.id); }));
+      if (g.id === 'earn') pages = pages.filter(function (p) { return !projectRecords.includes(p.id); });
+      const nested = {
+        path: [{href:'#path-quests',label:'章节任务'},{href:'#war',label:'按天练习',children:subsOf(navById('war'))}],
+        work: [{href:'#me-sites',label:'编辑站点台账'}]
+      };
+      pages = pages.filter(p => !['path-quests','war','me-sites','me-accounts','me-ai'].includes(p.id));
+      groups.push({ title: ({ learn: '教程与参考', do: '建站工具', earn: '选题与机会', mine: '个人设置' })[g.id], links: fresh(pages.map(function (c) {
+        return { href: c.hash, label: c.label, children: nested[c.id] || subsOf(c) };
       })) });
     });
-    groups.push({ title: '其他', links: fresh([
+    groups.push({ title: '历史与维护', links: fresh([
       { href: WEEKLY_PAGE.hash, label: WEEKLY_PAGE.label },
-      { href: '#sitemap', label: SITEMAP.label },
-      { href: '#dev', label: DEV_SECTION.label, children: DEV_DOCS.map(function (d) { return { href: '#dev-' + d.id, label: d.title }; }) },
       { href: 'https://github.com/yuanqingsong2024/gefei-quest', label: 'GitHub 仓库' },
     ]) });
     return groups;
-  }
-  function footChildren(id) {
-    var g = navById(id);
-    return ((g && g.children) || []).map(function (c) { return footA(c.hash, c.label); }).join('');
   }
   function renderFooter() {
     var el = document.getElementById('site-footer');
@@ -608,23 +619,19 @@
       '<div class="foot-about"><div class="foot-brand"><img src="assets/icon-192.png" alt="" width="44" height="44" /><div><b>' + SITE_NAME + '</b><span>出海建站 · SEO · 练习营</span></div></div>' +
       '<p class="foot-desc"><b>关于本站</b>：跟着公开的方法做英文出海小站，并把靠谱渠道收成每天更新的赚钱榜。非官方，不含付费社群内容。不承诺收益。进度只保存在你的浏览器里。</p></div>' +
       '<div class="foot-cols">' +
-      '<div><h4>开始</h4>' + footA('#home', '首页') + footA('#start', '新手引导') + footA('#weekly', '每周补给') + footA('overview.html', '公开教程与清单') +
-      '<button type="button" id="foot-tour" data-tour="replay" title="再看一遍首页聚光灯导览">重播新手导览</button><small class="foot-replay-note">再看一遍首页聚光灯导览</small>' +
-      footA('#sitemap', '网站地图') + footA('#dev', DEV_SECTION.label) + '</div>' +
-      '<div><h4>学习</h4>' + footChildren('learn') + '</div>' +
-      '<div><h4>实施</h4>' + footChildren('do') + '</div>' +
-      '<div><h4>赚钱</h4>' + footChildren('earn') + '</div>' +
-      '<div><h4>我的</h4>' + footChildren('mine') + '</div>' +
-      '</div><p class="foot-note">© 2026 ' + SITE_NAME + ' · 不承诺收益 · 数据以官方为准 · <span class="foot-ver"><span class="pill">' + V.v + '</span></span> · <a href="#changelog">更新日志</a> · <a href="daily.json" target="_blank" rel="noopener">daily.json</a> <button type="button" class="btn btn-sm" data-pwa-install hidden>安装到桌面</button><span class="pwa-ios-hint" hidden>Safari 分享 → 添加到主屏幕</span></p></div>';
+      '<div><h4>使用帮助</h4>' + footA('#start', '新手引导') + footA('#sitemap', SITEMAP.label) +
+      '<button type="button" id="foot-tour" data-tour="replay">重播新手导览</button></div>' +
+      '<div><h4>关于项目</h4>' + footA('#dev', DEV_SECTION.label) + footA('#changelog', '更新日志') + '</div>' +
+      '</div><p class="foot-note">© 2026 ' + SITE_NAME + ' · 不承诺收益 · 数据以官方为准 · <span class="foot-ver"><span class="pill">' + V.v + '</span></span> · <a href="daily.json" target="_blank" rel="noopener">daily.json</a> <button type="button" class="btn btn-sm" data-pwa-install hidden>安装到桌面</button><span class="pwa-ios-hint" hidden>Safari 分享 → 添加到主屏幕</span></p></div>';
   }
   function renderSitemap(root) {
     if (!root) return;
     var groups = sitemapGroups();
     function li(l) {
       return '<li><a href="' + l.href + '"' + extAttr(l.href) + '>' + esc(l.label) + '</a>' +
-        (l.children && l.children.length ? '<ul>' + l.children.map(li).join('') + '</ul>' : '') + '</li>';
+        (l.children && l.children.length ? '<details><summary>' + esc(l.label) + '子目录（' + l.children.length + '）</summary><ul>' + l.children.map(li).join('') + '</ul></details>' : '') + '</li>';
     }
-    root.innerHTML = '<div class="sitemap-page"><p class="sitemap-lead">顶栏四个主入口。下面按学习、实施、赚钱和我的列出全部页面，每个链接只出现一次。</p><div class="sitemap-grid">' +
+    root.innerHTML = '<div class="sitemap-page"><p class="sitemap-lead">找方法，看「教程与参考」；找选词、建页和复盘工具，看「建站工具」；想找下一个选题，看「选题与机会」。</p><div class="sitemap-grid">' +
       groups.map(function (g) {
         return '<section><h2>' + esc(g.title) + '</h2><ul>' + g.links.map(li).join('') + '</ul></section>';
       }).join('') + '</div></div>';
