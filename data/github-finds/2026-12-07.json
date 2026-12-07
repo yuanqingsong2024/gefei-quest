@@ -1,0 +1,202 @@
+{
+  "date": "2026-12-07",
+  "updated": "2026-12-07T09:40:00+08:00",
+  "weekday": "weekday",
+  "items": [
+    {
+      "id": "danishashko-geo-aeo-tracker",
+      "rank": 1,
+      "name": "GEO/AEO Tracker",
+      "category": "项目",
+      "summary": "开源的 AI 可见性追踪与 AEO 检查器（MIT，约 339 星，npm CLI 1.9.1，仓库发行标签 v1.9.0，最近推送约 2026-11-12 05:26 亚洲/上海）。同一套检查可通过仪表盘、MCP 或 CLI 使用。品牌提及追踪覆盖 ChatGPT、Perplexity、Gemini 与 Google AI Mode，会按提及、位置、频次、引用和情感打 0–100 分，但 `check` 需要自备 Bright Data 密钥，按次计费，单次约 1–5 分钟。页面审计不需要密钥：`npx -y geo-aeo-tracker@1.9.1 audit <url>` 对任意公开页做 20 项检查，按通过比例打 0–100 分，失败项会写出修复建议。20 项包括 llms.txt / llms-full.txt、该路径的 AI 爬虫 robots 规则、sitemap、JSON-LD / FAQ / OG / description / canonical、开篇是否直接作答（BLUF）、标题层级与内容深度，以及 HTTPS、页面体积、lang、客户端渲染、服务端 HTML 里有多少正文、`<noscript>` 回退和 JavaScript 体积。CLI 要求 Node.js 18 不算数，官方写的是 Node >= 20.12；`audit` 与 `check` 都支持 `--json` 和 `--min-score`，低于阈值以退出码 3 结束，可放进 CI。软件本身免费；追踪与 SRO 等深度分析还会用到 OpenRouter / Gemini，费用由你的密钥承担。不保证因此被模型引用。",
+      "why": "对 autograph-ai 最有用的是「免费的页面审计」，不是付费可见性套餐的替代品。可执行价值：1）选一篇已发布的文章页（不要用 Vue 首页）跑 audit，直接看「客户端渲染 / 服务端 HTML 正文量 / noscript」——这正是 Vue3 SPA 容易把 AI 爬虫喂成空壳的点；2）把失败项（llms.txt、robots 里的 AI 爬虫、JSON-LD、开篇 BLUF）当成发布前门禁，对 1–2 篇文章逐条改，再复跑；3）审计稳定之后，如需看某条关键词在四家里会不会被点名，再单独评估 Bright Data 的 `check`，不要一上来就批量跑。不承诺提高引用率或排名。",
+      "url": "https://github.com/danishashko/geo-aeo-tracker",
+      "repo": "danishashko/geo-aeo-tracker",
+      "stars": 339,
+      "tags": [
+        "autograph-ai",
+        "GEO",
+        "AEO",
+        "llms.txt",
+        "CLI",
+        "MIT"
+      ],
+      "steps": [
+        "确认本机 Node.js >= 20.12，选一篇已发布的 autograph 文章 URL（不要用首页）",
+        "运行：npx -y geo-aeo-tracker@1.9.1 audit <文章URL>",
+        "先看客户端渲染、服务端 HTML 正文量和 noscript；不要先配置 Bright Data，也不要用 `check` 做第一件事"
+      ],
+      "risk": "仓库最近推送约 2026-11-12（亚洲/上海），比本周更新的项目稍旧。`audit` 免费且无需密钥；`check` / SERP / 仪表盘里的引擎追踪依赖 Bright Data，OpenRouter 与 Gemini 也会按调用计费，成本随提示词次数变化，不是免费额度。分数只表示检查通过比例或当次提及情况，不保证 ChatGPT 等会引用你。演示站 https://geo-aeo-tracker-wine.vercel.app 只适合看界面，不要把站点密钥或未上线内容送上去。自建仪表盘是 Next.js 16，属于额外工作。不承诺效果。",
+      "sources": [
+        {
+          "title": "README.md（功能、20 项审计与 CLI）",
+          "url": "https://github.com/danishashko/geo-aeo-tracker/blob/main/README.md"
+        },
+        {
+          "title": "npm 包 geo-aeo-tracker@1.9.1",
+          "url": "https://www.npmjs.com/package/geo-aeo-tracker"
+        },
+        {
+          "title": "GitHub Release v1.9.0",
+          "url": "https://github.com/danishashko/geo-aeo-tracker/releases/tag/v1.9.0"
+        }
+      ]
+    },
+    {
+      "id": "alibaba-lumenx",
+      "rank": 2,
+      "name": "LumenX",
+      "category": "项目",
+      "summary": "阿里巴巴开源的 AI 短漫剧与视频创作平台（MIT，约 1535 星）。分两块：Studio 是一条「剧本分析 → 分镜脚本 → 角色/场景/道具资产 → 分镜视频 → 配音 → 时间线合成导出」的生产流水线；Playground 是不必先建项目的图像/视频生成台，支持多种生成模式和并发任务。技术栈与 StoryFactory 接近：前端是 Next.js 14 + React 18（端口 3008），后端是 FastAPI + uvicorn（端口 17177，Swagger 在 /docs），本地产物写在 output/。一键启动是 `npm run dev`（需 Python 3.11+、Node.js 18+、FFmpeg）。最简配置只要 `DASHSCOPE_API_KEY`，即可走 Wan / Qwen / HappyHorse 以及经 DashScope 代理的 Kling、Vidu 和 CosyVoice / Qwen3-TTS 配音；Seedance、GPT-Image-2 等需额外的 MuleRun，Kling/Vidu 原厂与阿里云 OSS 都是可选。CHANGELOG 里最新版本记录是 1.2.1（2026-06-09）；仓库最近推送约 2026-12-06 17:25（亚洲/上海）。仓库没有 GitHub Releases。模型调用会产生费用，不保证成片质量。",
+      "why": "给 soloforge-storyfactory（React + FastAPI）做架构对照，而不是直接换栈。可执行价值：1）对照它的「深度剧本分析」如何从文本抽出角色/场景/道具并生成结构化分镜，检查自己剧本草稿字段是否够下游分镜使用；2）对照角色三视图、场景定调图、道具参考图这一套资产生成，看角色一致性是不是应该先锁资产再画分镜；3）对照后端 `src/apps/comic_gen` 与 `src/models` 的模型目录（YAML → JSON）和适配器分层，决定自己多模型接入要不要做成可插拔目录，而不是把厂商 SDK 写进页面。先只跑到剧本分析和分镜脚本，不要一上来生成整集视频。",
+      "url": "https://github.com/alibaba/lumenx",
+      "repo": "alibaba/lumenx",
+      "stars": 1535,
+      "tags": [
+        "soloforge-storyfactory",
+        "漫剧",
+        "FastAPI",
+        "React",
+        "分镜",
+        "MIT"
+      ],
+      "steps": [
+        "克隆仓库，复制 .env.example 为 .env，填入 DASHSCOPE_API_KEY（必填）",
+        "准备 Python 3.11+、Node.js 18+ 和 FFmpeg，在仓库根目录运行 npm run dev",
+        "打开 http://localhost:3008 ，导入一段已有的短剧本，只跑到「剧本分析 / 分镜脚本」，先不要批量生成视频"
+      ],
+      "risk": "本地跑通仍要阿里云 DashScope 密钥，图像和视频生成按调用计费；未配置密钥时 Studio 核心链路不可用。CHANGELOG 停在 1.2.1（2026-06-09），虽有 12 月提交，但不能把它当成仍在按月发版的产品。前端是 Next.js 而不是 Vue，不能原样搬进 StoryFactory。可选的 OSS、MuleRun、Kling/Vidu 原厂会增加账号和费用。生成内容的画风与连续性没有保证。MIT 允许对照和借鉴，不构成对阿里云服务可用性的承诺。",
+      "sources": [
+        {
+          "title": "README.md（能力、启动与目录结构）",
+          "url": "https://github.com/alibaba/lumenx/blob/main/README.md"
+        },
+        {
+          "title": "CHANGELOG.md（1.2.1）",
+          "url": "https://github.com/alibaba/lumenx/blob/main/CHANGELOG.md"
+        },
+        {
+          "title": "LICENSE（MIT）",
+          "url": "https://github.com/alibaba/lumenx/blob/main/LICENSE"
+        }
+      ]
+    },
+    {
+      "id": "tencent-loopforge",
+      "rank": 3,
+      "name": "LoopForge",
+      "category": "项目",
+      "summary": "腾讯开源的可编程 Agent 软件交付工作台（MIT，约 6409 星，最新发行 v0.4.5，发布时间 2026-12-07 04:03 亚洲/上海；仓库同日仍有推送）。两种用法：一是跟 Main Bot 对话，由它按需打开带仓库的 Docker 沙箱、把任务分给项目角色并提交 PR；二是把验证过的做法存成 LOOP——由 Agent、脚本、人工关口和子 LOOP 组成的可复用交付流程，可暂停、打回和从任意节点重跑。规划、实现、评审、测试各有独立提示词、执行器、模型、规则、Skills 和 MCP。执行器包括 CodeBuddy、Codex、Claude Code、OpenCode、Cursor CLI、Antigravity、Kimi Code、Pi、DeepSeek Harness 和 ZCode。安装：`git clone --branch v0.4.5` 后 `./start.sh`，拉取 `compose.yaml` 里 pin 的 GHCR 镜像（平台镜像 `ghcr.io/tencent/loopforge:0.4.5`），创建 MySQL 与平台服务，默认监听 `0.0.0.0:8090`，第一个账号是管理员。国内可用 `MIRROR=ghcr.nju.edu.cn`，且仅在与官方 manifest 摘要一致时才改用南京源。新账号自带「平台验收 · 脚本与审批」体验 LOOP，不必先配 API Key。对话工作台目前为中文界面。不要用已计划下线的 LoopForge Local（`loopforge-cli`）。",
+      "why": "对 clawkit 与 star-river-dev-team（Hermes 多角色研发编排）最有对照价值的是「角色分离 + 人工关口 + 可复用 LOOP」，而不是再换一个聊天窗口。可执行价值：1）先在体验项目跑通「脚本 → 人工审批 → 产物」，对照自己团队里「谁签字才能往下走」有没有被流程接住；2）对照内置的后端 / 前端 / 缺陷修复 / 产品方案 LOOP，看规划、实现、评审是否不应共用同一套提示词和同一执行器；3）若要把 Cursor CLI、Claude Code 或 Pi 编进同一条交付链，先看官方执行器表和沙箱边界，再决定哪些步骤必须人审。不要把 Local CLI 当长期方案。",
+      "url": "https://github.com/Tencent/LoopForge",
+      "repo": "Tencent/LoopForge",
+      "stars": 6409,
+      "tags": [
+        "clawkit",
+        "star-river-dev-team",
+        "Hermes",
+        "LOOP",
+        "人工关口",
+        "MIT"
+      ],
+      "steps": [
+        "安装 Docker 与 Python 3 后执行：git clone --branch v0.4.5 https://github.com/Tencent/LoopForge.git && cd LoopForge && ./start.sh（国内拉取困难时用 MIRROR=ghcr.nju.edu.cn ./start.sh pull，并按文档核对镜像 digest）",
+        "打开脚本打印的地址（默认端口 8090）创建第一个管理员账号；管理员产生前不要把端口暴露到公网",
+        "进入自带的体验项目 → 流程模板 →「平台验收 · 脚本与审批」，运行并在「待我确认」审批通过；先不要装已计划下线的 loopforge-cli"
+      ],
+      "risk": "接入成本重：依赖 Docker Compose、镜像和 MySQL，不是一条 CLI 就能嵌入现有 Hermes 配置。新安装默认监听所有网卡，官方写明面向可信团队；Docker socket 让平台能操作宿主机 Docker，不能当作不可信多租户隔离。Cursor CLI 与 Antigravity 按文档「不会装进 LOOP 沙箱」。平台不附带模型额度，真实对话和 Agent 步骤需要你自己的执行器密钥。LoopForge Local 已计划下线、不再维护，不要基于它做新集成。不承诺提高交付速度或代码质量。",
+      "sources": [
+        {
+          "title": "README.zh-CN.md（两种用法、安装与体验 LOOP）",
+          "url": "https://github.com/Tencent/LoopForge/blob/main/README.zh-CN.md"
+        },
+        {
+          "title": "Release v0.4.5（镜像 pin 与 digest）",
+          "url": "https://github.com/Tencent/LoopForge/releases/tag/v0.4.5"
+        },
+        {
+          "title": "LICENSE（MIT，含第三方说明）",
+          "url": "https://github.com/Tencent/LoopForge/blob/main/LICENSE"
+        }
+      ]
+    },
+    {
+      "id": "idoodler-labimporter",
+      "rank": 4,
+      "name": "LabImporter（体检报告数值导入）",
+      "category": "生活",
+      "summary": "把化验单上的数值导入手机健康档案的本地应用（MIT，约 35 星，当前版本 2.0.1，最近推送约 2026-11-20 20:36 亚洲/上海）。支持拍摄多页、选择 PDF/图片、粘贴文本、手工录入，或从其他应用分享进来；端侧 OCR + 端侧语言模型抽取数值，必须经你核对、修改后再保存。iPhone 写入 Apple Health（CDA 文档），Android 在 Android 16+ 写入 Health Connect（FHIR 化验结果），更早的安卓版本先存在应用内。无账号、不上传服务器。另有指标趋势图、按年报告历史、自定义参考范围，以及可选择章节与时间范围的 PDF 导出，也可在 iPhone 与 Android 之间传输档案。界面含简体中文。官方写明：这不是医疗器械，不做诊断、不提供治疗建议；抽取结果可能不准或不完整，必须对照原件核对，不能据此做医疗决定。仓库没有 GitHub Releases，也不在 F-Droid / 应用商店提供安装包。",
+      "why": "家庭健康资料整理（体检报告整理、问诊清单、复查档案），不是又一个血压日记。可执行场景：1）复查或去复诊前，把最近一次体检 PDF 的文字复制出来（中文报告不要依赖拍照扫描），粘贴进应用，逐项核对单位和数值后再保存，再用 PDF 导出勾选近期异常项，作为「带去给医生看的清单」；2）同一项指标下次复查后再次导入，只在趋势图里看自己记录的变化，方便回忆「上次这项写的是多少」，仍然要拿原件和医生意见为准。不做诊断，也不解释该不该用药。",
+      "url": "https://github.com/idoodler/LabImporter",
+      "repo": "idoodler/LabImporter",
+      "stars": 35,
+      "tags": [
+        "家庭健康资料",
+        "体检报告",
+        "化验单",
+        "本地",
+        "简体中文",
+        "不做诊断"
+      ],
+      "steps": [
+        "在 Android 上用 JDK 17+ 和 Android SDK，于仓库根目录执行 ./gradlew :androidApp:assembleDebug，安装生成的调试包（官方无 F-Droid / 商店包；发行包若未配置签名密钥会用 debug 密钥，只能自用，不能再被正式签名包覆盖）",
+        "若手机没有向应用开放的 Gemini Nano，调试包可先点 Use Development Stand-in 用标注好的示例数据走通核对/保存/看板；正式读取前，无 Nano 的 64 位手机需一次性下载约 2.6GB 的 Gemma 4 E2B（大约 3.1GB 可用空间）",
+        "中文体检单请粘贴文本，不要依赖拍照 OCR（官方说明文字识别目前读拉丁字母）。逐项对照原件后再保存，需要时导出 PDF。本应用不做诊断，不能替代医生"
+      ],
+      "risk": "上手成本中到重：没有商店或 F-Droid 安装包，需要自行编译；iPhone 还要求 iOS/iPadOS 26，且仅限 iPhone 15 Pro / iPhone 16 及更新机型，或 M1 及更新的 iPad，并用 Xcode 配合免费开发者账号安装。Android 8 可运行，但写入 Health Connect 需要 Android 16。端侧模型并非人人可用，不符合条件时会显示 Device Not Supported。中文报告不能靠扫描，只能粘贴文本。抽取可能出错，必须人工核对。本推荐明确标注：不做诊断、不提供用药或诊疗建议。MIT 允许自用，不承诺识别准确率。",
+      "sources": [
+        {
+          "title": "README.md（能力、限制与医疗免责声明）",
+          "url": "https://github.com/idoodler/LabImporter/blob/main/README.md"
+        },
+        {
+          "title": "Config.xcconfig（版本 2.0.1）",
+          "url": "https://github.com/idoodler/LabImporter/blob/main/Config.xcconfig"
+        },
+        {
+          "title": "LICENSE（MIT）",
+          "url": "https://github.com/idoodler/LabImporter/blob/main/LICENSE"
+        }
+      ]
+    },
+    {
+      "id": "andstatus-todoagenda",
+      "rank": 5,
+      "name": "Todo Agenda（桌面今日日程看板）",
+      "category": "生活",
+      "summary": "给 Android 主屏幕加「今天和接下来有什么」的开源小组件（Apache-2.0，约 180 星）。可从本机已同步的日历（以及部分待办应用）列出到期、正在进行和即将到来的事项，支持多个小组件各自筛选日历、布局和颜色，可滚动，也能一键回到今天。v4.13 起可显示当前时间线和「距下一场还有多久」；v4.14.1 起支持订阅日历，并可把小组件设为不可滚动。有简体中文界面（应用名显示为「Todo日程」）。建议安装 F-Droid 签名版 4.14.1（包名 org.andstatus.todoagenda，F-Droid 标注添加于 2026-10-29），需 Android 7.0 或更新。仓库最近推送约 2026-12-07 00:54（亚洲/上海），CHANGELOG 已写到 2026-12-06 的 v4.15.2（Material You 动态配色），但 GitHub 最新发行标签仍是 4.14.1，F-Droid 当前也是 4.14.1，请先用 F-Droid 这一版，不要混装 Play 与 F-Droid 包。无广告，不要求账号。",
+      "why": "早晨/日程效率：把「今天先忙什么、下一场还要多久」放到主屏幕，而不是再打开一个日历应用。可执行场景：1）出门前看一眼小组件：今日事项、正在进行的颜色，以及「距下一场还有多久」，避免漏掉早会或接送；2）若工作和生活用了多个日历账户，可以做两个小组件分别只显示其中一套，减少早上被无关事项打断。它展示日历里已有的事件，不会自动估算通勤时间，也不会替你解决日程冲突——重叠的事项需要你自己改日历。",
+      "url": "https://github.com/andstatus/todoagenda",
+      "repo": "andstatus/todoagenda",
+      "stars": 180,
+      "tags": [
+        "早晨",
+        "日程效率",
+        "桌面组件",
+        "日历",
+        "F-Droid",
+        "中文"
+      ],
+      "steps": [
+        "用 F-Droid 安装 Todo Agenda 4.14.1（https://f-droid.org/packages/org.andstatus.todoagenda/ ，包名 org.andstatus.todoagenda），不要同时混装 Play 商店包",
+        "授予读取日历权限，将小组件放到主屏幕，并只勾选今天真正要看的日历",
+        "在布局设置中打开 Show time until（距下一场的时间）和当前时间线；若安装后小组件空白或按钮无响应，先重启手机再重建小组件"
+      ],
+      "risk": "只读日历（和已支持的待办源），不会创建或修改事件，也不会计算通勤或自动检测冲突。待办支持有限：官方写明完整支持 Tasks.org（Tasks: Astrid To-Do List Clone v10+）和 OpenTasks，三星日历待办仅为部分支持且可能被弃用。安装或升级后小组件可能异常，官方建议重启，不行再卸载重装并重建小组件。F-Droid 当前是 4.14.1，尚未提供 CHANGELOG 中的 4.15.2。请使用 F-Droid 签名包，不要随便安装来路不明的 APK。不要求账号，也不收集账户去做云同步。",
+      "sources": [
+        {
+          "title": "README.md（功能与安装说明）",
+          "url": "https://github.com/andstatus/todoagenda/blob/master/README.md"
+        },
+        {
+          "title": "F-Droid 页面（4.14.1）",
+          "url": "https://f-droid.org/packages/org.andstatus.todoagenda/"
+        },
+        {
+          "title": "CHANGELOG.md",
+          "url": "https://github.com/andstatus/todoagenda/blob/master/CHANGELOG.md"
+        }
+      ]
+    }
+  ]
+}
