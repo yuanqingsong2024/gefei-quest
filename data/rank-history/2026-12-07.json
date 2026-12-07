@@ -1,0 +1,472 @@
+{
+  "date": "2026-12-07",
+  "publishedAt": "2026-12-07T00:46:47.190Z",
+  "items": [
+    {
+      "rank": 1,
+      "name": "Cloudways Affiliate：写云主机或托管教程，官方联盟页写明可在 Slab、Hybrid 或 Custom 三种模型中选择：Slab 按表现分档，一次性佣金最高约125美元/单；Hybrid 为每单约30美元加约7%终身循环佣金；Cookie 约90天，须用 Cloudways 账户开通联盟面板后推广（打款与核准规则以联盟后台和官方说明为准）",
+      "type": "联盟营销",
+      "summary": "Cloudways 官方联盟页写明加入后可在 Slab、Hybrid 或 Custom 三种佣金模型中切换：Slab 按表现分档、一次性佣金最高约125美元/单；Hybrid 为每单约30美元加约7%终身循环佣金。该页并写明 Cookie 约90天，申请步骤是用 Cloudways 账户填写资料、获取跟踪链接后再推广。必须披露联盟关系，不承诺成交。官方页上的收入估算器和「头部伙伴收入」是宣传口径，本条不以它们作为已核实收益；打款方式、核准周期和资格细则以联盟后台及当时官方说明为准。公开 X 只作线索，交叉核验依据是官方联盟页。",
+      "cost": "0（需自备可发布教程的站点或渠道；不包含你自己购买 Cloudways 服务的费用。收款侧可能另计手续费）",
+      "difficulty": 2,
+      "threshold": "能写清楚的云主机、WordPress 或托管教程/评测，并按要求披露联盟关系；接受须先有 Cloudways 账户才能开通联盟面板",
+      "time": "申请与准备教程通常1–3天；出单和打款取决于流量与客户是否持续付费，以及后台核准规则，不保证",
+      "fit": "已有或准备做英文云主机/托管评测内容的人；预估投入：每周4–8小时写内容和维护披露",
+      "why": "官方把分档或循环佣金、最高约125美元/单和约90天 Cookie 写进联盟页，可核验。上榜理由：相对上一份基线 InMotion Hosting「合资格产品一次性最高约200美元」，今天换成 Cloudways「Slab 最高约125美元/单，或 Hybrid 约30美元加约7%终身循环」。公开 X 仅作线索。",
+      "steps": [
+        "打开官方联盟页，确认三种佣金模型和约90天 Cookie 后再用 Cloudways 账户开通联盟面板",
+        "用真实评测或教程介绍合资格付费方案，放置跟踪链接并明确披露联盟关系；不要把页上的收入估算器或「头部伙伴收入」写成已核实收益",
+        "只统计后台认可的合资格订单；提现以联盟后台和当时官方说明为准"
+      ],
+      "risk": "风险等级：中。申请或跟踪可能不通过；客户退款或不符合后台资格时佣金可能被取消。打款方式和门槛以官方后台为准，且可能对你所在地区的收款方式设限。不承诺收益。",
+      "risk_level": "中",
+      "reason": "佣金模型公开可核验，和上期一次性共享主机联盟错开，适合做云主机或托管内容的人。",
+      "tags": [
+        "联盟营销",
+        "Cloudways",
+        "云主机",
+        "WordPress"
+      ],
+      "sources": [
+        {
+          "title": "Web Hosting Affiliate Program - Refer & Earn Up to $125/Sale",
+          "url": "https://www.cloudways.com/en/web-hosting-affiliate-program.php",
+          "publisher": "Cloudways",
+          "published": "",
+          "kind": "official",
+          "checked": "2026-12-07"
+        }
+      ],
+      "source_url": "https://www.cloudways.com/en/web-hosting-affiliate-program.php"
+    },
+    {
+      "rank": 2,
+      "name": "Fourthwall：上架自己拥有版权的数字下载、电子书或课程，官方费用说明写明 Free 档无月费，数字产品成交收约5%平台费（按原价标价计算，优惠码不降低该费用）；可选 Pro 约19美元/月或约180美元/年，数字产品平台费为0%；打款默认走 Stripe Connect，余额满约25美元后，会尝试在次月头几天发放上月收益（可能再等最多约7个工作日，以官方说明为准）",
+      "type": "数字产品/接单",
+      "summary": "Fourthwall 官方帮助《Transaction fees》写明：Free 档无月费；数字产品在 Free 档收约5%平台费，升级 Fourthwall Pro 后为0%；实体商品各档都不收平台费。数字产品平台费按商品原价标价计算，优惠码只减少买家实付，不减少这笔平台费。支付处理另计，官方举例国内卡约2.9%+0.30美元、国际卡约3.9%+0.30美元（走 Stripe），PayPal 费率更高。官方《Fourthwall Pro overview》写明 Pro 为可选项，月付约19美元或年付约180美元（折合约15美元/月），Free 档仍保留，Free 最多约50个商品位。官方《How you get paid》与打款周期说明写明：Stripe Connect 是标准打款方式（Stripe 不可用的地区可能改走 PayPal 或 bill.com）；会尝试在每月头几天发放上一个月的收益，也可能在月末后再等最多约7个工作日；须余额满约25美元才打出（巴西 bill.com 以雷亚尔打款时约35美元）；未满门槛的余额会滚存、不设过期。只上架自己拥有版权的数字文件，不承诺销量。公开 X 只作线索，交叉核验依据是官方帮助中心。",
+      "cost": "Free 档无月费；数字产品成交时平台约5%（按标价），另加 Stripe 或 PayPal 支付处理费。可选 Pro 约19美元/月或约180美元/年，数字产品平台费为0%",
+      "difficulty": 2,
+      "threshold": "已有或能做成可交付文件的原创数字产品，并接受约5%平台费（或付费升级 Pro）以及 Stripe Connect 或所在地区支持的打款方式",
+      "time": "首次整理和上架通常1–3天；反复销售取决于你的推广，打款还须凑满约25美元并等到次月周期，不保证",
+      "fit": "有一项可整理成文件的经验、希望先免月费上架数字产品的人；预估投入：先集中数天做出产品，上架后每周2–5小时更新与导流",
+      "why": "官方把 Free 档无月费、数字产品约5%平台费、Pro 可选以及约25美元月结写进帮助中心，可核验。上榜理由：相对上一份基线 SendOwl「不抽成、Launch 档展示约39美元/月」，今天换成 Fourthwall「Free 档无月费，数字产品成交约5%」。公开 X 仅作线索。",
+      "steps": [
+        "阅读官方费用、打款和 Pro 说明，确认 Free 档约5%平台费（按标价计）、支付处理费、约25美元门槛和 Stripe Connect 后再开通商店",
+        "只上架自己拥有版权的数字文件，写清内容、使用范围和交付方式，不要卖账号、券码或未获授权的资料包",
+        "在自有渠道放商店链接；未满约25美元的余额会滚存。不承诺销量或收入"
+      ],
+      "risk": "风险等级：中。可能长期没有销量；Stripe Connect 可能对你所在地区不可用，改走 PayPal 或 bill.com 还须先达到门槛并另走申请。退款可能无法退回支付处理费，余额为负时可能影响后续打款。必须是原创或已获授权的内容。不承诺收益。",
+      "risk_level": "中",
+      "reason": "费率和打款规则公开可核验，和上期按月订阅、平台不抽成的网店错开，适合先做出一份可反复卖的数字产品的人。",
+      "tags": [
+        "数字产品",
+        "Fourthwall",
+        "电子书",
+        "课程"
+      ],
+      "sources": [
+        {
+          "title": "Transaction fees",
+          "url": "https://help.fourthwall.com/frequently-asked-questions/payments-and-pricing/transaction-fees",
+          "publisher": "Fourthwall",
+          "published": "",
+          "kind": "official",
+          "checked": "2026-12-07"
+        },
+        {
+          "title": "How you get paid",
+          "url": "https://help.fourthwall.com/frequently-asked-questions/payments-and-pricing/how-you-get-paid",
+          "publisher": "Fourthwall",
+          "published": "",
+          "kind": "official",
+          "checked": "2026-12-07"
+        },
+        {
+          "title": "Fourthwall Pro overview",
+          "url": "https://help.fourthwall.com/frequently-asked-questions/account-and-plans/fourthwall-pro-overview",
+          "publisher": "Fourthwall",
+          "published": "",
+          "kind": "official",
+          "checked": "2026-12-07"
+        }
+      ],
+      "source_url": "https://help.fourthwall.com/frequently-asked-questions/payments-and-pricing/transaction-fees"
+    },
+    {
+      "rank": 3,
+      "name": "Firebase Hosting Spark：按官方定价页与 Hosting 产品页，用无须先绑卡的 Spark（No-cost）档部署英文工具或指南小站做验证；官方写明免费额度含存储约10 GB、传输约360 MB/天，并含自定义域名、全球 CDN 与 SSL；用量文档（约2026-12-03更新）亦写明无费用传输约合每月10 GB，超出后若未升级到按量的 Blaze 档，站点可能在宽限期后被停用至下月初（以官方说明为准）",
+      "type": "出海小站",
+      "summary": "Firebase 官方 Hosting 产品页与定价页写明：可用 Spark（No-cost）档开始，定价页写明该档无须先提供付款方式；Hosting 免费额度含存储约10 GB、传输约360 MB/天，自定义域名、全球 CDN 与 SSL 包含在内，可用 Firebase CLI 部署静态站或单页应用。官方用量与定价文档（约2026-12-03更新）写明额度按项目计算，无费用传输约合每月10 GB；若未升级到 Blaze 档，达到传输上限后会有短暂宽限期，随后站点会被停用直到下月开始，也可升级到 Blaze 后按超出部分计费（文档写明超出传输约0.15美元/GB，超出存储约0.026美元/GB）。验证有稳定访问后再申请 AdSense 或相关联盟。公开 X 上有 GEO/AEO、ChatGPT 推荐以及程序化薄页面的讨论，只作线索：本条不推荐用自动生成的近重复页面堆站，也不要用有垃圾站历史的旧域名碰运气。交叉核验依据是官方产品页、定价页和用量文档。",
+      "cost": "Spark 档在官方包含额度内约0美元/月，官方定价页写明无须先绑卡；超出约10 GB 存储或约360 MB/天（文档亦写约10 GB/月）传输后，若不升级则站点可能被停用，升级 Blaze 后按官方超额单价计费。域名另计",
+      "difficulty": 2,
+      "threshold": "能用 Firebase CLI 部署静态站或单页应用，并接受免费档流量上限；商业变现须另申请广告或联盟审核",
+      "time": "按官方流程部署通常半天到2天；做出内容和等到有稳定访问，往往需要数周到数月，不保证",
+      "fit": "愿意做英文工具或指南小站、先用免费档验证的人；预估投入：每周5–8小时做内容和看用量",
+      "why": "官方把 Spark 免费额度、自定义域名与超额后可能停用或按量计费写进产品页、定价页和用量文档，可核验。上榜理由：相对上一份基线 AWS Amplify Basic「约0美元档、须留意计算与请求额度」，今天换成 Firebase Hosting Spark「约10 GB 存储、约360 MB/天传输，超出可能停站」。公开 X 仅作线索。",
+      "steps": [
+        "阅读官方 Hosting 产品页、定价页和用量文档，确认 Spark 额度、自定义域名和超出后停用或升级规则后再部署",
+        "用原创的英文工具或指南页验证访问，不要程序化生成近重复薄页，也不要把有垃圾内容历史的旧域名当成捷径",
+        "有稳定访问后再申请 AdSense 或相关联盟；同时在控制台盯存储和传输，避免免费档被停用。不承诺收录或广告通过"
+      ],
+      "risk": "风险等级：中。免费传输额度按天/按月封顶，流量上来后站点可能被停用，或升级后产生账单。广告或联盟可能拒空站。程序化薄页面有搜索更新风险。不承诺收益。",
+      "risk_level": "中",
+      "reason": "免费额度和超额后果公开可核验，和上期 Amplify Basic 错开，适合先用静态站验证内容的人。",
+      "tags": [
+        "出海小站",
+        "Firebase",
+        "静态托管",
+        "AdSense"
+      ],
+      "sources": [
+        {
+          "title": "Firebase Hosting | Fast, secure hosting for static websites",
+          "url": "https://firebase.google.com/products/hosting/",
+          "publisher": "Firebase",
+          "published": "",
+          "kind": "official",
+          "checked": "2026-12-07"
+        },
+        {
+          "title": "Firebase Pricing",
+          "url": "https://firebase.google.com/pricing",
+          "publisher": "Firebase",
+          "published": "",
+          "kind": "official",
+          "checked": "2026-12-07"
+        },
+        {
+          "title": "Learn about usage levels, quotas, and pricing for Hosting | Firebase Hosting",
+          "url": "https://firebase.google.com/docs/hosting/usage-quotas-pricing",
+          "publisher": "Firebase",
+          "published": "2026-12-03",
+          "kind": "official",
+          "checked": "2026-12-07"
+        }
+      ],
+      "source_url": "https://firebase.google.com/products/hosting/"
+    },
+    {
+      "rank": 4,
+      "name": "快手创作者激励计划：发布原创作品并确认参与后，官方帮助写明该计划由快接单推出（原「快手广告共享计划」），无须专门为计划另拍视频，广告会在个人作品播放页部分位置展示，并按广告效果结算收益；提现走快接单，到账微信或支付宝，官方写明激励计划提现不扣除快接单钱包那笔约5%代缴个税（具体参与条件以官方账号公告和后台提示为准）",
+      "type": "平台激励",
+      "summary": "快手官方帮助《什么是“创作者激励计划”？》写明：该计划即原「快手广告共享计划」，由快接单推出；确认参与后，广告会在个人作品播放页的某些位置展示，创作者按广告效果获得相应收益，无须专门为计划另拍视频，官方并写明参与不会影响作品播放及上热门等权益。更具体的参与条件和参与方式，官方要求关注「快手创作者激励计划」官方账号（快手号：chenzhongkeji123）发布的公告，并以页面实际提示为准。官方《快接单收益如何提现？》写明：在快手 App 经「菜单-设置-快接单」查看累计收益并提现至绑定的微信或支付宝，操作后预计约10分钟到账；iOS 设备暂时不支持提现，建议用安卓设备登录同一账号提现。该文并写明：自约2020-05-01起，非对公达人从快接单钱包提现时平台会扣除约5%用于代缴个税，但创作者激励计划提现无须扣除该款项。不承诺通过或收益。公开 X 只作线索，交叉核验依据是上述官方帮助页。",
+      "cost": "0（需自备能拍摄或剪辑原创作品的设备；不包含你自己投放的广告）",
+      "difficulty": 3,
+      "threshold": "能持续发布合规原创作品，并在快手 App 内按官方账号公告和后台提示确认是否可参与；提现需绑定微信或支付宝，且 iOS 端暂不能提现",
+      "time": "准备作品和确认参与通常数天到数周；能否开通、广告展示和结算取决于平台审核与内容表现，不保证",
+      "fit": "已经或准备在快手发原创内容、能接受条件以应用内公告为准的人；预估投入：每周至少数条稳定更新",
+      "why": "官方把计划定义、按广告效果结算、提现路径和激励计划提现不扣那笔约5%写进帮助中心，可核验。上榜理由：相对上一份基线 GitHub Sponsors「个人账户赞助约100%归你」，今天换成快手「作品播放页展示广告、按效果结算」。公开 X 仅作线索。",
+      "steps": [
+        "打开官方帮助页，并关注「快手创作者激励计划」官方账号公告，确认当前参与条件、内容规范和后台入口后再申请或确认参与",
+        "持续发布自己的原创、合规作品，不要搬运、刷互动或把参与计划当成必过收益通道",
+        "若已产生收益，按官方说明在快接单提现到微信或支付宝；iOS 暂不支持提现时改用安卓设备。不承诺开通或到账金额"
+      ],
+      "risk": "风险等级：中。具体门槛和分成细则主要写在官方账号公告和后台，可能调整或审核不通过；违规可能导致无法参与或收益异常。iOS 不能提现。不承诺收益。",
+      "risk_level": "中",
+      "reason": "计划定义和提现规则有官方帮助可核验，和上期开源赞助错开，适合已经在做短视频的人。",
+      "tags": [
+        "平台激励",
+        "快手",
+        "创作者激励",
+        "短视频"
+      ],
+      "sources": [
+        {
+          "title": "什么是“创作者激励计划”？",
+          "url": "https://www.kuaishou.com/help/feedback/2784",
+          "publisher": "快手",
+          "published": "",
+          "kind": "official",
+          "checked": "2026-12-07"
+        },
+        {
+          "title": "快接单收益如何提现？",
+          "url": "https://www.kuaishou.com/help/feedback/2786",
+          "publisher": "快手",
+          "published": "",
+          "kind": "official",
+          "checked": "2026-12-07"
+        }
+      ],
+      "source_url": "https://www.kuaishou.com/help/feedback/2784"
+    },
+    {
+      "rank": 5,
+      "name": "AmazingTalker：申请成为导师后按自己设定的课时费授课，官方帮助（约2026-11-15更新）写明2026-05-12后新注册教师一律采用完课制：平台服务费基本约30%，每完成累计约6小时减约1%，满约180小时可降至0%（每完成约50分钟计1小时）；2026-12-01起售出的课程另扣约5%固定费用，以及最低约5%的地区交易与税务费用（默认从教师收入扣除，也可改为加在学生价格上，以官方说明为准）",
+      "type": "副业",
+      "summary": "AmazingTalker 官方《How to Apply to Teach on AmazingTalker》（约2025-08-27更新）写明申请分四步：提交资料、约25分钟试讲、练习招生工具并完成身份验证，然后再设定可上课时间和课时费开始招生。工作经历和学历为必填，证书非必须但有帮助；试讲须拿到约4或5星才算通过，每人约有3次机会。官方完课制帮助（约2026-11-15更新）写明：约2026-05-12后新注册教师不分科都走完课制；平台服务费基本约30%，按当月累计完成课时递减，每完成约6小时减约1%，满约180小时为0%；课时按实际占用时间计算，每累计约50分钟计1小时，体验课以及折扣过深或低于建议价的部分课程不计入减免。约2026-12-01起售出的课程另扣约5%固定费用（覆盖支付处理、换汇和服务器等），并按学生所在地区另计最低约5%的地区交易与税务费用，默认从教师收入扣除，也可改为加在学生看到的价格上。学生购买5/10/20节时，系统会分别给约95折、9折、85折，教师收入按折后计算。首页营销语中的「约3%通过率」和收入估算器是宣传口径，本条不以它们作为已核实收益或通过率证明。不承诺通过或课时量。公开 X 只作线索，交叉核验依据是官方申请页与帮助中心。",
+      "cost": "申请本身通常不另收平台使用费；收入须扣除平台服务费、约5%固定费用和地区交易与税务费用，提现时可能另计转账或换汇手续费",
+      "difficulty": 3,
+      "threshold": "有相关教学或学习背景，能提交简历并通过约25分钟试讲（须约4或5星）；接受完课制费率、约5%固定费用和地区费用，并能用稳定网络和摄像头上课",
+      "time": "准备资料和等待审核通常数天到两周；稳定接到付费课取决于审核结果和学生选择，不保证",
+      "fit": "能用英语或其他科目做一对一在线辅导、可按课时排班的人；预估投入：每周视可上课时段而定，通常至少数小时在线",
+      "why": "官方把完课制服务费阶梯、约5%固定费用和地区费用写进帮助中心，申请入口可打开。上榜理由：相对上一份基线 ComeUp「技能接单、免费档抽成约20%」，今天换成 AmazingTalker「按课时授课，服务费随完课时数递减」。公开 X 仅作线索。",
+      "steps": [
+        "阅读官方申请说明和完课制收入说明，确认四步审核、试讲要求和费率后再提交申请",
+        "按建议价格区间设置课时费，明确体验课与正式课的 timetabling，不要把页上的收入估算器写成已核实收入",
+        "完成课后及时在当月确认完课，以便计入当月减免；提现以官方方式和手续费为准。不承诺通过或课时量"
+      ],
+      "risk": "风险等级：中。申请可能被拒；体验课和过深折扣不计入减免，未确认完课可能跨月才结算。固定费用和地区费用会明显降低实收，学生所在地费率可能变化。不承诺收益。",
+      "risk_level": "中",
+      "reason": "费率和申请规则公开可核验，和上期技能市场接单错开，适合有教学经验、能按课时上课的人。",
+      "tags": [
+        "副业",
+        "AmazingTalker",
+        "在线教学",
+        "语言"
+      ],
+      "sources": [
+        {
+          "title": "How to Apply to Teach on AmazingTalker | AmazingTalker",
+          "url": "https://amazingtalker.elevio.help/en/articles/253-how-to-apply-to-teach-on-amazingtalker",
+          "publisher": "AmazingTalker",
+          "published": "2025-08-27",
+          "kind": "official",
+          "checked": "2026-12-07"
+        },
+        {
+          "title": "「如何計算您的教學實領收入？（完課制）」",
+          "url": "https://amazingtalker.elevio.help/zh-hant/articles/1208",
+          "publisher": "AmazingTalker",
+          "published": "2026-11-15",
+          "kind": "official",
+          "checked": "2026-12-07"
+        },
+        {
+          "title": "How to calculate your actual teaching income? | AmazingTalker",
+          "url": "https://amazingtalker.elevio.help/en/articles/402-how-to-calculate-your-actual-teaching-income",
+          "publisher": "AmazingTalker",
+          "published": "2026-11-15",
+          "kind": "official",
+          "checked": "2026-12-07"
+        }
+      ],
+      "source_url": "https://amazingtalker.elevio.help/en/articles/253-how-to-apply-to-teach-on-amazingtalker"
+    },
+    {
+      "rank": 6,
+      "name": "Blurb Instant Store：上架自己拥有版权的按需印刷书、摄影书或杂志，官方销售页写明 Instant Store 无订阅、无额外平台费，没有库存，只有成交后才印刷发货，你保留扣除印刷成本后的差额；若改走零售分销（Amazon、Ingram 或 Blurb Bookstore），费用因渠道而异（以官方说明为准）",
+      "type": "数字产品/接单",
+      "summary": "Blurb 官方销售页写明可用同一平台按需印刷并销售图书，官方列出四条路径：Instant Store、零售分销、批量印刷和 RPI Print API。其中 Instant Store 写明可在数分钟内生成产品页和结账链接，无订阅、无额外费用，印刷成本更低因而单本可保留更多；没有库存，只有成交后才印刷发货。零售分销可上 Amazon、Ingram 网络或 Blurb Bookstore，费用因零售商而异，该路径才需要 ISBN。官方并写明支持摄影书、平装/精装书、杂志以及笔记本等格式，印刷和物流由平台处理。只上架自己拥有版权的作品，不承诺销量。公开 X 只作线索，交叉核验依据是官方销售页。",
+      "cost": "Instant Store 官方写明无订阅、无额外平台费；印刷成本已含在定价中，成交后才印刷。零售分销费用因渠道而异。跨境收款或运费可能另计",
+      "difficulty": 3,
+      "threshold": "已有或能完成拥有版权的书稿或图册，并接受按需印刷的成本、交期和可能的跨境物流；若走零售分销须另了解各渠道费用和 ISBN 要求",
+      "time": "首次排版和上架通常数天到两周；销量不保证，印刷和运输还取决于订单地",
+      "fit": "想先用一条链接卖按需印刷书、不一定先做多店分销的人；预估投入：先集中数周完成稿件和排版，上架后每周2–5小时更新与宣传",
+      "why": "官方把 Instant Store 无订阅、无额外费用和按需印刷写进销售页，可核验。上榜理由：相对上一份基线 StreetLib One「一次性约299欧元、净收入约85%分发到多家书店」，今天换成 Blurb Instant Store「免费上架按需印刷，无额外平台费」。公开 X 仅作线索。",
+      "steps": [
+        "阅读官方销售页，确认 Instant Store 无订阅、无额外费用以及零售分销的差异后再注册并制作样书",
+        "只上架自己拥有版权的作品，按印刷成本设定零售价，先用 Instant Store 生成可分享的产品页",
+        "若再开通零售分销，须预留 ISBN 和各渠道费用；不承诺销量"
+      ],
+      "risk": "风险等级：中。可能长期没有销量；印刷成本和运费会明显降低单本利润，退换或质量问题按官方售后处理。跨境销售还可能涉及关税或收款限制。不承诺收益。",
+      "risk_level": "中",
+      "reason": "上架路径和费用口径公开可核验，和上期一次性付费的多店电子书分发错开，适合有完整书稿或图册、想先按需印刷直销的人。",
+      "tags": [
+        "数字产品",
+        "Blurb",
+        "按需印刷",
+        "图书"
+      ],
+      "sources": [
+        {
+          "title": "Sell Your Books Online with Blurb | Print-on-Demand Selling Tools",
+          "url": "https://www.blurb.com/sell",
+          "publisher": "Blurb",
+          "published": "",
+          "kind": "official",
+          "checked": "2026-12-07"
+        },
+        {
+          "title": "Custom Book Printing — Save on Custom Books with Last Minute Holiday Deals | Blurb",
+          "url": "https://www.blurb.com/ebooks",
+          "publisher": "Blurb",
+          "published": "",
+          "kind": "official",
+          "checked": "2026-12-07"
+        }
+      ],
+      "source_url": "https://www.blurb.com/sell"
+    },
+    {
+      "rank": 7,
+      "name": "闲鱼技能服务：独立站购物车、结账流程与支付失败提示英文文案定制，按页或按套接单（原创交付，不构成法律或支付合规意见，不承诺转化，不卖券码账号）",
+      "type": "闲鱼非实物",
+      "summary": "在闲鱼以技能服务上架「独立站购物车、结账步骤和支付失败/超时提示」的英文文案定制，按页或按结账流程套餐接单，交付可直接放进站点的原创英文句子和按钮文案。只做客户提供的真实路径改写，例如购物车为空、优惠码无效、运费待计算、支付失败重试、订单已提交等提示，不编造支付、退款或合规条款，也不构成法律或支付合规意见。公开 X 近期有不少闲鱼「虚拟资料自动发货」和打包资料讨论，只作线索，且其中多属本频道不收的路径：本条只接原创技能服务，不卖资料包、券码或账号。交叉核验依据是闲鱼社区卖家服务协议（版本生效日期约2025-09-17）。不承诺订单量或转化。",
+      "cost": "0（闲鱼上架技能服务本身通常不另收平台使用费；成交后的平台或支付手续费以当时规则为准）",
+      "difficulty": 2,
+      "threshold": "能根据客户站点的真实结账路径写清楚、得体的英文提示，并只用站内交易；拒绝编造支付或退款规则",
+      "time": "准备样例和上架通常1–2天；单笔交付视页数和修改轮次，通常1–3天，不保证持续有单",
+      "fit": "能写独立站界面英文、理解常见结账步骤的人；预估投入：有单时每次数小时，平时每周拿出2–4小时更新样例与回复咨询",
+      "why": "交付物边界清楚，规则可对照闲鱼卖家服务协议核验。上榜理由：相对上一份基线「定价页与 FAQ 英文」，今天换成「购物车、结账与支付失败提示英文」，仍是原创技能服务而非资料包。公开 X 仅作线索。",
+      "steps": [
+        "阅读闲鱼卖家服务协议，只用站内交易上架「独立站结账流程英文提示定制」类技能，明确不卖账号、券码或资料包",
+        "准备一套脱敏样例（空购物车、优惠码失败、支付超时等），接单后只按客户提供的真实步骤原创改写，并注明不构成法律或支付合规意见",
+        "按约定轮次修改并交付可直接发布的英文文案；不承诺转化或收入，也不把公开讨论里的需求当成已核实订单"
+      ],
+      "risk": "风险等级：中。需求不稳定，议价和修改轮次可能拉长；若客户要求你编造支付、退款或认证说明，须拒绝，否则可能被牵连。不承诺收益。",
+      "risk_level": "中",
+      "reason": "交付物清晰、规则可核验，和上期定价页与 FAQ 英文错开，适合能写结账界面英文的人。",
+      "tags": [
+        "闲鱼",
+        "技能服务",
+        "结账页",
+        "英文"
+      ],
+      "sources": [
+        {
+          "title": "闲鱼社区卖家服务协议",
+          "url": "https://terms.alicdn.com/legal-agreement/terms/platform_service/20220929192826912/20220929192826912.html",
+          "publisher": "terms.alicdn.com",
+          "published": "2025-09-17",
+          "kind": "official",
+          "checked": "2026-12-07"
+        }
+      ],
+      "source_url": "https://terms.alicdn.com/legal-agreement/terms/platform_service/20220929192826912/20220929192826912.html"
+    },
+    {
+      "rank": 8,
+      "name": "出海新词：盯 Indie Hackers 公开的 Products / Build Board 当日新品，做英文「是什么/替代品/怎么用」单页，再挂 AdSense 或相关联盟",
+      "type": "出海新词",
+      "summary": "Indie Hackers 官方 Products 页公开「The Build Board」当日新品投票，并附有产品数据库，可用于发现尚未被写滥的英文工具或小产品。先打开该产品自己的官方网站确认它确实存在且能说明用途，再做一页「它是什么、和谁比较、怎么上手」的指南，然后申请 AdSense 或相关联盟。页上展示的收入数字即使标了 verified，也只属于对应产品作者或平台展示，不得当成你的收益或可复制结果。公开 X 近期有不少 GEO/AEO 和 ChatGPT 推荐讨论，只作线索：页面应把事实、适用场景和限制写清楚，便于人或模型引用，但不保证会被任何 AI 推荐，更不要程序化生成近重复薄页。本条交叉核验依据是 Indie Hackers Products 页和 AdSense 入门页。不承诺收录、推荐或广告通过。",
+      "cost": "0（域名和托管另计；不包含你自己付费投放的广告）",
+      "difficulty": 2,
+      "threshold": "能每天浏览新品并在一两天内写出一篇不抄官方文案的英文说明；广告或联盟须先通过平台审核",
+      "time": "选词和先发一页通常1–2天；等到有搜索或推荐流量，往往需要数周到数月，不保证",
+      "fit": "愿意跟踪独立开发者新品、能写清楚英文对比页的人；预估投入：每周5–8小时盯榜和更新页面",
+      "why": "Indie Hackers Products / Build Board 和 AdSense 申请入口都是可打开的官方页。上榜理由：相对上一份基线 twelve.tools 每日新品，今天换成 Indie Hackers 当日 Build Board，主路径仍然是「新品说明页 + 广告或联盟」。公开 X 仅作线索。",
+      "steps": [
+        "每天打开 Indie Hackers Products 页的 Build Board，记下尚未被广泛评测的工具，先核对它自己的官方网站确认产品确实存在且可说明用途",
+        "做一页英文「是什么/替代品/怎么用」，写清适用场景和限制，避免复制官方营销句或堆砌近重复页面；不要把页上的收入数字当成自己的目标",
+        "有稳定访问后再申请 AdSense 或相关联盟；不承诺排名、AI 推荐或广告通过"
+      ],
+      "risk": "风险等级：中。新品可能很快改名、停运或被写滥；广告或联盟可能拒空站。程序化薄页面有搜索更新风险，公开讨论只作线索。不承诺收益。",
+      "risk_level": "中",
+      "reason": "信息源和变现入口都可核验，和上期 twelve.tools 错开，适合能快速写英文说明页的人。",
+      "tags": [
+        "出海新词",
+        "Indie Hackers",
+        "工具评测",
+        "AdSense"
+      ],
+      "sources": [
+        {
+          "title": "Products by Indie Hackers",
+          "url": "https://www.indiehackers.com/products",
+          "publisher": "Indie Hackers",
+          "published": "",
+          "kind": "official",
+          "checked": "2026-12-07"
+        },
+        {
+          "title": "Google AdSense - Earn Money from Your Website with Monetization",
+          "url": "https://adsense.google.com/start/",
+          "publisher": "Google AdSense",
+          "published": "",
+          "kind": "official",
+          "checked": "2026-12-07"
+        }
+      ],
+      "source_url": "https://www.indiehackers.com/products"
+    },
+    {
+      "rank": 9,
+      "name": "案例拆解：The Marketing Vault——2026-12-03 Indie Hackers 采访中，作者自称把代理公司里反复手写的营销战役做成「先保存业务事实、再一键出配套物料」的工具，约用一个月和约750美元做出第一版，到2026年10月自称月度毛销售约1.2万美元；文中强调用占位符和事实核对阻止模型编造社会证明（只拆方法，收入均为作者自称）",
+      "type": "案例拆解",
+      "summary": "2026-12-03 一篇 Indie Hackers 公开采访中，作者 Daniel Pope 自称其产品 The Marketing Vault 把代理公司里反复手做的报价、销售页、网络研讨会脚本、邮件和广告，做成会记住同一套业务事实的配套工作流。作者自称想法来自真实客户交付：同一套战役材料要为不同客户反复写；先在自己网络里、尤其是请不起约5000到3万美元代理服务但仍需要营销帮助的小企业主中做低成本验证，对方更关心步骤顺序和各物料是否一致，而不是再买一门课。作者自称第一版约用一个月、构建成本约750美元，约2026年3月推出，到2026年10月月度毛销售约1.2万美元，并提到后来在 AppSumo 上线。方法上，作者强调不要做成会遗忘上下文的聊天框，而是先保存报价、价格、语气和真实证明；模型拿不到可引用的结果时，须留下「NEEDS REAL CLIENT PROOF」这类标记，并核对无法追溯到来源的数字，因为编造一条评价就可能毁掉客户信誉。产品页仍在 https://marketerprompts.com/ ，功能描述与文中一致；页上「约50M 客户销售」明确写的是其代理公司过往客户工作，不是该软件的结果，也不构成对你的承诺。以上收入、构建成本和销售数字一律为作者自称，不是已核实收入，也不得当成可复制结果。公开 X 只作线索。",
+      "cost": "0（只学方法；若自己做产品，开发、合规说明与获客成本另计）",
+      "difficulty": 1,
+      "threshold": "能读完公开复盘并区分「作者自称」与可核验的产品事实；若跟做需自备产品和获取用户的能力",
+      "time": "阅读和整理方法通常1–2小时；若跟做则是独立的产品周期，不在本条范围内",
+      "fit": "正在把重复的专业服务做成产品、或容易让模型编造证明的人；预估投入：先花1–2小时拆方法",
+      "why": "产品页可打开，方法写在2026-12-03的公开采访里，收入均标作者自称。上榜理由：相对上一份基线 Bazzly「先收紧注册再观察留存」，今天换成 The Marketing Vault「先保存真实业务事实，并强制模型对编造的证明留白」。公开 X 仅作线索。",
+      "steps": [
+        "打开产品页和该篇 Indie Hackers 采访，把可核对的功能（保存业务档案、配套工作流、对无依据证明留白）和作者自称的收入、构建成本分开记",
+        "只提炼方法：从自己已经反复交付的工作出发，先向真正有需求但未必买得起完整服务的人验证；把事实放进同一份档案，而不是每次重讲；不允许模型编造评价或数字",
+        "不要复制其品类或把约1.2万美元月度毛销售当成可达到的目标；页上的代理公司销售数字也不是该软件的成绩。若自己做产品，开发和获客成本须另行评估"
+      ],
+      "risk": "风险等级：低（仅阅读）。文中收入、构建成本和销售数字均为作者自称，未在独立支付核验页交叉证实。跟做营销生成工具仍有内容不实、客户责任和获客风险，且不保证有付费。不承诺收益。",
+      "risk_level": "低",
+      "reason": "复盘足够具体、产品仍在线，收入已标明作者自称，适合只学方法、不把数字当目标的人。",
+      "tags": [
+        "案例拆解",
+        "The Marketing Vault",
+        "Indie Hackers",
+        "方法"
+      ],
+      "sources": [
+        {
+          "title": "Build your whole marketing campaign",
+          "url": "https://marketerprompts.com/",
+          "publisher": "The Marketing Vault",
+          "published": "",
+          "kind": "official",
+          "checked": "2026-12-07"
+        },
+        {
+          "title": "Reaching $12k in monthly sales by building with AI and launching on AppSumo - Indie Hackers",
+          "url": "https://www.indiehackers.com/post/case-studies/reaching-12k-in-monthly-sales-by-building-with-ai-and-launching-on-appsumo-sdl6mYQYa7uPWk1CC8xn",
+          "publisher": "Indie Hackers",
+          "published": "2026-12-03",
+          "kind": "community",
+          "checked": "2026-12-07"
+        }
+      ],
+      "source_url": "https://marketerprompts.com/"
+    },
+    {
+      "rank": 10,
+      "name": "Framer Affiliate：写 Framer 建站、落地页或设计教程，官方联盟条款写明经你的跟踪链接、在约90天 Cookie 内成交的合资格订阅，可拿其订阅付款的约50%、持续约前12个月或直到订阅取消；须经 Creator Program 核准，打款走 Stripe，累计未付奖励须超过约200美元，且每月发放的是约两个月前的奖励（以官方条款与帮助中心为准）",
+      "type": "工具活动",
+      "summary": "Framer 官方《Affiliates》条款（文中标注约2025-03-24生效）写明：用户在约90天 Cookie 内通过你的链接完成有效订阅，你可获得该订阅付款约50%的奖励，持续约前12个月或直到订阅取消；奖励按折后实付、不含税和其他费用计算。打款以美元经 Stripe 发放，每月支付的是约两个月前已兑付的推广，且累计未付奖励须超过约200美元，否则滚到下月；用户退款或取消后，已发奖励可能从后续款项中扣回。官方帮助（约2026-11-25更新）写明：须先进入 Creator Program（人工核准、在 Community 发布产品或成为 Expert 之一）才能拿到联盟链接；注册链接只对全新用户有效；用联盟链接做付费广告不被允许；转化会先 pending 约30天以覆盖退款。必须披露联盟关系，不承诺成交。公开 X 只作线索，交叉核验依据是官方条款与帮助中心。",
+      "cost": "0（需自备可发布教程的站点或渠道；不包含你自己订阅 Framer 的费用。Stripe 或所在地区收款方式可能另计手续费）",
+      "difficulty": 2,
+      "threshold": "能写清楚的 Framer、落地页或建站教程/评测，并按条款披露联盟关系；接受 Creator Program 核准、约30天退款观察、Stripe 打款和约200美元起付门槛",
+      "time": "申请与准备教程通常1–3天；出单、过观察期和错月打款取决于流量与客户是否持续付费，不保证",
+      "fit": "已有或准备做英文 Framer/落地页内容的人；预估投入：每周4–8小时写内容和维护披露",
+      "why": "官方把约50%、约前12个月、约90天 Cookie、约200美元起付和错月打款写进条款与帮助中心，可核验。上榜理由：相对上一份基线 Carrd Referral「下一次 Pro 升级或续费约30%」，今天换成 Framer「合资格订阅约50%、持续约前12个月」。公开 X 仅作线索。",
+      "steps": [
+        "打开官方联盟条款和帮助中心，确认约50%前12个月、约90天 Cookie、约200美元门槛和禁止付费投放后再申请加入 Creator Program",
+        "核准后用真实评测或教程介绍合资格付费方案，放置跟踪链接并明确披露联盟关系；只统计新用户，不要对已有 Framer 用户复用注册链接，也不要用联盟链接投放付费广告",
+        "转化会先 pending 约30天；提现以 Stripe、约200美元门槛和错月发放为准。不承诺成交"
+      ],
+      "risk": "风险等级：中。Creator Program 可能不通过；客户退款或首年内取消，佣金可能被调整。打款依赖 Stripe 对你所在地区是否可用，官方帮助也提到部分地区须另想办法接收 Stripe 付款。不承诺收益。",
+      "risk_level": "中",
+      "reason": "佣金比例和打款规则公开可核验，和上期轻量建站推荐计划错开，适合做 Framer 或落地页内容的人。",
+      "tags": [
+        "工具活动",
+        "Framer",
+        "联盟营销",
+        "建站"
+      ],
+      "sources": [
+        {
+          "title": "Affiliates",
+          "url": "https://www.framer.com/legal/affiliates",
+          "publisher": "Framer",
+          "published": "2025-03-24",
+          "kind": "official",
+          "checked": "2026-12-07"
+        },
+        {
+          "title": "How affiliate links work",
+          "url": "https://www.framer.com/help/articles/how-affiliate-links-work/",
+          "publisher": "Framer",
+          "published": "2026-11-25",
+          "kind": "official",
+          "checked": "2026-12-07"
+        },
+        {
+          "title": "Getting started with Dub",
+          "url": "https://www.framer.com/help/articles/getting-started-with-dub/",
+          "publisher": "Framer",
+          "published": "2026-11-25",
+          "kind": "official",
+          "checked": "2026-12-07"
+        }
+      ],
+      "source_url": "https://www.framer.com/legal/affiliates"
+    }
+  ]
+}
