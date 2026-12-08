@@ -1,0 +1,22 @@
+{
+  "updated": "2026-12-08",
+  "items": [
+    {
+      "date": "2026-12-08",
+      "title": "一人公司可核对Search Console生成式AI纳入做自有站推广",
+      "source_url": "https://support.google.com/webmasters/answer/16908024?hl=zh-Hans",
+      "region": "全国（面向自有网站；Google 官方载明截至 2026-08-31 已在全球向所有网站推出搜索生成式 AI 控制。能否打开 Search Console 及账号权限以 Google 页面为准）",
+      "type": "工具",
+      "summary": "官方载明截至2026-08-31已全球推出生成式AI控制，默认纳入。可在Search Console核对自有站是否纳入，并用独特可抓取内容推广。不保证展示。",
+      "action": "先确认自有网站已在 Google Search Console 验证为资源。打开 Search Console，点击设置图标，进入「Google 搜索生成式 AI」，核对本资源的控制选项：官方载明截至 2026-08-31 已在全球向所有网站推出该控制；「在 Google 搜索生成式 AI 功能中包含我的网站链接和内容」是所有资源的默认选项，网站内容可以出现在 AI 概览、AI 模式以及 Google 探索中的生成式 AI 功能中。若显示排除，且希望保留被这些功能引用的可能，改为包含。子资源默认可能继承父级设置，需核对本资源实际生效值。官方载明该控制只影响内容能否在部分 Google 搜索生成式 AI 功能中展示，不充当 Google 搜索其他部分的排名或收录信号；排除后的生效通常需要几天。随后打开「生成式 AI 效果报告（搜索）」查看 AI 概览和 AI 模式带来的点击与展示；看不到该报告时，官方说明常见原因是展示次数不够，或资源已被排除。内容上按 Google《针对 Google 搜索中的生成式 AI 功能进行优化的指南》：优先写独特、有第一手经验、对读者有用的内容，并保持页面可抓取、符合编入索引的技术要求；不要为了操纵生成式 AI 回答而按查询变体批量生产页面（官方指出这可能违反规模化内容滥用的网络垃圾政策）；官方载明 Google 搜索不使用 LLMS.txt 等专门机器可读文件来决定是否展示，不必为 Google 专门制作。满足要求也不保证抓取、编入索引或向用户展示。不承诺流量、询盘或成交。指南：https://developers.google.com/search/docs/fundamentals/ai-optimization-guide?hl=zh-cn ；效果报告：https://support.google.com/webmasters/answer/16984139?hl=zh-Hans",
+      "tags": [
+        "Search Console",
+        "生成式AI",
+        "自有站推广",
+        "一人公司",
+        "官方规则"
+      ],
+      "risk_level": "info"
+    }
+  ]
+}
