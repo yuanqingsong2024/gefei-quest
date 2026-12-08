@@ -1,0 +1,202 @@
+{
+  "date": "2026-12-08",
+  "updated": "2026-12-08T10:10:00+08:00",
+  "weekday": "weekday",
+  "items": [
+    {
+      "id": "fangx-ai-geo-doctor",
+      "rank": 1,
+      "name": "GEO 医生",
+      "category": "项目",
+      "summary": "帮企业检查自己官网的开源 GEO 工具（MIT，约 480 星）。源码 package.json 与技能元数据写的是 2.0.0；GitHub Release 最新标签是 v1.8.0（2026-11-16 22:06 亚洲/上海）。仓库最近推送约 2026-11-29 22:49 亚洲/上海。给定官网根域名，它看不执行 JavaScript 的爬虫实际能读到什么，核对主体事实有没有缺失、前后是否一致，再给出一份只预览、不发布的修复包，并用同一批证据再测一次。一条命令：npx github:Fangx-AI/geo-doctor example.com，需要 Node.js 18 或以上。命令只请求公开页面以及该站的 robots.txt、sitemap，不上传页面，不读取密钥。中文报告 geo-run/report.md 覆盖首页、关于、产品或解决方案、价格、文档（含文档子域）、新闻公告、联系和资质。每一页记下最终 URL、状态、跳转、原始 HTML 里的事实、是不是 JavaScript 空壳，以及 robots、noindex、canonical 和按 UA 看到的拦截。主体清单分开写：正文里有、只在图片或 PDF 里、还是跨页冲突。可选核对值包括法定名称、品牌、统一社会信用代码、产品规格和价格口径，只用来对照，不会被编进页面。训练爬虫立场由你选择 allow / search-fetch / unchanged；不选时工具不替你一律放行或一律禁止。它不用 0–100 分当结果，也不采样 AI 回答。明确不承诺豆包、ChatGPT 或任何引擎会提及或推荐。",
+      "why": "对 autograph-ai（Vue3 + FastAPI 的 SEO/GEO 内容 SaaS）最有用的是「不执行 JavaScript 的爬虫能不能读到正文」，正好对上 Vue SPA 容易把爬虫喂成空壳的问题。可执行价值：1）选一个已发布的文章页或官网子页所在根域名跑一遍，先看报告里「是不是 JavaScript 空壳」、原始 HTML 有没有正文，不要用只有前端壳的首页下结论；2）把主体事实（品牌、产品规格、价格口径）对照报告里的「正文里有 / 只在图片或 PDF / 跨页冲突」，决定文章页要不要把关键事实写成可见正文，而不是只放图；3）修复包只是预览：robots.txt 草稿、只含正文事实的 JSON-LD、改写提纲和可选 llms.txt，下次用 --baseline geo-run/evidence.json 按上次失败项对照。上次没再抽到的项不算修好。不承诺提高引用或排名。",
+      "url": "https://github.com/Fangx-AI/geo-doctor",
+      "repo": "Fangx-AI/geo-doctor",
+      "stars": 480,
+      "tags": [
+        "autograph-ai",
+        "GEO",
+        "JavaScript空壳",
+        "官网事实",
+        "CLI",
+        "MIT"
+      ],
+      "steps": [
+        "确认本机 Node.js 18 或以上",
+        "对已发布站点的根域名运行：npx github:Fangx-AI/geo-doctor <根域名> --out geo-run",
+        "先看 geo-run/report.md 里的 JavaScript 空壳、原始 HTML 正文和主体事实冲突；不要把 fix-pack 直接发布"
+      ],
+      "risk": "仓库最近推送约 2026-11-29（亚洲/上海），源码版本号 2.0.0 与 GitHub Release 标签 v1.8.0 不一致，安装时以你实际跑到的命令输出为准。报告不给 0–100 分，也不统计 AI 推荐次数。元宝、微信公众号这类渠道通常不经过本站 robots.txt，报告会把它们写在改不了的一边。它不会把未核实的 UA（包括 DoubaoBot、DeepSeekBot、QwenBot、YiyanBot、YuanbaoBot）写进必须放行的规则。llms.txt 预览会写明：Google 2026-07-10 的说明称 Google Search（含 AI Overviews 与 AI Mode）会忽略它。以前的六步技能、采样和多平台发布在 archive/v1/，不是现在的用法。代码 MIT，原创文字 CC BY 4.0。不承诺效果。",
+      "sources": [
+        {
+          "title": "README.md（用法与不做什么）",
+          "url": "https://github.com/Fangx-AI/geo-doctor/blob/main/README.md"
+        },
+        {
+          "title": "docs/usage.md（输出、训练爬虫与复测）",
+          "url": "https://github.com/Fangx-AI/geo-doctor/blob/main/docs/usage.md"
+        },
+        {
+          "title": "package.json（version 2.0.0，Node >= 18）",
+          "url": "https://github.com/Fangx-AI/geo-doctor/blob/main/package.json"
+        }
+      ]
+    },
+    {
+      "id": "xixihhhh-ai-short-drama-skill",
+      "rank": 2,
+      "name": "Dramake（ai-short-drama-skill）",
+      "category": "项目",
+      "summary": "把一段文字做成能看懂、能衔接、能发布的 AI 短剧的导演级 Agent Skill 套件（MIT，约 135 星，Skill v1.0.0，GitHub Release v1.0.0 发布于 2026-12-07 18:22 亚洲/上海）。面向 Codex、Claude Code、OpenClaw、WorkBuddy 及其他支持 SKILL.md 的智能体。它不是提示词合集：把故事、角色与道具母版、空间走位、模型路由、声音、预算、防「水片」质检和剪辑交付放进同一条可追踪生产线。完整主 Skill 之外还有 9 个轻量模块：小说改编、角色圣经、分镜、Seedance 2.5、Wan 3、MiniMax H3、防「水片」验收、交付质检，以及英文入口。v1.0 本地工具链只需 Python 3（媒体检查/粗剪需 FFmpeg/ffprobe），零外部付费 API：init_project.py 脚手架、estimate_cost.py 费用核算、render_roughcut.py 粗剪/HTML 分镜板/EDL/剪映草稿/shot-manifest.json、validate_plan.py 跨模板校验、check_export.py 成片预检。随包有原创 8 秒竖屏样片《末班信》，可离线体验导出检查。兼容 Skill 不等于赠送付费视频算力，模型入口由用户自选。",
+      "why": "给 soloforge-storyfactory（React + FastAPI AI 漫剧故事工厂）对照「门禁式生成」，而不是再接一个文生视频平台。可执行价值：1）对照十条铁律里的「未实际下载和验收上游素材，不得生成依赖其状态的下游段落」，检查自己流水线有没有在父段未验收时继续批量出片；2）对照四道独立门禁——剧情（冷观众能复述目标、阻碍、选择、结果）、身份/画风、物理/连续性、声音——看故事工厂的质检是不是只看单帧清晰度；3）对照生成段与剪辑节拍的区分（8–30 秒长 generation_block 与 2–8 秒短 edit_beat），以及费用授权与质量档分离，避免选了高级档就直接批量付费。先用随包《末班信》走离线检查，不要先调用付费视频模型。",
+      "url": "https://github.com/xixihhhh/ai-short-drama-skill",
+      "repo": "xixihhhh/ai-short-drama-skill",
+      "stars": 135,
+      "tags": [
+        "soloforge-storyfactory",
+        "漫剧",
+        "Agent Skill",
+        "分镜",
+        "质检门禁",
+        "MIT"
+      ],
+      "steps": [
+        "克隆仓库，打开 examples/last-letter，用随包 8 秒竖屏样片离线看分镜图、中英文 SRT 和剪辑时间表",
+        "若要装进智能体：npx skills add xixihhhh/ai-short-drama-skill --skill dramake",
+        "先只做故事诊断或离线成片预检，不要在父段通过剧情、身份、物理和声音检查前生成依赖它的下一段，也不要先批量付费出视频"
+      ],
+      "risk": "Skill 本身不附带视频算力；Wan、Seedance、MiniMax、Kling 等生成按你自己的入口计费。模型路由表是能力优先的测试起点，不是永久排名，执行前要核实当前入口的时长、参考上限和价格。星数约 135，低于近期推荐过的大型漫剧工作台，适合当流程与门禁对照，不适合当成可直接替换 StoryFactory 的产品。清单类示例只展示生产计划，不会把未验收的模型输出冒充成已完成影片。MIT 允许对照和借鉴，不保证成片质量。",
+      "sources": [
+        {
+          "title": "README.zh-CN.md（模块化 Skill 与本地工具链）",
+          "url": "https://github.com/xixihhhh/ai-short-drama-skill/blob/main/README.zh-CN.md"
+        },
+        {
+          "title": "skills/dramake/SKILL.md（十条铁律与门禁顺序）",
+          "url": "https://github.com/xixihhhh/ai-short-drama-skill/blob/main/skills/dramake/SKILL.md"
+        },
+        {
+          "title": "CHANGELOG.md（1.0.0，2026-12-07）",
+          "url": "https://github.com/xixihhhh/ai-short-drama-skill/blob/main/CHANGELOG.md"
+        }
+      ]
+    },
+    {
+      "id": "awslabs-cli-agent-orchestrator",
+      "rank": 3,
+      "name": "CLI Agent Orchestrator（CAO）",
+      "category": "项目",
+      "summary": "AWS Labs 开源的多 Agent 编排框架（Apache-2.0，约 1909 星，最新发行 v2.6.0，发布时间 2026-12-07 17:26 亚洲/上海；仓库最近推送约 2026-12-08 09:57 亚洲/上海）。它位于你和常用 CLI 编程 Agent 之间：本地 cao-server 把每个 Agent 放进隔离的 tmux 会话，由 supervisor 通过 MCP 原语 handoff（同步等待）、assign（异步）和 send_message（收件箱）协调 worker。每个 worker 都是真实 CLI 进程，保留原工具的鉴权和高级能力。官方列出的 provider 包括 Kiro CLI（默认）、Claude Code、Codex CLI、Antigravity CLI、Hermes Agent、Kimi CLI、MiniMax Code、GitHub Copilot CLI、OpenCode（实验性）、Oh My Pi 和 Cursor CLI。可以用 CLI、内置 Web UI（http://localhost:9889）或 cao-ops-mcp 管理会话。支持按角色限制工具、跨会话记忆、类似 cron 的 Flows，以及人随时 tmux attach 介入。Hermes 是内置 provider：默认启动 hermes；可用 hermesProfile 指向某个 Hermes profile 包装命令。CAO 不会自动改 Hermes 的 config.yaml；要让 Hermes supervisor 调用编排工具，需手动把 cao-mcp-server 加进对应 Hermes profile。",
+      "why": "对 clawkit 与 star-river-dev-team（Hermes 多角色研发编排）的对照点是「supervisor-worker + 会话隔离 + 官方 Hermes provider」，不是再做一个聊天壳。可执行价值：1）对照 handoff / assign / send_message 三种交接，看自己团队里同步等待、异步分派和收件箱投递有没有分开；2）对照 profile 里的 role 与 allowedTools，看规划、实现、评审角色是不是共用同一套工具权限；3）若要把 Hermes 编进编排，先按 docs/hermes.md 手动配置 cao-mcp-server，并注意 agent plugin 的 MCP 服务器不会自动送到 Hermes，skills 会送达。先装 supervisor 与一个 worker 看隔离会话，不要一上来做跨 provider 混用。",
+      "url": "https://github.com/awslabs/cli-agent-orchestrator",
+      "repo": "awslabs/cli-agent-orchestrator",
+      "stars": 1909,
+      "tags": [
+        "clawkit",
+        "star-river-dev-team",
+        "Hermes",
+        "supervisor-worker",
+        "tmux",
+        "Apache-2.0"
+      ],
+      "steps": [
+        "准备 Python 3.11+、tmux 3.3+ 和 uv，并确认至少一种已鉴权的 CLI（若对照 Hermes，先确认 hermes 在 PATH）",
+        "安装：uv tool install git+https://github.com/awslabs/cli-agent-orchestrator.git@main --upgrade",
+        "安装角色：cao install code_supervisor；另开终端运行 cao-server，再 cao launch --agents code_supervisor。对照 Hermes 时先读 docs/hermes.md，手动加入 cao-mcp-server，不要指望 CAO 改写 Hermes 配置"
+      ],
+      "risk": "接入成本中：需要本机 Python、tmux 和至少一个已登录的 provider CLI，不是网页点开即用。CAO 不替代这些 CLI，也不附带模型额度。Hermes 的 MCP 不会被 CAO 自动写入；agent plugin 声明的 MCP 服务器不会送到 Hermes。OpenCode 的多 Agent callback 仍是实验性收件箱轮询。cao launch 有 --yolo 跳过确认，不要对不信任的任务打开。默认 provider 是 Kiro CLI，对照 Hermes 时要显式选 --provider hermes 或在 profile 写 provider: hermes。不承诺提高交付速度。",
+      "sources": [
+        {
+          "title": "README.zh-CN.md（能力、安装与 provider）",
+          "url": "https://github.com/awslabs/cli-agent-orchestrator/blob/main/README.zh-CN.md"
+        },
+        {
+          "title": "docs/hermes.md（Hermes provider 与 MCP）",
+          "url": "https://github.com/awslabs/cli-agent-orchestrator/blob/main/docs/hermes.md"
+        },
+        {
+          "title": "GitHub Release v2.6.0",
+          "url": "https://github.com/awslabs/cli-agent-orchestrator/releases/tag/v2.6.0"
+        }
+      ]
+    },
+    {
+      "id": "itemizedapp-itemized",
+      "rank": 4,
+      "name": "itemized（家庭库存临期与采购清单）",
+      "category": "生活",
+      "summary": "自托管的家庭库存工具（AGPL-3.0，约 31 星，最近推送约 2026-12-07 11:51 亚洲/上海）。用来记录冰箱、冷冻柜和储物架上的东西：库存数量、Due Soon（临期）和 Overdue（已过期）提醒、一键消耗、存放位置树、条码扫描，以及按最低库存自动冒出的采购清单。购物清单可以按商店分区整理，采购后暂存到 In Cart，再 Put Away 入库。可打印位置二维码标签。支持 PWA，可装到手机。官方提供在线演示 https://demo.itemizedapp.com ，说明写的是演示无需登录，样例家庭数据每小时自动重置。真正保存自己的库存需要自己用 Docker 部署（镜像 ghcr.io/itemizedapp/itemized，默认端口 8080）。界面为英文。另有 Home Assistant 集成，属于可选，不是上手前提。",
+      "why": "饮食/厨房清库存里的「临期提醒 + 采购清单」，不是再找一个菜谱站。可执行场景：1）打开演示站，看样例里哪些东西标成 Due Soon / Overdue，对照自己冰箱：先吃快到期的，而不是再买一份重复的；2）看购物清单如何从低库存自动出现，以及按商店分区，出门买菜前只带这一张清单。演示每小时重置，不能当自己的长期账本。它记录你录入的日期，不判断食物是否安全，也不是营养或医疗建议。",
+      "url": "https://github.com/itemizedapp/itemized",
+      "repo": "itemizedapp/itemized",
+      "stars": 31,
+      "tags": [
+        "饮食",
+        "临期提醒",
+        "采购清单",
+        "家庭库存",
+        "演示站",
+        "AGPL-3.0"
+      ],
+      "steps": [
+        "用浏览器打开演示站 https://demo.itemizedapp.com ，不要先部署 Docker",
+        "在样例家庭里找到 Due Soon / Overdue 和 Shopping List，看临期和低库存怎么分开",
+        "若只是体验流程，看完即可；要长期记自己家的库存，再评估自托管，演示数据会每小时重置"
+      ],
+      "risk": "上手分两档：看演示是轻；自己长期用要 Docker 自托管，偏重，而且偏家庭服务器/Homelab，不适合当成装完就能用的手机应用。界面英文。演示站是样例数据，每小时重置，不要把真实家庭库存、小票或账号信息填进去。AGPL-3.0：若修改后向他人提供网络服务，需要按协议提供对应源码；做成跟做说明不等于可以闭源再分发软件本身。条码查询可连 Open Facts，可选 LLM 归一化名称，都会增加外部依赖。不承诺减少浪费。",
+      "sources": [
+        {
+          "title": "README.md（库存、临期、采购清单与演示）",
+          "url": "https://github.com/itemizedapp/itemized/blob/main/README.md"
+        },
+        {
+          "title": "在线演示（无需登录，样例每小时重置）",
+          "url": "https://demo.itemizedapp.com"
+        },
+        {
+          "title": "LICENSE（AGPL-3.0）",
+          "url": "https://github.com/itemizedapp/itemized/blob/main/LICENSE"
+        }
+      ]
+    },
+    {
+      "id": "bikram-agarwal-remember",
+      "rank": 5,
+      "name": "Remember（划掉也会回来的提醒）",
+      "category": "生活",
+      "summary": "Android 上的笔记、清单和提醒应用（GPL-3.0，约 184 星）。核心是：提醒通知如果被随手划掉、又没有标成完成，它会再出现，直到你标记 Done。可给同一条笔记加最多三个提醒，支持 soon / later today / this evening / tomorrow morning 这类相对时间，也支持每天、每周、每月、每年，以及「每月最后一个周五」这类重复。通知上可带操作按钮，例如打电话或打开路线。另有静音的提醒摘要通知，列出逾期和即将到来的事项。笔记支持 Markdown、可嵌套可拖动排序的清单、附件和标签。有 Play、F-Droid、GitHub 和 offline 四种发行渠道。F-Droid 接口当前给出的版本是 1.30.0（包名 dev.bikram.remember.gh）；GitHub 最新发行是 v1.31.1（2026-12-05 14:10 亚洲/上海）。GitHub 与 F-Droid 共用包名，Play 商店包名是 dev.bikram.remember，不要混装不同包名。仓库资源目录里只看到默认 values 与夜间主题，没有单独的简体中文语言目录，按英文界面预期。",
+      "why": "家务/家庭琐事：账单、倒垃圾、换床单这类「看到通知顺手划掉就忘了」的事。可执行场景：1）建一条家务或账单清单，设一个到期提醒，并打开「划掉后仍保留直到完成」，避免清理通知栏时把缴费提醒一起清掉；2）把采购清单做成笔记里的可勾选清单，到超市时从通知直接打开，勾完再标完成。它是提醒和清单，不会自动读短信账单，也不会替你付款。",
+      "url": "https://github.com/bikram-agarwal/Remember",
+      "repo": "bikram-agarwal/Remember",
+      "stars": 184,
+      "tags": [
+        "家务",
+        "账单提醒",
+        "清单",
+        "Android",
+        "F-Droid",
+        "英文界面"
+      ],
+      "steps": [
+        "用 F-Droid 安装 Remember 1.30.0（https://f-droid.org/packages/dev.bikram.remember.gh/ ，包名 dev.bikram.remember.gh），不要和 Play 商店包 dev.bikram.remember 混装",
+        "新建一条「本月账单」或家务清单，加上一个提醒，并打开划掉后仍会回来、直到标为完成的选项",
+        "按提示检查精确闹钟和电池优化豁免，否则定时提醒可能不准时"
+      ],
+      "risk": "界面按仓库资源看是英文，没有发现简体中文语言目录。F-Droid 当前是 1.30.0，GitHub 最新是 v1.31.1，先用 F-Droid 这一版。GitHub 渠道会检查更新并可能下载 APK；offline 渠道无互联网权限。切换不同 applicationId 时，包范围授权不会跟着备份走。提醒要准时，需要精确闹钟等权限。Critical mode 会用闹钟音量响，可能打扰，家务提醒不必开。GPL-3.0。不要求为了提醒去登录云账号；F-Droid 版的 Google Tasks 导入走本地文件，不连接 Google 账号。",
+      "sources": [
+        {
+          "title": "README.md（提醒不会因划掉而消失）",
+          "url": "https://github.com/bikram-agarwal/Remember/blob/main/README.md"
+        },
+        {
+          "title": "F-Droid 包 dev.bikram.remember.gh（1.30.0）",
+          "url": "https://f-droid.org/packages/dev.bikram.remember.gh/"
+        },
+        {
+          "title": "docs/FLAVOR_DIFFERENCES.md（渠道与包名）",
+          "url": "https://github.com/bikram-agarwal/Remember/blob/main/docs/FLAVOR_DIFFERENCES.md"
+        }
+      ]
+    }
+  ]
+}
