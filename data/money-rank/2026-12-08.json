@@ -1,0 +1,422 @@
+{
+  "date": "2026-12-08",
+  "updated": "2026-12-08T08:41:18+08:00",
+  "items": [
+    {
+      "rank": 1,
+      "name": "Rocket.net Affiliate：写托管 WordPress 教程或评测，官方联盟页写明每位首次客户推荐可拿约150美元佣金，适用于 Starter、Pro、Business、Agency 和 Enterprise 方案；Cookie 约60天；服务须保持有效至少约60天（在约1美元试用之后的两个完整付费账期）后才可结算，核准佣金在每月15日计算、其后约5个工作日内发放，默认走 PayPal（电汇须核准佣金满约1000美元，以官方联盟页为准）",
+      "type": "联盟营销",
+      "summary": "Rocket.net 官方联盟页写明加入免费，每位通过你的链接完成有效购买的首次客户可拿约150美元佣金，覆盖 Starter、Pro、Business、Agency 和 Enterprise。该页写明约60天 Cookie，且没有最低余额门槛；但 FAQ 同时写明推荐的服务须保持有效至少约60天（在约1美元试用之后的两个完整付费账期）后，佣金才具备发放资格，核准后在每月15日计算、约5个工作日内经 PayPal 发放。不能把自己注册成客户来拿佣金。若一个月推荐超过约20名客户，官方写明可以再谈更高单笔佣金。必须披露联盟关系，不承诺成交。页上的宣传语不作为已核实收益。公开 X 只作线索，交叉核验依据是官方联盟页。",
+      "cost": "0（需自备可发布教程的站点或渠道；不包含你自己购买 Rocket.net 托管的费用。PayPal 或电汇可能另计手续费）",
+      "difficulty": 2,
+      "threshold": "能写清楚的托管 WordPress 教程或评测，并按要求披露联盟关系；接受约60天留存后才结算，以及默认 PayPal 收款",
+      "time": "申请审核官方写明通常数小时内；出单后还须等客户保持有效约60天，不保证",
+      "fit": "已有或准备做英文 WordPress 托管评测内容的人；预估投入：每周4–8小时写内容和维护披露",
+      "why": "官方把约150美元/首次客户、约60天 Cookie、约60天留存和 PayPal 打款写进联盟页，可核验。上榜理由：相对上一份基线 Cloudways「Slab 最高约125美元/单，或 Hybrid 约30美元加约7%终身循环」，今天换成 Rocket.net「首次客户约150美元一次性佣金，须留存约60天」。公开 X 仅作线索。",
+      "steps": [
+        "打开官方联盟页，确认约150美元、约60天 Cookie、约60天留存和打款方式后再提交联盟申请",
+        "用真实评测或教程介绍合资格付费方案，放置跟踪链接并明确披露联盟关系；不要自荐，也不要把宣传语写成已核实收益",
+        "只统计后台认可且已过留存期的合资格订单；提现默认 PayPal，电汇须核准佣金满约1000美元。不承诺成交"
+      ],
+      "risk": "风险等级：中。申请可能不通过；客户在约60天留存期内取消或退款，佣金可能不发放。默认收款依赖 PayPal，所在地区可能受限。不承诺收益。",
+      "risk_level": "中",
+      "reason": "单笔佣金和留存、打款规则公开可核验，和上期 Cloudways 的分档或循环模型错开，适合做托管 WordPress 内容的人。",
+      "tags": [
+        "联盟营销",
+        "Rocket.net",
+        "WordPress",
+        "托管"
+      ],
+      "sources": [
+        {
+          "title": "Rocket.net Affiliate Program",
+          "url": "https://rocket.net/affiliate-program",
+          "publisher": "Rocket.net",
+          "published": "",
+          "kind": "official"
+        }
+      ],
+      "source_url": "https://rocket.net/affiliate-program"
+    },
+    {
+      "rank": 2,
+      "name": "Etsy：上架自己拥有版权的数字下载，官方费用说明写明每条 listing 上架费约0.20美元（约4个月到期，自动续期再收约0.20美元），成交按订单总额收约6.5%交易费；美国卖家经 Etsy Payments 的支付处理费为约3%加0.25美元；部分地区开店另有一次性开通费，金额因地区而异（以官方帮助为准）",
+      "type": "数字产品/接单",
+      "summary": "Etsy 官方帮助《What are the Fees and Taxes for Selling on Etsy?》写明：上架费约0.20美元/条，无论是否成交都要付，listing 约4个月到期，自动续期再收约0.20美元；交易费为订单总额的约6.5%，若向买家收取运费或礼品包装费，这部分也计入交易费基数。部分地区开店有一次性、不可退的开通费，金额因所在地而异。官方支付处理费说明写明：经 Etsy Payments 的每笔交易另收处理费，美国为约3%加0.25美元，其他国家费率不同。数字下载没有物流，但仍适用上架费和交易费。只上架自己拥有版权的数字文件，不卖账号、券码或未获授权的资料。不承诺销量。公开 X 近期闲鱼和资料包讨论很多，只作线索，且其中不少是本榜不收的打包转卖路径。交叉核验依据是 Etsy 官方帮助中心。",
+      "cost": "每条 listing 上架约0.20美元（约4个月后续期再收）；成交收约6.5%交易费，美国 Etsy Payments 另约3%加0.25美元；部分地区另有一次性开店费",
+      "difficulty": 2,
+      "threshold": "已有或能做成可交付文件的原创数字产品，并接受上架费、约6.5%交易费和支付处理费；须能完成 Etsy 卖家开通与收款设置",
+      "time": "首次整理和上架通常1–3天；反复销售取决于站内搜索和你自己的推广，不保证",
+      "fit": "有一项可整理成文件的经验、希望放到有站内买家的数字下载市场的人；预估投入：先集中数天做出产品，上架后每周2–5小时更新 listing 与导流",
+      "why": "官方把约0.20美元上架费、约6.5%交易费和美国约3%加0.25美元处理费写进帮助中心，可核验。上榜理由：相对上一份基线 Fourthwall「Free 档无月费，数字产品成交约5%」，今天换成 Etsy「按条上架费加成交抽成，换站内曝光」。公开 X 仅作线索。",
+      "steps": [
+        "阅读官方费用和支付处理费说明，确认上架费、约6.5%交易费、所在国家处理费和是否有开通费后再开店",
+        "只上架自己拥有版权的数字文件，写清内容、格式和使用范围，不要上架账号、券码或未获授权的资料包",
+        "留意 listing 约4个月到期和自动续期费用；不承诺销量或收入"
+      ],
+      "risk": "风险等级：中。上架费无论是否成交都会产生；交易费和支付处理费会降低实收。开店审核、收款地区和税务规则可能限制你。同类数字下载竞争多。不承诺收益。",
+      "risk_level": "中",
+      "reason": "费率和续期规则公开可核验，和上期免月费、按成交抽成的数字商店错开，适合有原创文件、想用站内搜索获客的人。",
+      "tags": [
+        "数字产品",
+        "Etsy",
+        "数字下载",
+        "模板"
+      ],
+      "sources": [
+        {
+          "title": "What are the Fees and Taxes for Selling on Etsy? – Etsy Help",
+          "url": "https://help.etsy.com/hc/en-us/articles/115014483627-What-are-the-Fees-and-Taxes-for-Selling-on-Etsy",
+          "publisher": "Etsy",
+          "published": "",
+          "kind": "official"
+        },
+        {
+          "title": "What are Payment Processing Fees for Selling on Etsy? – Etsy Help",
+          "url": "https://help.etsy.com/hc/en-us/articles/115015628847-What-are-Payment-Processing-Fees-for-Selling-on-Etsy",
+          "publisher": "Etsy",
+          "published": "",
+          "kind": "official"
+        }
+      ],
+      "source_url": "https://help.etsy.com/hc/en-us/articles/115014483627-What-are-the-Fees-and-Taxes-for-Selling-on-Etsy"
+    },
+    {
+      "rank": 3,
+      "name": "Cloudflare Pages：按官方限制文档（约2026-11-28更新）用免费档部署英文工具或指南小站做验证；免费档每月最多约500次构建、同时1次构建、单次构建约20分钟超时，每个项目最多约100个自定义域名，单站最多约2万个文件、单文件最大约25 MiB；有稳定访问后再申请 AdSense 或相关联盟（以官方文档为准）",
+      "type": "出海小站",
+      "summary": "Cloudflare Pages 官方限制文档（页面标注约2026-11-28更新）写明免费档构建限制：同时1次构建、每月约500次构建，构建约20分钟超时。自定义域名按项目计，免费档每个 Pages 项目最多约100个。文件方面，免费档单站最多约2万个文件，单个资源最大约25 MiB。部署保留约30天，且总会保留最近约100次部署以及当前生产部署。这是静态站托管路径，用来先验证英文工具或指南页，不把免费档当成无限流量承诺。公开 X 上有程序化 SEO「模板换城市名、没有独特数据就会被过滤」以及 GEO/AEO 讨论，只作线索：本条不推荐用自动生成的近重复薄页堆站。验证有稳定访问后再申请 AdSense 或相关联盟。交叉核验依据是官方限制文档。",
+      "cost": "免费档在官方包含的构建和文件额度内通常不另收 Pages 托管费；域名另计。超出限制或改用其他 Cloudflare 产品可能另计费用，以当时定价为准",
+      "difficulty": 2,
+      "threshold": "能用 Git 或直接上传部署静态站，并接受免费档每月约500次构建和单站约2万个文件的上限；商业变现须另申请广告或联盟审核",
+      "time": "按官方流程部署通常半天到2天；做出内容和等到有稳定访问，往往需要数周到数月，不保证",
+      "fit": "愿意做英文工具或指南小站、先用免费静态托管验证的人；预估投入：每周5–8小时做内容和看构建次数",
+      "why": "官方把免费档构建次数、自定义域名和文件上限写进限制文档，可核验。上榜理由：相对上一份基线 Firebase Hosting Spark「约10 GB 存储、约360 MB/天传输」，今天换成 Cloudflare Pages「每月约500次构建、单站约2万个文件」。公开 X 仅作线索。",
+      "steps": [
+        "阅读官方 Pages 限制文档，确认免费档每月约500次构建、自定义域名和文件上限后再部署",
+        "用原创的英文工具或指南页验证访问，不要程序化生成近重复薄页，也不要把没有独特数据的模板页当成捷径",
+        "有稳定访问后再申请 AdSense 或相关联盟；盯构建次数，避免免费档额度用尽。不承诺收录或广告通过"
+      ],
+      "risk": "风险等级：中。免费构建次数按月封顶，频繁部署可能触顶。广告或联盟可能拒空站。程序化薄页面有搜索更新风险。不承诺收益。",
+      "risk_level": "中",
+      "reason": "免费档限制公开可核验，和上期 Firebase Spark 的存储与传输额度错开，适合先用静态站验证内容的人。",
+      "tags": [
+        "出海小站",
+        "Cloudflare Pages",
+        "静态托管",
+        "AdSense"
+      ],
+      "sources": [
+        {
+          "title": "Limits · Cloudflare Pages docs",
+          "url": "https://developers.cloudflare.com/pages/platform/limits/",
+          "publisher": "Cloudflare",
+          "published": "2026-11-28",
+          "kind": "official"
+        }
+      ],
+      "source_url": "https://developers.cloudflare.com/pages/platform/limits/"
+    },
+    {
+      "rank": 4,
+      "name": "YouTube 合作伙伴计划（YPP）：发布原创视频，官方帮助写明加入资格为约1000名订阅者，并满足近12个月约4000小时合格观看时长，或近90天约1000万次合格 Shorts 观看；还须开启两步验证、具备高级功能访问权限，并关联一个有效的 AdSense for YouTube 账号（本条不是赛事或奖金赛，以官方帮助为准）",
+      "type": "平台激励",
+      "summary": "YouTube 官方帮助《YouTube Partner Program overview & eligibility》写明：频道可通过两条门槛之一具备申请资格——约1000名订阅者加近12个月约4000小时合格公开观看时长，或约1000名订阅者加近90天约1000万次合格 Shorts 观看。Shorts 信息流里的观看不计入那约4000小时长视频门槛。官方还列出：Google 账号须开启两步验证，频道须有高级功能访问权限，并已关联或准备在 YouTube Studio 关联一个有效的 AdSense for YouTube 账号。达到门槛不等于一定通过，仍要符合频道获利政策和审核。本条是平台官方创作分成，不是黑客松或奖金赛。不承诺通过或收益。公开 X 只作线索，交叉核验依据是官方帮助页。",
+      "cost": "0（需自备能拍摄或剪辑原创视频的设备；不包含你自己投放的广告）",
+      "difficulty": 3,
+      "threshold": "能持续发布合规原创视频，并接受订阅、观看时长或 Shorts 观看门槛，以及两步验证和 AdSense for YouTube 关联",
+      "time": "达到门槛往往需要数月持续更新；审核结果不保证",
+      "fit": "已经或准备在 YouTube 发原创长视频或 Shorts、能接受门槛较高的人；预估投入：每周至少数条稳定更新",
+      "why": "官方把订阅、观看时长、Shorts 观看和 AdSense 关联写进帮助中心，可核验。上榜理由：相对上一份基线快手创作者激励计划「作品播放页展示广告、按效果结算」，今天换成 YouTube「约1000订阅加观看时长或 Shorts 观看门槛」。公开 X 仅作线索。",
+      "steps": [
+        "打开官方 YPP 资格说明，确认两条门槛、两步验证和 AdSense for YouTube 要求后再规划内容",
+        "持续发布自己的原创、合规视频，不要搬运、刷观看或把达标当成必过收益通道",
+        "在 YouTube Studio 查看是否收到资格通知，并只通过 Studio 关联 AdSense for YouTube。不承诺通过或分成金额"
+      ],
+      "risk": "风险等级：中。门槛不低，达标后仍可能因政策审核不通过；重复使用内容、无效流量可能导致无法获利。分成比例本页未作为本条依据，以当时官方获利政策为准。不承诺收益。",
+      "risk_level": "中",
+      "reason": "资格门槛有官方帮助可核验，和上期快手作品页广告激励错开，适合已经在做 YouTube 原创视频的人。",
+      "tags": [
+        "平台激励",
+        "YouTube",
+        "YPP",
+        "创作分成"
+      ],
+      "sources": [
+        {
+          "title": "YouTube Partner Program overview & eligibility - Computer - YouTube Help",
+          "url": "https://support.google.com/youtube/answer/72851?hl=en",
+          "publisher": "YouTube Help",
+          "published": "",
+          "kind": "official"
+        }
+      ],
+      "source_url": "https://support.google.com/youtube/answer/72851?hl=en"
+    },
+    {
+      "rank": 5,
+      "name": "Contra：把一项技能做成项目制服务接单，官方费用说明（约2026-08-06）写明自由职业者一侧平台费按单笔金额分档：约1至499美元收约15美元，约500美元及以上收约29美元；这些平台费在 Pro 档免除，定价页展示 Pro 约29美元/月或约199美元/年；支付处理费由支付方另计，并转给接单方（以官方帮助和定价页为准）",
+      "type": "副业",
+      "summary": "Contra 官方《Fees overview》（约2026-08-06）写明平台费随项目金额分档，单笔上限约29美元：免费档在约1至499美元收约15美元，约500美元及以上收约29美元；Pro 档这两档平台费为0。官方定价页展示免费档约0美元/月，Pro 约29美元/月或约199美元/年。支付处理费不是 Contra 平台费，官方举例客户侧信用卡约2.9%加0.30美元（境内卡），国际卡和换汇另加；接单方帮助写明支付处理费会转给 Independent，金额因提现账户、地区和币种而异。适合把设计、开发、写作等技能做成项目报价，而不是按课时授课。不承诺有单。公开 X 只作线索，交叉核验依据是官方费用说明和定价页。",
+      "cost": "免费档按单笔平台费约15美元或约29美元；可选 Pro 约29美元/月或约199美元/年以免除该平台费。支付处理和换汇另计",
+      "difficulty": 2,
+      "threshold": "有一项可交付的技能并能写清项目范围和报价；接受免费档按笔收取的平台费，或选择付费 Pro",
+      "time": "完善资料和作品集通常1–3天；接到付费项目取决于客户选择，不保证",
+      "fit": "能按项目交付设计、开发或内容服务、希望用作品集接海外单的人；预估投入：有单时按项目投入，平时每周数小时更新作品集",
+      "why": "官方把免费档按笔平台费和 Pro 免除写进费用说明与定价页，可核验。上榜理由：相对上一份基线 AmazingTalker「按课时授课，服务费随完课时数递减」，今天换成 Contra「项目制接单，免费档按笔收平台费」。公开 X 仅作线索。",
+      "steps": [
+        "阅读官方费用说明和定价页，确认免费档约15/29美元按笔平台费和 Pro 价格后再完善作品集",
+        "把一项技能写成范围清楚的项目服务，标明交付物和修改轮次，不要承诺结果或把页面宣传写成已核实收入",
+        "报价时把平台费和支付处理费算进成本；提现以当时支付方式为准。不承诺订单量"
+      ],
+      "risk": "风险等级：中。小额项目上约15美元平台费占比高；支付处理和换汇会再降低实收。客户可能拖延验收。不承诺收益。",
+      "risk_level": "中",
+      "reason": "按笔平台费和 Pro 免除规则公开可核验，和上期按课时授课平台错开，适合能按项目交付技能的人。",
+      "tags": [
+        "副业",
+        "Contra",
+        "自由职业",
+        "项目制"
+      ],
+      "sources": [
+        {
+          "title": "Fees overview | Contra Help Center",
+          "url": "https://help.contra.com/en/articles/9322934-fees-overview",
+          "publisher": "Contra",
+          "published": "2026-08-06",
+          "kind": "official"
+        },
+        {
+          "title": "Fees on Contra for independents | Contra Help Center",
+          "url": "https://help.contra.com/en/articles/12642699-fees-on-contra-for-independents",
+          "publisher": "Contra",
+          "published": "2026-08-06",
+          "kind": "official"
+        },
+        {
+          "title": "Contra | Pricing",
+          "url": "https://contra.com/pricing",
+          "publisher": "Contra",
+          "published": "",
+          "kind": "official"
+        }
+      ],
+      "source_url": "https://help.contra.com/en/articles/9322934-fees-overview"
+    },
+    {
+      "rank": 6,
+      "name": "Amazon KDP：上架自己拥有版权的电子书，官方版税说明写明可选约35%或约70%版税；约70%适用于合资格图书在70%地区的销售，并扣除传输成本，70%地区以外的销售按约35%；官方标价要求页写明自约2026-07-07起，Amazon.com 上70%版税的标价区间为约2.99至12.99美元（由此前约2.99至9.99美元扩大，其他站点有对应调整，以官方说明为准）",
+      "type": "数字产品/接单",
+      "summary": "Amazon KDP 官方《eBook Royalties》写明每本电子书可选约35%或约70%版税。约35%按不含增值税的标价计算。约70%对合资格图书、售给70%地区客户的部分，按不含增值税的标价计算后再扣传输成本（官方举例平均约0.06美元/本，随文件大小变化）；售给70%地区以外客户的部分按约35%。官方《eBook List Price Requirements》写明自约2026-07-07起，Amazon.com 上70%版税选项的标价区间为约2.99至12.99美元，由此前约2.99至9.99美元扩大，其他 KDP 市场有对应变化。只上架自己拥有版权的书稿。不承诺销量。公开 X 只作线索，交叉核验依据是上述官方帮助页。",
+      "cost": "上架本身通常不另收平台使用费；70%选项须落在官方标价区间内，并扣除传输成本和适用增值税。封面、编辑若外包则另计",
+      "difficulty": 3,
+      "threshold": "已有或能完成拥有版权的电子书稿，能按官方格式和标价区间选择版税选项，并接受地区差异",
+      "time": "写稿和排版通常数周；上架审核和产生销量不保证",
+      "fit": "有完整原创书稿、希望通过 Amazon 电子书店销售的人；预估投入：先集中数周完成稿件，上架后每周2–4小时维护页面",
+      "why": "官方把35%/70%版税、传输成本和约2026-07-07起的标价区间写进帮助中心，可核验。上榜理由：相对上一份基线 Blurb Instant Store「按需印刷直销、无额外平台费」，今天换成 Amazon KDP「电子书可选约70%版税，标价区间已扩至约2.99至12.99美元」。公开 X 仅作线索。",
+      "steps": [
+        "阅读官方电子书版税和标价要求，确认约70%的地区、传输成本和约2.99至12.99美元区间后再选择版税选项",
+        "只上传自己拥有版权的书稿，按官方格式准备文件和封面，标价落在所选版税选项允许的区间",
+        "上架后核对各地区实际版税，不要把宣传中的畅销数字当成自己的预期。不承诺销量"
+      ],
+      "risk": "风险等级：中。可能长期没有销量；传输成本和增值税会降低实收。内容政策或版权问题可能导致下架。标价区间可能再调整。不承诺收益。",
+      "risk_level": "中",
+      "reason": "版税选项和标价区间有官方帮助可核验，和上期按需印刷直销错开，适合有原创电子书稿的人。",
+      "tags": [
+        "数字产品",
+        "Amazon KDP",
+        "电子书",
+        "版税"
+      ],
+      "sources": [
+        {
+          "title": "eBook Royalties",
+          "url": "https://kdp.amazon.com/en_US/help/topic/G200644210",
+          "publisher": "Amazon KDP",
+          "published": "",
+          "kind": "official"
+        },
+        {
+          "title": "eBook List Price Requirements",
+          "url": "https://kdp.amazon.com/en_US/help/topic/G200634560",
+          "publisher": "Amazon KDP",
+          "published": "2026-07-07",
+          "kind": "official"
+        }
+      ],
+      "source_url": "https://kdp.amazon.com/en_US/help/topic/G200644210"
+    },
+    {
+      "rank": 7,
+      "name": "闲鱼技能服务：独立站订单状态、物流追踪与配送进度英文提示定制，按页或按套接单（原创交付，不构成物流或法律意见，不承诺转化，不卖券码账号）",
+      "type": "闲鱼非实物",
+      "summary": "在闲鱼以技能服务上架「独立站订单状态、物流追踪和配送进度」的英文提示定制，按页或按一套状态文案接单，交付可直接放进站点的原创英文句子，例如订单已确认、正在备货、已发货、运输中、派送中、已送达、延误或无法投递。只按客户提供的真实状态改写，不编造承运商时效、清关或退款规则，也不构成物流或法律意见。公开 X 近期有不少闲鱼虚拟资料和自动发货讨论，只作线索，且其中多属本频道不收的路径：本条只接原创技能服务，不卖资料包、券码或账号。交叉核验依据是闲鱼社区卖家服务协议。不承诺订单量或转化。",
+      "cost": "0（闲鱼上架技能服务本身通常不另收平台使用费；成交后的平台或支付手续费以当时规则为准）",
+      "difficulty": 2,
+      "threshold": "能根据客户站点的真实订单和物流状态写清楚、得体的英文提示，并只用站内交易；拒绝编造时效或清关规则",
+      "time": "准备样例和上架通常1–2天；单笔交付视状态数量和修改轮次，通常1–3天，不保证持续有单",
+      "fit": "能写独立站订单和物流界面英文的人；预估投入：有单时每次数小时，平时每周拿出2–4小时更新样例与回复咨询",
+      "why": "交付物边界清楚，规则可对照闲鱼卖家服务协议核验。上榜理由：相对上一份基线「购物车、结账与支付失败提示英文」，今天换成「订单状态、物流追踪与配送进度英文」，仍是原创技能服务而非资料包。公开 X 仅作线索。",
+      "steps": [
+        "阅读闲鱼卖家服务协议，只用站内交易上架「独立站订单与物流状态英文提示定制」类技能，明确不卖账号、券码或资料包",
+        "准备一套脱敏样例（已确认、已发货、运输中、已送达、延误），接单后只按客户提供的真实状态原创改写，并注明不构成物流或法律意见",
+        "按约定轮次修改并交付可直接发布的英文文案；不承诺转化或收入，也不把公开讨论里的需求当成已核实订单"
+      ],
+      "risk": "风险等级：中。需求不稳定，议价和修改轮次可能拉长；若客户要求你编造时效、清关或赔付说明，须拒绝。不承诺收益。",
+      "risk_level": "中",
+      "reason": "交付物清晰、规则可核验，和上期结账与支付失败提示英文错开，适合能写订单和物流界面英文的人。",
+      "tags": [
+        "闲鱼",
+        "技能服务",
+        "物流追踪",
+        "英文"
+      ],
+      "sources": [
+        {
+          "title": "闲鱼社区卖家服务协议",
+          "url": "https://terms.alicdn.com/legal-agreement/terms/platform_service/20220929192826912/20220929192826912.html",
+          "publisher": "terms.alicdn.com",
+          "published": "2025-09-17",
+          "kind": "official"
+        }
+      ],
+      "source_url": "https://terms.alicdn.com/legal-agreement/terms/platform_service/20220929192826912/20220929192826912.html"
+    },
+    {
+      "rank": 8,
+      "name": "出海新词：盯 Launching Next 公开的最新创业项目与 side project 列表，做英文「是什么/替代品/怎么用」单页，再挂 AdSense 或相关联盟",
+      "type": "出海新词",
+      "summary": "Launching Next 官网写明它发布最新、热门的科技创业项目和 side project，并提供浏览、趋势和投稿入口。可用它发现尚未被写滥的英文工具或小产品。先打开该产品自己的官方网站，确认它确实存在且能说明用途，再做一页「它是什么、和谁比较、怎么上手」的指南，然后申请 AdSense 或相关联盟。目录本身不是收入来源。公开 X 近期有程序化 SEO 讨论，强调独特数据优于只换词的模板页，只作线索：页面应写清事实、适用场景和限制，不要程序化生成近重复薄页，也不保证会被搜索或任何 AI 推荐。本条交叉核验依据是 Launching Next 首页和 AdSense 入门页。不承诺收录、推荐或广告通过。",
+      "cost": "0（域名和托管另计；不包含你自己付费投放的广告）",
+      "difficulty": 2,
+      "threshold": "能浏览新品并在一两天内写出一篇不抄官方文案的英文说明；广告或联盟须先通过平台审核",
+      "time": "选词和先发一页通常1–2天；等到有搜索或推荐流量，往往需要数周到数月，不保证",
+      "fit": "愿意跟踪新创业项目、能写清楚英文对比页的人；预估投入：每周5–8小时盯榜和更新页面",
+      "why": "Launching Next 首页和 AdSense 申请入口都是可打开的官方页。上榜理由：相对上一份基线 Indie Hackers 当日 Build Board，今天换成 Launching Next 最新创业项目列表，主路径仍然是「新品说明页 + 广告或联盟」。公开 X 仅作线索。",
+      "steps": [
+        "打开 Launching Next 的最新项目列表，记下尚未被广泛评测的工具，先核对它自己的官方网站确认产品确实存在且可说明用途",
+        "做一页英文「是什么/替代品/怎么用」，写清适用场景和限制，避免复制官方营销句或堆砌近重复页面",
+        "有稳定访问后再申请 AdSense 或相关联盟；不承诺排名、AI 推荐或广告通过"
+      ],
+      "risk": "风险等级：中。新品可能很快改名、停运或被写滥；广告或联盟可能拒空站。程序化薄页面有搜索更新风险。不承诺收益。",
+      "risk_level": "中",
+      "reason": "信息源和变现入口都可核验，和上期 Indie Hackers Build Board 错开，适合能快速写英文说明页的人。",
+      "tags": [
+        "出海新词",
+        "Launching Next",
+        "新品目录",
+        "AdSense"
+      ],
+      "sources": [
+        {
+          "title": "Launching Next | New startups, startup ideas, great business ideas",
+          "url": "https://www.launchingnext.com/",
+          "publisher": "Launching Next",
+          "published": "",
+          "kind": "official"
+        },
+        {
+          "title": "Google AdSense - Earn Money from Your Website with Monetization",
+          "url": "https://adsense.google.com/start/",
+          "publisher": "Google AdSense",
+          "published": "",
+          "kind": "official"
+        }
+      ],
+      "source_url": "https://www.launchingnext.com/"
+    },
+    {
+      "rank": 9,
+      "name": "案例拆解：Pirsch Analytics——2026-12-07 Indie Hackers 采访中，联合创始人自称其隐私友好的网站分析工具自约2020年起运营，目前年经常性收入约20万美元；文中称他们从失败的文档工具转向分析，并把工作时间改成每周三天以便做出约六个月的 MVP，后来一次播客带来访问但作者自称没有因此产生注册（只拆方法，收入均为作者自称）",
+      "type": "案例拆解",
+      "summary": "2026-12-07 一篇 Indie Hackers 公开采访中，Pirsch Analytics 技术联合创始人 Marvin Blum 自称该隐私友好的网站分析工具自约2020年起存在，目前年经常性收入约20万美元，团队仍在开发。作者自称最初和朋友做类似 Notion 或 Obsidian 的文档工具，同时重做个人网站时对 Google Analytics 收集过多个人数据、后台难用感到不满，于是先做了一个嵌进自己网站的基础分析，再做成可复用的开源 Go 库；联合创始人提议加上仪表盘，并从当时已经失败的文档工具转向分析。为了腾出时间，作者自称离开大公司、改到熟悉的小型网页代理每周工作三天。作者自称把个人项目做成可售产品大约用了六个月，并刻意避免重复文档工具「开发中多次改范围」的问题；早期通过 Product Hunt 和社交媒体获得第一批用户，部分用户仍在。获客上，作者自称现在多靠口碑，也提到会被 AI 推荐，但一次播客实验带来约170名访客、没有人因此注册，因此仍不确定付费广告是否有效。产品页和定价页仍在：定价页写明约30天免费试用、无须先绑卡，Standard 展示约6美元/月起（约1万次月页面浏览）。以上收入和访客数字一律为作者自称，不是已核实收入，也不得当成可复制结果。公开 X 只作线索。",
+      "cost": "0（只学方法；若自己做产品，开发与获客成本另计）",
+      "difficulty": 1,
+      "threshold": "能读完公开复盘并区分「作者自称」与可核验的产品事实；若跟做需自备产品和获取用户的能力",
+      "time": "阅读和整理方法通常1–2小时；若跟做则是独立的产品周期，不在本条范围内",
+      "fit": "想看别人如何从失败项目转向、以及如何判断一个获客实验有没有带来注册的人；预估投入：先花1–2小时拆方法",
+      "why": "产品页可打开，方法写在2026-12-07的公开采访里，收入均标作者自称。上榜理由：相对上一份基线 The Marketing Vault「先保存真实业务事实，并强制模型对编造的证明留白」，今天换成 Pirsch「从失败文档工具转向自己需要的分析工具，并用是否产生注册来判断获客实验」。公开 X 仅作线索。",
+      "steps": [
+        "打开产品页和该篇 Indie Hackers 采访，把可核对的功能（隐私友好分析、API）和作者自称的收入、访客分开记",
+        "只提炼方法：从自己已经遇到的具体不满出发，控制范围避免反复改方向；给产品留出固定时间；获客实验要看有没有注册，而不只看访问量",
+        "不要把约20万美元年经常性收入当成可达到的目标。若自己做产品，开发和获客成本须另行评估"
+      ],
+      "risk": "风险等级：低（仅阅读）。文中收入和访客数字均为作者自称，未在独立支付核验页交叉证实。跟做分析工具仍有竞争、隐私合规和获客风险。不承诺收益。",
+      "risk_level": "低",
+      "reason": "复盘足够具体、产品仍在线，收入已标明作者自称，适合只学方法、不把数字当目标的人。",
+      "tags": [
+        "案例拆解",
+        "Pirsch",
+        "Indie Hackers",
+        "方法"
+      ],
+      "sources": [
+        {
+          "title": "Pirsch – The Best, Privacy-Friendly Google Analytics Alternative",
+          "url": "https://pirsch.io/",
+          "publisher": "Pirsch",
+          "published": "",
+          "kind": "official"
+        },
+        {
+          "title": "Reaching $200k ARR by turning a personal analytics tool into a SaaS - Indie Hackers",
+          "url": "https://www.indiehackers.com/post/case-studies/reaching-200k-arr-by-turning-a-personal-analytics-tool-into-a-saas-loUYJMJXvsmjApzsRNtM",
+          "publisher": "Indie Hackers",
+          "published": "2026-12-07",
+          "kind": "community"
+        },
+        {
+          "title": "Simple Pricing – Pirsch Analytics",
+          "url": "https://pirsch.io/pricing",
+          "publisher": "Pirsch",
+          "published": "",
+          "kind": "official"
+        }
+      ],
+      "source_url": "https://pirsch.io/"
+    },
+    {
+      "rank": 10,
+      "name": "beehiiv Partner Program：写邮件通讯或创作者工具教程，官方帮助（约2026-03-18更新）写明合资格推荐可拿被推荐收入的约50%、持续约12个月，Cookie 约60天；伙伴页另写明分档后最高约60%。被推荐用户可获约14天试用和前3个月约20%折扣。打款在每月15日发放上个月的佣金，经 Dub 处理（以官方帮助与伙伴页为准）",
+      "type": "工具活动",
+      "summary": "beehiiv 官方帮助《Getting started with the beehiiv Partner Program》（约2026-03-18更新）写明：通过你的伙伴链接让别人注册并带来收入后，你可获得所推荐收入的约50%，持续约12个月；Cookie 约60天。同一篇里对归因分别出现 first-touch 和 first-click 的表述，具体以 Partner Dashboard 和当时条款为准。被推荐用户自动获得约14天免费试用，以及任何付费方案前3个月约20%折扣。官方伙伴页写明最高约60%，并说明分档按累计带来的新付费客户计算，起始为 Launch 档，之后可解锁更多档。打款方面，伙伴页写明每月15日向伙伴发放上个月的可计佣收入，由 Dub.co 处理。帮助中的「推荐5人一年可超过约2万美元」和伙伴页估算器是宣传口径，本条不以它们作为已核实收益。必须披露合作关系，不承诺成交。公开 X 只作线索，交叉核验依据是官方帮助和伙伴页。",
+      "cost": "0（需自备可发布教程的站点或渠道；不包含你自己订阅 beehiiv 的费用。收款侧可能另计手续费）",
+      "difficulty": 2,
+      "threshold": "能写清楚的邮件通讯或创作者工具教程，并按要求披露合作关系；接受约60天 Cookie 和错月打款",
+      "time": "申请与准备教程通常1–3天；出单和打款取决于流量与客户是否持续付费，不保证",
+      "fit": "已有或准备做英文 newsletter / 创作者工具内容的人；预估投入：每周4–8小时写内容和维护披露",
+      "why": "官方把约50%、约12个月、约60天 Cookie 和每月15日打款写进帮助与伙伴页，可核验。上榜理由：相对上一份基线 Framer「合资格订阅约50%、持续约前12个月，起付约200美元」，今天换成 beehiiv「推荐收入约50%、约12个月，分档最高约60%」。公开 X 仅作线索。",
+      "steps": [
+        "打开官方帮助和伙伴页，确认约50%持续约12个月、约60天 Cookie、分档最高约60%和每月15日打款后再从 beehiiv 账户开通伙伴链接",
+        "用真实教程介绍合资格付费方案，放置伙伴链接并披露合作关系；不要把估算器或「一年超过约2万美元」写成已核实收益",
+        "归因口径以仪表盘为准；提现经 Dub，发放的是上个月佣金。不承诺成交"
+      ],
+      "risk": "风险等级：中。客户退款或未持续付费时佣金可能减少；归因表述不完全一致，须以后台为准。收款依赖 Dub 和你所在地区的支付方式。不承诺收益。",
+      "risk_level": "中",
+      "reason": "佣金比例和打款日期公开可核验，和上期建站工具联盟错开，适合做邮件通讯内容的人。",
+      "tags": [
+        "工具活动",
+        "beehiiv",
+        "联盟营销",
+        "newsletter"
+      ],
+      "sources": [
+        {
+          "title": "Getting started with the beehiiv Partner Program | beehiiv Help",
+          "url": "https://www.beehiiv.com/support/article/23352219299095-getting-started-with-the-beehiiv-partner-program",
+          "publisher": "beehiiv",
+          "published": "2026-03-18",
+          "kind": "official"
+        },
+        {
+          "title": "Partner Program | beehiiv",
+          "url": "https://www.beehiiv.com/partners/affiliate",
+          "publisher": "beehiiv",
+          "published": "",
+          "kind": "official"
+        }
+      ],
+      "source_url": "https://www.beehiiv.com/support/article/23352219299095-getting-started-with-the-beehiiv-partner-program"
+    }
+  ]
+}

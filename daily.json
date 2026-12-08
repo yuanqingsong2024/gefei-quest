@@ -2,9 +2,9 @@
   "site": "出海小站练站营",
   "url": "https://yuanqingsong2024.github.io/gefei-quest/",
   "schema": 1,
-  "generatedAt": "2026-12-07T00:46:47.247Z",
-  "latestId": 128,
-  "latestDate": "2026-12-07",
+  "generatedAt": "2026-12-08T00:41:40.270Z",
+  "latestId": 129,
+  "latestDate": "2026-12-08",
   "links": {
     "stats": "https://yuanqingsong2024.github.io/gefei-quest/#me-stats",
     "changelog": "https://yuanqingsong2024.github.io/gefei-quest/#changelog",
@@ -13,6 +13,18 @@
     "rank": "https://yuanqingsong2024.github.io/gefei-quest/#war-rank"
   },
   "entries": [
+    {
+      "id": 129,
+      "date": "2026-12-08",
+      "tag": "赚钱榜",
+      "title": "每日赚钱榜 · 2026-12-08",
+      "items": [
+        "No.1 Rocket.net Affiliate：写托管 WordPress 教程或评测，官方联盟页写明每位首次客户推荐可拿约150美元佣金，适用于 Starter、Pro、Business、Agency 和 Enterprise 方案；Cookie 约60天；服务须保持有效至少约60天（在约1美元试用之后的两个完整付费账期）后才可结算，核准佣金在每月15日计算、其后约5个工作日内发放，默认走 PayPal（电汇须核准佣金满约1000美元，以官方联盟页为准）",
+        "No.2 Etsy：上架自己拥有版权的数字下载，官方费用说明写明每条 listing 上架费约0.20美元（约4个月到期，自动续期再收约0.20美元），成交按订单总额收约6.5%交易费；美国卖家经 Etsy Payments 的支付处理费为约3%加0.25美元；部分地区开店另有一次性开通费，金额因地区而异（以官方帮助为准）",
+        "No.3 Cloudflare Pages：按官方限制文档（约2026-11-28更新）用免费档部署英文工具或指南小站做验证；免费档每月最多约500次构建、同时1次构建、单次构建约20分钟超时，每个项目最多约100个自定义域名，单站最多约2万个文件、单文件最大约25 MiB；有稳定访问后再申请 AdSense 或相关联盟（以官方文档为准）"
+      ],
+      "url": "https://yuanqingsong2024.github.io/gefei-quest/#war-rank"
+    },
     {
       "id": 128,
       "date": "2026-12-07",
@@ -115,42 +127,30 @@
         "此为常青方法稿，不要写成当天突发新闻或我方／读者实测。方法依据 IT Yes, OK!（2026-11-08）：原件只留本地，AI只收打码副本；遮挡姓名、身份证号、手机号、银行卡号、乘机人证件、详细地址和上传副本上的发票二维码，单位抬头与购买方税号按本单位制度决定是否保留；看不清写「待核对」，禁止猜测；输出统一字段CSV后导入WPS查重并汇总金额，不要把含税金额和可报销金额混用。验真不以识票AI为准：到国家税务总局全国增值税发票查验平台https://inv-veri.chinatax.gov.cn/，先确认域名为chinatax.gov.cn，勿走第三方代查验链接；全电票通常只有20位号码、不要自行补码；作废票不能报销，红冲票须确认原票是否已被冲减；查验一致不等于报销合规。火车票须在行程结束或支付退票、改签费用后180日内通过铁路12306官方入口如实开具电子发票，电子发票与报销凭证不可重复报销。公司禁止云端AI时不要上传。不代填报销系统、不代验真、不收原件，不承诺一定报得过或赶上公司窗口。AI生成内容须标识。与11-21年终账单复盘、10-28订阅刺客猎手、11-24售后工单整理员区分。SW 缓存 72"
       ],
       "url": "https://yuanqingsong2024.github.io/gefei-quest/#war-rank-ai-life"
-    },
-    {
-      "id": 119,
-      "date": "2026-11-30",
-      "tag": "赚钱榜",
-      "title": "每日赚钱榜 · 2026-11-30",
-      "items": [
-        "No.1 SiteGround Affiliate：写主机或 WordPress 教程，官方联盟页写明按自然月合资格销售档支付一次性佣金：1–5单约50美元/单，6–10单约75美元/单，11–20单最高约100美元/单，21单以上可谈定制；另对非主机类其他服务可拿首年约60%（以官方页与条款为准）",
-        "No.2 Payhip：上架自己拥有版权的数字下载，官方帮助中心写明默认免费档约0美元/月、每笔另收约5%平台交易费，Plus 约29美元/月收约2%，Pro 约99美元/月不再收平台交易费；各档功能、产品数量和营收上限相同，PayPal/Stripe 仍按各自费率另计（以官方帮助为准）",
-        "No.3 Cloudflare Pages：按官方文档用免费档部署英文工具或指南小站；官方限制页写明免费档每月最多约500次构建、单站最多约2万个文件、每项目最多约100个自定义域名，账户最多约100个项目；Workers 定价页写明对静态资源的请求免费且不限次数（以官方文档为准）"
-      ],
-      "url": "https://yuanqingsong2024.github.io/gefei-quest/#war-rank"
     }
   ],
   "rank": {
-    "date": "2026-12-07",
+    "date": "2026-12-08",
     "url": "https://yuanqingsong2024.github.io/gefei-quest/#war-rank",
     "json": "https://yuanqingsong2024.github.io/gefei-quest/data/rank.json",
     "top3": [
       {
         "rank": 1,
-        "name": "Cloudways Affiliate：写云主机或托管教程，官方联盟页写明可在 Slab、Hybrid 或 Custom 三种模型中选择：Slab 按表现分档，一次性佣金最高约125美元/单；Hybrid 为每单约30美元加约7%终身循环佣金；Cookie 约90天，须用 Cloudways 账户开通联盟面板后推广（打款与核准规则以联盟后台和官方说明为准）",
+        "name": "Rocket.net Affiliate：写托管 WordPress 教程或评测，官方联盟页写明每位首次客户推荐可拿约150美元佣金，适用于 Starter、Pro、Business、Agency 和 Enterprise 方案；Cookie 约60天；服务须保持有效至少约60天（在约1美元试用之后的两个完整付费账期）后才可结算，核准佣金在每月15日计算、其后约5个工作日内发放，默认走 PayPal（电汇须核准佣金满约1000美元，以官方联盟页为准）",
         "type": "联盟营销",
-        "source_url": "https://www.cloudways.com/en/web-hosting-affiliate-program.php"
+        "source_url": "https://rocket.net/affiliate-program"
       },
       {
         "rank": 2,
-        "name": "Fourthwall：上架自己拥有版权的数字下载、电子书或课程，官方费用说明写明 Free 档无月费，数字产品成交收约5%平台费（按原价标价计算，优惠码不降低该费用）；可选 Pro 约19美元/月或约180美元/年，数字产品平台费为0%；打款默认走 Stripe Connect，余额满约25美元后，会尝试在次月头几天发放上月收益（可能再等最多约7个工作日，以官方说明为准）",
+        "name": "Etsy：上架自己拥有版权的数字下载，官方费用说明写明每条 listing 上架费约0.20美元（约4个月到期，自动续期再收约0.20美元），成交按订单总额收约6.5%交易费；美国卖家经 Etsy Payments 的支付处理费为约3%加0.25美元；部分地区开店另有一次性开通费，金额因地区而异（以官方帮助为准）",
         "type": "数字产品/接单",
-        "source_url": "https://help.fourthwall.com/frequently-asked-questions/payments-and-pricing/transaction-fees"
+        "source_url": "https://help.etsy.com/hc/en-us/articles/115014483627-What-are-the-Fees-and-Taxes-for-Selling-on-Etsy"
       },
       {
         "rank": 3,
-        "name": "Firebase Hosting Spark：按官方定价页与 Hosting 产品页，用无须先绑卡的 Spark（No-cost）档部署英文工具或指南小站做验证；官方写明免费额度含存储约10 GB、传输约360 MB/天，并含自定义域名、全球 CDN 与 SSL；用量文档（约2026-12-03更新）亦写明无费用传输约合每月10 GB，超出后若未升级到按量的 Blaze 档，站点可能在宽限期后被停用至下月初（以官方说明为准）",
+        "name": "Cloudflare Pages：按官方限制文档（约2026-11-28更新）用免费档部署英文工具或指南小站做验证；免费档每月最多约500次构建、同时1次构建、单次构建约20分钟超时，每个项目最多约100个自定义域名，单站最多约2万个文件、单文件最大约25 MiB；有稳定访问后再申请 AdSense 或相关联盟（以官方文档为准）",
         "type": "出海小站",
-        "source_url": "https://firebase.google.com/products/hosting/"
+        "source_url": "https://developers.cloudflare.com/pages/platform/limits/"
       }
     ]
   }
