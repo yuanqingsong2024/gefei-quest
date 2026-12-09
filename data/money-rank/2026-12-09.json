@@ -1,0 +1,436 @@
+{
+  "date": "2026-12-09",
+  "updated": "2026-12-09T08:36:02+08:00",
+  "items": [
+    {
+      "rank": 1,
+      "name": "Pressable Affiliate：写托管 WordPress 教程或评测，官方联盟页写明每位推荐成交最高约300美元佣金，并写明另加首笔付款的100%，高表现联盟另有特别奖励；跟踪 Cookie 约180天；佣金在客户购买后先保留约45天（对应约45天取消期），每月底统计后经 Impact 结算（以官方联盟页为准）",
+      "type": "联盟营销",
+      "summary": "Pressable 官方联盟页写明：每位推荐成交最高约300美元佣金，另加首笔付款的100%，高表现联盟另有特别奖励；加入后也可推广 Jetpack、WooCommerce、WordPress.com 等其他 Automattic 品牌。同一页 FAQ 写明跟踪 Cookie 约180天，佣金在客户购买后先保留约45天以对应约45天取消期，每月底统计推荐并经 Impact 结算。页面上「start earning thousands」属于宣传语，不作为已核实收益。必须披露联盟关系，不承诺成交。公开 X 只作线索，交叉核验依据是官方联盟页。",
+      "cost": "0（需自备可发布教程的站点或渠道；不包含你自己购买 Pressable 托管的费用。Impact 收款侧可能另计手续费）",
+      "difficulty": 2,
+      "threshold": "能写清楚的托管 WordPress 教程或评测，并按要求披露联盟关系；接受佣金先保留约45天，以及经 Impact 结算",
+      "time": "申请与准备教程通常1–3天；出单后还须等约45天保留期，不保证",
+      "fit": "已有或准备做英文 WordPress 托管评测内容的人；预估投入：每周4–8小时写内容和维护披露",
+      "why": "官方把最高约300美元加首笔付款100%、约180天 Cookie 和约45天保留期写进联盟页，可核验。上榜理由：相对上一份基线 Rocket.net「首次客户约150美元一次性佣金，须留存约60天」，今天换成 Pressable「最高约300美元另加首笔付款100%，Cookie 约180天」。公开 X 仅作线索。",
+      "steps": [
+        "打开官方联盟页，确认最高约300美元、首笔付款100%、约180天 Cookie 和约45天保留期后再注册 Impact 联盟账户",
+        "用真实评测或教程介绍合资格托管方案，放置跟踪链接并明确披露联盟关系；不要把宣传语写成已核实收益",
+        "只统计后台认可且已过保留期的合资格订单；打款经 Impact。不承诺成交"
+      ],
+      "risk": "风险等级：中。申请可能不通过；客户在约45天取消期内退订，佣金可能不发放。「最高约300美元」取决于所推荐方案。收款依赖 Impact 和你所在地区的支付方式。不承诺收益。",
+      "risk_level": "中",
+      "reason": "佣金口径、Cookie 和保留期都有官方联盟页可核验，和上期 Rocket.net 的单笔佣金与留存规则错开，适合做托管 WordPress 内容的人。",
+      "tags": [
+        "联盟营销",
+        "Pressable",
+        "WordPress",
+        "托管"
+      ],
+      "sources": [
+        {
+          "title": "Get Paid With Pressable's WordPress Hosting Affiliate Program",
+          "url": "https://www.pressable.com/affiliate-program/",
+          "publisher": "Pressable",
+          "published": "",
+          "kind": "official"
+        }
+      ],
+      "source_url": "https://www.pressable.com/affiliate-program/"
+    },
+    {
+      "rank": 2,
+      "name": "Vecteezy 投稿：上传自己拥有版权的矢量、照片或视频素材，官方投稿博客写明 Free 许可按固定费率结算：矢量与照片每约1000次下载约5美元、视频每约1000次下载约10美元；Pro 许可按订阅分成模型，先扣除支付手续费等费用，剩余部分在 Vecteezy 与投稿者之间约50/50 分成，再按该订阅用户下载中你的素材占比计算；协议非独家（以官方投稿博客为准）",
+      "type": "数字产品/接单",
+      "summary": "Vecteezy 官方投稿博客《Free vs. Pro Content: What's the Difference?》写明：投稿者可对每个素材选择 Free 或 Pro 许可，但最终由 Vecteezy 审核决定。Free 许可按固定费率：矢量与照片每约1000次下载约5美元，视频每约1000次下载约10美元。Pro 许可按订阅分成模型：先从订阅收入中扣除信用卡手续费等费用，剩余部分在 Vecteezy 与投稿者之间约50/50 分成，再乘以该客户下载中你的素材所占比例，每个账期按客户分别计算。投稿协议非独家，同一素材可在其他平台继续投稿。官方投稿页写明申请时须上传约10个最佳素材并同意投稿协议，不接受带数字添加文字的照片、Logo 模板等。只上传自己拥有版权的素材。不承诺下载量。公开 X 只作线索，交叉核验依据是官方投稿博客与投稿页。",
+      "cost": "0（投稿本身不另收费；拍摄设备、设计软件若需购买则另计）",
+      "difficulty": 2,
+      "threshold": "有可提交审核的原创矢量、照片或视频素材，能通过投稿申请，并接受 Free 固定费率或 Pro 按订阅分成的计算方式",
+      "time": "准备约10个素材和申请通常数天；审核通过后产生下载取决于素材质量和站内需求，不保证",
+      "fit": "会做矢量插画、图标或有原创摄影、视频素材，希望放到图库平台反复获得下载分成的人；预估投入：每周3–6小时整理和上传素材",
+      "why": "官方投稿博客把 Free 固定费率和 Pro 订阅分成的计算步骤写清楚，可核验。上榜理由：相对上一份基线 Etsy「按条上架费加成交约6.5%交易费」，今天换成 Vecteezy「图库投稿，Free 按千次下载固定费率、Pro 按订阅分成」。公开 X 仅作线索。",
+      "steps": [
+        "阅读官方投稿博客，确认 Free 每约1000次下载约5美元（视频约10美元）和 Pro 约50/50 订阅分成的计算方式后再申请",
+        "准备约10个自己拥有版权的最佳素材提交申请，按规范避免带数字添加文字的照片或 Logo 模板",
+        "通过审核后持续上传原创素材，在后台核对 Free 与 Pro 收益；不承诺下载量或收入"
+      ],
+      "risk": "风险等级：中。申请或单个素材可能被拒；Free 固定费率较低，下载量不足时收入有限；Pro 收益取决于订阅用户下载占比。素材版权或内容规范问题可能导致下架。不承诺收益。",
+      "risk_level": "中",
+      "reason": "两种许可的结算方式有官方博客可核验，和非独家协议一起，适合有原创素材、想靠下载分成的人；和上期数字下载店铺错开。",
+      "tags": [
+        "数字产品",
+        "Vecteezy",
+        "素材投稿",
+        "图库"
+      ],
+      "sources": [
+        {
+          "title": "Free vs. Pro Content: What's the Difference? – Vecteezy Blog",
+          "url": "https://www.vecteezy.com/blog/contributor/free-vs-pro",
+          "publisher": "Vecteezy",
+          "published": "2021-08-02",
+          "kind": "official"
+        },
+        {
+          "title": "Become a Vecteezy Contributor Today!",
+          "url": "https://www.vecteezy.com/contributors",
+          "publisher": "Vecteezy",
+          "published": "",
+          "kind": "official"
+        }
+      ],
+      "source_url": "https://www.vecteezy.com/blog/contributor/free-vs-pro"
+    },
+    {
+      "rank": 3,
+      "name": "EdgeOne Makers（腾讯云 EdgeOne Pages）：按官方限制文档用免费版部署英文工具或指南小站做验证；免费版最多约40个项目、每月约500次构建、同时1次构建、单次构建约20分钟超时，总存储约5 GB、单文件最大约25 MB、单项目最多约2万个文件，自定义域名最多约200个并支持免费 SSL；文档注明免费版目前面向个人作品、学习项目、创意验证和演示站，商业化后配额可能调整（以官方文档为准）",
+      "type": "出海小站",
+      "summary": "EdgeOne Makers 官方限制文档写明免费版配额：最多约40个项目、每月约500次构建、同时1次构建、单次构建约20分钟超时；单文件最大约25 MB、单项目最多约2万个文件、总存储约5 GB；自定义域名最多约200个，支持免费 SSL 证书。官方免费版说明写明免费版长期有效、套餐费为免费，适合个人作品、学习项目、创意验证和演示站，不保证 SLA；按开通时间每月计算周期，配额用尽时对应功能在当前周期暂停。限制文档还注明这些配额在商业化正式上线后可能调整。本条用来先验证英文工具或指南页，不把免费版当成可长期商用的承诺。公开 X 近期有程序化 SEO 讨论，强调只换城市名、没有独特数据的模板页会被过滤；另有讨论提到 Google 12月8日的垃圾内容更新，只作线索：本条不推荐用自动生成的近重复薄页堆站。验证有稳定访问后再申请 AdSense 或相关联盟。交叉核验依据是官方限制文档和免费版说明。",
+      "cost": "免费版套餐费为免费；域名另计。升级 Pro 或超出配额可能产生费用，以当时定价为准",
+      "difficulty": 2,
+      "threshold": "能用 Git、SDK 或控制台部署静态站，并接受免费版每月约500次构建、总存储约5 GB 的上限；免费版文档定位偏个人作品与验证，商业化前须再确认当时条款",
+      "time": "按官方流程部署通常半天到2天；做出内容和等到有稳定访问，往往需要数周到数月，不保证",
+      "fit": "愿意做英文工具或指南小站、先用免费托管验证的人；预估投入：每周5–8小时做内容和看构建次数",
+      "why": "官方把免费版项目数、构建次数、存储和自定义域名上限写进限制文档，可核验。上榜理由：相对上一份基线 Cloudflare Pages「每月约500次构建、单站约2万个文件」，今天换成 EdgeOne Makers「免费版约40个项目、总存储约5 GB、自定义域名约200个」。公开 X 仅作线索。",
+      "steps": [
+        "阅读官方限制文档和免费版说明，确认约40个项目、每月约500次构建、总存储约5 GB 和商业化后可能调整配额的提示后再部署",
+        "用原创的英文工具或指南页验证访问，不要程序化生成近重复薄页",
+        "有稳定访问后再申请 AdSense 或相关联盟；商业化前确认免费版当时是否允许商业用途。不承诺收录或广告通过"
+      ],
+      "risk": "风险等级：中。免费版文档定位偏个人作品和验证，商业化后配额和条款可能变化；无 SLA。广告或联盟可能拒空站。程序化薄页面有搜索更新风险。不承诺收益。",
+      "risk_level": "中",
+      "reason": "免费版配额有官方文档可核验，和上期 Cloudflare Pages 错开，适合先低成本验证英文小站的人。",
+      "tags": [
+        "出海小站",
+        "EdgeOne Makers",
+        "静态托管",
+        "AdSense"
+      ],
+      "sources": [
+        {
+          "title": "EdgeOne Makers Free Edition Quotas and Limits - EdgeOne Makers",
+          "url": "https://pages.edgeone.ai/document/limits-and-quotas",
+          "publisher": "EdgeOne Makers",
+          "published": "",
+          "kind": "official"
+        },
+        {
+          "title": "Makers Free Plan - EdgeOne Makers",
+          "url": "https://pages.edgeone.ai/document/billing-free-plan",
+          "publisher": "EdgeOne Makers",
+          "published": "",
+          "kind": "official"
+        },
+        {
+          "title": "Google AdSense - Earn Money from Your Website with Monetization",
+          "url": "https://adsense.google.com/start/",
+          "publisher": "Google AdSense",
+          "published": "",
+          "kind": "official"
+        }
+      ],
+      "source_url": "https://pages.edgeone.ai/document/limits-and-quotas"
+    },
+    {
+      "rank": 4,
+      "name": "哔哩哔哩充电计划：发布原创视频后在创作中心开通充电，官方协议写明须至少投稿一个符合创作公约并通过审核的视频稿件；官方客服说明（2026-04-07）写明自定义充电收益（含税）＝（用户支付金额－相关成本）×70%，iOS 渠道会收取实付价约30%的渠道费；充电收益以贝壳形式发放，提现须完成实名认证并绑定收款账户（本条不是赛事或奖金赛，以官方协议与客服说明为准）",
+      "type": "平台激励",
+      "summary": "《哔哩哔哩充电计划用户协议》写明：充电计划是鼓励 UP 主创作原创内容的增值服务，用户通过充电表达支持，平台按充电数量折算充电奖励并以贝壳形式发放；开通须通过官方渠道，并至少投稿一个符合创作公约及服务条款、通过审核的视频稿件；提取贝壳收益须完成实名认证并绑定收款账户。官方客服「充电收益篇」（2026-04-07）写明充电分自定义充电和包月充电：自定义充电非 iOS 渠道审核约3天（不含当天），iOS 渠道次月6号审核完毕；自定义充电收益（含税）＝（用户支付金额－相关成本）×70%，iOS 渠道收取实付价约30%的渠道费；包月充电支持月度结算（次月4号12点前）和周度结算，iOS 渠道延迟约60天。本条是平台官方粉丝付费功能，不是黑客松或奖金赛。不承诺有人充电。公开 X 只作线索，交叉核验依据是官方协议和客服说明。",
+      "cost": "0（需自备能制作原创视频的设备）",
+      "difficulty": 2,
+      "threshold": "能持续发布合规原创视频并积累愿意支持的观众，完成实名认证；接受 iOS 渠道费和到账延迟",
+      "time": "开通本身在有一个过审视频后即可操作；获得稳定充电取决于内容与观众关系，不保证",
+      "fit": "已经在 B站 发原创视频、有一定观众互动的 UP 主；预估投入：每周稳定更新原创内容",
+      "why": "官方协议和客服说明把开通条件、约70%计算式和渠道成本写清楚，可核验。上榜理由：相对上一份基线 YouTube 合作伙伴计划「约1000订阅加观看时长或 Shorts 观看门槛」，今天换成 B站充电计划「粉丝付费，自定义充电按（支付金额－相关成本）×70%」。公开 X 仅作线索。",
+      "steps": [
+        "阅读官方充电计划协议和客服充电收益说明，确认开通条件、约70%计算式和 iOS 渠道费后再开通",
+        "持续发布自己的原创、合规视频，不要搬运或诱导违规充电",
+        "在创作中心查看充电记录和到账，提现前完成实名认证和收款账户绑定。不承诺充电人数或金额"
+      ],
+      "risk": "风险等级：中。充电依赖观众意愿，可能长期很少；iOS 渠道费和延迟到账会降低或推迟实收；违规内容可能导致充电功能被中止。不承诺收益。",
+      "risk_level": "中",
+      "reason": "开通门槛和收益计算有官方协议与客服说明可核验，和上期广告分成类门槛错开，适合已有 B站 原创内容的人。",
+      "tags": [
+        "平台激励",
+        "B站",
+        "充电计划",
+        "粉丝付费"
+      ],
+      "sources": [
+        {
+          "title": "哔哩哔哩充电计划用户协议",
+          "url": "https://www.bilibili.com/blackboard/charge-privacy.html",
+          "publisher": "哔哩哔哩",
+          "published": "",
+          "kind": "official"
+        },
+        {
+          "title": "【UP主创作直通车】粉丝付费系列-充电收益篇 - 哔哩哔哩",
+          "url": "https://www.bilibili.com/opus/1188391096934203398",
+          "publisher": "哔哩哔哩客服",
+          "published": "2026-04-07",
+          "kind": "official"
+        }
+      ],
+      "source_url": "https://www.bilibili.com/blackboard/charge-privacy.html"
+    },
+    {
+      "rank": 5,
+      "name": "Workana：创建免费资料并投标远程项目，官方博客（2018-06-21）写明自由职业者佣金按与同一客户的累计交易额分档：约0至300美元为约20%，约301至2999美元为约10%，约3000美元及以上为约5%；客户侧另付服务费，通常低于约5%；提现支持 PayPal、Payoneer 等方式（以官方博客与提案页当时显示为准）",
+      "type": "副业",
+      "summary": "Workana 官方博客《Cambios al funcionamento de las comisiones en Workana》（2018-06-21）写明：自由职业者佣金按与同一客户的累计交易额分档，约0至300美元约20%，约301至2999美元约10%，约3000美元及以上约5%；固定价、按时、延期、直接雇佣、直接付款和奖金都计入该累计额；客户侧另付一项服务费，通常低于约5%。官方自由职业者说明页写明创建资料免费，客户先把款项存入 Workana，完成工作后释放到你的账户，提现支持 PayPal、Payoneer 等方式。该博客发布较早，费率可能已调整，投标前以提案页当时显示的佣金为准。不承诺中标。公开 X 只作线索，交叉核验依据是官方博客和说明页。",
+      "cost": "0（创建资料免费；成交后按与该客户的累计交易额分档扣佣金，另计提现手续费）",
+      "difficulty": 2,
+      "threshold": "有一项可远程交付的技能并能写清提案；接受与新客户起步约20%的佣金",
+      "time": "完善资料通常1–2天；接到付费项目取决于客户选择，不保证",
+      "fit": "能远程交付写作、设计、开发或翻译等服务、愿意面向拉美及全球客户投标的人；预估投入：每周数小时投提案，有单时按项目投入",
+      "why": "官方博客把按客户累计额分档的佣金写清楚，说明页写明免费创建资料和托管付款。上榜理由：相对上一份基线 Contra「项目制接单，免费档按笔收平台费约15或29美元」，今天换成 Workana「按与同一客户累计交易额分档约20%/10%/5%」。公开 X 仅作线索。",
+      "steps": [
+        "阅读官方博客的佣金分档和说明页，并在提案页确认当前佣金比例后再创建资料",
+        "针对项目需求写提案，说明交付范围和修改轮次，不要承诺结果",
+        "只在平台内收款，把佣金和提现费用算进报价。不承诺中标"
+      ],
+      "risk": "风险等级：中。新客户起步佣金约20%，小单占比高；博客为2018年发布，费率可能已变；竞争投标多，可能长期无单。不承诺收益。",
+      "risk_level": "中",
+      "reason": "佣金分档有官方博客可核验，和上期按笔平台费的项目制平台错开，适合愿意投标远程项目的人。",
+      "tags": [
+        "副业",
+        "Workana",
+        "远程接单",
+        "自由职业"
+      ],
+      "sources": [
+        {
+          "title": "Cambios al funcionamento de las comisiones en Workana",
+          "url": "https://blog.workana.com/emprendimiento/cambios-al-funcionamento-de-las-comisiones-en-workana/",
+          "publisher": "Workana",
+          "published": "2018-06-21",
+          "kind": "official"
+        },
+        {
+          "title": "Cómo funciona Workana (freelancers)",
+          "url": "https://www.workana.com/how-it-works/freelancer",
+          "publisher": "Workana",
+          "published": "",
+          "kind": "official"
+        }
+      ],
+      "source_url": "https://blog.workana.com/emprendimiento/cambios-al-funcionamento-de-las-comisiones-en-workana/"
+    },
+    {
+      "rank": 6,
+      "name": "Unity Asset Store：上架自己拥有版权的 3D 模型、编辑器扩展或工具包，官方发布页写明发布不收费，发布者保留全部收入的约70%；素材最低定价约4.99美元；提交内容须经 Unity 审核团队按提交规范审核；收款须设置收款资料并完成税务问卷，发布者账户须开启两步验证（以官方发布页与收款文档为准）",
+      "type": "数字产品/接单",
+      "summary": "Unity Asset Store 官方发布页写明：在 Asset Store 发布不收费，发布者保留全部收入的约70%；素材最低定价约4.99美元；提交的内容和发布者资料由 Unity 审核团队按提交规范审核，通过或给出反馈后可重新提交；收款须通过在线问卷完成税务访谈。官方收款文档写明发布者收入可按月（PayPal）或按季（银行转账）自动打款，目前只支持美元；创建收款资料和收款须为发布者账户开启两步验证。只上架自己拥有版权的素材。不承诺销量。公开 X 只作线索，交叉核验依据是官方发布页和收款文档。",
+      "cost": "0（发布不收费；制作素材所需软件若需购买则另计）",
+      "difficulty": 3,
+      "threshold": "能做出符合提交规范的原创 3D 模型、编辑器扩展或工具，接受审核，并开启两步验证设置收款资料",
+      "time": "制作一个合格素材包通常数天到数周；审核和产生销量不保证",
+      "fit": "会做 Unity 相关素材或编辑器工具、希望上架到开发者商店反复销售的人；预估投入：先集中数天到数周做素材，上架后每周数小时维护和回复问题",
+      "why": "官方发布页把发布不收费、保留约70%和最低约4.99美元写清楚，可核验。上榜理由：相对上一份基线 Amazon KDP「电子书可选约70%版税」，今天换成 Unity Asset Store「开发者素材商店，发布不收费、发布者保留约70%」。公开 X 仅作线索。",
+      "steps": [
+        "阅读官方发布页和收款文档，确认发布不收费、保留约70%、最低约4.99美元和两步验证要求后再注册发布者",
+        "只提交自己拥有版权的素材，按提交规范准备文档、示例场景和说明",
+        "设置收款资料并完成税务问卷；按月或按季核对打款。不承诺销量"
+      ],
+      "risk": "风险等级：中。审核可能不通过或要求修改；Unity 版本更新需要持续维护兼容；同类素材竞争多。收款只支持美元，换汇和手续费另计。不承诺收益。",
+      "risk_level": "中",
+      "reason": "分成和定价下限有官方发布页可核验，和上期电子书渠道错开，适合有 Unity 开发或美术能力的人。",
+      "tags": [
+        "数字产品",
+        "Unity Asset Store",
+        "游戏素材",
+        "工具包"
+      ],
+      "sources": [
+        {
+          "title": "Start publishing | Unity Asset Store",
+          "url": "https://assetstore.unity.com/publishing/publish-and-sell-assets",
+          "publisher": "Unity Asset Store",
+          "published": "",
+          "kind": "official"
+        },
+        {
+          "title": "Collect revenue from Asset Store package sales • Unity Asset Store",
+          "url": "https://docs.unity.com/en-us/asset-store/publishing/asset-packages/revenue/payouts",
+          "publisher": "Unity",
+          "published": "",
+          "kind": "official"
+        }
+      ],
+      "source_url": "https://assetstore.unity.com/publishing/publish-and-sell-assets"
+    },
+    {
+      "rank": 7,
+      "name": "闲鱼技能服务：独立站「联系我们」页面、联系表单标签与提交成功提示英文定制，按页或按套接单（原创交付，不构成法律意见，不承诺转化，不卖券码账号）",
+      "type": "闲鱼非实物",
+      "summary": "在闲鱼以技能服务上架「独立站联系我们页面」的英文定制，按页或按一套联系页文案接单，交付可直接放进站点的原创英文句子，例如联系页标题与引导语、表单字段标签和占位提示、必填与格式错误提示、提交成功或失败提示、回复时效说明。只按客户提供的真实联系方式和回复时效改写，不编造地址、电话、营业时间或承诺回复时间，也不构成法律意见。公开 X 近期有不少闲鱼虚拟资料和自动发货讨论，只作线索，且其中多属本频道不收的路径：本条只接原创技能服务，不卖资料包、券码或账号。交叉核验依据是闲鱼社区卖家服务协议。不承诺订单量或转化。",
+      "cost": "0（闲鱼上架技能服务本身通常不另收平台使用费；成交后的平台或支付手续费以当时规则为准）",
+      "difficulty": 2,
+      "threshold": "能根据客户站点的真实联系方式和表单字段写清楚、得体的英文提示，并只用站内交易；拒绝编造联系信息",
+      "time": "准备样例和上架通常1–2天；单笔交付视字段数量和修改轮次，通常1–2天，不保证持续有单",
+      "fit": "能写独立站联系页和表单界面英文的人；预估投入：有单时每次数小时，平时每周拿出2–4小时更新样例与回复咨询",
+      "why": "交付物边界清楚，规则可对照闲鱼卖家服务协议核验。上榜理由：相对上一份基线「订单状态、物流追踪与配送进度英文」，今天换成「联系我们页面、联系表单标签与提交成功提示英文」，仍是原创技能服务而非资料包。公开 X 仅作线索。",
+      "steps": [
+        "阅读闲鱼卖家服务协议，只用站内交易上架「独立站联系我们页面英文定制」类技能，明确不卖账号、券码或资料包",
+        "准备一套脱敏样例（联系页引导语、表单标签、错误提示、提交成功提示），接单后只按客户提供的真实信息原创改写，并注明不构成法律意见",
+        "按约定轮次修改并交付可直接发布的英文文案；不承诺转化或收入，也不把公开讨论里的需求当成已核实订单"
+      ],
+      "risk": "风险等级：中。需求不稳定，议价和修改轮次可能拉长；若客户要求你编造联系方式或回复时效，须拒绝。不承诺收益。",
+      "risk_level": "中",
+      "reason": "交付物清晰、规则可核验，和上期订单与物流状态英文错开，适合能写联系页和表单界面英文的人。",
+      "tags": [
+        "闲鱼",
+        "技能服务",
+        "联系我们",
+        "英文"
+      ],
+      "sources": [
+        {
+          "title": "闲鱼社区卖家服务协议",
+          "url": "https://terms.alicdn.com/legal-agreement/terms/platform_service/20220929192826912/20220929192826912.html",
+          "publisher": "terms.alicdn.com",
+          "published": "2025-09-17",
+          "kind": "official"
+        }
+      ],
+      "source_url": "https://terms.alicdn.com/legal-agreement/terms/platform_service/20220929192826912/20220929192826912.html"
+    },
+    {
+      "rank": 8,
+      "name": "出海新词：盯 TinyLaunch 公开的当期新品发布列表，做英文「是什么/替代品/怎么用」单页，再挂 AdSense 或相关联盟",
+      "type": "出海新词",
+      "summary": "TinyLaunch 官网自称产品发布平台，页面展示当期正在发布的产品和最近获奖产品，覆盖开发者工具、效率、视频与内容创作等类别。可用它发现尚未被写滥的英文工具或小产品。先打开该产品自己的官方网站，确认它确实存在且能说明用途，再做一页「它是什么、和谁比较、怎么上手」的指南，然后申请 AdSense 或相关联盟。目录本身不是收入来源。公开 X 近期有程序化 SEO 讨论，强调独特数据优于只换词的模板页，只作线索：页面应写清事实、适用场景和限制，不要程序化生成近重复薄页，也不保证会被搜索或任何 AI 推荐。本条交叉核验依据是 TinyLaunch 首页和 AdSense 入门页。不承诺收录、推荐或广告通过。",
+      "cost": "0（域名和托管另计；不包含你自己付费投放的广告）",
+      "difficulty": 2,
+      "threshold": "能浏览新品并在一两天内写出一篇不抄官方文案的英文说明；广告或联盟须先通过平台审核",
+      "time": "选词和先发一页通常1–2天；等到有搜索或推荐流量，往往需要数周到数月，不保证",
+      "fit": "愿意跟踪新发布的小产品、能写清楚英文对比页的人；预估投入：每周5–8小时盯榜和更新页面",
+      "why": "TinyLaunch 首页和 AdSense 申请入口都是可打开的官方页。上榜理由：相对上一份基线 Launching Next 最新创业项目列表，今天换成 TinyLaunch 当期新品发布列表，主路径仍然是「新品说明页 + 广告或联盟」。公开 X 仅作线索。",
+      "steps": [
+        "打开 TinyLaunch 的当期发布列表，记下尚未被广泛评测的工具，先核对它自己的官方网站确认产品确实存在且可说明用途",
+        "做一页英文「是什么/替代品/怎么用」，写清适用场景和限制，避免复制官方营销句或堆砌近重复页面",
+        "有稳定访问后再申请 AdSense 或相关联盟；不承诺排名、AI 推荐或广告通过"
+      ],
+      "risk": "风险等级：中。新品可能很快改名、停运或被写滥；广告或联盟可能拒空站。程序化薄页面有搜索更新风险。不承诺收益。",
+      "risk_level": "中",
+      "reason": "信息源和变现入口都可核验，和上期 Launching Next 错开，适合能快速写英文说明页的人。",
+      "tags": [
+        "出海新词",
+        "TinyLaunch",
+        "新品目录",
+        "AdSense"
+      ],
+      "sources": [
+        {
+          "title": "TinyLaunch - Product Launch Platform",
+          "url": "https://www.tinylaunch.com/",
+          "publisher": "TinyLaunch",
+          "published": "",
+          "kind": "official"
+        },
+        {
+          "title": "Google AdSense - Earn Money from Your Website with Monetization",
+          "url": "https://adsense.google.com/start/",
+          "publisher": "Google AdSense",
+          "published": "",
+          "kind": "official"
+        }
+      ],
+      "source_url": "https://www.tinylaunch.com/"
+    },
+    {
+      "rank": 9,
+      "name": "案例拆解：Teach 'n Go——2026-12-08 Indie Hackers 采访中，联合创始人介绍其面向语言学校、辅导机构和音乐学校的校务管理软件；文中称增长主要来自 Capterra、Software Advice、GetApp 等评价与对比站，创始人亲自做演示、只展示能解决对方问题的部分，并用对方的话写跟进邮件，新订阅客户还获赠约30分钟上手辅导以协助迁移数据；订阅约69欧元/月起（只拆方法，文中未给出收入数字）",
+      "type": "案例拆解",
+      "summary": "2026-12-08 一篇 Indie Hackers 公开采访中，Teach 'n Go 联合创始人 Abdullah Al-Hussein 介绍该校务管理软件面向语言学校、辅导机构、音乐学校等教学机构，覆盖学员档案、排课、考勤、开票与在线支付、家长与学员门户等。文中称公司于2020年4月注册，早期自筹资金，2022年获当地企业办公室约1.5万欧元资助。获客上，文中称最大渠道是 Capterra、Software Advice、GetApp 等评价与对比站，其次是 Google Ads 和 SEO，因此会主动请满意客户留评价。试用约14天且无须绑卡，创始人亲自做演示：先问学校现在怎么运作、哪里出问题，再只展示能解决这些问题的部分；跟进邮件用对方的话列出问题及解决方式。每位新订阅客户获赠约30分钟上手辅导，因为从表格或旧系统迁移数据时最容易放弃。文中还称最近开始看到有人通过 ChatGPT 等 AI 助手找到他们，于是在「你是怎么知道我们的」里增加了相应选项。定价页写明订阅约69欧元/月起，Pro 约99欧元/月（最多约100名活跃学员），年付送两个月。文中没有给出收入或 MRR 数字，标题中的「profitable」也不作为已核实收入。只拆方法。公开 X 只作线索。",
+      "cost": "0（只学方法；若自己做产品，开发与获客成本另计）",
+      "difficulty": 1,
+      "threshold": "能读完公开采访并区分可核验的产品事实与宣传性表述；若跟做需自备产品和获取用户的能力",
+      "time": "阅读和整理方法通常1–2小时；若跟做则是独立的产品周期，不在本条范围内",
+      "fit": "想看 B2B 小团队如何靠评价站获客、以及如何用演示和上手辅导减少流失的人；预估投入：先花1–2小时拆方法",
+      "why": "产品页和定价页可打开，方法写在2026-12-08的公开采访里，文中无收入数字可被误读。上榜理由：相对上一份基线 Pirsch「从失败文档工具转向自己需要的分析工具，并用是否产生注册来判断获客实验」，今天换成 Teach 'n Go「靠评价与对比站触达正在找软件的客户，创始人亲自演示，并用上手辅导帮客户迁移数据」。公开 X 仅作线索。",
+      "steps": [
+        "打开产品页和该篇 Indie Hackers 采访，把可核对的功能、定价和渠道说法分开记",
+        "只提炼方法：出现在客户已经在查找的评价与对比站；演示先问对方现状、只展示相关部分；跟进用对方的话；给替换旧系统的客户提供上手辅导",
+        "不要把「profitable」当成可复制的收入结果。若自己做产品，开发和获客成本须另行评估"
+      ],
+      "risk": "风险等级：低（仅阅读）。文中未给出收入数字；评价站渠道对新品类不一定有效。跟做校务软件仍有竞争和数据合规风险。不承诺收益。",
+      "risk_level": "低",
+      "reason": "方法具体、产品和定价仍在线，没有可被误读的收入数字，适合只学方法的人。",
+      "tags": [
+        "案例拆解",
+        "Teach 'n Go",
+        "Indie Hackers",
+        "方法"
+      ],
+      "sources": [
+        {
+          "title": "School management software for institutes and academies | Teach 'n Go",
+          "url": "https://teachngo.com/",
+          "publisher": "Teach 'n Go",
+          "published": "",
+          "kind": "official"
+        },
+        {
+          "title": "Building a profitable school management business with review sites and founder-led demos - Indie Hackers",
+          "url": "https://www.indiehackers.com/post/case-studies/building-a-profitable-school-management-business-with-review-sites-and-founder-led-demos-vv7yNQpu101USANU2NZV",
+          "publisher": "Indie Hackers",
+          "published": "2026-12-08",
+          "kind": "community"
+        },
+        {
+          "title": "Teach 'n Go - Pricing",
+          "url": "https://teachngo.com/pricing",
+          "publisher": "Teach 'n Go",
+          "published": "",
+          "kind": "official"
+        }
+      ],
+      "source_url": "https://teachngo.com/"
+    },
+    {
+      "rank": 10,
+      "name": "ElevenLabs Creator Affiliate Program：写 AI 语音或配音工具教程，官方合作指南写明每个新付费订阅，Starter、Creator、Pro、Scale 方案的付款可拿约22%、持续前约12个月，Business 方案约11%；客户首次付款后约90天才生效（对应信用卡争议期）；官方条款（2026-06-10更新）写明企业级购买不计佣金，须在链接旁清楚披露联盟关系，禁止自我推荐（以官方条款与合作指南为准）",
+      "type": "工具活动",
+      "summary": "ElevenLabs 官方《Getting Started As An ElevenLabs Affiliate Partner》写明：每个新付费订阅，Starter、Creator、Pro、Scale 方案的付款可拿约22%，持续前约12个月；Business 方案约11%；客户首次付款后约90天佣金才生效，因为要等信用卡争议期；佣金每月经 PartnerStack 结算一次。官方条款（2026-06-10更新）写明企业级购买不计佣金；推广或放置联盟链接时，须在链接附近清楚披露你是独立联盟并可能获得报酬，只放在页脚或单独页面不够；禁止自我推荐，只有真实第三方推荐才计佣；禁止 cookie stuffing 等误导手法。必须披露联盟关系，不承诺成交。公开 X 只作线索，交叉核验依据是官方条款和合作指南。",
+      "cost": "0（需自备可发布教程的站点或渠道；不包含你自己订阅 ElevenLabs 的费用。PartnerStack 收款侧可能另计手续费）",
+      "difficulty": 2,
+      "threshold": "能写清楚的 AI 语音或配音工具教程，并按要求在链接旁披露联盟关系；接受约90天生效等待和 PartnerStack 结算",
+      "time": "申请与准备教程通常1–3天；出单后还须等约90天生效，不保证",
+      "fit": "已有或准备做英文 AI 语音、配音或内容创作工具内容的人；预估投入：每周4–8小时写内容和维护披露",
+      "why": "官方把约22%、约11%、前约12个月、约90天生效和披露要求写进合作指南与条款，可核验。上榜理由：相对上一份基线 beehiiv「推荐收入约50%、约12个月」，今天换成 ElevenLabs「AI 语音工具，Starter 至 Scale 约22%、Business 约11%，约90天后生效」。公开 X 仅作线索。",
+      "steps": [
+        "打开官方条款和合作指南，确认约22%/约11%、前约12个月、约90天生效和披露要求后再经 PartnerStack 加入",
+        "用真实教程介绍合资格付费方案，在链接旁清楚披露联盟关系；不要自我推荐",
+        "只统计已过约90天生效期的合资格付款；提现经 PartnerStack。不承诺成交"
+      ],
+      "risk": "风险等级：中。约90天生效期内客户退款或争议，佣金可能不发放；披露不合规可能导致资格被终止。收款依赖 PartnerStack 和你所在地区的支付方式。不承诺收益。",
+      "risk_level": "中",
+      "reason": "佣金比例、生效等待和披露要求公开可核验，和上期邮件通讯工具联盟错开，适合做 AI 语音或内容创作工具内容的人。",
+      "tags": [
+        "工具活动",
+        "ElevenLabs",
+        "联盟营销",
+        "AI 语音"
+      ],
+      "sources": [
+        {
+          "title": "ElevenLabs — ElevenLabs Creator Affiliate Program - Terms",
+          "url": "https://elevenlabs.io/affiliates-terms",
+          "publisher": "ElevenLabs",
+          "published": "2026-06-10",
+          "kind": "official"
+        },
+        {
+          "title": "Getting Started As An ElevenLabs Affiliate Partner",
+          "url": "https://elevenlabs.io/affiliate-partner-guide",
+          "publisher": "ElevenLabs",
+          "published": "",
+          "kind": "official"
+        }
+      ],
+      "source_url": "https://elevenlabs.io/affiliates-terms"
+    }
+  ]
+}
