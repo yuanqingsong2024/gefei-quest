@@ -1,157 +1,222 @@
 {
-  "date": "2026-12-08",
-  "updated": "2026-12-08T09:50:45+08:00",
+  "date": "2026-12-09",
+  "updated": "2026-12-09T09:50:07+08:00",
   "items": [
     {
       "rank": 1,
-      "name": "Qoder / Qoder CN：MiniMax M4 限时免费（12/8 01:00–12/12 24:00，新注册用户与个人版付费用户每日免费额度内 0×，超出后 8 折）",
+      "name": "TRAE 中国版：MiniMax-M4 新用户限免返场（12/9 00:00–12/16 23:59 期间新注册的账号，登录桌面端限时免费使用）",
       "type": "免费额度",
-      "provider": "Qoder / Qoder CN",
+      "provider": "TRAE / 字节跳动",
+      "region": "国内",
+      "origin": "官方",
+      "summary": "2026年12月9日核验，TRAE 官方中文社区由官方工作人员（staff / 版主）于 2026 年 12 月 8 日发布公告《今晚0点，好戏继续！TRAE ✕ MiniMax-M4新用户限免福利返场！》，写明：12月9日00:00至12月16日23:59期间新注册 TRAE 中国版账号的用户，登录 TRAE 中国版桌面端，即可限时免费使用 MiniMax-M4 模型。公告未写时区，按社区惯例理解为北京时间。同一工作人员 12 月 3 日发布的上一轮公告写明上一轮新用户限免至 2026 年 12 月 6 日 23:59，并提示模型资源有限、使用高峰期可能需要排队。本轮公告未公布免费使用的具体限额，以产品内提示为准。限免只面向窗口期内新注册的 TRAE 中国版账号，社区回复中老用户和付费用户反映不在范围内。该返场窗口今日 00:00 开始，相对 12-08 榜为新增。",
+      "value": "窗口期内新注册的 TRAE 中国版账号：登录桌面端限时免费使用 MiniMax-M4 · 注册窗口 2026-12-09 00:00 至 2026-12-16 23:59（公告未写时区，按北京时间理解）· 免费限额官方未公布",
+      "deadline": "2026-12-16",
+      "cost": "限免范围内不另收费。官方未公布免费使用的具体限额，超出限额后如何计费以产品内提示为准。不承诺每个新注册账号能免费使用的次数或时长。",
+      "difficulty": 2,
+      "threshold": "仅限 2026-12-09 00:00 至 12-16 23:59 期间新注册的 TRAE 中国版账号，需登录 TRAE 中国版桌面端。已有账号的老用户不在本轮范围内。不要为了领限免批量注册多账号，也不要借用、合租他人账号。",
+      "time": "下载或更新 TRAE 中国版桌面端、注册新账号并在模型列表选 MiniMax-M4，约 10–20 分钟。",
+      "fit": "还没有 TRAE 中国版账号、想免费试用 MiniMax-M4 做编程、视频、3D、游戏或网页创作的新用户；也可整理成闲鱼原创教程素材（不是代注册、合租或转卖账号）。",
+      "why": "官方社区工作人员公告写明新一轮新用户限免今日 00:00 开始、至 12/16 23:59，上一轮 12/6 已结束；相对 12-08 榜未收录。",
+      "steps": [
+        "打开 TRAE 官方中文社区公告 https://forum.trae.cn/t/topic/610660 ，确认仍写明 12月9日00:00至12月16日23:59期间新注册 TRAE 中国版账号的用户可限时免费使用 MiniMax-M4。若已撤销或缩短，不要按旧信息宣传",
+        "确认自己是否已有 TRAE 中国版账号：本轮只面向窗口期内新注册的账号，老用户不适用。不要为领限免批量注册多账号",
+        "下载 TRAE 中国版桌面端（已安装的先升级到最新版本），在窗口期内用本人信息注册新账号并登录",
+        "在模型列表中选择 MiniMax-M4 开始任务，查看产品内提示的免费额度与排队情况；高峰期可能需要排队，可错峰使用",
+        "日历标记 2026-12-16 23:59 窗口结束。不要合租、转卖账号或共享未授权凭证"
+      ],
+      "risk": "仅限窗口期内新注册的 TRAE 中国版账号，老用户与已有账号不适用。公告未公布免费限额，也未写时区。上一轮官方提示模型资源有限、高峰期可能排队。活动可能提前调整。不要批量注册多账号。不承诺一定能获得限免资格或固定的免费次数。",
+      "risk_level": "低",
+      "reason": "2026-12-09 核验 TRAE 官方中文社区由官方工作人员发布的返场公告，写明 12/9 00:00–12/16 23:59 期间新注册 TRAE 中国版账号可在桌面端限时免费使用 MiniMax-M4；该返场窗口此前各期榜单均未收录。",
+      "tags": [
+        "TRAE",
+        "MiniMax-M4",
+        "新用户",
+        "免费额度",
+        "国内"
+      ],
+      "sources": [
+        {
+          "title": "今晚0点，好戏继续！TRAE ✕ MiniMax-M4新用户限免福利返场！",
+          "url": "https://forum.trae.cn/t/topic/610660",
+          "publisher": "TRAE 官方中文社区（官方工作人员发布）",
+          "published": "2026-12-08 22:31（北京时间）发布；写明 12月9日00:00至12月16日23:59期间新注册 TRAE 中国版账号可限时免费使用 MiniMax-M4",
+          "kind": "official",
+          "checked": "2026-12-09"
+        },
+        {
+          "title": "新用户限免｜TRAE 中国版已支持 MiniMax-M4",
+          "url": "https://forum.trae.cn/t/topic/608727",
+          "publisher": "TRAE 官方中文社区（官方工作人员发布）",
+          "published": "2026-12-03 发布；上一轮新用户限免至 2026 年 12 月 6 日 23:59，提示高峰期可能排队",
+          "kind": "official",
+          "checked": "2026-12-09"
+        }
+      ],
+      "source_url": "https://forum.trae.cn/t/topic/610660",
+      "claim_howto": "无需单独领取：在 12/16 23:59 前用本人信息新注册 TRAE 中国版账号，登录 TRAE 中国版桌面端，在模型列表选 MiniMax-M4 即可限时免费使用；已有账号不适用。"
+    },
+    {
+      "rank": 2,
+      "name": "Meta：Muse Ember 1.1 限时免费至 12/15 23:59（美国太平洋时间），Meta Model API、Vercel AI Gateway、OpenRouter 等可用",
+      "type": "免费额度",
+      "provider": "Meta",
       "region": "全球",
       "origin": "官方",
-      "summary": "2026年12月8日核验，Qoder 国际版与 Qoder CN 官方文档均写明：2026年12月8日 01:00 至 12月12日 24:00（北京时间，国际版文档标注为新加坡时间 UTC+8），面向新注册用户以及个人版付费老用户开放 MiniMax M4 限时免费。活动期间每日自动提供专属免费额度，额度内调用 MiniMax M4 按 0× 计费、不消耗 Credits，即使 Credits 余额为 0 也可调用；超出当日免费额度后，可按限时 8 折（0.16×）继续使用（需账号有可用 Credits）。国内版写明个人版付费老用户含专业版、高级版、旗舰版及会员卡用户；非试用期的体验版用户、团队版、企业版不参与限免，活动期间继续享 MiniMax M4 8 折。国际版对应为新注册用户与已付费个人用户（Lite、Pro、Pro+、Ultra）享免费额度，免费版（试用期外）与 Teams、企业用户只有 8 折。自动生效，无需报名或领取。官方未公布每日免费额度的具体数值，不同账号类型或活动阶段可能不同，以产品内提示为准；每日 00:00（UTC+8）重置，当日未用完不结转，同一账号在各适用产品间共享一份每日额度。限免仅适用于实际由 MiniMax M4 完成的调用，部分功能运行时调用的其他模型按其自身计费。相对 12-07 榜未收录，活动今日 01:00 才开始。",
-      "value": "新注册用户与个人版付费用户：每日免费额度内调用 MiniMax M4 按 0×、不扣 Credits · 超出后按 8 折（0.16×）· 活动期 2026-12-08 01:00 至 2026-12-12 24:00（北京时间）· 自动生效",
-      "deadline": "2026-12-12",
-      "cost": "限免额度内不另收费；超出当日免费额度后继续用 MiniMax M4 需账号有可用 Credits，按 0.16× 扣减。不承诺每日免费额度的具体大小，也不承诺每个账号都能享受限免（体验版非试用期、团队版、企业版只有 8 折）。",
-      "difficulty": 1,
-      "threshold": "能注册或登录 Qoder 国际版或 Qoder CN 的用户；限免面向新注册用户与个人版付费老用户。体验版（非试用期）、团队版、企业版用户不适用限免。不要使用非官方中转、转售或共享他人账号。",
-      "time": "更新客户端到最新版本、登录并在模型选择器中选 MiniMax M4，约 5–15 分钟。",
-      "fit": "正在用或打算试用 Qoder / Qoder CN 做编程、前端或 3D/互动创作，想在 5 天窗口内免费测试 MiniMax M4 的人；也可整理成闲鱼原创教程素材（不是代开、合租或转卖账号）。",
-      "why": "官方文档写明活动今日 01:00（北京时间）开始、至 12/12 24:00，国内外版同步，且相对 12-07 榜未收录；新注册用户无需付费即可每日获得免费额度。",
+      "summary": "2026年12月9日核验，Meta 开发者博客《Build for everyday coding and agent workflows with Muse Ember 1.1》（2026-12-07）写明：可在 Muse Code 套餐与 Meta Model API 账号上免费试用 Muse Ember 1.1，直至 12 月 15 日 23:59（美国太平洋时间，约北京时间 12 月 16 日 15:59），适用平台包括 Meta Model API、Google Cloud（视容量而定）、OpenCode、OpenRouter、Oracle 与 Vercel；受 Meta Model API 服务条款与速率限制约束，其他模型、工具与平台可能另行收费；优惠结束后恢复标准价格，Meta Model API 上 Muse Ember 1.1 为每百万 tokens 输入 $0.07、输出 $0.35、缓存输入 $0.002。Vercel 官方 Changelog（2026-12-08）写明 Muse Ember 1.1 已在 AI Gateway 上线，模型名 meta/muse-ember-1.1，免费至 12 月 15 日（星期二），之后自动转标准计费，免费期同样支持零数据保留与不用于训练。OpenRouter 的 meta/muse-ember-1.1:free 页面显示价格为 Free，上下文 1.0M。该活动此前各期榜单均未收录。",
+      "value": "Muse Ember 1.1 免费调用至 2026-12-15 23:59 美国太平洋时间（约北京时间 12/16 15:59）· 适用 Meta Model API、Vercel AI Gateway（meta/muse-ember-1.1）、OpenRouter（meta/muse-ember-1.1:free）、OpenCode 等 · 结束后刊例：输入 $0.07 / 输出 $0.35 / 缓存输入 $0.002 每百万 tokens",
+      "deadline": "2026-12-15",
+      "cost": "免费期内模型本身不收费；所用平台可能有自己的速率限制，其他模型或工具可能另行收费。免费期结束后按各平台标准价格计费（Meta Model API 刊例输入 $0.07、输出 $0.35 / 百万 tokens）。不承诺免费期内的速率上限或是否需要绑卡。",
+      "difficulty": 2,
+      "threshold": "能注册 Meta Model API、Vercel 或 OpenRouter 等平台并创建 API Key、会用 OpenAI 兼容客户端或编程 Agent 调用模型的用户。平台是否要求绑卡以各平台为准。不要使用来路不明的中转或共享他人 API Key。",
+      "time": "注册平台、创建 API Key、配置模型名并完成一次调用测试，约 10–20 分钟。",
+      "fit": "用编程 Agent 或 API 跑高频编码子任务、文档摘要、信息抽取，想在免费窗口内测试 Meta 轻量执行模型的开发者；也可整理成闲鱼原创教程素材（不是代开或转卖账号）。",
+      "why": "Meta 开发者博客与 Vercel 官方 Changelog 均写明 Muse Ember 1.1 限时免费至 12/15，多个平台可用；此前各期 AI 羊毛榜均未收录。",
       "steps": [
-        "打开 Qoder CN 官方文档 https://docs.qoder.cn/events/minimax-m4-discount 或国际版 https://docs.qoder.com/events/minimax-m4-discount ，确认仍写明活动期为 2026-12-08 01:00 至 12-12 24:00（北京时间）以及适用用户范围。若活动已撤销或缩短，不要按旧信息宣传",
-        "注册或登录本人符合条件的 Qoder CN 或 Qoder 国际版账号，并将所用产品（IDE、插件、CLI、网页版等）更新到最新版本。不要借用、合租他人账号",
-        "在模型选择器中选择 MiniMax M4 开始任务，并查看产品内提示的当日免费剩余额度与状态。额度内不扣 Credits；用尽后如继续使用会按 8 折（0.16×）扣 Credits，可切换其他模型或等次日 00:00 重置",
-        "日历标记 2026-12-12 24:00（北京时间）活动结束。结束或额度用尽后按当时计费规则扣费。官方明确禁止未经授权转接、转售或向第三方提供共享访问，不要合租、转卖账号"
+        "打开 Meta 开发者博客 https://dev.meta.ai/resources/blog/build-with-muse-ember-1-1 与 Vercel Changelog https://vercel.com/changelog/muse-ember-1-1-now-available-on-ai-gateway-for-free ，确认仍写明免费至 12 月 15 日。若已恢复收费，不要按旧信息宣传",
+        "选择一个可用平台并用本人账号注册：例如 Vercel AI Gateway 或 OpenRouter，创建 API Key 并妥善保存",
+        "在 OpenAI 兼容客户端或编程 Agent 中把模型设为对应免费标识：Vercel AI Gateway 用 meta/muse-ember-1.1，OpenRouter 用 meta/muse-ember-1.1:free，先用小请求测试",
+        "查看平台的速率限制与用量页面，确认本次调用未被计费",
+        "日历标记 2026-12-15 23:59 美国太平洋时间（约北京时间 12/16 15:59）免费期结束。结束后按标准价格计费，及时检查账单"
       ],
-      "risk": "每日免费额度具体数值官方未公布，不同账号类型可能不同，X 上有博主反馈“免费量不大”，以产品内提示为准。超出额度后按 8 折扣 Credits。体验版（非试用期）、团队版、企业版没有免费额度。活动可能提前调整。禁止未经授权转接、转售或共享访问。不承诺一定能获得限免资格或固定的免费次数。",
+      "risk": "受平台服务条款与速率限制约束，免费不等于无限量。Vercel 页面只写 through Tuesday, December 15，未写具体时刻；Meta 博客写明 11:59pm PST on December 15。结束后自动按标准价格计费。不要共享 API Key 或提交敏感数据。不承诺免费期内的调用上限，也不承诺能省下固定金额。",
       "risk_level": "低",
-      "reason": "2026-12-08 核验 Qoder CN 与 Qoder 国际版官方文档，均写明 MiniMax M4 限免窗口为 12/8 01:00–12/12 24:00（UTC+8），新注册用户与个人版付费用户每日免费额度内 0×；该活动此前各期榜单均未收录。",
+      "reason": "2026-12-09 核验 Meta 开发者博客写明 Muse Ember 1.1 在 Meta Model API、Vercel、OpenRouter 等平台免费至 12 月 15 日 23:59 PST，Vercel 官方 Changelog 同步写明免费至 12 月 15 日；此前各期 AI 羊毛榜未收录。",
       "tags": [
-        "Qoder",
-        "Qoder CN",
-        "MiniMax M4",
+        "Meta",
+        "Muse Ember 1.1",
+        "Vercel AI Gateway",
+        "OpenRouter",
+        "免费额度",
+        "API"
+      ],
+      "sources": [
+        {
+          "title": "Build for everyday coding and agent workflows with Muse Ember 1.1",
+          "url": "https://dev.meta.ai/resources/blog/build-with-muse-ember-1-1",
+          "publisher": "Meta for Developers",
+          "published": "2026-12-07；写明免费至 11:59pm PST on December 15，适用 Meta Model API、Google Cloud、OpenCode、OpenRouter、Oracle、Vercel",
+          "kind": "official",
+          "checked": "2026-12-09"
+        },
+        {
+          "title": "Muse Ember 1.1 now available on AI Gateway for free",
+          "url": "https://vercel.com/changelog/muse-ember-1-1-now-available-on-ai-gateway-for-free",
+          "publisher": "Vercel Changelog",
+          "published": "2026-12-08；写明 meta/muse-ember-1.1 免费至 Tuesday, December 15，之后自动转标准计费",
+          "kind": "official",
+          "checked": "2026-12-09"
+        },
+        {
+          "title": "Muse Ember 1.1 (free) - API Pricing & Providers",
+          "url": "https://openrouter.ai/meta/muse-ember-1.1:free",
+          "publisher": "OpenRouter",
+          "published": "2026-12-09 核验：页面显示价格 Free，上下文 1.0M",
+          "kind": "official",
+          "checked": "2026-12-09"
+        }
+      ],
+      "source_url": "https://dev.meta.ai/resources/blog/build-with-muse-ember-1-1",
+      "claim_howto": "无需领取：在免费期内用本人账号在 Vercel AI Gateway（meta/muse-ember-1.1）、OpenRouter（meta/muse-ember-1.1:free）或 Meta Model API 调用 Muse Ember 1.1；结束后按标准价格计费。"
+    },
+    {
+      "rank": 3,
+      "name": "fal：HappyWan 上线优惠——登录免费账号首发周送 2 条 480p 视频，端点 5 折至 12/14 00:00 UTC，12/14 前开通 fal 套餐另送最多 250 条 720p",
+      "type": "限时促销",
+      "provider": "fal",
+      "region": "海外",
+      "origin": "官方",
+      "summary": "2026年12月9日核验，fal 官方 HappyWan 页面写明上线优惠：HappyWan 在 fal 上线首 7 天 5 折；登录即可在首发周获得 2 条免费 HappyWan 视频（480p，首发周自 12 月 7 日起）；在 12 月 14 日前开通任一 fal 套餐的用户，另可获得最多 250 条 720p 免费 HappyWan 视频，需在 1 月 31 日前使用；免费视频可在 fal Agent 中使用。按套餐分档：Starter 5 条、Standard 15 条、Pro 100 条、Max 250 条（720p）。未登录用户不包含免费视频。fal 模型页 alibaba/happy-wan/text-to-video 写明按生成秒数计费：480p 每秒 $0.05、720p 每秒 $0.10、1080p 每秒 $0.20，并注明限时优惠：该端点 5 折至 2026 年 12 月 14 日 00:00 UTC（北京时间 12 月 14 日 08:00）。HappyWan 为阿里 12 月 7–8 日发布的视频生成模型，单次最长 45 秒。该活动此前各期榜单均未收录。",
+      "value": "登录免费 fal 账号：首发周 2 条免费 HappyWan 视频（480p）· 端点 5 折至 2026-12-14 00:00 UTC（北京时间 12/14 08:00）· 12/14 前开通 fal 套餐：Starter 5 / Standard 15 / Pro 100 / Max 250 条 720p 免费视频，1 月 31 日前使用",
+      "deadline": "2026-12-14",
+      "cost": "免费账号的 2 条免费视频不另收费。套餐加赠需要先开通 fal 付费套餐，套餐月费以 fal 定价页为准。5 折期后按刊例每秒计费（480p $0.05、720p $0.10、1080p $0.20）。不承诺免费条数之外的用量。",
+      "difficulty": 2,
+      "threshold": "能注册并登录 fal 账号的用户；海外平台，访问与支付方式以 fal 当时要求为准。套餐加赠需在 12 月 14 日前开通 fal 套餐。不要使用共享账号或来路不明的代充。",
+      "time": "注册登录 fal、进入 HappyWan 页面或 fal Agent 生成，约 10–20 分钟。",
+      "fit": "想低成本试阿里 HappyWan 生成最长 45 秒视频的创作者或开发者；本就打算开 fal 套餐的人可顺带拿套餐加赠；也可整理成闲鱼原创教程素材（不是代开或转卖账号）。",
+      "why": "fal 官方页面写明登录送 2 条免费视频、端点 5 折至 12/14 00:00 UTC；此前各期 AI 羊毛榜均未收录 HappyWan 相关优惠。",
+      "steps": [
+        "打开 https://fal.ai/happy-wan ，确认上线优惠仍写明登录送 2 条免费视频、首 7 天 5 折、12 月 14 日前开通套餐可获最多 250 条 720p 免费视频。若已撤下，不要按旧信息宣传",
+        "用本人账号注册并登录 fal。免费账号在首发周可获得 2 条 480p 免费 HappyWan 视频",
+        "在 fal 模型页 https://fal.ai/models/alibaba/happy-wan/text-to-video 或 fal Agent 中生成，查看用量页确认免费条数是否已抵扣",
+        "如考虑开通 fal 套餐，先核对套餐价格、自动续费与加赠条数（Starter 5 / Standard 15 / Pro 100 / Max 250 条 720p），不要只为加赠而购买不需要的套餐",
+        "日历标记 2026-12-14 00:00 UTC（北京时间 12/14 08:00）5 折结束，以及套餐加赠视频 1 月 31 日使用期限"
+      ],
+      "risk": "免费账号仅 2 条 480p 视频；更多免费条数需开通付费套餐。首发周自 12 月 7 日起，页面未单独写明 2 条免费视频的精确结束时刻，5 折明确至 12 月 14 日 00:00 UTC。海外平台访问与支付要求以 fal 为准。套餐可能自动续费。不承诺一定能获得免费条数或能省下固定金额。",
+      "risk_level": "低",
+      "reason": "2026-12-09 核验 fal 官方 HappyWan 页面与模型页：登录免费账号首发周送 2 条 480p 视频，端点 5 折至 2026-12-14 00:00 UTC，12/14 前开通套餐另送最多 250 条 720p；此前各期 AI 羊毛榜未收录。",
+      "tags": [
+        "fal",
+        "HappyWan",
+        "视频生成",
+        "限时促销",
+        "免费额度"
+      ],
+      "sources": [
+        {
+          "title": "HappyWan live on fal — Make HappyWan videos for free at launch",
+          "url": "https://fal.ai/happy-wan",
+          "publisher": "fal",
+          "published": "2026-12-09 核验：登录送 2 条免费视频（首发周自 12 月 7 日）；12 月 14 日前开通套餐最多 250 条 720p，1 月 31 日前使用",
+          "kind": "official",
+          "checked": "2026-12-09"
+        },
+        {
+          "title": "Happy Wan Text to Video",
+          "url": "https://fal.ai/models/alibaba/happy-wan/text-to-video",
+          "publisher": "fal",
+          "published": "模型页写明 Limited-time offer: Get 50% off this endpoint until December 14, 2026 at 00:00 UTC",
+          "kind": "official",
+          "checked": "2026-12-09"
+        }
+      ],
+      "source_url": "https://fal.ai/happy-wan",
+      "claim_howto": "用本人账号登录 fal，在 https://fal.ai/happy-wan 或 fal Agent 中生成 HappyWan 视频；免费账号首发周 2 条 480p，套餐加赠需 12 月 14 日前开通 fal 套餐。"
+    },
+    {
+      "rank": 4,
+      "name": "Manus：香港 App of the Day 线上活动，活动期间领取额外 10 万 Credits（12/7 09:00–12/10 09:00 UTC，仅香港地区）",
+      "type": "免费额度",
+      "provider": "Manus",
+      "region": "港澳台",
+      "origin": "官方",
+      "summary": "2026年12月9日核验，Manus 官方活动页《Hong Kong App of the Day》写明活动时间为 2026 年 12 月 7 日 09:00 至 12 月 10 日 09:00（协调世界时，即北京时间 12 月 7 日 17:00 至 12 月 10 日 17:00），形式为 Online - Hong Kong，页面列出 Extra free credits：100,000 credits during the event，并有 Claim now 按钮。页面数据中 eventCredits 为 100000，地区显示为 Hong Kong。官方活动页未写明 Credits 领取后的有效期，也未写明地区校验方式；第三方优惠站称官方推文写明这批 Credits 限 72 小时内使用，本次未在官方活动页核到该表述，不作为本条权益写入。活动明日（12/10）北京时间 17:00 结束，此前各期榜单均未收录。",
+      "value": "活动期间领取额外 100,000 Manus Credits · 活动期 2026-12-07 09:00 至 2026-12-10 09:00 UTC（北京时间 12/7 17:00 至 12/10 17:00）· 仅香港地区线上活动",
+      "deadline": "2026-12-10",
+      "cost": "领取免费，无需付费。Credits 仅在 Manus 内使用。不承诺 Credits 的有效期或可完成的任务量。",
+      "difficulty": 2,
+      "threshold": "香港地区的 Manus 用户（活动页标注 Online - Hong Kong），需登录 Manus 账号。非香港地区用户可能无法领取，不要用违规方式伪造地区。",
+      "time": "登录 Manus、打开活动页点击 Claim now，约 5–10 分钟。",
+      "fit": "在香港或符合香港地区条件、在用 Manus 做任务的新老用户；也可整理成闲鱼原创资讯素材（不是代领、合租或转卖账号）。",
+      "why": "官方活动页写明活动期间可领额外 10 万 Credits，北京时间明日 12/10 17:00 截止；此前各期 AI 羊毛榜均未收录。",
+      "steps": [
+        "打开 Manus 官方活动页 https://manus.im/events/hk-app-of-the-day-202612 ，确认仍写明 December 7, 2026, 09:00 AM - December 10, 2026, 09:00 AM UTC 与 Extra free credits 100,000 credits。若已结束，不要按旧信息宣传",
+        "用本人 Manus 账号登录，确认自己符合香港地区条件",
+        "在活动页点击 Claim now 领取，并到账户里确认 Credits 是否到账及其有效期",
+        "日历标记北京时间 2026-12-10 17:00 领取截止。不要伪造地区、不要合租或转卖账号"
+      ],
+      "risk": "仅香港地区线上活动，其他地区用户可能领不到。官方活动页未写明 Credits 有效期；第三方称限 72 小时内使用，未在官方页核到。领取窗口明日截止。不要伪造地区。不承诺一定能领取成功或 Credits 能完成固定数量的任务。",
+      "risk_level": "中",
+      "reason": "2026-12-09 核验 Manus 官方活动页写明 Hong Kong App of the Day 活动期间 Extra free credits 100,000 credits，活动至 2026-12-10 09:00 UTC；此前各期 AI 羊毛榜未收录。",
+      "tags": [
+        "Manus",
+        "香港",
+        "Credits",
         "免费额度",
         "限时促销"
       ],
       "sources": [
         {
-          "title": "MiniMax M4 限时免费",
-          "url": "https://docs.qoder.cn/events/minimax-m4-discount",
-          "publisher": "Qoder CN 官方文档",
-          "published": "官方写明 2026 年 12 月 8 日 01:00 至 2026 年 12 月 12 日 24:00（北京时间）",
+          "title": "Hong Kong App of the Day",
+          "url": "https://manus.im/events/hk-app-of-the-day-202612",
+          "publisher": "Manus",
+          "published": "活动页写明 2026-12-07 09:00 AM 至 2026-12-10 09:00 AM UTC，Online - Hong Kong，Extra free credits 100,000 credits during the event",
           "kind": "official",
-          "checked": "2026-12-08"
-        },
-        {
-          "title": "MiniMax M4: Free for a Limited Time",
-          "url": "https://docs.qoder.com/events/minimax-m4-discount",
-          "publisher": "Qoder Documentation",
-          "published": "官方写明 12 月 8 日 1:00 a.m. 至 12 月 12 日结束（新加坡时间 UTC+8）",
-          "kind": "official",
-          "checked": "2026-12-08"
+          "checked": "2026-12-09"
         }
       ],
-      "source_url": "https://docs.qoder.cn/events/minimax-m4-discount",
-      "claim_howto": "无需领取：在 12/12 24:00（北京时间）前用本人符合条件的 Qoder CN 或 Qoder 国际版账号，更新产品后在模型选择器选 MiniMax M4，每日免费额度自动生效。"
-    },
-    {
-      "rank": 2,
-      "name": "扣子（12/11 起更名 TRAE 轻量版）：个人版每日登录积分限时翻倍至 120 积分（12/4 14:00–12/15 24:00）",
-      "type": "Token福利",
-      "provider": "扣子 / 字节跳动",
-      "region": "国内",
-      "origin": "官方",
-      "summary": "2026年12月8日核验，扣子官方文档《扣子品牌即将升级为 TRAE 轻量版》写明：为回馈新老用户，每日登录积分限时翻倍。2026年12月4日 14:00 至 12月15日 24:00（北京时间），包括免费版在内的个人版用户每天登录可领取 120 积分，每个账号每天限领 1 次。同一文档写明 12 月 11 日起扣子正式升级为 TRAE 轻量版，原有产品功能、已获权益、工作区数据不变；官网 coze.cn 将变更为 lite.trae.cn，12/11 至 2027-01-07 为过渡期。该福利此前各期榜单均未收录。",
-      "value": "个人版（含免费版）每天登录可领 120 积分 · 每账号每天限 1 次 · 活动期 2026-12-04 14:00 至 2026-12-15 24:00（北京时间）",
-      "deadline": "2026-12-15",
-      "cost": "登录领取免费，无需付费。积分仅在扣子 / TRAE 轻量版产品内使用。不承诺积分可兑换的具体用量或价值。",
-      "difficulty": 1,
-      "threshold": "有扣子（TRAE 轻量版）个人版账号的用户，包括免费版。团队版规则以官方团队版公告为准。不要使用他人账号或批量注册。",
-      "time": "登录领取约 1–5 分钟/天。",
-      "fit": "在用扣子 / TRAE 轻量版做智能体或工作流、想在窗口内每天多拿登录积分的个人用户；也可整理成闲鱼原创教程素材（不是代领、合租或转卖账号）。",
-      "why": "官方文档写明个人版（含免费版）每日登录积分翻倍至 120，窗口至 12/15 24:00，此前各期 AI 羊毛榜均未收录。",
-      "steps": [
-        "打开扣子官方文档 https://docs.coze.cn/coze-brand-upgrade-for-personal ，确认仍写明 2026 年 12 月 4 日 14:00 至 12 月 15 日 24:00（北京时间）个人版每天登录可领 120 积分、每账号每天限 1 次。若已撤销，不要按旧信息宣传",
-        "用本人个人版账号登录扣子网页、客户端或 App（12/11 起更名 TRAE 轻量版，过渡期内原网址会跳转到 lite.trae.cn），按页面提示领取当日登录积分",
-        "每天领取一次即可，同一账号每天限 1 次；不要批量注册多账号刷积分",
-        "日历标记 2026-12-15 24:00（北京时间）翻倍结束，以及 12/11 品牌更名与官网地址变更"
-      ],
-      "risk": "积分仅限产品内使用，价值取决于所用模型消耗；翻倍窗口 12/15 结束。12/11 起品牌与官网地址变更，首次访问新网址需重新登录。不要批量注册或多账号刷积分。不承诺积分数量后续不变或能完成固定数量的任务。",
-      "risk_level": "低",
-      "reason": "2026-12-08 核验扣子官方文档写明 12/4 14:00–12/15 24:00 个人版（含免费版）每天登录可领 120 积分，每账号每天 1 次；此前各期 AI 羊毛榜未收录。",
-      "tags": [
-        "扣子",
-        "TRAE 轻量版",
-        "Token福利",
-        "每日登录",
-        "国内"
-      ],
-      "sources": [
-        {
-          "title": "扣子品牌即将升级为 TRAE 轻量版",
-          "url": "https://docs.coze.cn/coze-brand-upgrade-for-personal",
-          "publisher": "扣子官方文档",
-          "published": "官方写明 2026 年 12 月 4 日 14:00 至 12 月 15 日 24:00（北京时间）个人版每天登录可领 120 积分",
-          "kind": "official",
-          "checked": "2026-12-08"
-        }
-      ],
-      "source_url": "https://docs.coze.cn/coze-brand-upgrade-for-personal",
-      "claim_howto": "在 12/15 24:00（北京时间）前每天用本人个人版账号登录扣子（TRAE 轻量版），按页面提示领取当日 120 积分，每账号每天 1 次。"
-    },
-    {
-      "rank": 3,
-      "name": "SubQ：Savant 1.4 官方 API 限时免费至 12/13（4M 上下文，输入/缓存/图片输入/输出均标 Free）",
-      "type": "免费额度",
-      "provider": "Subquadratic / SubQ",
-      "region": "全球",
-      "origin": "官方",
-      "summary": "2026年12月8日核验，SubQ 官网首页横幅写明「SubQ Savant is free to use until December 13 · ends December 13」，页面源码注释写明促销结束时间为 12 月 13 日结束时的美国太平洋时间午夜（约北京时间 12 月 14 日 16:00）。SubQ 官方文档「Models & pricing」中 SubQ Savant 1.4（预览版）的定价为输入、文本输入、图片输入、缓存输入与输出均为 Free；上下文窗口 4M tokens，走 OpenAI 兼容的 Chat Completions 与 Responses 接口，模型 ID subq-savant-1.4。官网价格表同时列出 Savant 刊例价为每百万 tokens 输入 $0.10、缓存输入 $0.01、输出 $0.50，免费期结束后预计恢复按量计费。同一文档中 SubQ Snap 1.3 决策模型定价也标为 Free，但未写明是限时还是长期。X 上有博主提到注册送 15 美元，官网与文档本次未核到该表述，本条不计入。该活动此前各期榜单均未收录。",
-      "value": "官方 API 调用 SubQ Savant 1.4 输入/缓存输入/图片输入/输出均标 Free · 4M 上下文 · 免费至 12 月 13 日（页面源码注明美国太平洋时间当日结束，约北京时间 12/14 16:00）",
-      "deadline": "2026-12-13",
-      "cost": "免费期内按官方文档标价为 Free；免费期结束后按官网刊例（输入 $0.10、缓存输入 $0.01、输出 $0.50 / 百万 tokens）计费，是否需要绑卡或预充值以控制台为准。不承诺免费期后的价格或额度。",
-      "difficulty": 2,
-      "threshold": "能注册 SubQ 控制台并创建 API Key、会用 OpenAI SDK 或兼容客户端调用 API 的用户。Savant 为预览模型，始终先推理再回答。不要提交敏感数据，不要使用来路不明的中转。",
-      "time": "注册控制台、创建 API Key 并完成一次调用测试，约 10–20 分钟。",
-      "fit": "需要处理超长上下文（大型代码库、多文档、长 Agent 历史）的开发者，想在免费窗口内测试 4M 上下文模型的人；也可整理成闲鱼原创教程素材（不是代开或转卖账号）。",
-      "why": "官网首页横幅与官方文档定价均显示 Savant 1.4 免费，窗口至 12/13，此前各期 AI 羊毛榜均未收录。",
-      "steps": [
-        "打开 https://subq.ai/ ，确认首页仍显示「Free until December 13」；再打开官方文档 https://docs.subq.ai/using-the-api/models 确认 SubQ Savant 1.4 的定价仍标为 Free。若已恢复收费，不要按旧信息宣传",
-        "在 SubQ 控制台 https://console.subq.ai/ 用本人账号注册并创建 API Key，妥善保存，不要共享给他人",
-        "将 OpenAI 兼容客户端的 base_url 设为 https://api.subq.ai/v1 ，model 填 subq-savant-1.4，先用小请求测试；注意 Savant 始终推理，推理 tokens 计入输出",
-        "日历标记免费期结束（12 月 13 日美国太平洋时间当日结束，约北京时间 12/14 16:00）。结束后按刊例计费，及时检查控制台用量，避免产生意外账单"
-      ],
-      "risk": "Savant 为预览模型，免费期与限额可能调整；官网价格表仍列出刊例价，免费结束后会按量计费。默认速率限制以官方文档为准。不要提交个人或机密数据，不要共享 API Key。X 博主提到的注册送 15 美元本次未能在官方页核到，不作为本条权益。不承诺一定能免费调用或免费期延长。",
-      "risk_level": "低",
-      "reason": "2026-12-08 核验 SubQ 官网首页横幅写明 Savant 免费至 12 月 13 日，官方文档 Models & pricing 将 Savant 1.4 输入/缓存/输出标为 Free；此前各期 AI 羊毛榜未收录。",
-      "tags": [
-        "SubQ",
-        "Savant",
-        "免费额度",
-        "长上下文",
-        "API"
-      ],
-      "sources": [
-        {
-          "title": "SubQ Savant — 4M-token context for data-intensive work",
-          "url": "https://subq.ai/",
-          "publisher": "Subquadratic",
-          "published": "官网横幅：SubQ Savant is free to use until December 13 · ends December 13",
-          "kind": "official",
-          "checked": "2026-12-08"
-        },
-        {
-          "title": "Models & pricing",
-          "url": "https://docs.subq.ai/using-the-api/models",
-          "publisher": "SubQ Docs",
-          "published": "官方文档：SubQ Savant 1.4 输入、图片输入、缓存输入与输出均为 Free",
-          "kind": "official",
-          "checked": "2026-12-08"
-        }
-      ],
-      "source_url": "https://subq.ai/",
-      "claim_howto": "在免费期内用本人账号登录 SubQ 控制台创建 API Key，通过 OpenAI 兼容接口（base_url https://api.subq.ai/v1，model subq-savant-1.4）调用；结束后按刊例计费。"
+      "source_url": "https://manus.im/events/hk-app-of-the-day-202612",
+      "claim_howto": "北京时间 12/10 17:00 前，用本人 Manus 账号打开官方活动页 https://manus.im/events/hk-app-of-the-day-202612 点击 Claim now；仅香港地区。"
     }
   ]
 }
