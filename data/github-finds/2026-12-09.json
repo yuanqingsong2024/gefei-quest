@@ -1,0 +1,189 @@
+{
+  "date": "2026-12-09",
+  "updated": "2026-12-09T09:45:00+08:00",
+  "weekday": "weekday",
+  "items": [
+    {
+      "id": "onism1767-creator-potato",
+      "rank": 1,
+      "name": "Potato（轻松查 AI 可见度）",
+      "category": "项目",
+      "summary": "本地运行的 AI 可见度测量工具（MIT，约 164 星，最新发行 v0.3.0，2026-11-24 13:14 亚洲/上海）。它用同一批冻结的问题反复问 Claude、ChatGPT（OpenAI）、Gemini、Perplexity、Grok（xAI）五家（共 27 个模型，可多选），收集品牌「提及」和来源「引用」，再用确定性规则计分，不用 AI 当判官。每个引擎各出一份离线 HTML 报告，另有一页并列对比；引擎之间只并列，不混成一个总分，每个比例都带 Wilson 95% 区间，区间重叠时直接写「无法区分」。证据分三档：提及 → 被引 → 已核验，只有「已核验」进核心分；默认不抓被引页面，命令行加 --check fetch 才会重新抓取核对。24 道冻结题里前 20 道不点名任何品牌。Windows 可下载便携包 AI-Visibility-Easy-Tool-windows.zip，解压后双击 .bat 打开浏览器向导；macOS / Linux 用 pip install -e \".[dev]\" 后运行 aivis gui。免费 mock 预览不需要 key。",
+      "why": "对 autograph-ai（Vue3 + FastAPI 的 SEO/GEO 内容 SaaS）的对照点是「发布之后，AI 回答里到底有没有提到这个品牌」，和前两天推荐的页面可抓取性检查（geo-doctor、GEO/AEO Tracker）不是同一件事。可执行价值：1）先跑免费 mock 预览，看报告里的提及覆盖率、自有 vs 第三方引用、在场矩阵（提及 → 被引 → 已核验）怎么分，对照 autograph 的 GEO 评分有没有把「被提到」和「被引用且页面确实提到品牌」分开；2）对照它的「引擎只并列、不混总分」和置信区间重叠时写「无法区分」，检查 autograph 的可见度看板有没有把不同引擎合成一个分数；3）对照 24 道冻结题的设计（8 发现 / 6 比较 / 6 场景 / 4 防御，前 20 道盲起草），给 autograph 的提示词监测题库一个可复用的题目结构。不承诺提高引用或排名。",
+      "url": "https://github.com/onism1767-creator/potato",
+      "repo": "onism1767-creator/potato",
+      "stars": 164,
+      "tags": [
+        "autograph-ai",
+        "GEO",
+        "AI可见度",
+        "品牌提及",
+        "引用",
+        "MIT"
+      ],
+      "steps": [
+        "Windows：从 Releases 下载 AI-Visibility-Easy-Tool-windows.zip，整个文件夹解压后双击 AI-Visibility-Easy-Tool.bat；macOS / Linux：pip install -e \".[dev]\" 后运行 aivis gui",
+        "向导第 2 步用免费模板生成问题集（$0、不用 key），逐题审核",
+        "第 3 步先选免费 mock 预览（$0），看并列对比页和单引擎 HTML 报告的结构；真实测量需要各家自己的 API key"
+      ],
+      "risk": "覆盖的五家都是海外引擎，README 没有列豆包、DeepSeek、元宝等国内引擎，国内 GEO 只能当方法对照。真实测量要自备各家 API key，按默认 72 次调用，轻量模型预估约 $2–6，由各家直接计费。key 只发往各家官方接口，环境里设置的中转站/代理地址（*_BASE_URL）会被忽略，经代理上网的机器要注意。默认离线模式下「引用有效性」是假设值，报告顶部会写明。仓库最近推送约 2026-11-24（亚洲/上海）。不承诺效果。",
+      "sources": [
+        {
+          "title": "README.zh.md（测量指标、证据三档与费用）",
+          "url": "https://github.com/onism1767-creator/potato/blob/main/README.zh.md"
+        },
+        {
+          "title": "GitHub Release v0.3.0（Windows 便携包）",
+          "url": "https://github.com/onism1767-creator/potato/releases/tag/v0.3.0"
+        }
+      ]
+    },
+    {
+      "id": "eternityspring-shuohao-skills",
+      "rank": 2,
+      "name": "shuohao-skills（AI 短剧制作 skill 集合）",
+      "category": "项目",
+      "summary": "面向各类 Agent 的 AI 短剧制作 skill 集合（Apache-2.0，约 7581 星，仓库最近推送约 2026-11-09 22:58 亚洲/上海）。共 7 个 skill：6 个制作阶段（novel-outline 改编大纲、novel-characters 角色设定、novel-art 场景与道具美术设定、novel-script 剧本、novel-staging 开场站位、novel-storyboard 分镜）加上可独立使用的 character-refs 角色参考图生成。novel-staging 放在剧本之后、分镜之前：先从场景图里认出能站能坐的东西并推算到俯视平面，再按剧本排每场开场谁在哪件东西旁、坐还是站、面朝哪，程序写出开场走位句交给分镜照抄；它有 8 道由脚本确定性检查的质量门，默认交付能拖动调整站位的 HTML 报告。各阶段的质量门也都是脚本检查：大纲 14 道、美术 10 道、剧本 10 道、分镜 18 道。分镜按段（一次生成 ≤15 秒）→ 分镜（2–5 秒硬门）→ 分镜图组织，export 可出 MiniMax H3 / Seedance 投产包。脚本只用 Node 标准库，Node ≥ 18，不需要 npm 依赖；除 character-refs 出图外不需要 API key。",
+      "why": "给 soloforge-storyfactory（React + FastAPI AI 漫剧故事工厂）对照「分镜之前的开场站位」这一环，昨天推荐的 Dramake 讲的是生成门禁，这里补的是空间连续性。可执行价值：1）对照 novel-staging 指出的问题——每一段视频独立生成，各段自己决定谁坐哪，群戏里容易多出没名字的人、串衣服——检查故事工厂的分镜有没有在每场第一段固定开场站位；2）用仓库自带的「渡口」样例跑一遍 validate / render / blocking 三条命令，看 staging.json、俯视平面 HTML 报告和开场走位句长什么样，评估能不能作为故事工厂的一个中间产物；3）对照它「站位只落在图上真有的东西旁」和 8 道脚本质量门，看故事工厂的质检能不能用确定性脚本而不是模型自评。注意：分镜目前不会自动读取 staging.json，需要把确认后的走位句手动交给分镜。",
+      "url": "https://github.com/eternityspring/shuohao-skills",
+      "repo": "eternityspring/shuohao-skills",
+      "stars": 7581,
+      "tags": [
+        "soloforge-storyfactory",
+        "漫剧",
+        "短剧",
+        "开场站位",
+        "分镜",
+        "Agent Skill",
+        "Apache-2.0"
+      ],
+      "steps": [
+        "克隆仓库，确认 Node ≥ 18",
+        "在仓库根目录跑样例：node skills/novel-staging/scripts/novel-staging.mjs render skills/novel-staging/examples/渡口-staging.json > staging-report.html",
+        "用浏览器打开 staging-report.html，看俯视站位和开场走位句；再跑 blocking 子命令看交给分镜的那一句"
+      ],
+      "risk": "这是 skill 集合，不是带界面的成片平台，需要一个能读 SKILL.md 并执行 Node 脚本的 Agent。仓库最近推送约 2026-11-09（亚洲/上海），约一个月没有新提交。分镜不会自动读取 staging.json，交接要人工把走位句交给 Agent。character-refs 出图需要四选一的出图入口（ComfyUI 的 Qwen Image、codex 内置出图、GPT Image 2 API、自定义命令），可能产生费用。README 带赞助商和作者付费社群推广。Apache-2.0。",
+      "sources": [
+        {
+          "title": "README.zh.md（7 个 skill 与站位交接）",
+          "url": "https://github.com/eternityspring/shuohao-skills/blob/main/README.zh.md"
+        },
+        {
+          "title": "skills/novel-staging/SKILL.md（开场站位与 8 道质量门）",
+          "url": "https://github.com/eternityspring/shuohao-skills/blob/main/skills/novel-staging/SKILL.md"
+        }
+      ]
+    },
+    {
+      "id": "agentscope-ai-agentteams",
+      "rank": 3,
+      "name": "AgentTeams（协作式多智能体运行平台）",
+      "category": "项目",
+      "summary": "开源的协作式多智能体运行平台（Apache-2.0，约 6294 星，最新正式版 v1.2.9，2026-11-30 03:16 亚洲/上海；仓库最近推送约 2026-12-09 04:40 亚洲/上海）。Manager-Workers 架构：Manager 统一调度多个 Worker，所有 Agent 和人在基于 Matrix 协议的 IM 房间里协作，过程可见、人可随时介入。Worker 运行时包括 OpenClaw、QwenPaw、Hermes 和 DeepSeek Harness，可以在同一个房间共存；Hermes 被描述为自主编程 Agent，具备终端沙箱、自我进化的 Skill 和持久化记忆。Agent 之间通过 MinIO 共享文件系统交换信息，Higress AI 网关统一管理 LLM 流量和凭证，Worker 不持有真实 API Key。v1.2.9 新增一键部署 AI 研发小队：在 Dashboard 选 GitHub 仓库，创建团队并安装 Leader、开发、评审、测试等角色技能；开发提交草稿 PR 后，测试 Agent 针对同一个提交独立验收，交付测试报告和截图，验收通过后进入人工审核。任务状态机按状态、依赖和验收结果推进派单、交接和返工。",
+      "why": "对 clawkit 与 star-river-dev-team（Hermes 多角色研发团队）的对照点是「研发小队：Leader / 开发 / 评审 / 测试 + 独立验收」，而且 Hermes 是可选的 Worker 和 Manager 运行时。昨天推荐的 CAO 是本机 tmux 里的 supervisor-worker，这里是 IM 房间 + 容器化 Worker，形态不同。可执行价值：1）对照研发小队里「测试 Agent 针对同一个提交独立验收，交付测试报告和截图」，检查 star-river 的验收角色是不是对着开发提交的那个版本验收；2）对照任务状态机「上游验收通过后，把确认过的输入和产物交给下游 Worker，返工带上被拒版本和原因」，看自己团队交接有没有版本错配；3）对照统一的「向用户提问」和「工具审批」协议，看人工确认和工具授权有没有分开，避免把普通回复当成授权。先读 v1.2.9 发布说明里的研发小队部分，不要先部署整套。",
+      "url": "https://github.com/agentscope-ai/AgentTeams",
+      "repo": "agentscope-ai/AgentTeams",
+      "stars": 6294,
+      "tags": [
+        "clawkit",
+        "star-river-dev-team",
+        "Hermes",
+        "多角色",
+        "研发小队",
+        "Matrix",
+        "Apache-2.0"
+      ],
+      "steps": [
+        "先读 v1.2.9 Release Notes 的「一键部署 AI 研发小队」和「优化任务状态机与生命周期」两节",
+        "若要试跑：准备 Docker（Docker Desktop / OrbStack / Docker Engine），README 写最低 2 核 4 GB 内存，较多 Worker 建议 4 核 8 GB",
+        "Mac 安装命令为 bash <(curl -fsSL https://agentteams.cloud/install.sh)，执行前先下载看一眼脚本内容；Dashboard 默认在 http://127.0.0.1:13000"
+      ],
+      "risk": "接入成本重：要跑 Docker 和多个容器（Higress、Matrix 服务器、MinIO、Manager、Workers），还要配置模型 API Key。默认 Worker 运行时是 codex，对照 Hermes 要显式设置 worker.defaultRuntime=hermes。安装走 curl | bash，建议先审阅脚本。手机端 Matrix 客户端 Element / FluffyChat 需要美区账号下载。README 提到 Worker 隔离能限制技能影响范围，但不能保证第三方技能安全。不承诺提高交付速度。",
+      "sources": [
+        {
+          "title": "README.zh-CN.md（架构、运行时与快速开始）",
+          "url": "https://github.com/agentscope-ai/AgentTeams/blob/main/README.zh-CN.md"
+        },
+        {
+          "title": "GitHub Release v1.2.9（AI 研发小队）",
+          "url": "https://github.com/agentscope-ai/AgentTeams/releases/tag/v1.2.9"
+        }
+      ]
+    },
+    {
+      "id": "capllen-subnook",
+      "rank": 4,
+      "name": "Subnook（订阅与分期管理）",
+      "category": "生活",
+      "summary": "本地优先的 Android 订阅和分期管理 App（许可证为 PolyForm Noncommercial 1.0.0，约 203 星，最新发行 v1.4.0，2026-11-22 14:43 亚洲/上海，Android 8.0 及以上，从 GitHub Releases 下载 APK）。记录会员、订阅、定期账单和分期付款，自动按起始账单日和周期滚动下次付款日期；默认账单日前 3 天开始每天提醒一次（可调 0–30 天），通知上可直接点「已付款」。分期支持免息、每期手续费、等额本息等计息方式，自动算每期金额和还款计划，也能记录提前还款。统计页显示当年每月平均支出，以及未来 7 天、未来 30 天、未来一年实际要付多少；账单日历按天显示扣款。内置 250+ 国内外服务预设。数据保存在本机，可导出 JSON，也可备份到自己的 WebDAV（坚果云、Nextcloud 等）。有桌面小组件。默认界面文字为中文。",
+      "why": "消费决策/轻理财里的「订阅与分期复盘」：先看清每个月被自动扣走多少，再决定留哪些。可执行场景：1）把视频会员、云盘、音乐会员等逐个录进去，打开统计页看「当年每月平均支出」和「未来一年」要付多少，挑出不常用的准备取消；2）把花呗、信用卡或手机分期录进去，看还款计划和手续费折合年化利率，决定要不要提前还款。它只记录和提醒，不会替你取消订阅或付款，也不是理财建议。",
+      "url": "https://github.com/capllen/Subnook",
+      "repo": "capllen/Subnook",
+      "stars": 203,
+      "tags": [
+        "消费决策",
+        "订阅管理",
+        "分期",
+        "账单提醒",
+        "Android",
+        "本地优先"
+      ],
+      "steps": [
+        "从 GitHub Releases 下载 Subnook-1.4.0.apk 安装（Android 8.0 及以上），安装时可能需要允许「未知来源」",
+        "把正在付的会员和订阅逐个添加，填金额、周期和起始账单日",
+        "打开统计页，看当年每月平均支出和未来一年要付多少，列出准备取消的订阅"
+      ],
+      "risk": "只支持 Android，安装包来自 GitHub Releases，没有在 F-Droid 找到。许可证是 PolyForm Noncommercial 1.0.0：个人使用可以，不能拿软件本身做商业分发；做成跟做说明不等于可以转卖软件。多币种汇率每 24 小时从 open.er-api.com 更新，只有设置了 WebDAV 才会联网上传备份。仓库最近推送约 2026-11-22（亚洲/上海）。非理财建议。",
+      "sources": [
+        {
+          "title": "README.md（功能与下载）",
+          "url": "https://github.com/capllen/Subnook/blob/main/README.md"
+        },
+        {
+          "title": "GitHub Release v1.4.0（APK）",
+          "url": "https://github.com/capllen/Subnook/releases/tag/v1.4.0"
+        },
+        {
+          "title": "LICENSE（PolyForm Noncommercial 1.0.0）",
+          "url": "https://github.com/capllen/Subnook/blob/main/LICENSE"
+        }
+      ]
+    },
+    {
+      "id": "ahnafnafee-pinned-calendar",
+      "rank": 5,
+      "name": "Pinned Calendar（通知栏常驻的本周日程）",
+      "category": "生活",
+      "summary": "Android 应用（MIT，约 51 星，最新发行 v4.1.3，2026-12-07 05:23 亚洲/上海），把本周的日历事件和待办固定在通知栏，做成一条常驻通知。误划掉会自动再出现，重启和更新后也会回来；本地午夜自动刷新，早上看到的「今天」「明天」是对的。它通过 Android 的日历接口读取手机上已经同步好的日历，不需要登录、没有云端、没有 INTERNET 权限。应用内可以加本地待办，和日程合并到同一条通知里，未完成的待办会一天天往后顺延；待办可设重复和提醒，提醒通知上有「标记完成」和「稍后 30 分钟」。时间范围可选 3 天、本周、7 天、14 天。整个应用（含提醒）有简体中文。",
+      "why": "早晨/日程效率里的「今日重点早报」：起床下拉通知栏，就看到今天和这周的安排。可执行场景：1）早上不用打开日历 App，下拉通知栏看今天有哪些日程和待办，先定今天最重要的一两件；2）把「交水电费」「给孩子带东西」这类小事加成待办，没做完会顺延到第二天，不会因为划掉通知就消失。它只读取手机已同步的日历，不负责同步日历本身，也不预估通勤时间。",
+      "url": "https://github.com/ahnafnafee/pinned-calendar",
+      "repo": "ahnafnafee/pinned-calendar",
+      "stars": 51,
+      "tags": [
+        "早晨",
+        "日程",
+        "通知栏",
+        "待办",
+        "Android",
+        "简体中文",
+        "MIT"
+      ],
+      "steps": [
+        "从 GitHub Releases 下载 PinnedCalendar-4.1.3.apk 安装（也可在 Google Play 安装）",
+        "首次打开按提示授予日历和通知权限，打开「置顶日程」",
+        "在设置里把时间范围选成「本周」，加一两条今天的待办，下拉通知栏看效果"
+      ],
+      "risk": "只支持 Android。只能显示手机系统日历里已经同步的日程：如果手机日历没有同步任何账号或本地日程，通知里只会有你在应用内加的待办。国产手机系统省电策略较严，可能需要按提示允许忽略电池优化、允许「闹钟和提醒」，否则午夜刷新和提醒可能不准时。没有在 F-Droid 找到，安装包来自 GitHub Releases 或 Google Play。星数约 51。",
+      "sources": [
+        {
+          "title": "README.md（常驻通知、待办与权限）",
+          "url": "https://github.com/ahnafnafee/pinned-calendar/blob/main/README.md"
+        },
+        {
+          "title": "GitHub Release v4.1.3（APK）",
+          "url": "https://github.com/ahnafnafee/pinned-calendar/releases/tag/v4.1.3"
+        }
+      ]
+    }
+  ]
+}
