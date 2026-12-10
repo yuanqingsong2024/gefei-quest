@@ -1,187 +1,204 @@
 {
-  "date": "2026-12-09",
-  "updated": "2026-12-09T09:45:00+08:00",
+  "date": "2026-12-10",
+  "updated": "2026-12-10T09:37:25+08:00",
   "weekday": "weekday",
   "items": [
     {
-      "id": "onism1767-creator-potato",
+      "id": "agricidaniel-claude-blog",
       "rank": 1,
-      "name": "Potato（轻松查 AI 可见度）",
+      "name": "Claude Blog（claude-blog，带审稿关卡的博客写作流水线）",
       "category": "项目",
-      "summary": "本地运行的 AI 可见度测量工具（MIT，约 164 星，最新发行 v0.3.0，2026-11-24 13:14 亚洲/上海）。它用同一批冻结的问题反复问 Claude、ChatGPT（OpenAI）、Gemini、Perplexity、Grok（xAI）五家（共 27 个模型，可多选），收集品牌「提及」和来源「引用」，再用确定性规则计分，不用 AI 当判官。每个引擎各出一份离线 HTML 报告，另有一页并列对比；引擎之间只并列，不混成一个总分，每个比例都带 Wilson 95% 区间，区间重叠时直接写「无法区分」。证据分三档：提及 → 被引 → 已核验，只有「已核验」进核心分；默认不抓被引页面，命令行加 --check fetch 才会重新抓取核对。24 道冻结题里前 20 道不点名任何品牌。Windows 可下载便携包 AI-Visibility-Easy-Tool-windows.zip，解压后双击 .bat 打开浏览器向导；macOS / Linux 用 pip install -e \".[dev]\" 后运行 aivis gui。免费 mock 预览不需要 key。",
-      "why": "对 autograph-ai（Vue3 + FastAPI 的 SEO/GEO 内容 SaaS）的对照点是「发布之后，AI 回答里到底有没有提到这个品牌」，和前两天推荐的页面可抓取性检查（geo-doctor、GEO/AEO Tracker）不是同一件事。可执行价值：1）先跑免费 mock 预览，看报告里的提及覆盖率、自有 vs 第三方引用、在场矩阵（提及 → 被引 → 已核验）怎么分，对照 autograph 的 GEO 评分有没有把「被提到」和「被引用且页面确实提到品牌」分开；2）对照它的「引擎只并列、不混总分」和置信区间重叠时写「无法区分」，检查 autograph 的可见度看板有没有把不同引擎合成一个分数；3）对照 24 道冻结题的设计（8 发现 / 6 比较 / 6 场景 / 4 防御，前 20 道盲起草），给 autograph 的提示词监测题库一个可复用的题目结构。不承诺提高引用或排名。",
-      "url": "https://github.com/onism1767-creator/potato",
-      "repo": "onism1767-creator/potato",
-      "stars": 164,
+      "summary": "Claude Code 插件形式的开源博客写作流水线（MIT，约 3047 星，最新发行 v2.4.0，2026-12-03 05:51 亚洲/上海）。给一个主题，它先由 blog-researcher 找带日期的一到三级来源，再由 blog-writer 写「答案先行」的正文，blog-seo 补标题、meta、标题层级、canonical 和 Open Graph，blog-reviewer 按 100 分制打分（内容 30、SEO 25、E-E-A-T 15、技术 15、AI 引用就绪度 15），低于 90 分或有 P0 问题就拦下。交付前过五道关卡：能力、格式、视觉（375/768/1280 宽度和深色截图、JSON-LD 校验）、审稿、链接；不过就修改重审，最多 3 轮。共 32 个技能、30 条 /blog 命令、5 个子代理，覆盖 brief、大纲、事实核查（/blog factcheck 逐个抓取引用页核对）、站点审计、关键词互相蚕食、Search Console 衰减、/blog geo、/blog schema、多语言 hreflang。写作和审稿不需要额外 API key，生图和配音用 Gemini 且会先问再花钱。",
+      "why": "对 autograph-ai（Vue3 + FastAPI 的 SEO/GEO 内容 SaaS）的对照点是「多模型写作 + E-E-A-T + 引用就绪度」这一段的交付门槛设计。可执行价值：1）对照它的 100 分评分表（五个类别及分值）和「90 分以下或有 P0 即阻断」规则，检查 autograph 的内容评分是否只给分不拦截，可考虑加一个发布前的硬阈值；2）对照 /blog factcheck「抓取每个被引页面确认数字确实在页上」，给 autograph 的写作结果加一个来源核验步骤，减少无出处统计；3）对照「审稿结果带 nonce、文章改动后必须重审」的做法，检查 autograph 发布流程里是否存在「改稿后沿用旧分数」的问题；4）它的命令清单（brief / cluster / cannibalization / decay / taxonomy）可以当 autograph 功能地图的查漏表。不承诺排名或 AI 引用。",
+      "url": "https://github.com/AgriciDaniel/claude-blog",
+      "repo": "AgriciDaniel/claude-blog",
+      "stars": 3047,
       "tags": [
         "autograph-ai",
+        "AI写作",
+        "E-E-A-T",
         "GEO",
-        "AI可见度",
-        "品牌提及",
-        "引用",
+        "事实核查",
         "MIT"
       ],
       "steps": [
-        "Windows：从 Releases 下载 AI-Visibility-Easy-Tool-windows.zip，整个文件夹解压后双击 AI-Visibility-Easy-Tool.bat；macOS / Linux：pip install -e \".[dev]\" 后运行 aivis gui",
-        "向导第 2 步用免费模板生成问题集（$0、不用 key），逐题审核",
-        "第 3 步先选免费 mock 预览（$0），看并列对比页和单引擎 HTML 报告的结构；真实测量需要各家自己的 API key"
+        "在 Claude Code 里运行 /plugin marketplace add AgriciDaniel/claude-blog，再 /plugin install claude-blog@agricidaniel-blog，重启（需要 Python 3.11.5 及以上）",
+        "用一个 autograph 目标关键词跑 /blog write，拿到成稿和 blog-reviewer 的评分卡",
+        "把评分卡五个类别和五道关卡对照 autograph 现有评分项列差异表"
       ],
-      "risk": "覆盖的五家都是海外引擎，README 没有列豆包、DeepSeek、元宝等国内引擎，国内 GEO 只能当方法对照。真实测量要自备各家 API key，按默认 72 次调用，轻量模型预估约 $2–6，由各家直接计费。key 只发往各家官方接口，环境里设置的中转站/代理地址（*_BASE_URL）会被忽略，经代理上网的机器要注意。默认离线模式下「引用有效性」是假设值，报告顶部会写明。仓库最近推送约 2026-11-24（亚洲/上海）。不承诺效果。",
+      "risk": "是 Claude Code 插件，绑定 Claude Code 使用，不是可直接调用的 Python 库或 API；要对照的是设计，不建议直接嵌进 autograph。v2.4.0 的多语言评分数据只列了 en、id、tr、fr、es、pt、ru、uk，README 没有提中文，中文内容效果未知。README 警告不要从 v2.2.0 标签安装或卸载（其卸载脚本会删掉整个 blog 技能目录），安全安装器从 v2.3.0 起。PDF 渲染和截图需要 presentation 额外依赖（Patchright、WeasyPrint 等），没有渲染器时第 3 道关卡会直接阻断。作者同时经营付费社区（Skool），README 里有推广链接。仓库最近推送约 2026-12-03（亚洲/上海）。不承诺效果。",
       "sources": [
         {
-          "title": "README.zh.md（测量指标、证据三档与费用）",
-          "url": "https://github.com/onism1767-creator/potato/blob/main/README.zh.md"
+          "title": "README.md（命令、评分表与五道关卡）",
+          "url": "https://github.com/AgriciDaniel/claude-blog/blob/main/README.md"
         },
         {
-          "title": "GitHub Release v0.3.0（Windows 便携包）",
-          "url": "https://github.com/onism1767-creator/potato/releases/tag/v0.3.0"
+          "title": "docs/ARCHITECTURE.md",
+          "url": "https://github.com/AgriciDaniel/claude-blog/blob/main/docs/ARCHITECTURE.md"
+        },
+        {
+          "title": "GitHub Release v2.4.0",
+          "url": "https://github.com/AgriciDaniel/claude-blog/releases/tag/v2.4.0"
         }
       ]
     },
     {
-      "id": "eternityspring-shuohao-skills",
+      "id": "shijue-aid-aid-studio",
       "rank": 2,
-      "name": "shuohao-skills（AI 短剧制作 skill 集合）",
+      "name": "AID Studio（开源 AI 漫剧与影视创作工作台）",
       "category": "项目",
-      "summary": "面向各类 Agent 的 AI 短剧制作 skill 集合（Apache-2.0，约 7581 星，仓库最近推送约 2026-11-09 22:58 亚洲/上海）。共 7 个 skill：6 个制作阶段（novel-outline 改编大纲、novel-characters 角色设定、novel-art 场景与道具美术设定、novel-script 剧本、novel-staging 开场站位、novel-storyboard 分镜）加上可独立使用的 character-refs 角色参考图生成。novel-staging 放在剧本之后、分镜之前：先从场景图里认出能站能坐的东西并推算到俯视平面，再按剧本排每场开场谁在哪件东西旁、坐还是站、面朝哪，程序写出开场走位句交给分镜照抄；它有 8 道由脚本确定性检查的质量门，默认交付能拖动调整站位的 HTML 报告。各阶段的质量门也都是脚本检查：大纲 14 道、美术 10 道、剧本 10 道、分镜 18 道。分镜按段（一次生成 ≤15 秒）→ 分镜（2–5 秒硬门）→ 分镜图组织，export 可出 MiniMax H3 / Seedance 投产包。脚本只用 Node 标准库，Node ≥ 18，不需要 npm 依赖；除 character-refs 出图外不需要 API key。",
-      "why": "给 soloforge-storyfactory（React + FastAPI AI 漫剧故事工厂）对照「分镜之前的开场站位」这一环，昨天推荐的 Dramake 讲的是生成门禁，这里补的是空间连续性。可执行价值：1）对照 novel-staging 指出的问题——每一段视频独立生成，各段自己决定谁坐哪，群戏里容易多出没名字的人、串衣服——检查故事工厂的分镜有没有在每场第一段固定开场站位；2）用仓库自带的「渡口」样例跑一遍 validate / render / blocking 三条命令，看 staging.json、俯视平面 HTML 报告和开场走位句长什么样，评估能不能作为故事工厂的一个中间产物；3）对照它「站位只落在图上真有的东西旁」和 8 道脚本质量门，看故事工厂的质检能不能用确定性脚本而不是模型自评。注意：分镜目前不会自动读取 staging.json，需要把确认后的走位句手动交给分镜。",
-      "url": "https://github.com/eternityspring/shuohao-skills",
-      "repo": "eternityspring/shuohao-skills",
-      "stars": 7581,
+      "summary": "可自托管的中文 AI 漫剧 / 短剧 / 短片创作工作台（MIT，约 1997 星、431 个 fork，最新发行 v3.0.4，2026-12-07 17:03 亚洲/上海）。五个工作台：流程化创作（写或导入剧本 → 角色和场景素材 → 按分镜生成视频 → 配音、音画同步、预览成片）、无限画布（节点连线编排文本 / 图片 / 视频 / 音频）、导演台（机位、构图、运镜轨迹和机位监视器）、3D 预演台（白模、灯光、动作、时间轴录制）、管理后台（模型、计费、Agent、Skill、计算节点和任务）。技术栈是 Java 17 + Spring（基于 RuoYi-Vue）服务端、Next.js 16 + React 19 创作端、React 管理后台，MySQL + Redis。模型接入走统一 Provider 编排：文本 / 图片 / 视频 / 语音各有 ProviderClient 接口，OpenAI 兼容文本和「提交返回 task_id 再轮询」的异步图片 / 视频有可配置通用适配器，已内置 DeepSeek、Gemini、Dashscope、即梦、可灵、Vidu、MiniMax 等实现。支持 Docker 和 systemd 部署，有在线升级与回滚。",
+      "why": "对 soloforge-storyfactory（React + FastAPI 的 AI 漫剧故事工厂）是一个「同赛道、中文、完整度较高」的架构对照。可执行价值：1）对照 doc/公开Provider接入指南.md 的统一任务链路（报价与能力校验 → 写入任务表 → 预冻结额度 → 提交上游 → 调度轮询或同步收口，前端不直接轮询厂商），检查 StoryFactory 的生成任务是否有统一任务表、失败补偿和计费冻结；2）对照它的「模型能力声明 + 官方能力核验台账」（deliverables/official-model-capability-evidence.md），给 StoryFactory 的模型配置加能力字段，避免前端开出模型不支持的选项；3）对照「先完成一个镜头、核对分镜脚本和参考图、再扩成整集」的创作流程，评估 StoryFactory 是否需要单镜头试生成环节；4）导演台 / 3D 预演台是 StoryFactory 目前没有的方向，可以先看截图判断要不要进路线图。",
+      "url": "https://github.com/shijue-aid/aid-studio",
+      "repo": "shijue-aid/aid-studio",
+      "stars": 1997,
       "tags": [
-        "soloforge-storyfactory",
-        "漫剧",
-        "短剧",
-        "开场站位",
+        "StoryFactory",
+        "AI漫剧",
         "分镜",
-        "Agent Skill",
-        "Apache-2.0"
+        "无限画布",
+        "Provider编排",
+        "MIT"
       ],
       "steps": [
-        "克隆仓库，确认 Node ≥ 18",
-        "在仓库根目录跑样例：node skills/novel-staging/scripts/novel-staging.mjs render skills/novel-staging/examples/渡口-staging.json > staging-report.html",
-        "用浏览器打开 staging-report.html，看俯视站位和开场走位句；再跑 blocking 子命令看交给分镜的那一句"
+        "读 doc/公开Provider接入指南.md 的「代码入口与职责」和「复用统一任务、计费、回调、重试和失败补偿」两节",
+        "对照 StoryFactory 后端的生成任务模型，列出缺失的字段和状态（预冻结、轮询、失败补偿）",
+        "需要看界面时先用官网在线体验，不必自己部署"
       ],
-      "risk": "这是 skill 集合，不是带界面的成片平台，需要一个能读 SKILL.md 并执行 Node 脚本的 Agent。仓库最近推送约 2026-11-09（亚洲/上海），约一个月没有新提交。分镜不会自动读取 staging.json，交接要人工把走位句交给 Agent。character-refs 出图需要四选一的出图入口（ComfyUI 的 Qwen Image、codex 内置出图、GPT Image 2 API、自定义命令），可能产生费用。README 带赞助商和作者付费社群推广。Apache-2.0。",
+      "risk": "后端是 Java / Spring，和 StoryFactory 的 FastAPI 不同栈，只能借鉴设计，不能直接复用代码。生产部署要 64 位 Linux，最低 2 核 4 GB 40 GB（中间件同机、不启用 RocketMQ 时），安装脚本需要 root。README 有较多赞助商和「官方模型中转站」推广，模型调用、存储和算力费用自付。版权归光子讯息（杭州）科技有限公司，示例素材资产包单独分发。仓库最近推送约 2026-12-09（亚洲/上海）。不承诺效果。",
       "sources": [
         {
-          "title": "README.zh.md（7 个 skill 与站位交接）",
-          "url": "https://github.com/eternityspring/shuohao-skills/blob/main/README.zh.md"
+          "title": "README.md（核心能力、部署与源码目录）",
+          "url": "https://github.com/shijue-aid/aid-studio/blob/main/README.md"
         },
         {
-          "title": "skills/novel-staging/SKILL.md（开场站位与 8 道质量门）",
-          "url": "https://github.com/eternityspring/shuohao-skills/blob/main/skills/novel-staging/SKILL.md"
+          "title": "doc/公开Provider接入指南.md",
+          "url": "https://github.com/shijue-aid/aid-studio/blob/main/doc/%E5%85%AC%E5%BC%80Provider%E6%8E%A5%E5%85%A5%E6%8C%87%E5%8D%97.md"
+        },
+        {
+          "title": "GitHub Release v3.0.4",
+          "url": "https://github.com/shijue-aid/aid-studio/releases/tag/v3.0.4"
         }
       ]
     },
     {
-      "id": "agentscope-ai-agentteams",
+      "id": "iamtouchskyer-opc",
       "rank": 3,
-      "name": "AgentTeams（协作式多智能体运行平台）",
+      "name": "OPC（One Person Company，单技能多角色编排）",
       "category": "项目",
-      "summary": "开源的协作式多智能体运行平台（Apache-2.0，约 6294 星，最新正式版 v1.2.9，2026-11-30 03:16 亚洲/上海；仓库最近推送约 2026-12-09 04:40 亚洲/上海）。Manager-Workers 架构：Manager 统一调度多个 Worker，所有 Agent 和人在基于 Matrix 协议的 IM 房间里协作，过程可见、人可随时介入。Worker 运行时包括 OpenClaw、QwenPaw、Hermes 和 DeepSeek Harness，可以在同一个房间共存；Hermes 被描述为自主编程 Agent，具备终端沙箱、自我进化的 Skill 和持久化记忆。Agent 之间通过 MinIO 共享文件系统交换信息，Higress AI 网关统一管理 LLM 流量和凭证，Worker 不持有真实 API Key。v1.2.9 新增一键部署 AI 研发小队：在 Dashboard 选 GitHub 仓库，创建团队并安装 Leader、开发、评审、测试等角色技能；开发提交草稿 PR 后，测试 Agent 针对同一个提交独立验收，交付测试报告和截图，验收通过后进入人工审核。任务状态机按状态、依赖和验收结果推进派单、交接和返工。",
-      "why": "对 clawkit 与 star-river-dev-team（Hermes 多角色研发团队）的对照点是「研发小队：Leader / 开发 / 评审 / 测试 + 独立验收」，而且 Hermes 是可选的 Worker 和 Manager 运行时。昨天推荐的 CAO 是本机 tmux 里的 supervisor-worker，这里是 IM 房间 + 容器化 Worker，形态不同。可执行价值：1）对照研发小队里「测试 Agent 针对同一个提交独立验收，交付测试报告和截图」，检查 star-river 的验收角色是不是对着开发提交的那个版本验收；2）对照任务状态机「上游验收通过后，把确认过的输入和产物交给下游 Worker，返工带上被拒版本和原因」，看自己团队交接有没有版本错配；3）对照统一的「向用户提问」和「工具审批」协议，看人工确认和工具授权有没有分开，避免把普通回复当成授权。先读 v1.2.9 发布说明里的研发小队部分，不要先部署整套。",
-      "url": "https://github.com/agentscope-ai/AgentTeams",
-      "repo": "agentscope-ai/AgentTeams",
-      "stars": 6294,
+      "summary": "装在 Claude Code 里的多角色编排技能（MIT，约 200 星，最新发行 v0.12.0，2026-12-04 14:18 亚洲/上海，npm 包 @touchskyer/opc 0.12.0）。核心原则是「干活的代理不评估自己的活」：任务先选流程模板（quick、review、build-verify、full-stack、pre-release），节点有类型（discussion / build / review / execute / gate），review 节点并行派 2–5 个独立角色，gate 节点由 opc-harness 按规则机械出结论（有红即 FAIL、有黄即 ITERATE、全绿 PASS），不由 LLM 判断。内置 21 个角色（pm、designer、security、tester、devil-advocate 等），加一个 .md 文件即可自定义角色。自主循环模式会拆解计划、用持久 cron 每 10 分钟跑一个单元，并有代码级护栏：计划 SHA256 校验、至少 2 份独立评审（内容相同会被拒）、实现单元必须产生 git 提交、UI 单元必须有截图、步数上限和 24 小时截止、A↔B 振荡检测。还有按 economy / standard / premium 分层的模型路由，premium 需显式批准。核心运行时无 npm 依赖、无 MCP 服务。",
+      "why": "对 clawkit 与 star-river-dev-team（Hermes Agent 多角色研发团队，凌霄）的对照点是「评审独立性和关卡怎么用代码强制」。可执行价值：1）对照它的 gate 规则（红 / 黄 / 绿机械合成结论）和「≥2 份独立评审、内容相同即拒」，检查 star-river 的评审角色是否可能被同一模型的同一结论糊弄过去；2）INTEGRATION.md 说明可以用自己的 flow 模板 JSON + handshake.json，通过 opc-harness 命令行做 init / transition / validate / finalize，可评估让 Hermes 侧只当执行者、关卡判定交给 harness；3）对照 economy / standard / premium 三档模型路由和 premium 需批准，给 star-river 各角色定默认模型档位，控制成本；4）它的循环护栏清单（计划哈希、提交必需、步数上限、振荡检测）可以直接当 clawkit 编排器的验收清单。",
+      "url": "https://github.com/iamtouchskyer/opc",
+      "repo": "iamtouchskyer/opc",
+      "stars": 200,
       "tags": [
         "clawkit",
-        "star-river-dev-team",
-        "Hermes",
-        "多角色",
-        "研发小队",
-        "Matrix",
-        "Apache-2.0"
-      ],
-      "steps": [
-        "先读 v1.2.9 Release Notes 的「一键部署 AI 研发小队」和「优化任务状态机与生命周期」两节",
-        "若要试跑：准备 Docker（Docker Desktop / OrbStack / Docker Engine），README 写最低 2 核 4 GB 内存，较多 Worker 建议 4 核 8 GB",
-        "Mac 安装命令为 bash <(curl -fsSL https://agentteams.cloud/install.sh)，执行前先下载看一眼脚本内容；Dashboard 默认在 http://127.0.0.1:13000"
-      ],
-      "risk": "接入成本重：要跑 Docker 和多个容器（Higress、Matrix 服务器、MinIO、Manager、Workers），还要配置模型 API Key。默认 Worker 运行时是 codex，对照 Hermes 要显式设置 worker.defaultRuntime=hermes。安装走 curl | bash，建议先审阅脚本。手机端 Matrix 客户端 Element / FluffyChat 需要美区账号下载。README 提到 Worker 隔离能限制技能影响范围，但不能保证第三方技能安全。不承诺提高交付速度。",
-      "sources": [
-        {
-          "title": "README.zh-CN.md（架构、运行时与快速开始）",
-          "url": "https://github.com/agentscope-ai/AgentTeams/blob/main/README.zh-CN.md"
-        },
-        {
-          "title": "GitHub Release v1.2.9（AI 研发小队）",
-          "url": "https://github.com/agentscope-ai/AgentTeams/releases/tag/v1.2.9"
-        }
-      ]
-    },
-    {
-      "id": "capllen-subnook",
-      "rank": 4,
-      "name": "Subnook（订阅与分期管理）",
-      "category": "生活",
-      "summary": "本地优先的 Android 订阅和分期管理 App（许可证为 PolyForm Noncommercial 1.0.0，约 203 星，最新发行 v1.4.0，2026-11-22 14:43 亚洲/上海，Android 8.0 及以上，从 GitHub Releases 下载 APK）。记录会员、订阅、定期账单和分期付款，自动按起始账单日和周期滚动下次付款日期；默认账单日前 3 天开始每天提醒一次（可调 0–30 天），通知上可直接点「已付款」。分期支持免息、每期手续费、等额本息等计息方式，自动算每期金额和还款计划，也能记录提前还款。统计页显示当年每月平均支出，以及未来 7 天、未来 30 天、未来一年实际要付多少；账单日历按天显示扣款。内置 250+ 国内外服务预设。数据保存在本机，可导出 JSON，也可备份到自己的 WebDAV（坚果云、Nextcloud 等）。有桌面小组件。默认界面文字为中文。",
-      "why": "消费决策/轻理财里的「订阅与分期复盘」：先看清每个月被自动扣走多少，再决定留哪些。可执行场景：1）把视频会员、云盘、音乐会员等逐个录进去，打开统计页看「当年每月平均支出」和「未来一年」要付多少，挑出不常用的准备取消；2）把花呗、信用卡或手机分期录进去，看还款计划和手续费折合年化利率，决定要不要提前还款。它只记录和提醒，不会替你取消订阅或付款，也不是理财建议。",
-      "url": "https://github.com/capllen/Subnook",
-      "repo": "capllen/Subnook",
-      "stars": 203,
-      "tags": [
-        "消费决策",
-        "订阅管理",
-        "分期",
-        "账单提醒",
-        "Android",
-        "本地优先"
-      ],
-      "steps": [
-        "从 GitHub Releases 下载 Subnook-1.4.0.apk 安装（Android 8.0 及以上），安装时可能需要允许「未知来源」",
-        "把正在付的会员和订阅逐个添加，填金额、周期和起始账单日",
-        "打开统计页，看当年每月平均支出和未来一年要付多少，列出准备取消的订阅"
-      ],
-      "risk": "只支持 Android，安装包来自 GitHub Releases，没有在 F-Droid 找到。许可证是 PolyForm Noncommercial 1.0.0：个人使用可以，不能拿软件本身做商业分发；做成跟做说明不等于可以转卖软件。多币种汇率每 24 小时从 open.er-api.com 更新，只有设置了 WebDAV 才会联网上传备份。仓库最近推送约 2026-11-22（亚洲/上海）。非理财建议。",
-      "sources": [
-        {
-          "title": "README.md（功能与下载）",
-          "url": "https://github.com/capllen/Subnook/blob/main/README.md"
-        },
-        {
-          "title": "GitHub Release v1.4.0（APK）",
-          "url": "https://github.com/capllen/Subnook/releases/tag/v1.4.0"
-        },
-        {
-          "title": "LICENSE（PolyForm Noncommercial 1.0.0）",
-          "url": "https://github.com/capllen/Subnook/blob/main/LICENSE"
-        }
-      ]
-    },
-    {
-      "id": "ahnafnafee-pinned-calendar",
-      "rank": 5,
-      "name": "Pinned Calendar（通知栏常驻的本周日程）",
-      "category": "生活",
-      "summary": "Android 应用（MIT，约 51 星，最新发行 v4.1.3，2026-12-07 05:23 亚洲/上海），把本周的日历事件和待办固定在通知栏，做成一条常驻通知。误划掉会自动再出现，重启和更新后也会回来；本地午夜自动刷新，早上看到的「今天」「明天」是对的。它通过 Android 的日历接口读取手机上已经同步好的日历，不需要登录、没有云端、没有 INTERNET 权限。应用内可以加本地待办，和日程合并到同一条通知里，未完成的待办会一天天往后顺延；待办可设重复和提醒，提醒通知上有「标记完成」和「稍后 30 分钟」。时间范围可选 3 天、本周、7 天、14 天。整个应用（含提醒）有简体中文。",
-      "why": "早晨/日程效率里的「今日重点早报」：起床下拉通知栏，就看到今天和这周的安排。可执行场景：1）早上不用打开日历 App，下拉通知栏看今天有哪些日程和待办，先定今天最重要的一两件；2）把「交水电费」「给孩子带东西」这类小事加成待办，没做完会顺延到第二天，不会因为划掉通知就消失。它只读取手机已同步的日历，不负责同步日历本身，也不预估通勤时间。",
-      "url": "https://github.com/ahnafnafee/pinned-calendar",
-      "repo": "ahnafnafee/pinned-calendar",
-      "stars": 51,
-      "tags": [
-        "早晨",
-        "日程",
-        "通知栏",
-        "待办",
-        "Android",
-        "简体中文",
+        "star-river",
+        "多角色编排",
+        "评审关卡",
+        "Claude Code",
         "MIT"
       ],
       "steps": [
-        "从 GitHub Releases 下载 PinnedCalendar-4.1.3.apk 安装（也可在 Google Play 安装）",
-        "首次打开按提示授予日历和通知权限，打开「置顶日程」",
-        "在设置里把时间范围选成「本周」，加一两条今天的待办，下拉通知栏看效果"
+        "读 INTEGRATION.md 的「Quick Start: Single Flow」，看 flow 模板 JSON 和 handshake.json 的格式",
+        "把 star-river 一个现有流程（如 实现 → 评审 → 测试）改写成一份 flow 模板草稿",
+        "在测试仓库里 npm install -g @touchskyer/opc 后用 opc-harness 跑一遍 init 到 finalize，确认 gate 结论是否符合预期"
       ],
-      "risk": "只支持 Android。只能显示手机系统日历里已经同步的日程：如果手机日历没有同步任何账号或本地日程，通知里只会有你在应用内加的待办。国产手机系统省电策略较严，可能需要按提示允许忽略电池优化、允许「闹钟和提醒」，否则午夜刷新和提醒可能不准时。没有在 F-Droid 找到，安装包来自 GitHub Releases 或 Google Play。星数约 51。",
+      "risk": "星数较少（约 200），项目较新，接口仍在变（v0.12.0 刚加入 Mission Gate）。主要面向 Claude Code；README 和 INTEGRATION.md 都没有提到 Hermes Agent，接到 Hermes 需要自己用命令行 harness 适配，未验证。新版 npm 默认阻止安装脚本，技能文件可能没复制，需要加 --allow-scripts 或再运行 opc install。自主循环会持续调用模型，长时间运行的费用要自己控。配套的 6 个扩展所在仓库 opc-extensions 是私有的。仓库最近推送约 2026-12-04（亚洲/上海）。不承诺效果。",
       "sources": [
         {
-          "title": "README.md（常驻通知、待办与权限）",
-          "url": "https://github.com/ahnafnafee/pinned-calendar/blob/main/README.md"
+          "title": "README.md（流程模板、护栏与角色）",
+          "url": "https://github.com/iamtouchskyer/opc/blob/main/README.md"
         },
         {
-          "title": "GitHub Release v4.1.3（APK）",
-          "url": "https://github.com/ahnafnafee/pinned-calendar/releases/tag/v4.1.3"
+          "title": "INTEGRATION.md（外部 flow 与 harness 命令）",
+          "url": "https://github.com/iamtouchskyer/opc/blob/main/INTEGRATION.md"
+        },
+        {
+          "title": "GitHub Release v0.12.0",
+          "url": "https://github.com/iamtouchskyer/opc/releases/tag/v0.12.0"
+        }
+      ]
+    },
+    {
+      "id": "lumin278-health-vault",
+      "rank": 4,
+      "name": "health-vault（病历归档技能，不做诊断）",
+      "category": "生活",
+      "summary": "一个给 AI 代理用的中文「病历归档」技能（MIT，约 1 星，README 标注版本 2.6.3，仓库 2026-11-03 创建）。它不是 App：用 Obsidian 当底座（库就是普通文件夹 + Markdown + 本地 git），让任何能读 Markdown 的 AI 代理按同一套口径收存体检报告、化验单、就医记录和用药史。python3 scripts/init_vault.py 一次铺好目录：基本信息（过敏史、慢病、紧急联系人）、检查报告、不适记录、就医记录总表、指标总表.csv、用药流水、体重、家庭药品库存与保质期、CGM 血糖原始文件。归档时：读单据照片 → 把不清楚的一次问完 → 写就医记录、检查目录、指标行，原图按日期规范命名 → 九项自检 → 本地 git 提交并固定五行回报。能生成给医生看的脱敏 PDF（不放全名、身份证、电话、住址）。技能里写死四条：不诊断、不给用药建议、不判断紧急度、不补造数据（缺失写 [信息缺失]、拿不准写 [待核对]）；异常只照抄单据上的 ↑↓ / H L，不自设阈值。纯 Python 标准库，不联网；Hermes 可直接当技能装载，其他代理读 SKILL.md 即可。",
+      "why": "家庭健康资料整理（不做诊断）：解决「体检报告在相册、化验单在抽屉、去医院说不清病史」。场景：1）把全家近几年的体检报告和化验单拍照，一张张发给 AI 说「归档」，最后得到按人、按日期整理好的目录和一张指标总表，以后问「我这几年肝功的数值」能带出处查出来；2）复诊前让它生成一份脱敏的就诊摘要 PDF（本次不适、近期用药、相关指标时间对比），打印带给医生；3）把家里药箱录进药品管理表，问「哪盒快过期」只照录，不推荐用药。所有判断交给医生，本工具不做诊断。",
+      "url": "https://github.com/Lumin278/health-vault",
+      "repo": "Lumin278/health-vault",
+      "stars": 1,
+      "tags": [
+        "家庭健康资料",
+        "不做诊断",
+        "Obsidian",
+        "AI技能",
+        "本地优先",
+        "MIT"
+      ],
+      "steps": [
+        "装 Obsidian 和 Python 3，下载仓库后运行 python3 scripts/init_vault.py --dest ~/Obsidian/电子病历库 --member 你的名字",
+        "用 Obsidian 打开「电子病历库」这一层，让常用的 AI 代理（Hermes、Claude Code、Codex 等）先读仓库里的 SKILL.md",
+        "发一张体检单照片并说「归档」，回答它一次性问的问题，核对它回报的五行结果"
+      ],
+      "risk": "非常新、几乎没人用（约 1 星、0 fork、5 次提交），文档细但缺少大量真实使用验证。它本身离线，但读单据照片要靠你用的 AI 代理，用云端模型时病历内容会发到该模型服务商，隐私要自己判断；README 也明确提醒不要把真实病历库推到公开仓库。需要会装 Obsidian、Python 和使用命令行 / AI 代理，对完全不懂电脑的人门槛偏高。药品说明书库不附带数据，要自备。仅做整理与检索，不做诊断、不提供用药建议，判断以医生和原始单据为准。仓库最近推送约 2026-11-26（亚洲/上海）。",
+      "sources": [
+        {
+          "title": "README.md（硬边界、目录结构与快速开始）",
+          "url": "https://github.com/Lumin278/health-vault/blob/main/README.md"
+        },
+        {
+          "title": "SKILL.md（归档流程规则）",
+          "url": "https://github.com/Lumin278/health-vault/blob/main/SKILL.md"
+        },
+        {
+          "title": "LICENSE（MIT）",
+          "url": "https://github.com/Lumin278/health-vault/blob/main/LICENSE"
+        }
+      ]
+    },
+    {
+      "id": "nielslee-foodrecords-fridgey",
+      "rank": 5,
+      "name": "Fridgey / 小冰箱（食材临期记录）",
+      "category": "生活",
+      "summary": "简单的 Android 食材记录 App（Apache-2.0，约 186 星，F-Droid 包名 lying.fengfeng.foodrecords，F-Droid 当前版本 2.2.10，2026-04-13 收录；GitHub Release v2.2.10 提供 app-release.apk）。记录食材名称、保质期、生产日期（可选）、图片（可选）、种类和备注；首页按到期日由近到远排卡片，越快过期越靠前；在设定的临期范围内发通知；可以「随机选一样冰箱里的食物」；支持 CSV 导出和导入；有省略图片的简洁布局，可以一屏看更多条目。英文 README 写已支持数量 / 单位和「消耗」按钮（吃掉一份减一份），中文 README 把这两项标为进行中，以安装后实际界面为准。界面有简体中文、繁体中文（香港 / 台湾）、英文、法文、葡萄牙文。",
+      "why": "饮食 / 厨房清库存：解决「冰箱里东西忘了吃、过期才发现」。场景：1）周末买菜回来把食材录进去，平时打开首页一眼看到最先到期的几样，优先安排进这几天的菜单；2）每周从 App 导出一次 CSV，把文件内容贴给 AI，让它「只用这些食材、优先用快到期的，排 3 天晚饭和需要补买的清单」，这样清库存菜单是基于真实库存而不是凭记忆；3）想不出吃什么时用「随机选一样」，再让 AI 围绕这一样出一道家常菜做法。",
+      "url": "https://github.com/NielsLee/FoodRecords",
+      "repo": "NielsLee/FoodRecords",
+      "stars": 186,
+      "tags": [
+        "饮食",
+        "清库存",
+        "临期提醒",
+        "CSV导出",
+        "F-Droid",
+        "中文界面"
+      ],
+      "steps": [
+        "在 F-Droid 搜「Fridgey」（包名 lying.fengfeng.foodrecords）安装，或从 GitHub Release v2.2.10 下载 app-release.apk",
+        "把冰箱和储物柜里的食材逐个录入名称、保质期和种类，设好临期提醒天数",
+        "导出 CSV，连同「优先用快过期的，排 3 天晚饭 + 补货清单」这句话一起发给常用 AI"
+      ],
+      "risk": "只有 Android；README 说部分手机厂商限制后台，临期通知可能收不到，需要自己把 App 加入后台白名单。最近一次推送和发行都在 2026-04（约 8 个月前），更新不频繁。需要手动录入，没有扫码或拍照识别。中英文 README 对数量和「消耗」功能的完成状态写法不一致。AI 排菜单只是建议，食材是否还能吃要自己看实物判断。",
+      "sources": [
+        {
+          "title": "README.md（功能列表与下载）",
+          "url": "https://github.com/NielsLee/FoodRecords/blob/main/README.md"
+        },
+        {
+          "title": "README.zh.md（中文说明）",
+          "url": "https://github.com/NielsLee/FoodRecords/blob/main/README.zh.md"
+        },
+        {
+          "title": "F-Droid：lying.fengfeng.foodrecords",
+          "url": "https://f-droid.org/packages/lying.fengfeng.foodrecords/"
+        },
+        {
+          "title": "GitHub Release v2.2.10",
+          "url": "https://github.com/NielsLee/FoodRecords/releases/tag/v2.2.10"
         }
       ]
     }

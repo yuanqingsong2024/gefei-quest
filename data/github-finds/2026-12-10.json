@@ -1,0 +1,206 @@
+{
+  "date": "2026-12-10",
+  "updated": "2026-12-10T09:37:25+08:00",
+  "weekday": "weekday",
+  "items": [
+    {
+      "id": "agricidaniel-claude-blog",
+      "rank": 1,
+      "name": "Claude Blog（claude-blog，带审稿关卡的博客写作流水线）",
+      "category": "项目",
+      "summary": "Claude Code 插件形式的开源博客写作流水线（MIT，约 3047 星，最新发行 v2.4.0，2026-12-03 05:51 亚洲/上海）。给一个主题，它先由 blog-researcher 找带日期的一到三级来源，再由 blog-writer 写「答案先行」的正文，blog-seo 补标题、meta、标题层级、canonical 和 Open Graph，blog-reviewer 按 100 分制打分（内容 30、SEO 25、E-E-A-T 15、技术 15、AI 引用就绪度 15），低于 90 分或有 P0 问题就拦下。交付前过五道关卡：能力、格式、视觉（375/768/1280 宽度和深色截图、JSON-LD 校验）、审稿、链接；不过就修改重审，最多 3 轮。共 32 个技能、30 条 /blog 命令、5 个子代理，覆盖 brief、大纲、事实核查（/blog factcheck 逐个抓取引用页核对）、站点审计、关键词互相蚕食、Search Console 衰减、/blog geo、/blog schema、多语言 hreflang。写作和审稿不需要额外 API key，生图和配音用 Gemini 且会先问再花钱。",
+      "why": "对 autograph-ai（Vue3 + FastAPI 的 SEO/GEO 内容 SaaS）的对照点是「多模型写作 + E-E-A-T + 引用就绪度」这一段的交付门槛设计。可执行价值：1）对照它的 100 分评分表（五个类别及分值）和「90 分以下或有 P0 即阻断」规则，检查 autograph 的内容评分是否只给分不拦截，可考虑加一个发布前的硬阈值；2）对照 /blog factcheck「抓取每个被引页面确认数字确实在页上」，给 autograph 的写作结果加一个来源核验步骤，减少无出处统计；3）对照「审稿结果带 nonce、文章改动后必须重审」的做法，检查 autograph 发布流程里是否存在「改稿后沿用旧分数」的问题；4）它的命令清单（brief / cluster / cannibalization / decay / taxonomy）可以当 autograph 功能地图的查漏表。不承诺排名或 AI 引用。",
+      "url": "https://github.com/AgriciDaniel/claude-blog",
+      "repo": "AgriciDaniel/claude-blog",
+      "stars": 3047,
+      "tags": [
+        "autograph-ai",
+        "AI写作",
+        "E-E-A-T",
+        "GEO",
+        "事实核查",
+        "MIT"
+      ],
+      "steps": [
+        "在 Claude Code 里运行 /plugin marketplace add AgriciDaniel/claude-blog，再 /plugin install claude-blog@agricidaniel-blog，重启（需要 Python 3.11.5 及以上）",
+        "用一个 autograph 目标关键词跑 /blog write，拿到成稿和 blog-reviewer 的评分卡",
+        "把评分卡五个类别和五道关卡对照 autograph 现有评分项列差异表"
+      ],
+      "risk": "是 Claude Code 插件，绑定 Claude Code 使用，不是可直接调用的 Python 库或 API；要对照的是设计，不建议直接嵌进 autograph。v2.4.0 的多语言评分数据只列了 en、id、tr、fr、es、pt、ru、uk，README 没有提中文，中文内容效果未知。README 警告不要从 v2.2.0 标签安装或卸载（其卸载脚本会删掉整个 blog 技能目录），安全安装器从 v2.3.0 起。PDF 渲染和截图需要 presentation 额外依赖（Patchright、WeasyPrint 等），没有渲染器时第 3 道关卡会直接阻断。作者同时经营付费社区（Skool），README 里有推广链接。仓库最近推送约 2026-12-03（亚洲/上海）。不承诺效果。",
+      "sources": [
+        {
+          "title": "README.md（命令、评分表与五道关卡）",
+          "url": "https://github.com/AgriciDaniel/claude-blog/blob/main/README.md"
+        },
+        {
+          "title": "docs/ARCHITECTURE.md",
+          "url": "https://github.com/AgriciDaniel/claude-blog/blob/main/docs/ARCHITECTURE.md"
+        },
+        {
+          "title": "GitHub Release v2.4.0",
+          "url": "https://github.com/AgriciDaniel/claude-blog/releases/tag/v2.4.0"
+        }
+      ]
+    },
+    {
+      "id": "shijue-aid-aid-studio",
+      "rank": 2,
+      "name": "AID Studio（开源 AI 漫剧与影视创作工作台）",
+      "category": "项目",
+      "summary": "可自托管的中文 AI 漫剧 / 短剧 / 短片创作工作台（MIT，约 1997 星、431 个 fork，最新发行 v3.0.4，2026-12-07 17:03 亚洲/上海）。五个工作台：流程化创作（写或导入剧本 → 角色和场景素材 → 按分镜生成视频 → 配音、音画同步、预览成片）、无限画布（节点连线编排文本 / 图片 / 视频 / 音频）、导演台（机位、构图、运镜轨迹和机位监视器）、3D 预演台（白模、灯光、动作、时间轴录制）、管理后台（模型、计费、Agent、Skill、计算节点和任务）。技术栈是 Java 17 + Spring（基于 RuoYi-Vue）服务端、Next.js 16 + React 19 创作端、React 管理后台，MySQL + Redis。模型接入走统一 Provider 编排：文本 / 图片 / 视频 / 语音各有 ProviderClient 接口，OpenAI 兼容文本和「提交返回 task_id 再轮询」的异步图片 / 视频有可配置通用适配器，已内置 DeepSeek、Gemini、Dashscope、即梦、可灵、Vidu、MiniMax 等实现。支持 Docker 和 systemd 部署，有在线升级与回滚。",
+      "why": "对 soloforge-storyfactory（React + FastAPI 的 AI 漫剧故事工厂）是一个「同赛道、中文、完整度较高」的架构对照。可执行价值：1）对照 doc/公开Provider接入指南.md 的统一任务链路（报价与能力校验 → 写入任务表 → 预冻结额度 → 提交上游 → 调度轮询或同步收口，前端不直接轮询厂商），检查 StoryFactory 的生成任务是否有统一任务表、失败补偿和计费冻结；2）对照它的「模型能力声明 + 官方能力核验台账」（deliverables/official-model-capability-evidence.md），给 StoryFactory 的模型配置加能力字段，避免前端开出模型不支持的选项；3）对照「先完成一个镜头、核对分镜脚本和参考图、再扩成整集」的创作流程，评估 StoryFactory 是否需要单镜头试生成环节；4）导演台 / 3D 预演台是 StoryFactory 目前没有的方向，可以先看截图判断要不要进路线图。",
+      "url": "https://github.com/shijue-aid/aid-studio",
+      "repo": "shijue-aid/aid-studio",
+      "stars": 1997,
+      "tags": [
+        "StoryFactory",
+        "AI漫剧",
+        "分镜",
+        "无限画布",
+        "Provider编排",
+        "MIT"
+      ],
+      "steps": [
+        "读 doc/公开Provider接入指南.md 的「代码入口与职责」和「复用统一任务、计费、回调、重试和失败补偿」两节",
+        "对照 StoryFactory 后端的生成任务模型，列出缺失的字段和状态（预冻结、轮询、失败补偿）",
+        "需要看界面时先用官网在线体验，不必自己部署"
+      ],
+      "risk": "后端是 Java / Spring，和 StoryFactory 的 FastAPI 不同栈，只能借鉴设计，不能直接复用代码。生产部署要 64 位 Linux，最低 2 核 4 GB 40 GB（中间件同机、不启用 RocketMQ 时），安装脚本需要 root。README 有较多赞助商和「官方模型中转站」推广，模型调用、存储和算力费用自付。版权归光子讯息（杭州）科技有限公司，示例素材资产包单独分发。仓库最近推送约 2026-12-09（亚洲/上海）。不承诺效果。",
+      "sources": [
+        {
+          "title": "README.md（核心能力、部署与源码目录）",
+          "url": "https://github.com/shijue-aid/aid-studio/blob/main/README.md"
+        },
+        {
+          "title": "doc/公开Provider接入指南.md",
+          "url": "https://github.com/shijue-aid/aid-studio/blob/main/doc/%E5%85%AC%E5%BC%80Provider%E6%8E%A5%E5%85%A5%E6%8C%87%E5%8D%97.md"
+        },
+        {
+          "title": "GitHub Release v3.0.4",
+          "url": "https://github.com/shijue-aid/aid-studio/releases/tag/v3.0.4"
+        }
+      ]
+    },
+    {
+      "id": "iamtouchskyer-opc",
+      "rank": 3,
+      "name": "OPC（One Person Company，单技能多角色编排）",
+      "category": "项目",
+      "summary": "装在 Claude Code 里的多角色编排技能（MIT，约 200 星，最新发行 v0.12.0，2026-12-04 14:18 亚洲/上海，npm 包 @touchskyer/opc 0.12.0）。核心原则是「干活的代理不评估自己的活」：任务先选流程模板（quick、review、build-verify、full-stack、pre-release），节点有类型（discussion / build / review / execute / gate），review 节点并行派 2–5 个独立角色，gate 节点由 opc-harness 按规则机械出结论（有红即 FAIL、有黄即 ITERATE、全绿 PASS），不由 LLM 判断。内置 21 个角色（pm、designer、security、tester、devil-advocate 等），加一个 .md 文件即可自定义角色。自主循环模式会拆解计划、用持久 cron 每 10 分钟跑一个单元，并有代码级护栏：计划 SHA256 校验、至少 2 份独立评审（内容相同会被拒）、实现单元必须产生 git 提交、UI 单元必须有截图、步数上限和 24 小时截止、A↔B 振荡检测。还有按 economy / standard / premium 分层的模型路由，premium 需显式批准。核心运行时无 npm 依赖、无 MCP 服务。",
+      "why": "对 clawkit 与 star-river-dev-team（Hermes Agent 多角色研发团队，凌霄）的对照点是「评审独立性和关卡怎么用代码强制」。可执行价值：1）对照它的 gate 规则（红 / 黄 / 绿机械合成结论）和「≥2 份独立评审、内容相同即拒」，检查 star-river 的评审角色是否可能被同一模型的同一结论糊弄过去；2）INTEGRATION.md 说明可以用自己的 flow 模板 JSON + handshake.json，通过 opc-harness 命令行做 init / transition / validate / finalize，可评估让 Hermes 侧只当执行者、关卡判定交给 harness；3）对照 economy / standard / premium 三档模型路由和 premium 需批准，给 star-river 各角色定默认模型档位，控制成本；4）它的循环护栏清单（计划哈希、提交必需、步数上限、振荡检测）可以直接当 clawkit 编排器的验收清单。",
+      "url": "https://github.com/iamtouchskyer/opc",
+      "repo": "iamtouchskyer/opc",
+      "stars": 200,
+      "tags": [
+        "clawkit",
+        "star-river",
+        "多角色编排",
+        "评审关卡",
+        "Claude Code",
+        "MIT"
+      ],
+      "steps": [
+        "读 INTEGRATION.md 的「Quick Start: Single Flow」，看 flow 模板 JSON 和 handshake.json 的格式",
+        "把 star-river 一个现有流程（如 实现 → 评审 → 测试）改写成一份 flow 模板草稿",
+        "在测试仓库里 npm install -g @touchskyer/opc 后用 opc-harness 跑一遍 init 到 finalize，确认 gate 结论是否符合预期"
+      ],
+      "risk": "星数较少（约 200），项目较新，接口仍在变（v0.12.0 刚加入 Mission Gate）。主要面向 Claude Code；README 和 INTEGRATION.md 都没有提到 Hermes Agent，接到 Hermes 需要自己用命令行 harness 适配，未验证。新版 npm 默认阻止安装脚本，技能文件可能没复制，需要加 --allow-scripts 或再运行 opc install。自主循环会持续调用模型，长时间运行的费用要自己控。配套的 6 个扩展所在仓库 opc-extensions 是私有的。仓库最近推送约 2026-12-04（亚洲/上海）。不承诺效果。",
+      "sources": [
+        {
+          "title": "README.md（流程模板、护栏与角色）",
+          "url": "https://github.com/iamtouchskyer/opc/blob/main/README.md"
+        },
+        {
+          "title": "INTEGRATION.md（外部 flow 与 harness 命令）",
+          "url": "https://github.com/iamtouchskyer/opc/blob/main/INTEGRATION.md"
+        },
+        {
+          "title": "GitHub Release v0.12.0",
+          "url": "https://github.com/iamtouchskyer/opc/releases/tag/v0.12.0"
+        }
+      ]
+    },
+    {
+      "id": "lumin278-health-vault",
+      "rank": 4,
+      "name": "health-vault（病历归档技能，不做诊断）",
+      "category": "生活",
+      "summary": "一个给 AI 代理用的中文「病历归档」技能（MIT，约 1 星，README 标注版本 2.6.3，仓库 2026-11-03 创建）。它不是 App：用 Obsidian 当底座（库就是普通文件夹 + Markdown + 本地 git），让任何能读 Markdown 的 AI 代理按同一套口径收存体检报告、化验单、就医记录和用药史。python3 scripts/init_vault.py 一次铺好目录：基本信息（过敏史、慢病、紧急联系人）、检查报告、不适记录、就医记录总表、指标总表.csv、用药流水、体重、家庭药品库存与保质期、CGM 血糖原始文件。归档时：读单据照片 → 把不清楚的一次问完 → 写就医记录、检查目录、指标行，原图按日期规范命名 → 九项自检 → 本地 git 提交并固定五行回报。能生成给医生看的脱敏 PDF（不放全名、身份证、电话、住址）。技能里写死四条：不诊断、不给用药建议、不判断紧急度、不补造数据（缺失写 [信息缺失]、拿不准写 [待核对]）；异常只照抄单据上的 ↑↓ / H L，不自设阈值。纯 Python 标准库，不联网；Hermes 可直接当技能装载，其他代理读 SKILL.md 即可。",
+      "why": "家庭健康资料整理（不做诊断）：解决「体检报告在相册、化验单在抽屉、去医院说不清病史」。场景：1）把全家近几年的体检报告和化验单拍照，一张张发给 AI 说「归档」，最后得到按人、按日期整理好的目录和一张指标总表，以后问「我这几年肝功的数值」能带出处查出来；2）复诊前让它生成一份脱敏的就诊摘要 PDF（本次不适、近期用药、相关指标时间对比），打印带给医生；3）把家里药箱录进药品管理表，问「哪盒快过期」只照录，不推荐用药。所有判断交给医生，本工具不做诊断。",
+      "url": "https://github.com/Lumin278/health-vault",
+      "repo": "Lumin278/health-vault",
+      "stars": 1,
+      "tags": [
+        "家庭健康资料",
+        "不做诊断",
+        "Obsidian",
+        "AI技能",
+        "本地优先",
+        "MIT"
+      ],
+      "steps": [
+        "装 Obsidian 和 Python 3，下载仓库后运行 python3 scripts/init_vault.py --dest ~/Obsidian/电子病历库 --member 你的名字",
+        "用 Obsidian 打开「电子病历库」这一层，让常用的 AI 代理（Hermes、Claude Code、Codex 等）先读仓库里的 SKILL.md",
+        "发一张体检单照片并说「归档」，回答它一次性问的问题，核对它回报的五行结果"
+      ],
+      "risk": "非常新、几乎没人用（约 1 星、0 fork、5 次提交），文档细但缺少大量真实使用验证。它本身离线，但读单据照片要靠你用的 AI 代理，用云端模型时病历内容会发到该模型服务商，隐私要自己判断；README 也明确提醒不要把真实病历库推到公开仓库。需要会装 Obsidian、Python 和使用命令行 / AI 代理，对完全不懂电脑的人门槛偏高。药品说明书库不附带数据，要自备。仅做整理与检索，不做诊断、不提供用药建议，判断以医生和原始单据为准。仓库最近推送约 2026-11-26（亚洲/上海）。",
+      "sources": [
+        {
+          "title": "README.md（硬边界、目录结构与快速开始）",
+          "url": "https://github.com/Lumin278/health-vault/blob/main/README.md"
+        },
+        {
+          "title": "SKILL.md（归档流程规则）",
+          "url": "https://github.com/Lumin278/health-vault/blob/main/SKILL.md"
+        },
+        {
+          "title": "LICENSE（MIT）",
+          "url": "https://github.com/Lumin278/health-vault/blob/main/LICENSE"
+        }
+      ]
+    },
+    {
+      "id": "nielslee-foodrecords-fridgey",
+      "rank": 5,
+      "name": "Fridgey / 小冰箱（食材临期记录）",
+      "category": "生活",
+      "summary": "简单的 Android 食材记录 App（Apache-2.0，约 186 星，F-Droid 包名 lying.fengfeng.foodrecords，F-Droid 当前版本 2.2.10，2026-04-13 收录；GitHub Release v2.2.10 提供 app-release.apk）。记录食材名称、保质期、生产日期（可选）、图片（可选）、种类和备注；首页按到期日由近到远排卡片，越快过期越靠前；在设定的临期范围内发通知；可以「随机选一样冰箱里的食物」；支持 CSV 导出和导入；有省略图片的简洁布局，可以一屏看更多条目。英文 README 写已支持数量 / 单位和「消耗」按钮（吃掉一份减一份），中文 README 把这两项标为进行中，以安装后实际界面为准。界面有简体中文、繁体中文（香港 / 台湾）、英文、法文、葡萄牙文。",
+      "why": "饮食 / 厨房清库存：解决「冰箱里东西忘了吃、过期才发现」。场景：1）周末买菜回来把食材录进去，平时打开首页一眼看到最先到期的几样，优先安排进这几天的菜单；2）每周从 App 导出一次 CSV，把文件内容贴给 AI，让它「只用这些食材、优先用快到期的，排 3 天晚饭和需要补买的清单」，这样清库存菜单是基于真实库存而不是凭记忆；3）想不出吃什么时用「随机选一样」，再让 AI 围绕这一样出一道家常菜做法。",
+      "url": "https://github.com/NielsLee/FoodRecords",
+      "repo": "NielsLee/FoodRecords",
+      "stars": 186,
+      "tags": [
+        "饮食",
+        "清库存",
+        "临期提醒",
+        "CSV导出",
+        "F-Droid",
+        "中文界面"
+      ],
+      "steps": [
+        "在 F-Droid 搜「Fridgey」（包名 lying.fengfeng.foodrecords）安装，或从 GitHub Release v2.2.10 下载 app-release.apk",
+        "把冰箱和储物柜里的食材逐个录入名称、保质期和种类，设好临期提醒天数",
+        "导出 CSV，连同「优先用快过期的，排 3 天晚饭 + 补货清单」这句话一起发给常用 AI"
+      ],
+      "risk": "只有 Android；README 说部分手机厂商限制后台，临期通知可能收不到，需要自己把 App 加入后台白名单。最近一次推送和发行都在 2026-04（约 8 个月前），更新不频繁。需要手动录入，没有扫码或拍照识别。中英文 README 对数量和「消耗」功能的完成状态写法不一致。AI 排菜单只是建议，食材是否还能吃要自己看实物判断。",
+      "sources": [
+        {
+          "title": "README.md（功能列表与下载）",
+          "url": "https://github.com/NielsLee/FoodRecords/blob/main/README.md"
+        },
+        {
+          "title": "README.zh.md（中文说明）",
+          "url": "https://github.com/NielsLee/FoodRecords/blob/main/README.zh.md"
+        },
+        {
+          "title": "F-Droid：lying.fengfeng.foodrecords",
+          "url": "https://f-droid.org/packages/lying.fengfeng.foodrecords/"
+        },
+        {
+          "title": "GitHub Release v2.2.10",
+          "url": "https://github.com/NielsLee/FoodRecords/releases/tag/v2.2.10"
+        }
+      ]
+    }
+  ]
+}
