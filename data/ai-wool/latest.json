@@ -1,222 +1,443 @@
 {
-  "date": "2026-12-09",
-  "updated": "2026-12-09T09:50:07+08:00",
+  "date": "2026-12-10",
+  "updated": "2026-12-10T09:44:27+08:00",
   "items": [
     {
       "rank": 1,
-      "name": "TRAE 中国版：MiniMax-M4 新用户限免返场（12/9 00:00–12/16 23:59 期间新注册的账号，登录桌面端限时免费使用）",
+      "name": "Google Flow：不开会员也可每天免费生成最多 20 张 Nano Banana 3 原生 1K 图（生成/放大当前均 0 credits，另有 2K 放大每天最多 200 次）",
       "type": "免费额度",
-      "provider": "TRAE / 字节跳动",
+      "provider": "Google（Google Flow）",
+      "region": "海外",
+      "origin": "非官方",
+      "summary": "2026年12月10日核验。线索来自 X 博主 12 月 10 日羊毛日报（@nmyx888、@hodu382759）称「谷歌香蕉3（Google Flow）免费号每天 20 张原生 1K 图、可免费放大到 2K」。对照 Google Flow 官方帮助中心《Create & edit images》页，写明：Google Flow 内所有图片生成和放大当前都扣 0 credits，改为按 Google AI 套餐、按模型设每日上限。没有 Google AI 套餐的账号：Nano Banana 3 原生 1K 生图每天最多 20 张；Nano Banana 2.1 与 2 Lite 合计每天最多 400 张；2K 放大每天最多 200 次；原生 2K、4K 放大不可用。每日上限从该模型首次生成起 24 小时后重置，生成失败或被安全过滤拦截不计入。官方另写 Nano Banana Pro 将于 2026 年 12 月 22 日下线。博主说法与官方页一致，但「当前 0 credits」没有写截止日期。",
+      "value": "免费账号：Nano Banana 3 原生 1K 图每天最多 20 张 + Nano Banana 2.1/2 Lite 合计每天最多 400 张 + 2K 放大每天最多 200 次（均为官方上限，非保证量）",
+      "cost": "不开 Google AI 套餐即可使用每日免费上限；官方写的是「当前」0 credits，何时改回按 credits 计费官方未公布。需能正常访问 Google Flow 的地区与 Google 账号。",
+      "difficulty": 2,
+      "threshold": "有 Google 账号，且所在地区可使用 Google Flow（中国大陆不在 Google 服务可用范围）。不要为了多拿额度批量注册账号，也不要买卖、共享 Google 账号。",
+      "time": "打开 Flow、新建项目、选 Nano Banana 3 出图，约 5–10 分钟上手。",
+      "fit": "想零成本做生活场景配图（菜谱卡片、旅行海报、家居改造效果图、手账素材）的普通用户；也适合整理成「AI 生活作图」闲鱼原创教程素材（卖方法和提示词，不代生成、不卖账号）。",
+      "why": "出图模型是新一代 Nano Banana 3，免费号每天 20 张原生 1K 加 200 次 2K 放大，对生活类图文账号很实用；官方帮助中心写明了各档上限，可交叉核验。此前各期榜单未收录。",
+      "steps": [
+        "打开官方帮助页 https://support.google.com/flow/answer/16729550 ，在「Learn about daily image generation limits & quotas」表格核对「Without a Google AI plan」一列的当前上限",
+        "用本人 Google 账号登录 Google Flow，新建或打开一个项目",
+        "在提示框选择模型 Nano Banana 3，输入详细的画面描述生成 1K 图；需要更多张数可改用 Nano Banana 2.1 / 2 Lite（两者共用每日上限）",
+        "在项目图库或历史面板对生成图选「More → Download」，可选 2K 放大下载（免费账号每天最多 200 次）",
+        "记录首次生成时间：每日上限从该模型首次生成起 24 小时后重置；Nano Banana Pro 将于 12/22 下线，不要依赖它"
+      ],
+      "risk": "依据是官方帮助中心写的「当前」政策，随时可能调整；地区不可用时无法使用；每日上限是上限不是保证量，可能因风控有额外短时限速。博主「实测」说法仅作线索，以官方页为准。不要批量注册或共享账号。不承诺能领到或省多少。",
+      "risk_level": "低",
+      "reason": "X 博主 12/10 日报给出线索，2026-12-10 对照 Google Flow 官方帮助中心确认免费账号的每日生图/放大上限与「当前 0 credits」规则，属可交叉核验的非官方发现条目。",
+      "tags": [
+        "Google Flow",
+        "Nano Banana 3",
+        "AI生图",
+        "免费额度",
+        "生活作图"
+      ],
+      "sources": [
+        {
+          "title": "Create & edit images in Google Flow（含 daily image generation limits & quotas 表）",
+          "url": "https://support.google.com/flow/answer/16729550",
+          "publisher": "Google Flow 帮助中心",
+          "published": "页面未标发布日期；2026-12-10 读取时写明当前所有生图与放大均 0 credits",
+          "kind": "official",
+          "checked": "2026-12-10"
+        },
+        {
+          "title": "12.10 AI 羊毛日报（第 02 条：Google Flow 每天 20 张）",
+          "url": "https://x.com/nmyx888/status/2130717790835466588",
+          "publisher": "X 博主 @nmyx888",
+          "published": "2026-12-10 01:34（北京时间）",
+          "kind": "community",
+          "checked": "2026-12-10"
+        },
+        {
+          "title": "12.9 AI 羊毛合集（第 01 条：Google Flow 日送 20 张图）",
+          "url": "https://x.com/hodu382759/status/2130732715540701305",
+          "publisher": "X 博主 @hodu382759",
+          "published": "2026-12-10 02:34（北京时间）",
+          "kind": "community",
+          "checked": "2026-12-10"
+        }
+      ],
+      "source_url": "https://support.google.com/flow/answer/16729550",
+      "claim_howto": "无需领取：登录 Google Flow，在提示框选 Nano Banana 3 直接生成，每日上限内不扣 credits。",
+      "stack": "可与 Gemini App 免费版、Flow 的视频功能分开使用；不同模型上限互不共用（Nano Banana 2.1 与 2 Lite 除外）。"
+    },
+    {
+      "rank": 2,
+      "name": "Vercel AI Gateway：Fish Audio S3 Pro 语音合成与 Transcribe 2 Pro 语音转写限时免费至 12/31",
+      "type": "免费额度",
+      "provider": "Vercel / Fish Audio",
+      "region": "全球",
+      "origin": "官方",
+      "summary": "2026年12月10日核验，Vercel 官方 Changelog《Fish Audio S3 Pro and Transcribe 2 Pro now available on AI Gateway for free》（2026-12-02）写明：Fish Audio 的 S3 Pro 文本转语音模型与 Transcribe 2 Pro 语音转文字模型已上架 AI Gateway，两者均免费至 12 月 31 日。另有 fish-audio/s3-pro-free 免费端点，速度较慢、无延迟与可用性保证，官方建议用于批量任务而非实时语音。Transcribe 2 Pro 支持说话人分离，时间戳分段到单词级。官方页面也提供无需写代码的 Playground 试用入口。公告未写截止时区，也未公布免费期内的调用上限。",
+      "value": "S3 Pro 语音合成、Transcribe 2 Pro 语音转写在 AI Gateway 免费至 2026-12-31（时区官方未写）；免费期调用上限官方未公布",
+      "deadline": "2026-12-31",
+      "cost": "免费期内两款模型不收模型费；Vercel 账号与 AI Gateway 其他模型、其他用量按各自价格计费。免费期结束后的价格以 Vercel 模型页为准。",
+      "difficulty": 3,
+      "threshold": "需要 Vercel 账号并开通 AI Gateway；用 API 调用需基础编程能力（AI SDK 的 generateSpeech / transcribe），也可在模型页 Playground 无代码试用。",
+      "time": "Playground 试用约 5 分钟；接入 AI SDK 跑通批量配音或转写约 20–40 分钟。",
+      "fit": "做短视频配音、播客/会议录音转文字、给生活类视频批量加字幕的人；可整理成「AI 配音+转写工作流」闲鱼原创教程素材。",
+      "why": "官方明确免费到 12/31，配音和转写正是内容创作者的高频刚需，比单纯送 Token 更容易落到生活/创作场景；此前榜单未收录。",
+      "steps": [
+        "打开 Vercel 官方公告 https://vercel.com/changelog/fish-audio-s3-pro-and-transcribe-2-pro-now-available-on-ai-gateway-for-free ，确认仍写明 free through December 31",
+        "登录 Vercel，进入 AI Gateway 的 models 页面，点开 Fish Audio S3 Pro 或 Transcribe 2 Pro，在 Playground 输入文字或上传音频试用",
+        "需要批量处理时，用 AI SDK：语音合成 model 填 'fish-audio/s3-pro'（批量任务也可用 'fish-audio/s3-pro-free' 端点），转写 model 填 'fish-audio/transcribe-2-pro'",
+        "在 AI Gateway 用量页核对这两款模型的计费确为 0，避免误调用其他付费模型",
+        "日历标记 12/31：免费期结束前导出需要的音频与文字稿"
+      ],
+      "risk": "公告未写截止时区与免费调用上限；s3-pro-free 端点无延迟和可用性保证；其他模型和 Vercel 平台用量照常计费。注意语音克隆需取得声音主人授权，不要仿冒他人声音。不承诺能领到或省多少。",
+      "risk_level": "低",
+      "reason": "2026-12-10 核验 Vercel 官方 Changelog（12/2 发布）写明两款 Fish Audio 模型在 AI Gateway 免费至 12/31，与 X 博主日报（@nmyx888 第 11 条）描述一致；此前榜单未收录。",
+      "tags": [
+        "Vercel",
+        "Fish Audio",
+        "语音合成",
+        "语音转写",
+        "免费额度"
+      ],
+      "sources": [
+        {
+          "title": "Fish Audio S3 Pro and Transcribe 2 Pro now available on AI Gateway for free",
+          "url": "https://vercel.com/changelog/fish-audio-s3-pro-and-transcribe-2-pro-now-available-on-ai-gateway-for-free",
+          "publisher": "Vercel 官方 Changelog",
+          "published": "2026-12-02；写明两款模型 free through December 31",
+          "kind": "official",
+          "checked": "2026-12-10"
+        },
+        {
+          "title": "12.10 AI 羊毛日报（第 11 条：配音+语音转写白嫖到年底）",
+          "url": "https://x.com/nmyx888/status/2130717790835466588",
+          "publisher": "X 博主 @nmyx888",
+          "published": "2026-12-10 01:34（北京时间）",
+          "kind": "community",
+          "checked": "2026-12-10"
+        }
+      ],
+      "source_url": "https://vercel.com/changelog/fish-audio-s3-pro-and-transcribe-2-pro-now-available-on-ai-gateway-for-free",
+      "claim_howto": "无需领取：在 AI Gateway 调用 fish-audio/s3-pro、fish-audio/s3-pro-free 或 fish-audio/transcribe-2-pro，免费期内不收模型费。"
+    },
+    {
+      "rank": 3,
+      "name": "腾讯云开发「小程序成长计划」二期：报名可得 10 亿混元 Token + 10 万张生图资源包（二期至 2026-12-31，资源包 6 个月有效）",
+      "type": "Token福利",
+      "provider": "腾讯云开发 CloudBase / 微信",
       "region": "国内",
       "origin": "官方",
-      "summary": "2026年12月9日核验，TRAE 官方中文社区由官方工作人员（staff / 版主）于 2026 年 12 月 8 日发布公告《今晚0点，好戏继续！TRAE ✕ MiniMax-M4新用户限免福利返场！》，写明：12月9日00:00至12月16日23:59期间新注册 TRAE 中国版账号的用户，登录 TRAE 中国版桌面端，即可限时免费使用 MiniMax-M4 模型。公告未写时区，按社区惯例理解为北京时间。同一工作人员 12 月 3 日发布的上一轮公告写明上一轮新用户限免至 2026 年 12 月 6 日 23:59，并提示模型资源有限、使用高峰期可能需要排队。本轮公告未公布免费使用的具体限额，以产品内提示为准。限免只面向窗口期内新注册的 TRAE 中国版账号，社区回复中老用户和付费用户反映不在范围内。该返场窗口今日 00:00 开始，相对 12-08 榜为新增。",
-      "value": "窗口期内新注册的 TRAE 中国版账号：登录桌面端限时免费使用 MiniMax-M4 · 注册窗口 2026-12-09 00:00 至 2026-12-16 23:59（公告未写时区，按北京时间理解）· 免费限额官方未公布",
-      "deadline": "2026-12-16",
-      "cost": "限免范围内不另收费。官方未公布免费使用的具体限额，超出限额后如何计费以产品内提示为准。不承诺每个新注册账号能免费使用的次数或时长。",
-      "difficulty": 2,
-      "threshold": "仅限 2026-12-09 00:00 至 12-16 23:59 期间新注册的 TRAE 中国版账号，需登录 TRAE 中国版桌面端。已有账号的老用户不在本轮范围内。不要为了领限免批量注册多账号，也不要借用、合租他人账号。",
-      "time": "下载或更新 TRAE 中国版桌面端、注册新账号并在模型列表选 MiniMax-M4，约 10–20 分钟。",
-      "fit": "还没有 TRAE 中国版账号、想免费试用 MiniMax-M4 做编程、视频、3D、游戏或网页创作的新用户；也可整理成闲鱼原创教程素材（不是代注册、合租或转卖账号）。",
-      "why": "官方社区工作人员公告写明新一轮新用户限免今日 00:00 开始、至 12/16 23:59，上一轮 12/6 已结束；相对 12-08 榜未收录。",
+      "summary": "2026年12月10日核验，腾讯云开发官方文档《小程序成长计划》写明：二期（2026-07-01 ~ 2026-12-31）报名成功的小程序可获得「AI 资源包」，其中 Token 额度 10 亿、图片生成额度 10 万张；文本模型包括 hy4-flash、hy4、deepseek-v4.1-flash、deepseek-v4.1-flash-1017 等，生图模型为 hy-image-v3.5-preview。报名时没有云开发环境的可免费获得一个 6 个月有效的个人版环境；选择开发阶段免费体验环境的会自动升级为 6 个月个人版；选择非免费体验环境的可领 120 元云开发代金券（教育平台报名不发代金券）。AI 资源包自申请成功之日起 6 个月有效，只能在小程序基础库、小程序调用云函数/云托管、云开发控制台三类来源使用。一个小程序账号只能参与一次。hy3 将于 2026-12-30 0 点下线并自动切到 hy4-flash 计费。",
+      "value": "每个小程序账号一次：10 亿混元 Token + 10 万张生图（6 个月有效）+ 6 个月云开发个人版环境或 120 元云开发代金券（视报名时环境而定）",
+      "deadline": "2026-12-31",
+      "cost": "报名免费；资源包仅限小程序/云开发场景使用，用完后需按云开发套餐或资源点计费。二期截止后的政策官方未公布。",
+      "difficulty": 3,
+      "threshold": "需已注册的微信小程序（或小游戏）账号，在微信公众平台报名；一个小程序账号只能参与一次。不能把额度转到小程序以外的服务端调用，官方有来源治理公告。",
+      "time": "报名约 10 分钟；用 AI IDE 搭一个可用的小程序原型约半天到数天。",
+      "fit": "想做「AI 生活小工具」小程序（菜谱推荐、记账助手、旅行清单、宠物取名等）的个人开发者；可整理成「零成本做 AI 小程序」闲鱼原创教程素材。",
+      "why": "10 亿 Token + 10 万张图对个人小程序开发者足够做真实产品，且官方文档写明二期到 12/31，距截止约三周；此前榜单未收录。",
       "steps": [
-        "打开 TRAE 官方中文社区公告 https://forum.trae.cn/t/topic/610660 ，确认仍写明 12月9日00:00至12月16日23:59期间新注册 TRAE 中国版账号的用户可限时免费使用 MiniMax-M4。若已撤销或缩短，不要按旧信息宣传",
-        "确认自己是否已有 TRAE 中国版账号：本轮只面向窗口期内新注册的账号，老用户不适用。不要为领限免批量注册多账号",
-        "下载 TRAE 中国版桌面端（已安装的先升级到最新版本），在窗口期内用本人信息注册新账号并登录",
-        "在模型列表中选择 MiniMax-M4 开始任务，查看产品内提示的免费额度与排队情况；高峰期可能需要排队，可错峰使用",
-        "日历标记 2026-12-16 23:59 窗口结束。不要合租、转卖账号或共享未授权凭证"
+        "打开官方文档 https://docs.cloudbase.net/ai/ai-inspire-plan ，核对二期权益与「一个小程序账号只能参与一次」等细则",
+        "登录微信公众平台：小程序走「行业能力 → 小程序成长计划」，小游戏走「功能 → 游戏能力地图 → 研发能力 → AI 成长计划」报名",
+        "报名时选择微信云开发环境（腾讯云创建的环境需先转为微信云开发环境）；没有环境的会获赠 6 个月个人版环境",
+        "领取后在云开发控制台 → 套餐用量查看 AI 资源包；代码中文本模型改用 hy4 / hy4-flash，生图手动切到 hy-image-v3.5-preview",
+        "只在小程序基础库、云函数/云托管、云开发控制台内调用，做排队/节流，不要从外部服务端绕过调用"
       ],
-      "risk": "仅限窗口期内新注册的 TRAE 中国版账号，老用户与已有账号不适用。公告未公布免费限额，也未写时区。上一轮官方提示模型资源有限、高峰期可能排队。活动可能提前调整。不要批量注册多账号。不承诺一定能获得限免资格或固定的免费次数。",
+      "risk": "额度只能在指定来源使用，违规调用可能被治理；部分模型陆续下线（hy3 于 12/30 0 点下线）；需要真实小程序账号。不要买卖小程序账号或代报名。不承诺能领到或省多少。",
       "risk_level": "低",
-      "reason": "2026-12-09 核验 TRAE 官方中文社区由官方工作人员发布的返场公告，写明 12/9 00:00–12/16 23:59 期间新注册 TRAE 中国版账号可在桌面端限时免费使用 MiniMax-M4；该返场窗口此前各期榜单均未收录。",
+      "reason": "2026-12-10 核验腾讯云开发官方文档，二期（至 2026-12-31）报名可获 10 亿 Token + 10 万张生图资源包；此前各期榜单未收录，属今日新上榜。",
       "tags": [
-        "TRAE",
-        "MiniMax-M4",
-        "新用户",
+        "腾讯云开发",
+        "微信小程序",
+        "混元",
+        "Token福利",
+        "国内"
+      ],
+      "sources": [
+        {
+          "title": "小程序成长计划",
+          "url": "https://docs.cloudbase.net/ai/ai-inspire-plan",
+          "publisher": "腾讯云开发 CloudBase 官方文档",
+          "published": "页面未标发布日期；写明二期 2026-07-01 ~ 2026-12-31，Token 10 亿、生图 10 万张",
+          "kind": "official",
+          "checked": "2026-12-10"
+        }
+      ],
+      "source_url": "https://docs.cloudbase.net/ai/ai-inspire-plan",
+      "claim_howto": "微信公众平台 → 行业能力 → 小程序成长计划 报名，选择微信云开发环境后自动发放 AI 资源包。"
+    },
+    {
+      "rank": 4,
+      "name": "千问办公：电商从业者完成店铺认证，送 1 个月个人标准版会员（含 2000 积分，常规 98 元/月），活动至 2026-12-31",
+      "type": "限时促销",
+      "provider": "千问办公（QwenWork）/ 阿里",
+      "region": "国内",
+      "origin": "官方",
+      "summary": "2026年12月10日核验，千问办公官方文档公告《限时：绑定电商店铺领取98元会员权益》写明：面向千问办公个人版（国内）的电商从业者（店主、客服、美工、运营、代运营等），登录后切换到电商经营模式，在品牌知识库提交店铺后台截图并完成身份认证。新用户/免费老用户送 1 个月个人标准版会员，含 2000 通用积分（到账起 1 个月有效）；已订阅标准版顺延 1 个月并发 2000 积分；已订阅基础版/高级版额外送 2000 积分。个人标准版常规月付 98 元。同一手机号仅可领取一次，可与桌面端首次激活权益、邀请好友奖励并行。活动有效期至 2026 年 12 月 31 日。提交虚假或冒用店铺材料、批量注册重复认证会被取消资格并追回权益。",
+      "value": "新用户/免费老用户：1 个月个人标准版会员（常规 98 元/月）+ 2000 通用积分；已订阅用户按档位顺延或加送 2000 积分",
+      "deadline": "2026-12-31",
+      "cost": "认证免费；会员到期后是否续费自愿。积分 1 个月内未用失效。",
+      "difficulty": 2,
+      "threshold": "必须是真实电商从业者，能提供本人可登录的店铺后台截图；同一手机号仅限一次。严禁伪造、借用他人店铺材料。",
+      "time": "切换电商模式并提交认证约 10 分钟，审核时长官方未公布。",
+      "fit": "有网店（含做闲鱼之外的正规电商店铺）的个人卖家、客服、美工、运营；可用会员期做商品文案、客服话术、详情页素材。",
+      "why": "门槛清晰、价值明确（标准版月付 98 元），对正在做电商/副业的用户可直接用；与此前收录的千问办公 MiniMax 限免、桌面端激活不是同一活动。",
+      "steps": [
+        "打开官方公告 https://docs.qwenwork.cn/activity/ecommerce-certification-benefit ，核对参与条件与发放规则",
+        "用本人手机号登录千问办公个人版（国内），切换至电商经营模式",
+        "在品牌知识库提交本人店铺后台截图，完成电商身份认证；审核未通过可重新提交",
+        "审核通过后检查会员与 2000 积分是否到账，积分 1 个月内用完",
+        "如还没激活桌面端，可另按官方规则参加桌面端首次激活权益（两项并行、先达成先发放）"
+      ],
+      "risk": "需真实店铺材料，提交虚假材料会被追回权益并可能限制账号；同一手机号仅一次；主办方可调整或延长活动。不承诺能领到或省多少。",
+      "risk_level": "低",
+      "reason": "2026-12-10 核验千问办公官方文档公告，电商认证送 1 个月标准版 + 2000 积分、活动至 12/31；X 博主日报（@nmyx888 第 16 条）亦提及。此前榜单收录的千问办公条目为 MiniMax M3.1 Flash 限免（已结束），本条为新活动。",
+      "tags": [
+        "千问办公",
+        "电商",
+        "会员",
+        "限时促销",
+        "国内"
+      ],
+      "sources": [
+        {
+          "title": "限时：绑定电商店铺领取98元会员权益",
+          "url": "https://docs.qwenwork.cn/activity/ecommerce-certification-benefit",
+          "publisher": "千问办公官方文档",
+          "published": "页面未标发布日期；写明活动有效期至 2026 年 12 月 31 日",
+          "kind": "official",
+          "checked": "2026-12-10"
+        },
+        {
+          "title": "12.10 AI 羊毛日报（第 16 条：电商卖家福利）",
+          "url": "https://x.com/nmyx888/status/2130717790835466588",
+          "publisher": "X 博主 @nmyx888",
+          "published": "2026-12-10 01:34（北京时间）",
+          "kind": "community",
+          "checked": "2026-12-10"
+        }
+      ],
+      "source_url": "https://docs.qwenwork.cn/activity/ecommerce-certification-benefit",
+      "claim_howto": "千问办公 → 切换电商经营模式 → 品牌知识库提交店铺后台截图认证，审核通过后自动发放。"
+    },
+    {
+      "rank": 5,
+      "name": "阿里云百炼「云工开物」：中国高校在读学生实名认证后领 300 元无门槛抵扣金（活动至 2027-03-31，领取后一年有效）",
+      "type": "学生教育",
+      "provider": "阿里云百炼",
+      "region": "教育区域",
+      "origin": "官方",
+      "summary": "2026年12月10日核验，阿里云百炼帮助中心《云工开物》页写明：活动时间 2025 年 11 月 11 日至 2027 年 3 月 31 日；面向中国高校学生（含港澳台），完成学生实名认证后可在云工开物「高校学生通用权益」页领取 300 元无门槛抵扣金，可抵扣大模型推理费用（仅部分模型）、训练费用、部署费用，自领取之日起一年内有效，订单退款不返还。页面另列有不可抵扣的范围（以官方「可抵扣范围」说明为准），并写明同时完成学生和教师认证时，享受教师 5 折的账单不能再用该抵扣金。",
+      "value": "300 元无门槛抵扣金（领取后一年有效），抵扣部分模型推理、训练、部署费用",
+      "deadline": "2027-03-31",
+      "cost": "领取免费；超出抵扣金或使用不可抵扣的模型/服务会按量收费，建议开启免费额度用完即停或设置预算提醒。",
+      "difficulty": 2,
+      "threshold": "中国高校在读学生（专科、本科、硕士、博士、在职研究生等在籍学生，含港澳台），需在阿里云完成学生实名认证。严禁冒用他人学籍或虚假认证。",
+      "time": "学生认证 + 领取约 10–20 分钟（审核时长以官方为准）。",
+      "fit": "在读大学生做课程作业、毕设、AI 小工具或学习调用大模型 API；可整理成「学生如何合规用好 300 元模型额度」闲鱼原创攻略素材（不代认证）。",
+      "why": "面值明确、有效期长、官方页写明规则，学生党可直接用于大模型推理；此前各期榜单未收录该学生权益。",
+      "steps": [
+        "打开官方说明 https://help.aliyun.com/zh/model-studio/introduction-to-yungongkaiwu ，阅读「云工开物 300 元抵扣金可抵扣范围」",
+        "登录阿里云官网，用本人信息完成学生实名认证",
+        "进入阿里云云工开物「高校学生通用权益」页面，点击领取 300 元抵扣金",
+        "在百炼调用前核对所选模型在可抵扣范围内，并在费用中心查看抵扣金余额与有效期",
+        "设置费用预警或免费额度用完即停，避免超额扣费"
+      ],
+      "risk": "仅部分模型和费用可抵扣，用错模型会直接计费；页面写明部分时间点后领取的抵扣金不支持抵扣某些后付费项目，以官方最新说明为准。不得虚假学生认证。不承诺能领到或省多少。",
+      "risk_level": "低",
+      "reason": "2026-12-10 核验阿里云百炼帮助中心，活动至 2027-03-31，学生认证领 300 元抵扣金一年有效；X 博主日报（@wflbb9myy 12/8）亦列出。此前榜单未收录。",
+      "tags": [
+        "阿里云",
+        "百炼",
+        "学生",
+        "云工开物",
+        "抵扣金"
+      ],
+      "sources": [
+        {
+          "title": "云工开物（阿里云百炼高校计划）",
+          "url": "https://help.aliyun.com/zh/model-studio/introduction-to-yungongkaiwu",
+          "publisher": "阿里云帮助中心",
+          "published": "页面未标发布日期；写明活动时间 2025-11-11 至 2027-03-31",
+          "kind": "official",
+          "checked": "2026-12-10"
+        },
+        {
+          "title": "12月8日ai羊毛日报（第 1 条：阿里云百炼在读学生 300 元）",
+          "url": "https://x.com/wflbb9myy/status/2130358617308082325",
+          "publisher": "X 博主 @wflbb9myy",
+          "published": "2026-12-09 01:47（北京时间）",
+          "kind": "community",
+          "checked": "2026-12-10"
+        }
+      ],
+      "source_url": "https://help.aliyun.com/zh/model-studio/introduction-to-yungongkaiwu",
+      "claim_howto": "阿里云完成学生实名认证 → 云工开物「高校学生通用权益」页 → 点击领取 300 元抵扣金。"
+    },
+    {
+      "rank": 6,
+      "name": "模思 MOSS：实时音视频模型 MOSS-Live-1.1 API 限时免费（¥0/分钟）；MOSS API 其余模型 6 折预计 12/14 恢复原价",
+      "type": "免费额度",
+      "provider": "模思智能 MOSS 开放平台",
+      "region": "国内",
+      "origin": "官方",
+      "summary": "2026年12月10日核验，MOSS 开放平台官方文档 MOSS-Live-1.1 页写明：通过 WebSocket /v1/realtime 调用，可实时接收语音、摄像头画面、共享屏幕并流式返回语音和文本；计费表原价活跃语音 ¥0.25/分钟、活跃视频 ¥0.40/分钟、语音待机 ¥0.05/分钟、视频待机 ¥0.08/分钟、会话内 WebSearch ¥0.02/次，限时免费期间均为 ¥0（0 积分），限免期间不冻结额度。每个用户最多同时保持 3 条连接。模型快照为 moss-live-1.1-2026-12-03。限免截止时间官方未公布。同站顶部公告写明「MOSS API 限时 6 折优惠即将结束，预计于 12 月 14 日恢复原价计费」，定价页显示语言模型、语音转写等调用享 6 折（如 nex-n2.6 输入未命中缓存 ¥0.48/百万 Tokens，原价 ¥0.80）。",
+      "value": "MOSS-Live-1.1 实时语音/视频对话与会话内 WebSearch 限免 ¥0；其余语言、语音转写等模型 6 折预计到 2026-12-14",
+      "cost": "MOSS-Live-1.1 限免期间 ¥0；限免结束时间官方未公布，结束后按原价（活跃语音 ¥0.25/分钟、活跃视频 ¥0.40/分钟等）计费。6 折预计 12/14 结束。",
+      "difficulty": 3,
+      "threshold": "需注册 MOSS 开放平台并创建 API 密钥；接入 WebSocket 实时接口需要一定开发能力。每用户最多 3 路并发连接。",
+      "time": "创建密钥约 5 分钟；跑通一个实时语音/视频对话 demo 约 1–2 小时。",
+      "fit": "想做「AI 陪练口语」「看屏幕教长辈用手机」「做饭时语音问答」等实时语音视频生活助手的开发者；可整理成闲鱼原创教程素材。",
+      "why": "实时音视频对话按分钟计费通常不便宜，限免期内可零成本试做语音/视频助手原型；12/3 新模型快照，此前榜单未收录。",
+      "steps": [
+        "打开官方文档 https://platform.moss.cn/docs/models/moss-live-1.1 ，确认计费表「限时免费」列仍为 ¥0",
+        "注册登录 MOSS 开放平台，在控制台创建 API 密钥",
+        "按接口参考通过 WebSocket /v1/realtime 调用 moss-live-1.1，测试语音、摄像头或屏幕共享对话",
+        "在控制台积分账单核对扣费为 0，注意同时连接不超过 3 路",
+        "如还要用其他 MOSS 模型，在 12/14 前核对定价页 6 折是否仍有效"
+      ],
+      "risk": "限免截止时间未公布，可能随时恢复计费；6 折为「预计」12/14 结束；实时音视频涉及摄像头与屏幕内容，勿上传他人隐私或敏感信息。不承诺能领到或省多少。",
+      "risk_level": "低",
+      "reason": "2026-12-10 核验 MOSS 开放平台官方模型文档与定价页：MOSS-Live-1.1 限免 ¥0、平台 6 折预计 12/14 结束；X 博主日报（@xiao_wang24004 12/10）亦列出。此前榜单未收录。",
+      "tags": [
+        "MOSS",
+        "实时语音",
+        "视频对话",
         "免费额度",
         "国内"
       ],
       "sources": [
         {
-          "title": "今晚0点，好戏继续！TRAE ✕ MiniMax-M4新用户限免福利返场！",
-          "url": "https://forum.trae.cn/t/topic/610660",
-          "publisher": "TRAE 官方中文社区（官方工作人员发布）",
-          "published": "2026-12-08 22:31（北京时间）发布；写明 12月9日00:00至12月16日23:59期间新注册 TRAE 中国版账号可限时免费使用 MiniMax-M4",
+          "title": "MOSS-Live-1.1 - MOSS API",
+          "url": "https://platform.moss.cn/docs/models/moss-live-1.1",
+          "publisher": "MOSS 开放平台官方文档",
+          "published": "页面未标发布日期；模型快照 moss-live-1.1-2026-12-03，计费表限时免费 ¥0",
           "kind": "official",
-          "checked": "2026-12-09"
+          "checked": "2026-12-10"
         },
         {
-          "title": "新用户限免｜TRAE 中国版已支持 MiniMax-M4",
-          "url": "https://forum.trae.cn/t/topic/608727",
-          "publisher": "TRAE 官方中文社区（官方工作人员发布）",
-          "published": "2026-12-03 发布；上一轮新用户限免至 2026 年 12 月 6 日 23:59，提示高峰期可能排队",
+          "title": "价格 - MOSS API",
+          "url": "https://platform.moss.cn/pricing",
+          "publisher": "MOSS 开放平台官方定价页",
+          "published": "2026-12-10 读取：限时 6 折预计 12 月 14 日恢复原价",
           "kind": "official",
-          "checked": "2026-12-09"
+          "checked": "2026-12-10"
+        },
+        {
+          "title": "今日 AI 羊毛 · 12月10日：4 个能薅的",
+          "url": "https://x.com/xiao_wang24004/status/2130788330975719868",
+          "publisher": "X 博主 @xiao_wang24004",
+          "published": "2026-12-10 06:15（北京时间）",
+          "kind": "community",
+          "checked": "2026-12-10"
         }
       ],
-      "source_url": "https://forum.trae.cn/t/topic/610660",
-      "claim_howto": "无需单独领取：在 12/16 23:59 前用本人信息新注册 TRAE 中国版账号，登录 TRAE 中国版桌面端，在模型列表选 MiniMax-M4 即可限时免费使用；已有账号不适用。"
+      "source_url": "https://platform.moss.cn/docs/models/moss-live-1.1",
+      "claim_howto": "无需领取：创建 MOSS API 密钥后调用 moss-live-1.1，限免期间按 0 积分结算。"
     },
     {
-      "rank": 2,
-      "name": "Meta：Muse Ember 1.1 限时免费至 12/15 23:59（美国太平洋时间），Meta Model API、Vercel AI Gateway、OpenRouter 等可用",
+      "rank": 7,
+      "name": "小米 MiMo 开放平台：三款 V2.5 语音合成模型（TTS / 音色克隆 / 音色设计）按量 API 限时免费",
       "type": "免费额度",
-      "provider": "Meta",
+      "provider": "小米 Xiaomi MiMo",
       "region": "全球",
       "origin": "官方",
-      "summary": "2026年12月9日核验，Meta 开发者博客《Build for everyday coding and agent workflows with Muse Ember 1.1》（2026-12-07）写明：可在 Muse Code 套餐与 Meta Model API 账号上免费试用 Muse Ember 1.1，直至 12 月 15 日 23:59（美国太平洋时间，约北京时间 12 月 16 日 15:59），适用平台包括 Meta Model API、Google Cloud（视容量而定）、OpenCode、OpenRouter、Oracle 与 Vercel；受 Meta Model API 服务条款与速率限制约束，其他模型、工具与平台可能另行收费；优惠结束后恢复标准价格，Meta Model API 上 Muse Ember 1.1 为每百万 tokens 输入 $0.07、输出 $0.35、缓存输入 $0.002。Vercel 官方 Changelog（2026-12-08）写明 Muse Ember 1.1 已在 AI Gateway 上线，模型名 meta/muse-ember-1.1，免费至 12 月 15 日（星期二），之后自动转标准计费，免费期同样支持零数据保留与不用于训练。OpenRouter 的 meta/muse-ember-1.1:free 页面显示价格为 Free，上下文 1.0M。该活动此前各期榜单均未收录。",
-      "value": "Muse Ember 1.1 免费调用至 2026-12-15 23:59 美国太平洋时间（约北京时间 12/16 15:59）· 适用 Meta Model API、Vercel AI Gateway（meta/muse-ember-1.1）、OpenRouter（meta/muse-ember-1.1:free）、OpenCode 等 · 结束后刊例：输入 $0.07 / 输出 $0.35 / 缓存输入 $0.002 每百万 tokens",
-      "deadline": "2026-12-15",
-      "cost": "免费期内模型本身不收费；所用平台可能有自己的速率限制，其他模型或工具可能另行收费。免费期结束后按各平台标准价格计费（Meta Model API 刊例输入 $0.07、输出 $0.35 / 百万 tokens）。不承诺免费期内的速率上限或是否需要绑卡。",
+      "summary": "2026年12月10日核验，小米 MiMo 开放平台官方「按量计费 API」定价页的国内定价与海外定价两部分均写明：TTS 系列「限时免费」，包括 mimo-v2.5-tts、mimo-v2.5-tts-voiceclone、mimo-v2.5-tts-voicedesign 三款。按量计费使用开放平台普通 API Key，按实际用量扣账户余额，与 Token Plan 套餐额度不互通；其他模型（如 mimo-v2.6-pro/flash、mimo-v2.5-asr）与联网搜索照常计费。限免截止时间与调用上限官方页未公布。",
+      "value": "mimo-v2.5-tts、mimo-v2.5-tts-voiceclone、mimo-v2.5-tts-voicedesign 三款语音合成 API 限时免费；截止与上限官方未公布",
+      "cost": "三款 TTS 限免期间不收费；语言模型、ASR、联网搜索按价目表计费；限免结束后价格以官方定价页为准。",
       "difficulty": 2,
-      "threshold": "能注册 Meta Model API、Vercel 或 OpenRouter 等平台并创建 API Key、会用 OpenAI 兼容客户端或编程 Agent 调用模型的用户。平台是否要求绑卡以各平台为准。不要使用来路不明的中转或共享他人 API Key。",
-      "time": "注册平台、创建 API Key、配置模型名并完成一次调用测试，约 10–20 分钟。",
-      "fit": "用编程 Agent 或 API 跑高频编码子任务、文档摘要、信息抽取，想在免费窗口内测试 Meta 轻量执行模型的开发者；也可整理成闲鱼原创教程素材（不是代开或转卖账号）。",
-      "why": "Meta 开发者博客与 Vercel 官方 Changelog 均写明 Muse Ember 1.1 限时免费至 12/15，多个平台可用；此前各期 AI 羊毛榜均未收录。",
+      "threshold": "注册小米 MiMo 开放平台并创建普通 API Key（非 Token Plan Key）。使用音色克隆须取得声音主人授权。",
+      "time": "创建 Key 并跑通一次语音合成约 10–20 分钟。",
+      "fit": "给生活类短视频、有声读物、睡前故事做配音的人；可整理成「AI 配音给孩子讲故事」类闲鱼原创教程素材（不提供克隆他人声音服务）。",
+      "why": "官方定价页国内、海外两处都标「限时免费」，语音合成+音色设计对内容创作者直接可用；此前榜单未收录。",
       "steps": [
-        "打开 Meta 开发者博客 https://dev.meta.ai/resources/blog/build-with-muse-ember-1-1 与 Vercel Changelog https://vercel.com/changelog/muse-ember-1-1-now-available-on-ai-gateway-for-free ，确认仍写明免费至 12 月 15 日。若已恢复收费，不要按旧信息宣传",
-        "选择一个可用平台并用本人账号注册：例如 Vercel AI Gateway 或 OpenRouter，创建 API Key 并妥善保存",
-        "在 OpenAI 兼容客户端或编程 Agent 中把模型设为对应免费标识：Vercel AI Gateway 用 meta/muse-ember-1.1，OpenRouter 用 meta/muse-ember-1.1:free，先用小请求测试",
-        "查看平台的速率限制与用量页面，确认本次调用未被计费",
-        "日历标记 2026-12-15 23:59 美国太平洋时间（约北京时间 12/16 15:59）免费期结束。结束后按标准价格计费，及时检查账单"
+        "打开官方定价页 https://mimo.mi.com/docs/zh-CN/price/pay-as-you-go ，确认 TTS 系列仍标「限时免费」",
+        "登录 MiMo 开放平台控制台，创建普通按量计费 API Key（不要用 Token Plan 的 Key）",
+        "按 API 文档调用 mimo-v2.5-tts 合成语音；需要新音色可用 mimo-v2.5-tts-voicedesign 设计",
+        "使用 mimo-v2.5-tts-voiceclone 时只克隆本人或已获授权的声音",
+        "在控制台账单核对 TTS 调用为 0 元，避免误调用付费模型"
       ],
-      "risk": "受平台服务条款与速率限制约束，免费不等于无限量。Vercel 页面只写 through Tuesday, December 15，未写具体时刻；Meta 博客写明 11:59pm PST on December 15。结束后自动按标准价格计费。不要共享 API Key 或提交敏感数据。不承诺免费期内的调用上限，也不承诺能省下固定金额。",
+      "risk": "限免截止时间与调用上限未公布，可能随时结束；其他模型照常计费；声音克隆涉及肖像/声音权，不得仿冒他人。不承诺能领到或省多少。",
       "risk_level": "低",
-      "reason": "2026-12-09 核验 Meta 开发者博客写明 Muse Ember 1.1 在 Meta Model API、Vercel、OpenRouter 等平台免费至 12 月 15 日 23:59 PST，Vercel 官方 Changelog 同步写明免费至 12 月 15 日；此前各期 AI 羊毛榜未收录。",
+      "reason": "2026-12-10 核验小米 MiMo 官方按量计费定价页，三款 V2.5 TTS 模型国内、海外均标限时免费；此前各期榜单未收录。",
       "tags": [
-        "Meta",
-        "Muse Ember 1.1",
-        "Vercel AI Gateway",
-        "OpenRouter",
+        "小米MiMo",
+        "语音合成",
+        "音色克隆",
+        "免费额度",
+        "TTS"
+      ],
+      "sources": [
+        {
+          "title": "API 定价（按量计费 API）",
+          "url": "https://mimo.mi.com/docs/zh-CN/price/pay-as-you-go",
+          "publisher": "Xiaomi MiMo 官方文档",
+          "published": "页面未标发布日期；2026-12-10 读取时 TTS 系列标「限时免费」",
+          "kind": "official",
+          "checked": "2026-12-10"
+        }
+      ],
+      "source_url": "https://mimo.mi.com/docs/zh-CN/price/pay-as-you-go",
+      "claim_howto": "无需领取：用 MiMo 开放平台普通 API Key 调用三款 TTS 模型即按免费计。"
+    },
+    {
+      "rank": 8,
+      "name": "ScaleDown：12 月自助注册 API 免费用（压缩/摘要/字段提取/分类/工具调用专用模型），新账号另有 5000 万免费 Token、免绑卡",
+      "type": "免费额度",
+      "provider": "ScaleDown",
+      "region": "全球",
+      "origin": "官方",
+      "summary": "2026年12月10日核验，ScaleDown 官方文档 Introduction 页写明：在 scaledown.ai 登录或注册后从控制台创建 API Key，「It’s self-serve, and free for December」，提供 Compress（调用 LLM 前裁剪上下文）、Summarize、Extract、Classify、Toolcall 等专用模型。官方定价页写明 API 价格 $0.05 / 百万 Token，「50M free tokens to start, no credit card needed」。12 月免费的具体截止时刻与时区官方未写；免费期内的调用上限以控制台为准。",
+      "value": "2026 年 12 月 API 免费（截止时刻/时区官方未写）+ 新账号 5000 万免费 Token 起步额度，免绑卡；常规价 $0.05/百万 Token",
+      "deadline": "2026-12-31",
+      "cost": "12 月免费；之后按 $0.05/百万 Token 计费，起步 5000 万免费 Token 用完后计费。无需信用卡。",
+      "difficulty": 3,
+      "threshold": "注册 ScaleDown 账号并创建 API Key；需要会调 API。",
+      "time": "注册 + 创建 Key + 跑通一次压缩/摘要请求约 15–30 分钟。",
+      "fit": "做长文档摘要、聊天记录整理、表单字段提取，或想给自己的 AI 工作流省 Token 的开发者。",
+      "why": "免绑卡、12 月整月免费，且 Compress 能直接给调用大模型前的上下文瘦身省钱；此前榜单未收录。",
+      "steps": [
+        "打开官方文档 https://docs.scaledown.ai/introduction ，确认仍写明 free for December",
+        "到 scaledown.ai 注册或登录，在控制台创建 API Key（无需绑卡）",
+        "按 Quickstart 发出第一个请求，按需选择 Compress / Summarize / Extract / Classify / Toolcall",
+        "在控制台查看用量与 5000 万起步 Token 余额",
+        "12 月底前评估是否继续使用，避免免费期后产生费用"
+      ],
+      "risk": "小众海外服务，稳定性与数据处理条款需自行评估，勿上传敏感数据；「12 月免费」未写具体截止时刻与时区。不承诺能领到或省多少。",
+      "risk_level": "中",
+      "reason": "2026-12-10 核验 ScaleDown 官方文档写明 12 月自助免费、官方定价页写明 5000 万免费 Token 免绑卡；X 博主日报（@xiao_wang24004 12/10）亦列出。此前榜单未收录。",
+      "tags": [
+        "ScaleDown",
+        "上下文压缩",
+        "摘要",
         "免费额度",
         "API"
       ],
       "sources": [
         {
-          "title": "Build for everyday coding and agent workflows with Muse Ember 1.1",
-          "url": "https://dev.meta.ai/resources/blog/build-with-muse-ember-1-1",
-          "publisher": "Meta for Developers",
-          "published": "2026-12-07；写明免费至 11:59pm PST on December 15，适用 Meta Model API、Google Cloud、OpenCode、OpenRouter、Oracle、Vercel",
+          "title": "Introduction - ScaleDown",
+          "url": "https://docs.scaledown.ai/introduction",
+          "publisher": "ScaleDown 官方文档",
+          "published": "页面最后修改 2026-12-01 09:47（北京时间）；写明 self-serve, and free for December",
           "kind": "official",
-          "checked": "2026-12-09"
+          "checked": "2026-12-10"
         },
         {
-          "title": "Muse Ember 1.1 now available on AI Gateway for free",
-          "url": "https://vercel.com/changelog/muse-ember-1-1-now-available-on-ai-gateway-for-free",
-          "publisher": "Vercel Changelog",
-          "published": "2026-12-08；写明 meta/muse-ember-1.1 免费至 Tuesday, December 15，之后自动转标准计费",
+          "title": "ScaleDown Pricing",
+          "url": "https://scaledown.ai/pricing",
+          "publisher": "ScaleDown 官网定价页",
+          "published": "2026-12-10 读取：$0.05/百万 Token，50M free tokens to start, no credit card needed",
           "kind": "official",
-          "checked": "2026-12-09"
+          "checked": "2026-12-10"
         },
         {
-          "title": "Muse Ember 1.1 (free) - API Pricing & Providers",
-          "url": "https://openrouter.ai/meta/muse-ember-1.1:free",
-          "publisher": "OpenRouter",
-          "published": "2026-12-09 核验：页面显示价格 Free，上下文 1.0M",
-          "kind": "official",
-          "checked": "2026-12-09"
+          "title": "今日 AI 羊毛 · 12月10日：4 个能薅的",
+          "url": "https://x.com/xiao_wang24004/status/2130788330975719868",
+          "publisher": "X 博主 @xiao_wang24004",
+          "published": "2026-12-10 06:15（北京时间）",
+          "kind": "community",
+          "checked": "2026-12-10"
         }
       ],
-      "source_url": "https://dev.meta.ai/resources/blog/build-with-muse-ember-1-1",
-      "claim_howto": "无需领取：在免费期内用本人账号在 Vercel AI Gateway（meta/muse-ember-1.1）、OpenRouter（meta/muse-ember-1.1:free）或 Meta Model API 调用 Muse Ember 1.1；结束后按标准价格计费。"
-    },
-    {
-      "rank": 3,
-      "name": "fal：HappyWan 上线优惠——登录免费账号首发周送 2 条 480p 视频，端点 5 折至 12/14 00:00 UTC，12/14 前开通 fal 套餐另送最多 250 条 720p",
-      "type": "限时促销",
-      "provider": "fal",
-      "region": "海外",
-      "origin": "官方",
-      "summary": "2026年12月9日核验，fal 官方 HappyWan 页面写明上线优惠：HappyWan 在 fal 上线首 7 天 5 折；登录即可在首发周获得 2 条免费 HappyWan 视频（480p，首发周自 12 月 7 日起）；在 12 月 14 日前开通任一 fal 套餐的用户，另可获得最多 250 条 720p 免费 HappyWan 视频，需在 1 月 31 日前使用；免费视频可在 fal Agent 中使用。按套餐分档：Starter 5 条、Standard 15 条、Pro 100 条、Max 250 条（720p）。未登录用户不包含免费视频。fal 模型页 alibaba/happy-wan/text-to-video 写明按生成秒数计费：480p 每秒 $0.05、720p 每秒 $0.10、1080p 每秒 $0.20，并注明限时优惠：该端点 5 折至 2026 年 12 月 14 日 00:00 UTC（北京时间 12 月 14 日 08:00）。HappyWan 为阿里 12 月 7–8 日发布的视频生成模型，单次最长 45 秒。该活动此前各期榜单均未收录。",
-      "value": "登录免费 fal 账号：首发周 2 条免费 HappyWan 视频（480p）· 端点 5 折至 2026-12-14 00:00 UTC（北京时间 12/14 08:00）· 12/14 前开通 fal 套餐：Starter 5 / Standard 15 / Pro 100 / Max 250 条 720p 免费视频，1 月 31 日前使用",
-      "deadline": "2026-12-14",
-      "cost": "免费账号的 2 条免费视频不另收费。套餐加赠需要先开通 fal 付费套餐，套餐月费以 fal 定价页为准。5 折期后按刊例每秒计费（480p $0.05、720p $0.10、1080p $0.20）。不承诺免费条数之外的用量。",
-      "difficulty": 2,
-      "threshold": "能注册并登录 fal 账号的用户；海外平台，访问与支付方式以 fal 当时要求为准。套餐加赠需在 12 月 14 日前开通 fal 套餐。不要使用共享账号或来路不明的代充。",
-      "time": "注册登录 fal、进入 HappyWan 页面或 fal Agent 生成，约 10–20 分钟。",
-      "fit": "想低成本试阿里 HappyWan 生成最长 45 秒视频的创作者或开发者；本就打算开 fal 套餐的人可顺带拿套餐加赠；也可整理成闲鱼原创教程素材（不是代开或转卖账号）。",
-      "why": "fal 官方页面写明登录送 2 条免费视频、端点 5 折至 12/14 00:00 UTC；此前各期 AI 羊毛榜均未收录 HappyWan 相关优惠。",
-      "steps": [
-        "打开 https://fal.ai/happy-wan ，确认上线优惠仍写明登录送 2 条免费视频、首 7 天 5 折、12 月 14 日前开通套餐可获最多 250 条 720p 免费视频。若已撤下，不要按旧信息宣传",
-        "用本人账号注册并登录 fal。免费账号在首发周可获得 2 条 480p 免费 HappyWan 视频",
-        "在 fal 模型页 https://fal.ai/models/alibaba/happy-wan/text-to-video 或 fal Agent 中生成，查看用量页确认免费条数是否已抵扣",
-        "如考虑开通 fal 套餐，先核对套餐价格、自动续费与加赠条数（Starter 5 / Standard 15 / Pro 100 / Max 250 条 720p），不要只为加赠而购买不需要的套餐",
-        "日历标记 2026-12-14 00:00 UTC（北京时间 12/14 08:00）5 折结束，以及套餐加赠视频 1 月 31 日使用期限"
-      ],
-      "risk": "免费账号仅 2 条 480p 视频；更多免费条数需开通付费套餐。首发周自 12 月 7 日起，页面未单独写明 2 条免费视频的精确结束时刻，5 折明确至 12 月 14 日 00:00 UTC。海外平台访问与支付要求以 fal 为准。套餐可能自动续费。不承诺一定能获得免费条数或能省下固定金额。",
-      "risk_level": "低",
-      "reason": "2026-12-09 核验 fal 官方 HappyWan 页面与模型页：登录免费账号首发周送 2 条 480p 视频，端点 5 折至 2026-12-14 00:00 UTC，12/14 前开通套餐另送最多 250 条 720p；此前各期 AI 羊毛榜未收录。",
-      "tags": [
-        "fal",
-        "HappyWan",
-        "视频生成",
-        "限时促销",
-        "免费额度"
-      ],
-      "sources": [
-        {
-          "title": "HappyWan live on fal — Make HappyWan videos for free at launch",
-          "url": "https://fal.ai/happy-wan",
-          "publisher": "fal",
-          "published": "2026-12-09 核验：登录送 2 条免费视频（首发周自 12 月 7 日）；12 月 14 日前开通套餐最多 250 条 720p，1 月 31 日前使用",
-          "kind": "official",
-          "checked": "2026-12-09"
-        },
-        {
-          "title": "Happy Wan Text to Video",
-          "url": "https://fal.ai/models/alibaba/happy-wan/text-to-video",
-          "publisher": "fal",
-          "published": "模型页写明 Limited-time offer: Get 50% off this endpoint until December 14, 2026 at 00:00 UTC",
-          "kind": "official",
-          "checked": "2026-12-09"
-        }
-      ],
-      "source_url": "https://fal.ai/happy-wan",
-      "claim_howto": "用本人账号登录 fal，在 https://fal.ai/happy-wan 或 fal Agent 中生成 HappyWan 视频；免费账号首发周 2 条 480p，套餐加赠需 12 月 14 日前开通 fal 套餐。"
-    },
-    {
-      "rank": 4,
-      "name": "Manus：香港 App of the Day 线上活动，活动期间领取额外 10 万 Credits（12/7 09:00–12/10 09:00 UTC，仅香港地区）",
-      "type": "免费额度",
-      "provider": "Manus",
-      "region": "港澳台",
-      "origin": "官方",
-      "summary": "2026年12月9日核验，Manus 官方活动页《Hong Kong App of the Day》写明活动时间为 2026 年 12 月 7 日 09:00 至 12 月 10 日 09:00（协调世界时，即北京时间 12 月 7 日 17:00 至 12 月 10 日 17:00），形式为 Online - Hong Kong，页面列出 Extra free credits：100,000 credits during the event，并有 Claim now 按钮。页面数据中 eventCredits 为 100000，地区显示为 Hong Kong。官方活动页未写明 Credits 领取后的有效期，也未写明地区校验方式；第三方优惠站称官方推文写明这批 Credits 限 72 小时内使用，本次未在官方活动页核到该表述，不作为本条权益写入。活动明日（12/10）北京时间 17:00 结束，此前各期榜单均未收录。",
-      "value": "活动期间领取额外 100,000 Manus Credits · 活动期 2026-12-07 09:00 至 2026-12-10 09:00 UTC（北京时间 12/7 17:00 至 12/10 17:00）· 仅香港地区线上活动",
-      "deadline": "2026-12-10",
-      "cost": "领取免费，无需付费。Credits 仅在 Manus 内使用。不承诺 Credits 的有效期或可完成的任务量。",
-      "difficulty": 2,
-      "threshold": "香港地区的 Manus 用户（活动页标注 Online - Hong Kong），需登录 Manus 账号。非香港地区用户可能无法领取，不要用违规方式伪造地区。",
-      "time": "登录 Manus、打开活动页点击 Claim now，约 5–10 分钟。",
-      "fit": "在香港或符合香港地区条件、在用 Manus 做任务的新老用户；也可整理成闲鱼原创资讯素材（不是代领、合租或转卖账号）。",
-      "why": "官方活动页写明活动期间可领额外 10 万 Credits，北京时间明日 12/10 17:00 截止；此前各期 AI 羊毛榜均未收录。",
-      "steps": [
-        "打开 Manus 官方活动页 https://manus.im/events/hk-app-of-the-day-202612 ，确认仍写明 December 7, 2026, 09:00 AM - December 10, 2026, 09:00 AM UTC 与 Extra free credits 100,000 credits。若已结束，不要按旧信息宣传",
-        "用本人 Manus 账号登录，确认自己符合香港地区条件",
-        "在活动页点击 Claim now 领取，并到账户里确认 Credits 是否到账及其有效期",
-        "日历标记北京时间 2026-12-10 17:00 领取截止。不要伪造地区、不要合租或转卖账号"
-      ],
-      "risk": "仅香港地区线上活动，其他地区用户可能领不到。官方活动页未写明 Credits 有效期；第三方称限 72 小时内使用，未在官方页核到。领取窗口明日截止。不要伪造地区。不承诺一定能领取成功或 Credits 能完成固定数量的任务。",
-      "risk_level": "中",
-      "reason": "2026-12-09 核验 Manus 官方活动页写明 Hong Kong App of the Day 活动期间 Extra free credits 100,000 credits，活动至 2026-12-10 09:00 UTC；此前各期 AI 羊毛榜未收录。",
-      "tags": [
-        "Manus",
-        "香港",
-        "Credits",
-        "免费额度",
-        "限时促销"
-      ],
-      "sources": [
-        {
-          "title": "Hong Kong App of the Day",
-          "url": "https://manus.im/events/hk-app-of-the-day-202612",
-          "publisher": "Manus",
-          "published": "活动页写明 2026-12-07 09:00 AM 至 2026-12-10 09:00 AM UTC，Online - Hong Kong，Extra free credits 100,000 credits during the event",
-          "kind": "official",
-          "checked": "2026-12-09"
-        }
-      ],
-      "source_url": "https://manus.im/events/hk-app-of-the-day-202612",
-      "claim_howto": "北京时间 12/10 17:00 前，用本人 Manus 账号打开官方活动页 https://manus.im/events/hk-app-of-the-day-202612 点击 Claim now；仅香港地区。"
+      "source_url": "https://docs.scaledown.ai/introduction"
     }
   ]
 }
