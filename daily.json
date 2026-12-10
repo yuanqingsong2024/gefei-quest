@@ -2,9 +2,9 @@
   "site": "出海小站练站营",
   "url": "https://yuanqingsong2024.github.io/gefei-quest/",
   "schema": 1,
-  "generatedAt": "2026-12-09T00:35:10.455Z",
-  "latestId": 132,
-  "latestDate": "2026-12-09",
+  "generatedAt": "2026-12-10T00:41:57.091Z",
+  "latestId": 133,
+  "latestDate": "2026-12-10",
   "links": {
     "stats": "https://yuanqingsong2024.github.io/gefei-quest/#me-stats",
     "changelog": "https://yuanqingsong2024.github.io/gefei-quest/#changelog",
@@ -13,6 +13,18 @@
     "rank": "https://yuanqingsong2024.github.io/gefei-quest/#war-rank"
   },
   "entries": [
+    {
+      "id": 133,
+      "date": "2026-12-10",
+      "tag": "赚钱榜",
+      "title": "每日赚钱榜 · 2026-12-10",
+      "items": [
+        "No.1 Bluehost Affiliate：写主机或 WordPress 建站教程，官方联盟 FAQ 写明每笔合资格主机购买佣金约65美元，经 PayPal 发放且由 Bluehost 承担支付手续费；首次打款须累计达到约100美元（约2单），之后单笔销售也可结算；销售在产生后约45–60天审核处理，在当月16日至月末之间打款；加购项和主机续费不另计佣金；跟踪窗口口径不一：FAQ 写 Cookie 约90天，联盟条款把点击链接超过约30天后的购买列为不合资格（以官方联盟 FAQ 与条款为准）",
+        "No.2 RouteNote 音乐发行：把你拥有版权的原创音乐发行到 Spotify 等流媒体平台，官方支持中心（2026-03-06）写明免费发行方案下你保留全部净收入的约85%；付费 Premium 方案下你保留流媒体与下载收入的100%（以官方支持中心为准）",
+        "No.3 Cloudflare Workers 静态资源（Static Assets）：按官方文档用 Worker 托管英文工具或指南静态小站做验证；官方计费与限制文档写明对静态资源的请求免费且不限量，存储资源不另收费；官方限制页写明 Workers 免费档每个 Worker 版本最多约2万个静态资源文件、单个文件最大约25 MiB，会调用 Worker 脚本的请求在免费档每天约10万次；自定义域名文档写明绑定自定义域名须有一个在 Cloudflare 上的活动区域（zone），由 Cloudflare 代建 DNS 记录并签发证书（以官方文档为准）"
+      ],
+      "url": "https://yuanqingsong2024.github.io/gefei-quest/#war-rank"
+    },
     {
       "id": 132,
       "date": "2026-12-09",
@@ -114,41 +126,30 @@
         "此为常青方法稿，不要写成我方或读者实测。按原厂说明书翻译这一次的故障码，不是维修代办，也不是 JoyAI／维修 App 测评。方法依据 IT Yes, OK!（2026-11-07）与「我不加班」（2026-10-25），法规依据《城镇燃气管理条例》（2016年修订）及深圳市住建局「四步」应急页。与11-07家庭事务盯梢员、11-24售后工单整理员区分。SW 缓存 81"
       ],
       "url": "https://yuanqingsong2024.github.io/gefei-quest/#war-rank-ai-life"
-    },
-    {
-      "id": 123,
-      "date": "2026-12-03",
-      "tag": "新功能",
-      "title": "首页新增「竞品缺口三行卡」：上站前手写对照",
-      "items": [
-        "首页今日任务带新增可折叠「竞品缺口三行卡」：手填目标词与一条竞品标题或 URL，再写已覆盖 / 没写到 / 我这一页补上",
-        "保存为可折叠短卡，可复制单卡或全部纯文本大纲；草稿只存本机。不抓取竞品页，不调用付费接口或外部 AI。SW 缓存 80"
-      ],
-      "url": "https://yuanqingsong2024.github.io/gefei-quest/#home-today"
     }
   ],
   "rank": {
-    "date": "2026-12-09",
+    "date": "2026-12-10",
     "url": "https://yuanqingsong2024.github.io/gefei-quest/#war-rank",
     "json": "https://yuanqingsong2024.github.io/gefei-quest/data/rank.json",
     "top3": [
       {
         "rank": 1,
-        "name": "Pressable Affiliate：写托管 WordPress 教程或评测，官方联盟页写明每位推荐成交最高约300美元佣金，并写明另加首笔付款的100%，高表现联盟另有特别奖励；跟踪 Cookie 约180天；佣金在客户购买后先保留约45天（对应约45天取消期），每月底统计后经 Impact 结算（以官方联盟页为准）",
+        "name": "Bluehost Affiliate：写主机或 WordPress 建站教程，官方联盟 FAQ 写明每笔合资格主机购买佣金约65美元，经 PayPal 发放且由 Bluehost 承担支付手续费；首次打款须累计达到约100美元（约2单），之后单笔销售也可结算；销售在产生后约45–60天审核处理，在当月16日至月末之间打款；加购项和主机续费不另计佣金；跟踪窗口口径不一：FAQ 写 Cookie 约90天，联盟条款把点击链接超过约30天后的购买列为不合资格（以官方联盟 FAQ 与条款为准）",
         "type": "联盟营销",
-        "source_url": "https://www.pressable.com/affiliate-program/"
+        "source_url": "https://bluehost-cdn.com/hosting/help/affiliates-faq"
       },
       {
         "rank": 2,
-        "name": "Vecteezy 投稿：上传自己拥有版权的矢量、照片或视频素材，官方投稿博客写明 Free 许可按固定费率结算：矢量与照片每约1000次下载约5美元、视频每约1000次下载约10美元；Pro 许可按订阅分成模型，先扣除支付手续费等费用，剩余部分在 Vecteezy 与投稿者之间约50/50 分成，再按该订阅用户下载中你的素材占比计算；协议非独家（以官方投稿博客为准）",
+        "name": "RouteNote 音乐发行：把你拥有版权的原创音乐发行到 Spotify 等流媒体平台，官方支持中心（2026-03-06）写明免费发行方案下你保留全部净收入的约85%；付费 Premium 方案下你保留流媒体与下载收入的100%（以官方支持中心为准）",
         "type": "数字产品/接单",
-        "source_url": "https://www.vecteezy.com/blog/contributor/free-vs-pro"
+        "source_url": "https://support.routenote.com/kb-article/what-percentage-does-routenote-take/"
       },
       {
         "rank": 3,
-        "name": "EdgeOne Makers（腾讯云 EdgeOne Pages）：按官方限制文档用免费版部署英文工具或指南小站做验证；免费版最多约40个项目、每月约500次构建、同时1次构建、单次构建约20分钟超时，总存储约5 GB、单文件最大约25 MB、单项目最多约2万个文件，自定义域名最多约200个并支持免费 SSL；文档注明免费版目前面向个人作品、学习项目、创意验证和演示站，商业化后配额可能调整（以官方文档为准）",
+        "name": "Cloudflare Workers 静态资源（Static Assets）：按官方文档用 Worker 托管英文工具或指南静态小站做验证；官方计费与限制文档写明对静态资源的请求免费且不限量，存储资源不另收费；官方限制页写明 Workers 免费档每个 Worker 版本最多约2万个静态资源文件、单个文件最大约25 MiB，会调用 Worker 脚本的请求在免费档每天约10万次；自定义域名文档写明绑定自定义域名须有一个在 Cloudflare 上的活动区域（zone），由 Cloudflare 代建 DNS 记录并签发证书（以官方文档为准）",
         "type": "出海小站",
-        "source_url": "https://pages.edgeone.ai/document/limits-and-quotas"
+        "source_url": "https://developers.cloudflare.com/workers/static-assets/billing-and-limitations/"
       }
     ]
   }
