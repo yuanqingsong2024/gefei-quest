@@ -1,104 +1,443 @@
 {
-  "date": "2026-12-07",
-  "updated": "2026-12-07T09:46:12+08:00",
+  "date": "2026-12-10",
+  "updated": "2026-12-10T09:44:27+08:00",
   "items": [
     {
       "rank": 1,
-      "name": "ElevenLabs：Starter 月付首月 $1、Creator 月付首月 $11（官方定价页写明至 12/15）",
-      "type": "订阅折扣",
-      "provider": "ElevenLabs",
-      "region": "全球",
-      "origin": "官方",
-      "summary": "2026年12月7日核验，ElevenLabs 官方定价页（ElevenCreative）写明：Starter 月付首月 $1，之后 $6/月；Creator 月付首月 $11，之后 $22/月；页面标注 First month for $1 以及 Ends December 15。官方帮助中心《Why did I not receive a discount on my first month?》写明：有时会提供首月折扣，仅适用于第一个月，若过去已享受过该折扣则不会再次获得。定价页 FAQ 亦写明 First-month offers（Starter $1, Creator $11）can be used once。这与 11/16–12/1 已结束的 Creator/Pro 年付黑色星期五最高减 55% 不是同一活动。官方定价页未写明 12/15 截止的时区，请以结算页最新展示为准。年付方案另展示约“2 months free”的常规年付差价，不是本次首月 $1/$11 的同一表述。相对 12-04 榜未收录。",
-      "value": "Starter 月付首月 $1（其后 $6/月）· Creator 月付首月 $11（其后 $22/月）· 每账号限用一次 · 官方定价页写明至 December 15（未写时区）",
-      "deadline": "2026-12-15",
-      "cost": "Starter 首月至少 $1，Creator 首月至少 $11（另可能有税费）。次月起按官方刊例月费自动续订（Starter $6、Creator $22），可在当前周期结束前取消。不承诺所在地区或历史订阅账号一定能看到该首月价。",
+      "name": "Google Flow：不开会员也可每天免费生成最多 20 张 Nano Banana 3 原生 1K 图（生成/放大当前均 0 credits，另有 2K 放大每天最多 200 次）",
+      "type": "免费额度",
+      "provider": "Google（Google Flow）",
+      "region": "海外",
+      "origin": "非官方",
+      "summary": "2026年12月10日核验。线索来自 X 博主 12 月 10 日羊毛日报（@nmyx888、@hodu382759）称「谷歌香蕉3（Google Flow）免费号每天 20 张原生 1K 图、可免费放大到 2K」。对照 Google Flow 官方帮助中心《Create & edit images》页，写明：Google Flow 内所有图片生成和放大当前都扣 0 credits，改为按 Google AI 套餐、按模型设每日上限。没有 Google AI 套餐的账号：Nano Banana 3 原生 1K 生图每天最多 20 张；Nano Banana 2.1 与 2 Lite 合计每天最多 400 张；2K 放大每天最多 200 次；原生 2K、4K 放大不可用。每日上限从该模型首次生成起 24 小时后重置，生成失败或被安全过滤拦截不计入。官方另写 Nano Banana Pro 将于 2026 年 12 月 22 日下线。博主说法与官方页一致，但「当前 0 credits」没有写截止日期。",
+      "value": "免费账号：Nano Banana 3 原生 1K 图每天最多 20 张 + Nano Banana 2.1/2 Lite 合计每天最多 400 张 + 2K 放大每天最多 200 次（均为官方上限，非保证量）",
+      "cost": "不开 Google AI 套餐即可使用每日免费上限；官方写的是「当前」0 credits，何时改回按 credits 计费官方未公布。需能正常访问 Google Flow 的地区与 Google 账号。",
       "difficulty": 2,
-      "threshold": "能在 elevenlabs.io 使用本人账号完成网页端订阅的用户。已经享受过官方首月折扣的账号，按帮助中心说明不会再次获得。不要走来路不明的代充、合租或共享未授权凭证。",
-      "time": "打开定价页核对首月价与截止展示，登录本人账号并在结算页确认金额，约 10–20 分钟。",
-      "fit": "本来就打算用 ElevenLabs 做语音、配音或创作，并能接受首月后按常规月费续订、也记得在续订前决定是否取消的人；也可整理成闲鱼原创对比素材（不是代开、合租或转卖账号）。",
-      "why": "官方定价页今日仍展示与已结束的黑五年付活动不同的首月 $1/$11 窗口，并写明至 12/15；相对 12-04 榜为未收录的新路径。",
+      "threshold": "有 Google 账号，且所在地区可使用 Google Flow（中国大陆不在 Google 服务可用范围）。不要为了多拿额度批量注册账号，也不要买卖、共享 Google 账号。",
+      "time": "打开 Flow、新建项目、选 Nano Banana 3 出图，约 5–10 分钟上手。",
+      "fit": "想零成本做生活场景配图（菜谱卡片、旅行海报、家居改造效果图、手账素材）的普通用户；也适合整理成「AI 生活作图」闲鱼原创教程素材（卖方法和提示词，不代生成、不卖账号）。",
+      "why": "出图模型是新一代 Nano Banana 3，免费号每天 20 张原生 1K 加 200 次 2K 放大，对生活类图文账号很实用；官方帮助中心写明了各档上限，可交叉核验。此前各期榜单未收录。",
       "steps": [
-        "打开 https://elevenlabs.io/pricing ，确认 Starter 仍显示首月 $1、Creator 仍显示首月 $11，且页面仍写明 Ends December 15。若首月价或截止日期已撤下，不要按旧信息下单或宣传",
-        "使用本人 ElevenLabs 账号在官网登录（不要走应用商店或第三方代充）。阅读帮助中心说明：该首月折扣仅一次，过去已享受过则可能不再显示",
-        "在结算页核对实付金额、税费、续订价格（Starter 其后 $6/月、Creator 其后 $22/月）以及取消方式后再付款。结算页与定价页不一致时以结算页为准",
-        "日历标记官方展示的 December 15 窗口及自己的续订日。不需要就提前取消，避免次月按全价扣款。不要合租、转卖账号或共享未授权凭证"
+        "打开官方帮助页 https://support.google.com/flow/answer/16729550 ，在「Learn about daily image generation limits & quotas」表格核对「Without a Google AI plan」一列的当前上限",
+        "用本人 Google 账号登录 Google Flow，新建或打开一个项目",
+        "在提示框选择模型 Nano Banana 3，输入详细的画面描述生成 1K 图；需要更多张数可改用 Nano Banana 2.1 / 2 Lite（两者共用每日上限）",
+        "在项目图库或历史面板对生成图选「More → Download」，可选 2K 放大下载（免费账号每天最多 200 次）",
+        "记录首次生成时间：每日上限从该模型首次生成起 24 小时后重置；Nano Banana Pro 将于 12/22 下线，不要依赖它"
       ],
-      "risk": "首月折扣每账号限一次，历史已享用户可能看不到；官方未写明 12/15 的时区，窗口可能按站点时区提前结束。首月结束后按常规月费自动续订，忘取消会按全价计费。优惠可能随时调整。禁止合租、转卖账号或共享未授权凭证。不承诺一定能以 $1 或 $11 成交，也不承诺能省下固定金额。",
+      "risk": "依据是官方帮助中心写的「当前」政策，随时可能调整；地区不可用时无法使用；每日上限是上限不是保证量，可能因风控有额外短时限速。博主「实测」说法仅作线索，以官方页为准。不要批量注册或共享账号。不承诺能领到或省多少。",
       "risk_level": "低",
-      "reason": "2026-12-07 核验 ElevenLabs 官方定价页写明 Starter 首月 $1、Creator 首月 $11 且 Ends December 15，帮助中心确认首月折扣仅一次；与已结束的年付黑五活动不是同一批额度，相对 12-04 榜未收录。",
+      "reason": "X 博主 12/10 日报给出线索，2026-12-10 对照 Google Flow 官方帮助中心确认免费账号的每日生图/放大上限与「当前 0 credits」规则，属可交叉核验的非官方发现条目。",
       "tags": [
-        "ElevenLabs",
-        "订阅折扣",
-        "首月优惠",
-        "Starter",
-        "Creator"
+        "Google Flow",
+        "Nano Banana 3",
+        "AI生图",
+        "免费额度",
+        "生活作图"
       ],
       "sources": [
         {
-          "title": "ElevenLabs Pricing",
-          "url": "https://elevenlabs.io/pricing",
-          "publisher": "ElevenLabs",
-          "published": "2026-12-07 核验：页面写明 Starter 首月 $1、Creator 首月 $11，Ends December 15",
+          "title": "Create & edit images in Google Flow（含 daily image generation limits & quotas 表）",
+          "url": "https://support.google.com/flow/answer/16729550",
+          "publisher": "Google Flow 帮助中心",
+          "published": "页面未标发布日期；2026-12-10 读取时写明当前所有生图与放大均 0 credits",
           "kind": "official",
-          "checked": "2026-12-07"
+          "checked": "2026-12-10"
         },
         {
-          "title": "Why did I not receive a discount on my first month?",
-          "url": "https://elevenlabs.io/docs/help-center/account/payment-billing/why-did-i-not-get-the-first-month-off-coupon",
-          "publisher": "ElevenLabs Help Center",
-          "published": "官方写明首月折扣仅适用于第一个月，已享受过则不会再获得",
-          "kind": "official",
-          "checked": "2026-12-07"
+          "title": "12.10 AI 羊毛日报（第 02 条：Google Flow 每天 20 张）",
+          "url": "https://x.com/nmyx888/status/2130717790835466588",
+          "publisher": "X 博主 @nmyx888",
+          "published": "2026-12-10 01:34（北京时间）",
+          "kind": "community",
+          "checked": "2026-12-10"
+        },
+        {
+          "title": "12.9 AI 羊毛合集（第 01 条：Google Flow 日送 20 张图）",
+          "url": "https://x.com/hodu382759/status/2130732715540701305",
+          "publisher": "X 博主 @hodu382759",
+          "published": "2026-12-10 02:34（北京时间）",
+          "kind": "community",
+          "checked": "2026-12-10"
         }
       ],
-      "source_url": "https://elevenlabs.io/pricing",
-      "claim_howto": "打开官方定价页确认仍显示首月 $1/$11 与 Ends December 15 后，用本人账号在官网结算页核对实付与续订价再订阅；每账号限一次。"
+      "source_url": "https://support.google.com/flow/answer/16729550",
+      "claim_howto": "无需领取：登录 Google Flow，在提示框选 Nano Banana 3 直接生成，每日上限内不扣 credits。",
+      "stack": "可与 Gemini App 免费版、Flow 的视频功能分开使用；不同模型上限互不共用（Nano Banana 2.1 与 2 Lite 除外）。"
     },
     {
       "rank": 2,
-      "name": "即梦：高级/超级季卡、年卡限时约 4.3–4.5 折（至 12/14），连续包月另有首月折扣",
-      "type": "订阅折扣",
-      "provider": "即梦 / 剪映",
+      "name": "Vercel AI Gateway：Fish Audio S3 Pro 语音合成与 Transcribe 2 Pro 语音转写限时免费至 12/31",
+      "type": "免费额度",
+      "provider": "Vercel / Fish Audio",
+      "region": "全球",
+      "origin": "官方",
+      "summary": "2026年12月10日核验，Vercel 官方 Changelog《Fish Audio S3 Pro and Transcribe 2 Pro now available on AI Gateway for free》（2026-12-02）写明：Fish Audio 的 S3 Pro 文本转语音模型与 Transcribe 2 Pro 语音转文字模型已上架 AI Gateway，两者均免费至 12 月 31 日。另有 fish-audio/s3-pro-free 免费端点，速度较慢、无延迟与可用性保证，官方建议用于批量任务而非实时语音。Transcribe 2 Pro 支持说话人分离，时间戳分段到单词级。官方页面也提供无需写代码的 Playground 试用入口。公告未写截止时区，也未公布免费期内的调用上限。",
+      "value": "S3 Pro 语音合成、Transcribe 2 Pro 语音转写在 AI Gateway 免费至 2026-12-31（时区官方未写）；免费期调用上限官方未公布",
+      "deadline": "2026-12-31",
+      "cost": "免费期内两款模型不收模型费；Vercel 账号与 AI Gateway 其他模型、其他用量按各自价格计费。免费期结束后的价格以 Vercel 模型页为准。",
+      "difficulty": 3,
+      "threshold": "需要 Vercel 账号并开通 AI Gateway；用 API 调用需基础编程能力（AI SDK 的 generateSpeech / transcribe），也可在模型页 Playground 无代码试用。",
+      "time": "Playground 试用约 5 分钟；接入 AI SDK 跑通批量配音或转写约 20–40 分钟。",
+      "fit": "做短视频配音、播客/会议录音转文字、给生活类视频批量加字幕的人；可整理成「AI 配音+转写工作流」闲鱼原创教程素材。",
+      "why": "官方明确免费到 12/31，配音和转写正是内容创作者的高频刚需，比单纯送 Token 更容易落到生活/创作场景；此前榜单未收录。",
+      "steps": [
+        "打开 Vercel 官方公告 https://vercel.com/changelog/fish-audio-s3-pro-and-transcribe-2-pro-now-available-on-ai-gateway-for-free ，确认仍写明 free through December 31",
+        "登录 Vercel，进入 AI Gateway 的 models 页面，点开 Fish Audio S3 Pro 或 Transcribe 2 Pro，在 Playground 输入文字或上传音频试用",
+        "需要批量处理时，用 AI SDK：语音合成 model 填 'fish-audio/s3-pro'（批量任务也可用 'fish-audio/s3-pro-free' 端点），转写 model 填 'fish-audio/transcribe-2-pro'",
+        "在 AI Gateway 用量页核对这两款模型的计费确为 0，避免误调用其他付费模型",
+        "日历标记 12/31：免费期结束前导出需要的音频与文字稿"
+      ],
+      "risk": "公告未写截止时区与免费调用上限；s3-pro-free 端点无延迟和可用性保证；其他模型和 Vercel 平台用量照常计费。注意语音克隆需取得声音主人授权，不要仿冒他人声音。不承诺能领到或省多少。",
+      "risk_level": "低",
+      "reason": "2026-12-10 核验 Vercel 官方 Changelog（12/2 发布）写明两款 Fish Audio 模型在 AI Gateway 免费至 12/31，与 X 博主日报（@nmyx888 第 11 条）描述一致；此前榜单未收录。",
+      "tags": [
+        "Vercel",
+        "Fish Audio",
+        "语音合成",
+        "语音转写",
+        "免费额度"
+      ],
+      "sources": [
+        {
+          "title": "Fish Audio S3 Pro and Transcribe 2 Pro now available on AI Gateway for free",
+          "url": "https://vercel.com/changelog/fish-audio-s3-pro-and-transcribe-2-pro-now-available-on-ai-gateway-for-free",
+          "publisher": "Vercel 官方 Changelog",
+          "published": "2026-12-02；写明两款模型 free through December 31",
+          "kind": "official",
+          "checked": "2026-12-10"
+        },
+        {
+          "title": "12.10 AI 羊毛日报（第 11 条：配音+语音转写白嫖到年底）",
+          "url": "https://x.com/nmyx888/status/2130717790835466588",
+          "publisher": "X 博主 @nmyx888",
+          "published": "2026-12-10 01:34（北京时间）",
+          "kind": "community",
+          "checked": "2026-12-10"
+        }
+      ],
+      "source_url": "https://vercel.com/changelog/fish-audio-s3-pro-and-transcribe-2-pro-now-available-on-ai-gateway-for-free",
+      "claim_howto": "无需领取：在 AI Gateway 调用 fish-audio/s3-pro、fish-audio/s3-pro-free 或 fish-audio/transcribe-2-pro，免费期内不收模型费。"
+    },
+    {
+      "rank": 3,
+      "name": "腾讯云开发「小程序成长计划」二期：报名可得 10 亿混元 Token + 10 万张生图资源包（二期至 2026-12-31，资源包 6 个月有效）",
+      "type": "Token福利",
+      "provider": "腾讯云开发 CloudBase / 微信",
       "region": "国内",
       "origin": "官方",
-      "summary": "2026年12月7日核验，即梦官方订阅页写明：高级、超级会员的部分连续包季与连续包年档位限时折扣，页面标注活动期为 11月30日–12月14日，并在活动期内购买对应档位时提供 14 天积分消耗折扣及订阅积分延期卡等加赠。官方展示的例子包括：高级会员某档季卡首季 4.4 折 ¥1227（下季续费 ¥2798）；高级 18.5K 季卡限时 4.3 折 ¥1799/季；另一档高级季卡首季 4.3 折 ¥2680（下季续费 ¥6298）；高级 18.5K 年卡首年 4.5 折 ¥7019（下年续费 ¥15598）；高级 27.7K 年卡首年 4.5 折 ¥10529（下年续费 ¥23398）。连续包月亦展示首月折扣，例如基础首月 4.8 折 ¥33（下月 ¥69）、标准首月 5.1 折 ¥100（下月 ¥199）、高级 6.2K/12.3K/18.5K 首月 4 折分别为 ¥199/¥398/¥597（下月 ¥499/¥998/¥1498）、超级首月 4 折 ¥1706（下月 ¥4299），均可随时取消；这些连续包月档位旁写「限时」但未写明与 12/14 相同的统一截止日，须以订阅页当时展示为准。官方写明加赠福利每账号仅 1 次、多次购买不叠加，退款后重新购买不重新发放，加赠为大型促销、暂不支持退款（法律法规另有规定除外）。11/30–12/7 购买或升级可获指定模型免积分无限生成的窗口今日截止，该权益已在 12-02 榜收录，本条不重复作为主路径；若仍要赶今日无限用购买窗口，须先在订阅页确认购买截止时间仍写 2026-12-07。",
-      "value": "高级/超级部分季卡、年卡限时约 4.3–4.5 折（例：高级季卡首季 ¥1227 或 ¥2680；18.5K 年卡首年 ¥7019）· 活动期至 2026-12-14 · 活动期内购买可获 14 天消耗折扣及积分延期卡 · 连续包月另有首月折扣（须以页面为准）",
-      "deadline": "2026-12-14",
-      "cost": "按所选档位在官方订阅页实付；季卡、年卡首个周期后按页面展示的续费价自动续订，连续包月次月按全价续订。加赠暂不支持退款。不承诺所在入口或账号一定能看到全部档位折扣。",
-      "difficulty": 2,
-      "threshold": "能登录即梦网页版（jimeng.jianying.com）并用本人账号订阅的用户。已享受过加赠的账号可能不再发放。不要使用非官方充值、合租或共享他人账号。",
-      "time": "打开官方订阅页核对档位、活动期、续费价与加赠规则，下单约 10–20 分钟。",
-      "fit": "本来就打算开通或升级即梦会员、能接受自动续费并记得在续订前决定是否取消的人；也可整理成闲鱼原创比价素材（不是代开、合租或转卖账号）。",
-      "why": "官方订阅页将高级/超级季卡与年卡折扣窗口写至 12/14，并与已在 12-02 榜收录、今日截止的无限生成购买窗口不是同一条主路径；相对 12-04 榜未收录。",
+      "summary": "2026年12月10日核验，腾讯云开发官方文档《小程序成长计划》写明：二期（2026-07-01 ~ 2026-12-31）报名成功的小程序可获得「AI 资源包」，其中 Token 额度 10 亿、图片生成额度 10 万张；文本模型包括 hy4-flash、hy4、deepseek-v4.1-flash、deepseek-v4.1-flash-1017 等，生图模型为 hy-image-v3.5-preview。报名时没有云开发环境的可免费获得一个 6 个月有效的个人版环境；选择开发阶段免费体验环境的会自动升级为 6 个月个人版；选择非免费体验环境的可领 120 元云开发代金券（教育平台报名不发代金券）。AI 资源包自申请成功之日起 6 个月有效，只能在小程序基础库、小程序调用云函数/云托管、云开发控制台三类来源使用。一个小程序账号只能参与一次。hy3 将于 2026-12-30 0 点下线并自动切到 hy4-flash 计费。",
+      "value": "每个小程序账号一次：10 亿混元 Token + 10 万张生图（6 个月有效）+ 6 个月云开发个人版环境或 120 元云开发代金券（视报名时环境而定）",
+      "deadline": "2026-12-31",
+      "cost": "报名免费；资源包仅限小程序/云开发场景使用，用完后需按云开发套餐或资源点计费。二期截止后的政策官方未公布。",
+      "difficulty": 3,
+      "threshold": "需已注册的微信小程序（或小游戏）账号，在微信公众平台报名；一个小程序账号只能参与一次。不能把额度转到小程序以外的服务端调用，官方有来源治理公告。",
+      "time": "报名约 10 分钟；用 AI IDE 搭一个可用的小程序原型约半天到数天。",
+      "fit": "想做「AI 生活小工具」小程序（菜谱推荐、记账助手、旅行清单、宠物取名等）的个人开发者；可整理成「零成本做 AI 小程序」闲鱼原创教程素材。",
+      "why": "10 亿 Token + 10 万张图对个人小程序开发者足够做真实产品，且官方文档写明二期到 12/31，距截止约三周；此前榜单未收录。",
       "steps": [
-        "打开 https://jimeng.jianying.com/ 进入官方订阅/价格方案，确认高级或超级的季卡、年卡仍标注 11月30日–12月14日及相应折扣、14 天消耗折扣与加赠说明。若活动已撤下，不要按旧价格下单或宣传",
-        "用本人账号在即梦网页版登录。按需选择连续包月（核对自己看到的首月价与下月续费价）或季卡/年卡（核对其是否仍在 12/14 窗口内）。不要使用非官方代充或他人账号",
-        "下单前通读加赠与退款规则：每账号加赠仅 1 次、不叠加，退款后不补发；加赠暂不支持退款。结算金额、续费价与页面不一致时以结算页为准",
-        "日历标记 2026-12-14 以及自己的续订日，不需要就提前取消自动续费。若还想赶当日截止的无限生成购买窗口，须另行在订阅页确认购买截止时间仍为 2026-12-07，不要把两个活动混为一谈。禁止合租、转卖账号或共享未授权凭证"
+        "打开官方文档 https://docs.cloudbase.net/ai/ai-inspire-plan ，核对二期权益与「一个小程序账号只能参与一次」等细则",
+        "登录微信公众平台：小程序走「行业能力 → 小程序成长计划」，小游戏走「功能 → 游戏能力地图 → 研发能力 → AI 成长计划」报名",
+        "报名时选择微信云开发环境（腾讯云创建的环境需先转为微信云开发环境）；没有环境的会获赠 6 个月个人版环境",
+        "领取后在云开发控制台 → 套餐用量查看 AI 资源包；代码中文本模型改用 hy4 / hy4-flash，生图手动切到 hy-image-v3.5-preview",
+        "只在小程序基础库、云函数/云托管、云开发控制台内调用，做排队/节流，不要从外部服务端绕过调用"
       ],
-      "risk": "档位多、价格与加赠因入口和是否已参与而异，须以登录后订阅页为准。季卡/年卡与连续包月都会自动续费，忘取消会按续费价扣款。加赠每账号一次且暂不支持退款。无限生成购买窗口与本条季卡/年卡窗口不是同一权益，勿按过期信息宣传。禁止合租、转卖账号或共享未授权凭证。不承诺一定能按上述示例价成交，也不承诺能省下固定金额。",
-      "risk_level": "中",
-      "reason": "2026-12-07 核验即梦官方订阅页：高级/超级部分季卡、年卡写明 11/30–12/14 限时折扣与加赠，并展示连续包月首月折扣；与 12-02 已收录的无限生成购买窗口不是同一主路径，相对 12-04 榜未收录。",
+      "risk": "额度只能在指定来源使用，违规调用可能被治理；部分模型陆续下线（hy3 于 12/30 0 点下线）；需要真实小程序账号。不要买卖小程序账号或代报名。不承诺能领到或省多少。",
+      "risk_level": "低",
+      "reason": "2026-12-10 核验腾讯云开发官方文档，二期（至 2026-12-31）报名可获 10 亿 Token + 10 万张生图资源包；此前各期榜单未收录，属今日新上榜。",
       "tags": [
-        "即梦",
-        "订阅折扣",
-        "季卡年卡",
-        "首月优惠",
+        "腾讯云开发",
+        "微信小程序",
+        "混元",
+        "Token福利",
         "国内"
       ],
       "sources": [
         {
-          "title": "即梦AI 官方网站（订阅/价格方案）",
-          "url": "https://jimeng.jianying.com/",
-          "publisher": "即梦 / 剪映",
-          "published": "2026-12-07 核验：高级/超级部分季卡、年卡标注 11月30日–12月14日限时折扣；连续包月展示首月折扣",
+          "title": "小程序成长计划",
+          "url": "https://docs.cloudbase.net/ai/ai-inspire-plan",
+          "publisher": "腾讯云开发 CloudBase 官方文档",
+          "published": "页面未标发布日期；写明二期 2026-07-01 ~ 2026-12-31，Token 10 亿、生图 10 万张",
           "kind": "official",
-          "checked": "2026-12-07"
+          "checked": "2026-12-10"
         }
       ],
-      "source_url": "https://jimeng.jianying.com/",
-      "claim_howto": "登录即梦网页版订阅页，核对季卡/年卡是否仍显示 11/30–12/14 折扣及加赠规则（或连续包月首月价）后，用本人账号下单，并记下续订日。"
+      "source_url": "https://docs.cloudbase.net/ai/ai-inspire-plan",
+      "claim_howto": "微信公众平台 → 行业能力 → 小程序成长计划 报名，选择微信云开发环境后自动发放 AI 资源包。"
+    },
+    {
+      "rank": 4,
+      "name": "千问办公：电商从业者完成店铺认证，送 1 个月个人标准版会员（含 2000 积分，常规 98 元/月），活动至 2026-12-31",
+      "type": "限时促销",
+      "provider": "千问办公（QwenWork）/ 阿里",
+      "region": "国内",
+      "origin": "官方",
+      "summary": "2026年12月10日核验，千问办公官方文档公告《限时：绑定电商店铺领取98元会员权益》写明：面向千问办公个人版（国内）的电商从业者（店主、客服、美工、运营、代运营等），登录后切换到电商经营模式，在品牌知识库提交店铺后台截图并完成身份认证。新用户/免费老用户送 1 个月个人标准版会员，含 2000 通用积分（到账起 1 个月有效）；已订阅标准版顺延 1 个月并发 2000 积分；已订阅基础版/高级版额外送 2000 积分。个人标准版常规月付 98 元。同一手机号仅可领取一次，可与桌面端首次激活权益、邀请好友奖励并行。活动有效期至 2026 年 12 月 31 日。提交虚假或冒用店铺材料、批量注册重复认证会被取消资格并追回权益。",
+      "value": "新用户/免费老用户：1 个月个人标准版会员（常规 98 元/月）+ 2000 通用积分；已订阅用户按档位顺延或加送 2000 积分",
+      "deadline": "2026-12-31",
+      "cost": "认证免费；会员到期后是否续费自愿。积分 1 个月内未用失效。",
+      "difficulty": 2,
+      "threshold": "必须是真实电商从业者，能提供本人可登录的店铺后台截图；同一手机号仅限一次。严禁伪造、借用他人店铺材料。",
+      "time": "切换电商模式并提交认证约 10 分钟，审核时长官方未公布。",
+      "fit": "有网店（含做闲鱼之外的正规电商店铺）的个人卖家、客服、美工、运营；可用会员期做商品文案、客服话术、详情页素材。",
+      "why": "门槛清晰、价值明确（标准版月付 98 元），对正在做电商/副业的用户可直接用；与此前收录的千问办公 MiniMax 限免、桌面端激活不是同一活动。",
+      "steps": [
+        "打开官方公告 https://docs.qwenwork.cn/activity/ecommerce-certification-benefit ，核对参与条件与发放规则",
+        "用本人手机号登录千问办公个人版（国内），切换至电商经营模式",
+        "在品牌知识库提交本人店铺后台截图，完成电商身份认证；审核未通过可重新提交",
+        "审核通过后检查会员与 2000 积分是否到账，积分 1 个月内用完",
+        "如还没激活桌面端，可另按官方规则参加桌面端首次激活权益（两项并行、先达成先发放）"
+      ],
+      "risk": "需真实店铺材料，提交虚假材料会被追回权益并可能限制账号；同一手机号仅一次；主办方可调整或延长活动。不承诺能领到或省多少。",
+      "risk_level": "低",
+      "reason": "2026-12-10 核验千问办公官方文档公告，电商认证送 1 个月标准版 + 2000 积分、活动至 12/31；X 博主日报（@nmyx888 第 16 条）亦提及。此前榜单收录的千问办公条目为 MiniMax M3.1 Flash 限免（已结束），本条为新活动。",
+      "tags": [
+        "千问办公",
+        "电商",
+        "会员",
+        "限时促销",
+        "国内"
+      ],
+      "sources": [
+        {
+          "title": "限时：绑定电商店铺领取98元会员权益",
+          "url": "https://docs.qwenwork.cn/activity/ecommerce-certification-benefit",
+          "publisher": "千问办公官方文档",
+          "published": "页面未标发布日期；写明活动有效期至 2026 年 12 月 31 日",
+          "kind": "official",
+          "checked": "2026-12-10"
+        },
+        {
+          "title": "12.10 AI 羊毛日报（第 16 条：电商卖家福利）",
+          "url": "https://x.com/nmyx888/status/2130717790835466588",
+          "publisher": "X 博主 @nmyx888",
+          "published": "2026-12-10 01:34（北京时间）",
+          "kind": "community",
+          "checked": "2026-12-10"
+        }
+      ],
+      "source_url": "https://docs.qwenwork.cn/activity/ecommerce-certification-benefit",
+      "claim_howto": "千问办公 → 切换电商经营模式 → 品牌知识库提交店铺后台截图认证，审核通过后自动发放。"
+    },
+    {
+      "rank": 5,
+      "name": "阿里云百炼「云工开物」：中国高校在读学生实名认证后领 300 元无门槛抵扣金（活动至 2027-03-31，领取后一年有效）",
+      "type": "学生教育",
+      "provider": "阿里云百炼",
+      "region": "教育区域",
+      "origin": "官方",
+      "summary": "2026年12月10日核验，阿里云百炼帮助中心《云工开物》页写明：活动时间 2025 年 11 月 11 日至 2027 年 3 月 31 日；面向中国高校学生（含港澳台），完成学生实名认证后可在云工开物「高校学生通用权益」页领取 300 元无门槛抵扣金，可抵扣大模型推理费用（仅部分模型）、训练费用、部署费用，自领取之日起一年内有效，订单退款不返还。页面另列有不可抵扣的范围（以官方「可抵扣范围」说明为准），并写明同时完成学生和教师认证时，享受教师 5 折的账单不能再用该抵扣金。",
+      "value": "300 元无门槛抵扣金（领取后一年有效），抵扣部分模型推理、训练、部署费用",
+      "deadline": "2027-03-31",
+      "cost": "领取免费；超出抵扣金或使用不可抵扣的模型/服务会按量收费，建议开启免费额度用完即停或设置预算提醒。",
+      "difficulty": 2,
+      "threshold": "中国高校在读学生（专科、本科、硕士、博士、在职研究生等在籍学生，含港澳台），需在阿里云完成学生实名认证。严禁冒用他人学籍或虚假认证。",
+      "time": "学生认证 + 领取约 10–20 分钟（审核时长以官方为准）。",
+      "fit": "在读大学生做课程作业、毕设、AI 小工具或学习调用大模型 API；可整理成「学生如何合规用好 300 元模型额度」闲鱼原创攻略素材（不代认证）。",
+      "why": "面值明确、有效期长、官方页写明规则，学生党可直接用于大模型推理；此前各期榜单未收录该学生权益。",
+      "steps": [
+        "打开官方说明 https://help.aliyun.com/zh/model-studio/introduction-to-yungongkaiwu ，阅读「云工开物 300 元抵扣金可抵扣范围」",
+        "登录阿里云官网，用本人信息完成学生实名认证",
+        "进入阿里云云工开物「高校学生通用权益」页面，点击领取 300 元抵扣金",
+        "在百炼调用前核对所选模型在可抵扣范围内，并在费用中心查看抵扣金余额与有效期",
+        "设置费用预警或免费额度用完即停，避免超额扣费"
+      ],
+      "risk": "仅部分模型和费用可抵扣，用错模型会直接计费；页面写明部分时间点后领取的抵扣金不支持抵扣某些后付费项目，以官方最新说明为准。不得虚假学生认证。不承诺能领到或省多少。",
+      "risk_level": "低",
+      "reason": "2026-12-10 核验阿里云百炼帮助中心，活动至 2027-03-31，学生认证领 300 元抵扣金一年有效；X 博主日报（@wflbb9myy 12/8）亦列出。此前榜单未收录。",
+      "tags": [
+        "阿里云",
+        "百炼",
+        "学生",
+        "云工开物",
+        "抵扣金"
+      ],
+      "sources": [
+        {
+          "title": "云工开物（阿里云百炼高校计划）",
+          "url": "https://help.aliyun.com/zh/model-studio/introduction-to-yungongkaiwu",
+          "publisher": "阿里云帮助中心",
+          "published": "页面未标发布日期；写明活动时间 2025-11-11 至 2027-03-31",
+          "kind": "official",
+          "checked": "2026-12-10"
+        },
+        {
+          "title": "12月8日ai羊毛日报（第 1 条：阿里云百炼在读学生 300 元）",
+          "url": "https://x.com/wflbb9myy/status/2130358617308082325",
+          "publisher": "X 博主 @wflbb9myy",
+          "published": "2026-12-09 01:47（北京时间）",
+          "kind": "community",
+          "checked": "2026-12-10"
+        }
+      ],
+      "source_url": "https://help.aliyun.com/zh/model-studio/introduction-to-yungongkaiwu",
+      "claim_howto": "阿里云完成学生实名认证 → 云工开物「高校学生通用权益」页 → 点击领取 300 元抵扣金。"
+    },
+    {
+      "rank": 6,
+      "name": "模思 MOSS：实时音视频模型 MOSS-Live-1.1 API 限时免费（¥0/分钟）；MOSS API 其余模型 6 折预计 12/14 恢复原价",
+      "type": "免费额度",
+      "provider": "模思智能 MOSS 开放平台",
+      "region": "国内",
+      "origin": "官方",
+      "summary": "2026年12月10日核验，MOSS 开放平台官方文档 MOSS-Live-1.1 页写明：通过 WebSocket /v1/realtime 调用，可实时接收语音、摄像头画面、共享屏幕并流式返回语音和文本；计费表原价活跃语音 ¥0.25/分钟、活跃视频 ¥0.40/分钟、语音待机 ¥0.05/分钟、视频待机 ¥0.08/分钟、会话内 WebSearch ¥0.02/次，限时免费期间均为 ¥0（0 积分），限免期间不冻结额度。每个用户最多同时保持 3 条连接。模型快照为 moss-live-1.1-2026-12-03。限免截止时间官方未公布。同站顶部公告写明「MOSS API 限时 6 折优惠即将结束，预计于 12 月 14 日恢复原价计费」，定价页显示语言模型、语音转写等调用享 6 折（如 nex-n2.6 输入未命中缓存 ¥0.48/百万 Tokens，原价 ¥0.80）。",
+      "value": "MOSS-Live-1.1 实时语音/视频对话与会话内 WebSearch 限免 ¥0；其余语言、语音转写等模型 6 折预计到 2026-12-14",
+      "cost": "MOSS-Live-1.1 限免期间 ¥0；限免结束时间官方未公布，结束后按原价（活跃语音 ¥0.25/分钟、活跃视频 ¥0.40/分钟等）计费。6 折预计 12/14 结束。",
+      "difficulty": 3,
+      "threshold": "需注册 MOSS 开放平台并创建 API 密钥；接入 WebSocket 实时接口需要一定开发能力。每用户最多 3 路并发连接。",
+      "time": "创建密钥约 5 分钟；跑通一个实时语音/视频对话 demo 约 1–2 小时。",
+      "fit": "想做「AI 陪练口语」「看屏幕教长辈用手机」「做饭时语音问答」等实时语音视频生活助手的开发者；可整理成闲鱼原创教程素材。",
+      "why": "实时音视频对话按分钟计费通常不便宜，限免期内可零成本试做语音/视频助手原型；12/3 新模型快照，此前榜单未收录。",
+      "steps": [
+        "打开官方文档 https://platform.moss.cn/docs/models/moss-live-1.1 ，确认计费表「限时免费」列仍为 ¥0",
+        "注册登录 MOSS 开放平台，在控制台创建 API 密钥",
+        "按接口参考通过 WebSocket /v1/realtime 调用 moss-live-1.1，测试语音、摄像头或屏幕共享对话",
+        "在控制台积分账单核对扣费为 0，注意同时连接不超过 3 路",
+        "如还要用其他 MOSS 模型，在 12/14 前核对定价页 6 折是否仍有效"
+      ],
+      "risk": "限免截止时间未公布，可能随时恢复计费；6 折为「预计」12/14 结束；实时音视频涉及摄像头与屏幕内容，勿上传他人隐私或敏感信息。不承诺能领到或省多少。",
+      "risk_level": "低",
+      "reason": "2026-12-10 核验 MOSS 开放平台官方模型文档与定价页：MOSS-Live-1.1 限免 ¥0、平台 6 折预计 12/14 结束；X 博主日报（@xiao_wang24004 12/10）亦列出。此前榜单未收录。",
+      "tags": [
+        "MOSS",
+        "实时语音",
+        "视频对话",
+        "免费额度",
+        "国内"
+      ],
+      "sources": [
+        {
+          "title": "MOSS-Live-1.1 - MOSS API",
+          "url": "https://platform.moss.cn/docs/models/moss-live-1.1",
+          "publisher": "MOSS 开放平台官方文档",
+          "published": "页面未标发布日期；模型快照 moss-live-1.1-2026-12-03，计费表限时免费 ¥0",
+          "kind": "official",
+          "checked": "2026-12-10"
+        },
+        {
+          "title": "价格 - MOSS API",
+          "url": "https://platform.moss.cn/pricing",
+          "publisher": "MOSS 开放平台官方定价页",
+          "published": "2026-12-10 读取：限时 6 折预计 12 月 14 日恢复原价",
+          "kind": "official",
+          "checked": "2026-12-10"
+        },
+        {
+          "title": "今日 AI 羊毛 · 12月10日：4 个能薅的",
+          "url": "https://x.com/xiao_wang24004/status/2130788330975719868",
+          "publisher": "X 博主 @xiao_wang24004",
+          "published": "2026-12-10 06:15（北京时间）",
+          "kind": "community",
+          "checked": "2026-12-10"
+        }
+      ],
+      "source_url": "https://platform.moss.cn/docs/models/moss-live-1.1",
+      "claim_howto": "无需领取：创建 MOSS API 密钥后调用 moss-live-1.1，限免期间按 0 积分结算。"
+    },
+    {
+      "rank": 7,
+      "name": "小米 MiMo 开放平台：三款 V2.5 语音合成模型（TTS / 音色克隆 / 音色设计）按量 API 限时免费",
+      "type": "免费额度",
+      "provider": "小米 Xiaomi MiMo",
+      "region": "全球",
+      "origin": "官方",
+      "summary": "2026年12月10日核验，小米 MiMo 开放平台官方「按量计费 API」定价页的国内定价与海外定价两部分均写明：TTS 系列「限时免费」，包括 mimo-v2.5-tts、mimo-v2.5-tts-voiceclone、mimo-v2.5-tts-voicedesign 三款。按量计费使用开放平台普通 API Key，按实际用量扣账户余额，与 Token Plan 套餐额度不互通；其他模型（如 mimo-v2.6-pro/flash、mimo-v2.5-asr）与联网搜索照常计费。限免截止时间与调用上限官方页未公布。",
+      "value": "mimo-v2.5-tts、mimo-v2.5-tts-voiceclone、mimo-v2.5-tts-voicedesign 三款语音合成 API 限时免费；截止与上限官方未公布",
+      "cost": "三款 TTS 限免期间不收费；语言模型、ASR、联网搜索按价目表计费；限免结束后价格以官方定价页为准。",
+      "difficulty": 2,
+      "threshold": "注册小米 MiMo 开放平台并创建普通 API Key（非 Token Plan Key）。使用音色克隆须取得声音主人授权。",
+      "time": "创建 Key 并跑通一次语音合成约 10–20 分钟。",
+      "fit": "给生活类短视频、有声读物、睡前故事做配音的人；可整理成「AI 配音给孩子讲故事」类闲鱼原创教程素材（不提供克隆他人声音服务）。",
+      "why": "官方定价页国内、海外两处都标「限时免费」，语音合成+音色设计对内容创作者直接可用；此前榜单未收录。",
+      "steps": [
+        "打开官方定价页 https://mimo.mi.com/docs/zh-CN/price/pay-as-you-go ，确认 TTS 系列仍标「限时免费」",
+        "登录 MiMo 开放平台控制台，创建普通按量计费 API Key（不要用 Token Plan 的 Key）",
+        "按 API 文档调用 mimo-v2.5-tts 合成语音；需要新音色可用 mimo-v2.5-tts-voicedesign 设计",
+        "使用 mimo-v2.5-tts-voiceclone 时只克隆本人或已获授权的声音",
+        "在控制台账单核对 TTS 调用为 0 元，避免误调用付费模型"
+      ],
+      "risk": "限免截止时间与调用上限未公布，可能随时结束；其他模型照常计费；声音克隆涉及肖像/声音权，不得仿冒他人。不承诺能领到或省多少。",
+      "risk_level": "低",
+      "reason": "2026-12-10 核验小米 MiMo 官方按量计费定价页，三款 V2.5 TTS 模型国内、海外均标限时免费；此前各期榜单未收录。",
+      "tags": [
+        "小米MiMo",
+        "语音合成",
+        "音色克隆",
+        "免费额度",
+        "TTS"
+      ],
+      "sources": [
+        {
+          "title": "API 定价（按量计费 API）",
+          "url": "https://mimo.mi.com/docs/zh-CN/price/pay-as-you-go",
+          "publisher": "Xiaomi MiMo 官方文档",
+          "published": "页面未标发布日期；2026-12-10 读取时 TTS 系列标「限时免费」",
+          "kind": "official",
+          "checked": "2026-12-10"
+        }
+      ],
+      "source_url": "https://mimo.mi.com/docs/zh-CN/price/pay-as-you-go",
+      "claim_howto": "无需领取：用 MiMo 开放平台普通 API Key 调用三款 TTS 模型即按免费计。"
+    },
+    {
+      "rank": 8,
+      "name": "ScaleDown：12 月自助注册 API 免费用（压缩/摘要/字段提取/分类/工具调用专用模型），新账号另有 5000 万免费 Token、免绑卡",
+      "type": "免费额度",
+      "provider": "ScaleDown",
+      "region": "全球",
+      "origin": "官方",
+      "summary": "2026年12月10日核验，ScaleDown 官方文档 Introduction 页写明：在 scaledown.ai 登录或注册后从控制台创建 API Key，「It’s self-serve, and free for December」，提供 Compress（调用 LLM 前裁剪上下文）、Summarize、Extract、Classify、Toolcall 等专用模型。官方定价页写明 API 价格 $0.05 / 百万 Token，「50M free tokens to start, no credit card needed」。12 月免费的具体截止时刻与时区官方未写；免费期内的调用上限以控制台为准。",
+      "value": "2026 年 12 月 API 免费（截止时刻/时区官方未写）+ 新账号 5000 万免费 Token 起步额度，免绑卡；常规价 $0.05/百万 Token",
+      "deadline": "2026-12-31",
+      "cost": "12 月免费；之后按 $0.05/百万 Token 计费，起步 5000 万免费 Token 用完后计费。无需信用卡。",
+      "difficulty": 3,
+      "threshold": "注册 ScaleDown 账号并创建 API Key；需要会调 API。",
+      "time": "注册 + 创建 Key + 跑通一次压缩/摘要请求约 15–30 分钟。",
+      "fit": "做长文档摘要、聊天记录整理、表单字段提取，或想给自己的 AI 工作流省 Token 的开发者。",
+      "why": "免绑卡、12 月整月免费，且 Compress 能直接给调用大模型前的上下文瘦身省钱；此前榜单未收录。",
+      "steps": [
+        "打开官方文档 https://docs.scaledown.ai/introduction ，确认仍写明 free for December",
+        "到 scaledown.ai 注册或登录，在控制台创建 API Key（无需绑卡）",
+        "按 Quickstart 发出第一个请求，按需选择 Compress / Summarize / Extract / Classify / Toolcall",
+        "在控制台查看用量与 5000 万起步 Token 余额",
+        "12 月底前评估是否继续使用，避免免费期后产生费用"
+      ],
+      "risk": "小众海外服务，稳定性与数据处理条款需自行评估，勿上传敏感数据；「12 月免费」未写具体截止时刻与时区。不承诺能领到或省多少。",
+      "risk_level": "中",
+      "reason": "2026-12-10 核验 ScaleDown 官方文档写明 12 月自助免费、官方定价页写明 5000 万免费 Token 免绑卡；X 博主日报（@xiao_wang24004 12/10）亦列出。此前榜单未收录。",
+      "tags": [
+        "ScaleDown",
+        "上下文压缩",
+        "摘要",
+        "免费额度",
+        "API"
+      ],
+      "sources": [
+        {
+          "title": "Introduction - ScaleDown",
+          "url": "https://docs.scaledown.ai/introduction",
+          "publisher": "ScaleDown 官方文档",
+          "published": "页面最后修改 2026-12-01 09:47（北京时间）；写明 self-serve, and free for December",
+          "kind": "official",
+          "checked": "2026-12-10"
+        },
+        {
+          "title": "ScaleDown Pricing",
+          "url": "https://scaledown.ai/pricing",
+          "publisher": "ScaleDown 官网定价页",
+          "published": "2026-12-10 读取：$0.05/百万 Token，50M free tokens to start, no credit card needed",
+          "kind": "official",
+          "checked": "2026-12-10"
+        },
+        {
+          "title": "今日 AI 羊毛 · 12月10日：4 个能薅的",
+          "url": "https://x.com/xiao_wang24004/status/2130788330975719868",
+          "publisher": "X 博主 @xiao_wang24004",
+          "published": "2026-12-10 06:15（北京时间）",
+          "kind": "community",
+          "checked": "2026-12-10"
+        }
+      ],
+      "source_url": "https://docs.scaledown.ai/introduction"
     }
   ]
 }

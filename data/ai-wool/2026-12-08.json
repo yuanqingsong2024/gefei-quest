@@ -1,0 +1,157 @@
+{
+  "date": "2026-12-08",
+  "updated": "2026-12-08T09:50:45+08:00",
+  "items": [
+    {
+      "rank": 1,
+      "name": "Qoder / Qoder CN：MiniMax M4 限时免费（12/8 01:00–12/12 24:00，新注册用户与个人版付费用户每日免费额度内 0×，超出后 8 折）",
+      "type": "免费额度",
+      "provider": "Qoder / Qoder CN",
+      "region": "全球",
+      "origin": "官方",
+      "summary": "2026年12月8日核验，Qoder 国际版与 Qoder CN 官方文档均写明：2026年12月8日 01:00 至 12月12日 24:00（北京时间，国际版文档标注为新加坡时间 UTC+8），面向新注册用户以及个人版付费老用户开放 MiniMax M4 限时免费。活动期间每日自动提供专属免费额度，额度内调用 MiniMax M4 按 0× 计费、不消耗 Credits，即使 Credits 余额为 0 也可调用；超出当日免费额度后，可按限时 8 折（0.16×）继续使用（需账号有可用 Credits）。国内版写明个人版付费老用户含专业版、高级版、旗舰版及会员卡用户；非试用期的体验版用户、团队版、企业版不参与限免，活动期间继续享 MiniMax M4 8 折。国际版对应为新注册用户与已付费个人用户（Lite、Pro、Pro+、Ultra）享免费额度，免费版（试用期外）与 Teams、企业用户只有 8 折。自动生效，无需报名或领取。官方未公布每日免费额度的具体数值，不同账号类型或活动阶段可能不同，以产品内提示为准；每日 00:00（UTC+8）重置，当日未用完不结转，同一账号在各适用产品间共享一份每日额度。限免仅适用于实际由 MiniMax M4 完成的调用，部分功能运行时调用的其他模型按其自身计费。相对 12-07 榜未收录，活动今日 01:00 才开始。",
+      "value": "新注册用户与个人版付费用户：每日免费额度内调用 MiniMax M4 按 0×、不扣 Credits · 超出后按 8 折（0.16×）· 活动期 2026-12-08 01:00 至 2026-12-12 24:00（北京时间）· 自动生效",
+      "deadline": "2026-12-12",
+      "cost": "限免额度内不另收费；超出当日免费额度后继续用 MiniMax M4 需账号有可用 Credits，按 0.16× 扣减。不承诺每日免费额度的具体大小，也不承诺每个账号都能享受限免（体验版非试用期、团队版、企业版只有 8 折）。",
+      "difficulty": 1,
+      "threshold": "能注册或登录 Qoder 国际版或 Qoder CN 的用户；限免面向新注册用户与个人版付费老用户。体验版（非试用期）、团队版、企业版用户不适用限免。不要使用非官方中转、转售或共享他人账号。",
+      "time": "更新客户端到最新版本、登录并在模型选择器中选 MiniMax M4，约 5–15 分钟。",
+      "fit": "正在用或打算试用 Qoder / Qoder CN 做编程、前端或 3D/互动创作，想在 5 天窗口内免费测试 MiniMax M4 的人；也可整理成闲鱼原创教程素材（不是代开、合租或转卖账号）。",
+      "why": "官方文档写明活动今日 01:00（北京时间）开始、至 12/12 24:00，国内外版同步，且相对 12-07 榜未收录；新注册用户无需付费即可每日获得免费额度。",
+      "steps": [
+        "打开 Qoder CN 官方文档 https://docs.qoder.cn/events/minimax-m4-discount 或国际版 https://docs.qoder.com/events/minimax-m4-discount ，确认仍写明活动期为 2026-12-08 01:00 至 12-12 24:00（北京时间）以及适用用户范围。若活动已撤销或缩短，不要按旧信息宣传",
+        "注册或登录本人符合条件的 Qoder CN 或 Qoder 国际版账号，并将所用产品（IDE、插件、CLI、网页版等）更新到最新版本。不要借用、合租他人账号",
+        "在模型选择器中选择 MiniMax M4 开始任务，并查看产品内提示的当日免费剩余额度与状态。额度内不扣 Credits；用尽后如继续使用会按 8 折（0.16×）扣 Credits，可切换其他模型或等次日 00:00 重置",
+        "日历标记 2026-12-12 24:00（北京时间）活动结束。结束或额度用尽后按当时计费规则扣费。官方明确禁止未经授权转接、转售或向第三方提供共享访问，不要合租、转卖账号"
+      ],
+      "risk": "每日免费额度具体数值官方未公布，不同账号类型可能不同，X 上有博主反馈“免费量不大”，以产品内提示为准。超出额度后按 8 折扣 Credits。体验版（非试用期）、团队版、企业版没有免费额度。活动可能提前调整。禁止未经授权转接、转售或共享访问。不承诺一定能获得限免资格或固定的免费次数。",
+      "risk_level": "低",
+      "reason": "2026-12-08 核验 Qoder CN 与 Qoder 国际版官方文档，均写明 MiniMax M4 限免窗口为 12/8 01:00–12/12 24:00（UTC+8），新注册用户与个人版付费用户每日免费额度内 0×；该活动此前各期榜单均未收录。",
+      "tags": [
+        "Qoder",
+        "Qoder CN",
+        "MiniMax M4",
+        "免费额度",
+        "限时促销"
+      ],
+      "sources": [
+        {
+          "title": "MiniMax M4 限时免费",
+          "url": "https://docs.qoder.cn/events/minimax-m4-discount",
+          "publisher": "Qoder CN 官方文档",
+          "published": "官方写明 2026 年 12 月 8 日 01:00 至 2026 年 12 月 12 日 24:00（北京时间）",
+          "kind": "official",
+          "checked": "2026-12-08"
+        },
+        {
+          "title": "MiniMax M4: Free for a Limited Time",
+          "url": "https://docs.qoder.com/events/minimax-m4-discount",
+          "publisher": "Qoder Documentation",
+          "published": "官方写明 12 月 8 日 1:00 a.m. 至 12 月 12 日结束（新加坡时间 UTC+8）",
+          "kind": "official",
+          "checked": "2026-12-08"
+        }
+      ],
+      "source_url": "https://docs.qoder.cn/events/minimax-m4-discount",
+      "claim_howto": "无需领取：在 12/12 24:00（北京时间）前用本人符合条件的 Qoder CN 或 Qoder 国际版账号，更新产品后在模型选择器选 MiniMax M4，每日免费额度自动生效。"
+    },
+    {
+      "rank": 2,
+      "name": "扣子（12/11 起更名 TRAE 轻量版）：个人版每日登录积分限时翻倍至 120 积分（12/4 14:00–12/15 24:00）",
+      "type": "Token福利",
+      "provider": "扣子 / 字节跳动",
+      "region": "国内",
+      "origin": "官方",
+      "summary": "2026年12月8日核验，扣子官方文档《扣子品牌即将升级为 TRAE 轻量版》写明：为回馈新老用户，每日登录积分限时翻倍。2026年12月4日 14:00 至 12月15日 24:00（北京时间），包括免费版在内的个人版用户每天登录可领取 120 积分，每个账号每天限领 1 次。同一文档写明 12 月 11 日起扣子正式升级为 TRAE 轻量版，原有产品功能、已获权益、工作区数据不变；官网 coze.cn 将变更为 lite.trae.cn，12/11 至 2027-01-07 为过渡期。该福利此前各期榜单均未收录。",
+      "value": "个人版（含免费版）每天登录可领 120 积分 · 每账号每天限 1 次 · 活动期 2026-12-04 14:00 至 2026-12-15 24:00（北京时间）",
+      "deadline": "2026-12-15",
+      "cost": "登录领取免费，无需付费。积分仅在扣子 / TRAE 轻量版产品内使用。不承诺积分可兑换的具体用量或价值。",
+      "difficulty": 1,
+      "threshold": "有扣子（TRAE 轻量版）个人版账号的用户，包括免费版。团队版规则以官方团队版公告为准。不要使用他人账号或批量注册。",
+      "time": "登录领取约 1–5 分钟/天。",
+      "fit": "在用扣子 / TRAE 轻量版做智能体或工作流、想在窗口内每天多拿登录积分的个人用户；也可整理成闲鱼原创教程素材（不是代领、合租或转卖账号）。",
+      "why": "官方文档写明个人版（含免费版）每日登录积分翻倍至 120，窗口至 12/15 24:00，此前各期 AI 羊毛榜均未收录。",
+      "steps": [
+        "打开扣子官方文档 https://docs.coze.cn/coze-brand-upgrade-for-personal ，确认仍写明 2026 年 12 月 4 日 14:00 至 12 月 15 日 24:00（北京时间）个人版每天登录可领 120 积分、每账号每天限 1 次。若已撤销，不要按旧信息宣传",
+        "用本人个人版账号登录扣子网页、客户端或 App（12/11 起更名 TRAE 轻量版，过渡期内原网址会跳转到 lite.trae.cn），按页面提示领取当日登录积分",
+        "每天领取一次即可，同一账号每天限 1 次；不要批量注册多账号刷积分",
+        "日历标记 2026-12-15 24:00（北京时间）翻倍结束，以及 12/11 品牌更名与官网地址变更"
+      ],
+      "risk": "积分仅限产品内使用，价值取决于所用模型消耗；翻倍窗口 12/15 结束。12/11 起品牌与官网地址变更，首次访问新网址需重新登录。不要批量注册或多账号刷积分。不承诺积分数量后续不变或能完成固定数量的任务。",
+      "risk_level": "低",
+      "reason": "2026-12-08 核验扣子官方文档写明 12/4 14:00–12/15 24:00 个人版（含免费版）每天登录可领 120 积分，每账号每天 1 次；此前各期 AI 羊毛榜未收录。",
+      "tags": [
+        "扣子",
+        "TRAE 轻量版",
+        "Token福利",
+        "每日登录",
+        "国内"
+      ],
+      "sources": [
+        {
+          "title": "扣子品牌即将升级为 TRAE 轻量版",
+          "url": "https://docs.coze.cn/coze-brand-upgrade-for-personal",
+          "publisher": "扣子官方文档",
+          "published": "官方写明 2026 年 12 月 4 日 14:00 至 12 月 15 日 24:00（北京时间）个人版每天登录可领 120 积分",
+          "kind": "official",
+          "checked": "2026-12-08"
+        }
+      ],
+      "source_url": "https://docs.coze.cn/coze-brand-upgrade-for-personal",
+      "claim_howto": "在 12/15 24:00（北京时间）前每天用本人个人版账号登录扣子（TRAE 轻量版），按页面提示领取当日 120 积分，每账号每天 1 次。"
+    },
+    {
+      "rank": 3,
+      "name": "SubQ：Savant 1.4 官方 API 限时免费至 12/13（4M 上下文，输入/缓存/图片输入/输出均标 Free）",
+      "type": "免费额度",
+      "provider": "Subquadratic / SubQ",
+      "region": "全球",
+      "origin": "官方",
+      "summary": "2026年12月8日核验，SubQ 官网首页横幅写明「SubQ Savant is free to use until December 13 · ends December 13」，页面源码注释写明促销结束时间为 12 月 13 日结束时的美国太平洋时间午夜（约北京时间 12 月 14 日 16:00）。SubQ 官方文档「Models & pricing」中 SubQ Savant 1.4（预览版）的定价为输入、文本输入、图片输入、缓存输入与输出均为 Free；上下文窗口 4M tokens，走 OpenAI 兼容的 Chat Completions 与 Responses 接口，模型 ID subq-savant-1.4。官网价格表同时列出 Savant 刊例价为每百万 tokens 输入 $0.10、缓存输入 $0.01、输出 $0.50，免费期结束后预计恢复按量计费。同一文档中 SubQ Snap 1.3 决策模型定价也标为 Free，但未写明是限时还是长期。X 上有博主提到注册送 15 美元，官网与文档本次未核到该表述，本条不计入。该活动此前各期榜单均未收录。",
+      "value": "官方 API 调用 SubQ Savant 1.4 输入/缓存输入/图片输入/输出均标 Free · 4M 上下文 · 免费至 12 月 13 日（页面源码注明美国太平洋时间当日结束，约北京时间 12/14 16:00）",
+      "deadline": "2026-12-13",
+      "cost": "免费期内按官方文档标价为 Free；免费期结束后按官网刊例（输入 $0.10、缓存输入 $0.01、输出 $0.50 / 百万 tokens）计费，是否需要绑卡或预充值以控制台为准。不承诺免费期后的价格或额度。",
+      "difficulty": 2,
+      "threshold": "能注册 SubQ 控制台并创建 API Key、会用 OpenAI SDK 或兼容客户端调用 API 的用户。Savant 为预览模型，始终先推理再回答。不要提交敏感数据，不要使用来路不明的中转。",
+      "time": "注册控制台、创建 API Key 并完成一次调用测试，约 10–20 分钟。",
+      "fit": "需要处理超长上下文（大型代码库、多文档、长 Agent 历史）的开发者，想在免费窗口内测试 4M 上下文模型的人；也可整理成闲鱼原创教程素材（不是代开或转卖账号）。",
+      "why": "官网首页横幅与官方文档定价均显示 Savant 1.4 免费，窗口至 12/13，此前各期 AI 羊毛榜均未收录。",
+      "steps": [
+        "打开 https://subq.ai/ ，确认首页仍显示「Free until December 13」；再打开官方文档 https://docs.subq.ai/using-the-api/models 确认 SubQ Savant 1.4 的定价仍标为 Free。若已恢复收费，不要按旧信息宣传",
+        "在 SubQ 控制台 https://console.subq.ai/ 用本人账号注册并创建 API Key，妥善保存，不要共享给他人",
+        "将 OpenAI 兼容客户端的 base_url 设为 https://api.subq.ai/v1 ，model 填 subq-savant-1.4，先用小请求测试；注意 Savant 始终推理，推理 tokens 计入输出",
+        "日历标记免费期结束（12 月 13 日美国太平洋时间当日结束，约北京时间 12/14 16:00）。结束后按刊例计费，及时检查控制台用量，避免产生意外账单"
+      ],
+      "risk": "Savant 为预览模型，免费期与限额可能调整；官网价格表仍列出刊例价，免费结束后会按量计费。默认速率限制以官方文档为准。不要提交个人或机密数据，不要共享 API Key。X 博主提到的注册送 15 美元本次未能在官方页核到，不作为本条权益。不承诺一定能免费调用或免费期延长。",
+      "risk_level": "低",
+      "reason": "2026-12-08 核验 SubQ 官网首页横幅写明 Savant 免费至 12 月 13 日，官方文档 Models & pricing 将 Savant 1.4 输入/缓存/输出标为 Free；此前各期 AI 羊毛榜未收录。",
+      "tags": [
+        "SubQ",
+        "Savant",
+        "免费额度",
+        "长上下文",
+        "API"
+      ],
+      "sources": [
+        {
+          "title": "SubQ Savant — 4M-token context for data-intensive work",
+          "url": "https://subq.ai/",
+          "publisher": "Subquadratic",
+          "published": "官网横幅：SubQ Savant is free to use until December 13 · ends December 13",
+          "kind": "official",
+          "checked": "2026-12-08"
+        },
+        {
+          "title": "Models & pricing",
+          "url": "https://docs.subq.ai/using-the-api/models",
+          "publisher": "SubQ Docs",
+          "published": "官方文档：SubQ Savant 1.4 输入、图片输入、缓存输入与输出均为 Free",
+          "kind": "official",
+          "checked": "2026-12-08"
+        }
+      ],
+      "source_url": "https://subq.ai/",
+      "claim_howto": "在免费期内用本人账号登录 SubQ 控制台创建 API Key，通过 OpenAI 兼容接口（base_url https://api.subq.ai/v1，model subq-savant-1.4）调用；结束后按刊例计费。"
+    }
+  ]
+}

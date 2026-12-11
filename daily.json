@@ -2,9 +2,9 @@
   "site": "出海小站练站营",
   "url": "https://yuanqingsong2024.github.io/gefei-quest/",
   "schema": 1,
-  "generatedAt": "2026-12-07T00:46:47.247Z",
-  "latestId": 128,
-  "latestDate": "2026-12-07",
+  "generatedAt": "2026-12-10T00:41:57.091Z",
+  "latestId": 133,
+  "latestDate": "2026-12-10",
   "links": {
     "stats": "https://yuanqingsong2024.github.io/gefei-quest/#me-stats",
     "changelog": "https://yuanqingsong2024.github.io/gefei-quest/#changelog",
@@ -13,6 +13,63 @@
     "rank": "https://yuanqingsong2024.github.io/gefei-quest/#war-rank"
   },
   "entries": [
+    {
+      "id": 133,
+      "date": "2026-12-10",
+      "tag": "赚钱榜",
+      "title": "每日赚钱榜 · 2026-12-10",
+      "items": [
+        "No.1 Bluehost Affiliate：写主机或 WordPress 建站教程，官方联盟 FAQ 写明每笔合资格主机购买佣金约65美元，经 PayPal 发放且由 Bluehost 承担支付手续费；首次打款须累计达到约100美元（约2单），之后单笔销售也可结算；销售在产生后约45–60天审核处理，在当月16日至月末之间打款；加购项和主机续费不另计佣金；跟踪窗口口径不一：FAQ 写 Cookie 约90天，联盟条款把点击链接超过约30天后的购买列为不合资格（以官方联盟 FAQ 与条款为准）",
+        "No.2 RouteNote 音乐发行：把你拥有版权的原创音乐发行到 Spotify 等流媒体平台，官方支持中心（2026-03-06）写明免费发行方案下你保留全部净收入的约85%；付费 Premium 方案下你保留流媒体与下载收入的100%（以官方支持中心为准）",
+        "No.3 Cloudflare Workers 静态资源（Static Assets）：按官方文档用 Worker 托管英文工具或指南静态小站做验证；官方计费与限制文档写明对静态资源的请求免费且不限量，存储资源不另收费；官方限制页写明 Workers 免费档每个 Worker 版本最多约2万个静态资源文件、单个文件最大约25 MiB，会调用 Worker 脚本的请求在免费档每天约10万次；自定义域名文档写明绑定自定义域名须有一个在 Cloudflare 上的活动区域（zone），由 Cloudflare 代建 DNS 记录并签发证书（以官方文档为准）"
+      ],
+      "url": "https://yuanqingsong2024.github.io/gefei-quest/#war-rank"
+    },
+    {
+      "id": 132,
+      "date": "2026-12-09",
+      "tag": "赚钱榜",
+      "title": "每日赚钱榜 · 2026-12-09",
+      "items": [
+        "No.1 Pressable Affiliate：写托管 WordPress 教程或评测，官方联盟页写明每位推荐成交最高约300美元佣金，并写明另加首笔付款的100%，高表现联盟另有特别奖励；跟踪 Cookie 约180天；佣金在客户购买后先保留约45天（对应约45天取消期），每月底统计后经 Impact 结算（以官方联盟页为准）",
+        "No.2 Vecteezy 投稿：上传自己拥有版权的矢量、照片或视频素材，官方投稿博客写明 Free 许可按固定费率结算：矢量与照片每约1000次下载约5美元、视频每约1000次下载约10美元；Pro 许可按订阅分成模型，先扣除支付手续费等费用，剩余部分在 Vecteezy 与投稿者之间约50/50 分成，再按该订阅用户下载中你的素材占比计算；协议非独家（以官方投稿博客为准）",
+        "No.3 EdgeOne Makers（腾讯云 EdgeOne Pages）：按官方限制文档用免费版部署英文工具或指南小站做验证；免费版最多约40个项目、每月约500次构建、同时1次构建、单次构建约20分钟超时，总存储约5 GB、单文件最大约25 MB、单项目最多约2万个文件，自定义域名最多约200个并支持免费 SSL；文档注明免费版目前面向个人作品、学习项目、创意验证和演示站，商业化后配额可能调整（以官方文档为准）"
+      ],
+      "url": "https://yuanqingsong2024.github.io/gefei-quest/#war-rank"
+    },
+    {
+      "id": 131,
+      "date": "2026-12-08",
+      "tag": "内容",
+      "title": "AI生活合集新增「冬季电费账单翻译员」场景文选题",
+      "items": [
+        "「AI生活起号选题方案」合集置顶新增：让AI当冬季电费账单翻译员——先打码再逐档列算式，电量没涨、钱涨了先查是不是跳档；别让它判定电表坏了或漏电，结算以供电企业为准；含跟做闭环、提示词两则、小红书与闲鱼跟做包角度",
+        "此为冬季居民电费账单阅读与核对方法稿，先打码再让AI逐档列算式，人工用计算器复核；各地阶梯规则不同以当地供电企业为准；不是省电带货或投诉；方法稿非实测。与11-21年终账单复盘、12-01年底报销台账员、12-05征信报告翻译员区分。SW 缓存 85"
+      ],
+      "url": "https://yuanqingsong2024.github.io/gefei-quest/#war-rank-ai-life"
+    },
+    {
+      "id": 130,
+      "date": "2026-12-08",
+      "tag": "内容",
+      "title": "OPC 合集新增「Search Console 生成式AI纳入」自有站推广条目",
+      "items": [
+        "「一人公司情报」合集置顶新增：一人公司可核对Search Console生成式AI纳入做自有站推广；附带入库尚未合 main 的 12-05 视频号条（一人公司可用执照申请视频号企业认证做内容获客），以免 latest 丢失；官方载明截至 2026-08-31 已全球推出生成式 AI 控制、默认纳入；不保证展示、流量或询盘。SW 缓存 84"
+      ],
+      "url": "https://yuanqingsong2024.github.io/gefei-quest/#war-rank-opc"
+    },
+    {
+      "id": 129,
+      "date": "2026-12-08",
+      "tag": "赚钱榜",
+      "title": "每日赚钱榜 · 2026-12-08",
+      "items": [
+        "No.1 Rocket.net Affiliate：写托管 WordPress 教程或评测，官方联盟页写明每位首次客户推荐可拿约150美元佣金，适用于 Starter、Pro、Business、Agency 和 Enterprise 方案；Cookie 约60天；服务须保持有效至少约60天（在约1美元试用之后的两个完整付费账期）后才可结算，核准佣金在每月15日计算、其后约5个工作日内发放，默认走 PayPal（电汇须核准佣金满约1000美元，以官方联盟页为准）",
+        "No.2 Etsy：上架自己拥有版权的数字下载，官方费用说明写明每条 listing 上架费约0.20美元（约4个月到期，自动续期再收约0.20美元），成交按订单总额收约6.5%交易费；美国卖家经 Etsy Payments 的支付处理费为约3%加0.25美元；部分地区开店另有一次性开通费，金额因地区而异（以官方帮助为准）",
+        "No.3 Cloudflare Pages：按官方限制文档（约2026-11-28更新）用免费档部署英文工具或指南小站做验证；免费档每月最多约500次构建、同时1次构建、单次构建约20分钟超时，每个项目最多约100个自定义域名，单站最多约2万个文件、单文件最大约25 MiB；有稳定访问后再申请 AdSense 或相关联盟（以官方文档为准）"
+      ],
+      "url": "https://yuanqingsong2024.github.io/gefei-quest/#war-rank"
+    },
     {
       "id": 128,
       "date": "2026-12-07",
@@ -69,88 +126,30 @@
         "此为常青方法稿，不要写成我方或读者实测。按原厂说明书翻译这一次的故障码，不是维修代办，也不是 JoyAI／维修 App 测评。方法依据 IT Yes, OK!（2026-11-07）与「我不加班」（2026-10-25），法规依据《城镇燃气管理条例》（2016年修订）及深圳市住建局「四步」应急页。与11-07家庭事务盯梢员、11-24售后工单整理员区分。SW 缓存 81"
       ],
       "url": "https://yuanqingsong2024.github.io/gefei-quest/#war-rank-ai-life"
-    },
-    {
-      "id": 123,
-      "date": "2026-12-03",
-      "tag": "新功能",
-      "title": "首页新增「竞品缺口三行卡」：上站前手写对照",
-      "items": [
-        "首页今日任务带新增可折叠「竞品缺口三行卡」：手填目标词与一条竞品标题或 URL，再写已覆盖 / 没写到 / 我这一页补上",
-        "保存为可折叠短卡，可复制单卡或全部纯文本大纲；草稿只存本机。不抓取竞品页，不调用付费接口或外部 AI。SW 缓存 80"
-      ],
-      "url": "https://yuanqingsong2024.github.io/gefei-quest/#home-today"
-    },
-    {
-      "id": 122,
-      "date": "2026-12-03",
-      "tag": "赚钱榜",
-      "title": "每日赚钱榜 · 2026-12-03",
-      "items": [
-        "No.1 DreamHost Affiliate：写主机或 WordPress 教程，官方联盟页按产品与付费周期列出一次性佣金，例如 Web Hosting Launch 月付约15美元、年付约50美元，DreamPress 20 的3年付最高约1000美元；官方联盟条款写明须在点击跟踪链接后约30天内完成注册、合资格账户须保持有效付费至少约97天，核准佣金经银行转账、通常在每月最后一个工作日前发放（无最低打款门槛，以官方联盟页与条款为准）",
-        "No.2 Gumroad：上架自己拥有版权的数字下载、课程或会员，官方定价页写明无月费；经个人主页或直接购买链接成交每笔约收10%加0.50美元，经 Discover 市场成交的新客户每笔约收30%；自约2025-01-01起由 Gumroad 作为商户（Merchant of Record）代收代缴适用的销售税或增值税（以官方定价页为准）",
-        "No.3 Netlify Free 积分档：按官方定价页用每月约300积分部署英文工具或指南小站做验证；官方定价页写明免费档约0美元，含自定义域名和 SSL、全球 CDN，可从 Git 部署；生产部署每次约15积分、流量约20积分/GB、网页请求每约1万次约2积分，积分用尽后站点会暂停（以官方定价页与账单说明为准）"
-      ],
-      "url": "https://yuanqingsong2024.github.io/gefei-quest/#war-rank"
-    },
-    {
-      "id": 121,
-      "date": "2026-12-02",
-      "tag": "赚钱榜",
-      "title": "每日赚钱榜 · 2026-12-02",
-      "items": [
-        "No.1 hosting.com（原 A2 Hosting）Affiliate：写主机或 WordPress 教程，官方联盟页写明合资格托管产品按客户首张发票金额的约50%支付一次性佣金、单笔上限约400美元，合资格纯域名订单最高约20%；官方联盟政策写明新单约有45天审核期、核准佣金满约100美元后于次月15日经 PayPal 发放（电汇同样约100美元起，以官方联盟页与政策为准）",
-        "No.2 Lemon Squeezy：上架自己拥有版权的数字下载、课程或订阅，官方定价页写明电商功能无月费、每笔约收5%加0.50美元；官方费用文档写明美国以外交易约加1.5%、PayPal 约加1.5%、订阅付款约加0.5%，并由 Lemon Squeezy 作为商户（Merchant of Record）代收代缴销售税或增值税（以官方定价页与费用文档为准）",
-        "No.3 DigitalOcean App Platform 免费档：按官方定价页用最多约3个仅含静态站点组件的应用部署英文工具或指南小站做验证；官方定价页与文档写明免费档约0美元/月，每个应用约含1GiB出站流量，第4个及以后的静态应用约3美元/月，超额流量约0.02美元/GiB，并含自定义域名、自动 HTTPS 和全球 CDN（以官方定价页为准）"
-      ],
-      "url": "https://yuanqingsong2024.github.io/gefei-quest/#war-rank"
-    },
-    {
-      "id": 120,
-      "date": "2026-12-01",
-      "tag": "内容",
-      "title": "AI生活合集新增「年底报销台账员」场景文选题",
-      "items": [
-        "「AI生活起号选题方案」合集置顶新增：让AI当年底报销台账员——先打码再识别，导入表格查重汇总；验真走税务总局，提交本人点；含跟做闭环、提示词两则、小红书与闲鱼跟做包角度",
-        "此为常青方法稿，不要写成当天突发新闻或我方／读者实测。方法依据 IT Yes, OK!（2026-11-08）：原件只留本地，AI只收打码副本；遮挡姓名、身份证号、手机号、银行卡号、乘机人证件、详细地址和上传副本上的发票二维码，单位抬头与购买方税号按本单位制度决定是否保留；看不清写「待核对」，禁止猜测；输出统一字段CSV后导入WPS查重并汇总金额，不要把含税金额和可报销金额混用。验真不以识票AI为准：到国家税务总局全国增值税发票查验平台https://inv-veri.chinatax.gov.cn/，先确认域名为chinatax.gov.cn，勿走第三方代查验链接；全电票通常只有20位号码、不要自行补码；作废票不能报销，红冲票须确认原票是否已被冲减；查验一致不等于报销合规。火车票须在行程结束或支付退票、改签费用后180日内通过铁路12306官方入口如实开具电子发票，电子发票与报销凭证不可重复报销。公司禁止云端AI时不要上传。不代填报销系统、不代验真、不收原件，不承诺一定报得过或赶上公司窗口。AI生成内容须标识。与11-21年终账单复盘、10-28订阅刺客猎手、11-24售后工单整理员区分。SW 缓存 72"
-      ],
-      "url": "https://yuanqingsong2024.github.io/gefei-quest/#war-rank-ai-life"
-    },
-    {
-      "id": 119,
-      "date": "2026-11-30",
-      "tag": "赚钱榜",
-      "title": "每日赚钱榜 · 2026-11-30",
-      "items": [
-        "No.1 SiteGround Affiliate：写主机或 WordPress 教程，官方联盟页写明按自然月合资格销售档支付一次性佣金：1–5单约50美元/单，6–10单约75美元/单，11–20单最高约100美元/单，21单以上可谈定制；另对非主机类其他服务可拿首年约60%（以官方页与条款为准）",
-        "No.2 Payhip：上架自己拥有版权的数字下载，官方帮助中心写明默认免费档约0美元/月、每笔另收约5%平台交易费，Plus 约29美元/月收约2%，Pro 约99美元/月不再收平台交易费；各档功能、产品数量和营收上限相同，PayPal/Stripe 仍按各自费率另计（以官方帮助为准）",
-        "No.3 Cloudflare Pages：按官方文档用免费档部署英文工具或指南小站；官方限制页写明免费档每月最多约500次构建、单站最多约2万个文件、每项目最多约100个自定义域名，账户最多约100个项目；Workers 定价页写明对静态资源的请求免费且不限次数（以官方文档为准）"
-      ],
-      "url": "https://yuanqingsong2024.github.io/gefei-quest/#war-rank"
     }
   ],
   "rank": {
-    "date": "2026-12-07",
+    "date": "2026-12-10",
     "url": "https://yuanqingsong2024.github.io/gefei-quest/#war-rank",
     "json": "https://yuanqingsong2024.github.io/gefei-quest/data/rank.json",
     "top3": [
       {
         "rank": 1,
-        "name": "Cloudways Affiliate：写云主机或托管教程，官方联盟页写明可在 Slab、Hybrid 或 Custom 三种模型中选择：Slab 按表现分档，一次性佣金最高约125美元/单；Hybrid 为每单约30美元加约7%终身循环佣金；Cookie 约90天，须用 Cloudways 账户开通联盟面板后推广（打款与核准规则以联盟后台和官方说明为准）",
+        "name": "Bluehost Affiliate：写主机或 WordPress 建站教程，官方联盟 FAQ 写明每笔合资格主机购买佣金约65美元，经 PayPal 发放且由 Bluehost 承担支付手续费；首次打款须累计达到约100美元（约2单），之后单笔销售也可结算；销售在产生后约45–60天审核处理，在当月16日至月末之间打款；加购项和主机续费不另计佣金；跟踪窗口口径不一：FAQ 写 Cookie 约90天，联盟条款把点击链接超过约30天后的购买列为不合资格（以官方联盟 FAQ 与条款为准）",
         "type": "联盟营销",
-        "source_url": "https://www.cloudways.com/en/web-hosting-affiliate-program.php"
+        "source_url": "https://bluehost-cdn.com/hosting/help/affiliates-faq"
       },
       {
         "rank": 2,
-        "name": "Fourthwall：上架自己拥有版权的数字下载、电子书或课程，官方费用说明写明 Free 档无月费，数字产品成交收约5%平台费（按原价标价计算，优惠码不降低该费用）；可选 Pro 约19美元/月或约180美元/年，数字产品平台费为0%；打款默认走 Stripe Connect，余额满约25美元后，会尝试在次月头几天发放上月收益（可能再等最多约7个工作日，以官方说明为准）",
+        "name": "RouteNote 音乐发行：把你拥有版权的原创音乐发行到 Spotify 等流媒体平台，官方支持中心（2026-03-06）写明免费发行方案下你保留全部净收入的约85%；付费 Premium 方案下你保留流媒体与下载收入的100%（以官方支持中心为准）",
         "type": "数字产品/接单",
-        "source_url": "https://help.fourthwall.com/frequently-asked-questions/payments-and-pricing/transaction-fees"
+        "source_url": "https://support.routenote.com/kb-article/what-percentage-does-routenote-take/"
       },
       {
         "rank": 3,
-        "name": "Firebase Hosting Spark：按官方定价页与 Hosting 产品页，用无须先绑卡的 Spark（No-cost）档部署英文工具或指南小站做验证；官方写明免费额度含存储约10 GB、传输约360 MB/天，并含自定义域名、全球 CDN 与 SSL；用量文档（约2026-12-03更新）亦写明无费用传输约合每月10 GB，超出后若未升级到按量的 Blaze 档，站点可能在宽限期后被停用至下月初（以官方说明为准）",
+        "name": "Cloudflare Workers 静态资源（Static Assets）：按官方文档用 Worker 托管英文工具或指南静态小站做验证；官方计费与限制文档写明对静态资源的请求免费且不限量，存储资源不另收费；官方限制页写明 Workers 免费档每个 Worker 版本最多约2万个静态资源文件、单个文件最大约25 MiB，会调用 Worker 脚本的请求在免费档每天约10万次；自定义域名文档写明绑定自定义域名须有一个在 Cloudflare 上的活动区域（zone），由 Cloudflare 代建 DNS 记录并签发证书（以官方文档为准）",
         "type": "出海小站",
-        "source_url": "https://firebase.google.com/products/hosting/"
+        "source_url": "https://developers.cloudflare.com/workers/static-assets/billing-and-limitations/"
       }
     ]
   }
