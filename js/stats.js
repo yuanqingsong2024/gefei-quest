@@ -124,22 +124,29 @@
       '<section class="block glass"><h2 class="block-title">' + navI('#me-stats', 'bar-chart') + '每周完成任务 <small>近 12 周</small></h2>' + bars(wk) +
       (undated ? '<p class="hint">有 ' + undated + ' 个任务是在统计功能上线前完成的，没有日期，不计入柱状图。</p>' : '') + '</section>' +
       '<section class="block glass cx-fold"><h2 class="block-title">' + navI('#path', 'map') + '各章节进度</h2><ul class="mod-list">' + chapters + '</ul></section>' +
-      '<section class="block"><h2 class="block-title">' + I('toolbox') + '工具汇总</h2><div class="stat-grid">' +
+      '<section class="block"><h2 class="block-title">' + I('toolbox') + '本机站点与工具记录</h2><p class="hint">下方数据来自台账或导入文件，不是学习 XP，也不代表网站已上线。</p><div class="stat-grid">' +
       '<a class="stat stat-link" href="#war-keywords"><span class="card-ico">' + navI('#war-keywords', 'tag') + '</span><b id="st-kw">' + kw.length + '</b><small>候选词 · 适合练手 ' + good + ' · 可以试 ' + mid + ' · 星标 ' + star + '</small></a>' +
       '<a class="stat stat-link" href="#me-sites"><span class="card-ico">' + navI('#me-sites', 'ledger') + '</span><b id="st-sites">' + S.count + '</b><small>站点 · ' + (S.t ? esc(S.month) + ' 点击 ' + S.t.clicks : '暂无月度记录') + '</small></a>' +
-      '<a class="stat stat-link" href="#me-sites"><span class="card-ico">' + I('coin') + '</span><b>$' + totUsd.toFixed(2) + '</b><small>累计记录收入 · ' + allLogs + ' 条月记录 · 点击 ' + totClicks + '</small></a>' +
+      '<a class="stat stat-link" href="#me-sites"><span class="card-ico">' + I('coin') + '</span><b>' + (allLogs ? '$' + totUsd.toFixed(2) : '暂无记录') + '</b><small>累计记录收入 · ' + allLogs + ' 条月记录 · 点击 ' + totClicks + '</small></a>' +
       '<a class="stat stat-link" href="#war-kit"><span class="card-ico">' + navI('#war-kit', 'wand') + '</span><b>' + Object.keys((state.kit && state.kit.checks) || {}).filter(function (k) { return state.kit.checks[k]; }).length + '</b><small>站一自查表已勾项</small></a>' +
       '</div></section>' +
       '<p class="tool-privacy">' + I('lock') + '统计全部由本机浏览器里的存档计算，不上传。</p>';
   }
 
   function renderChangelog(state, root) {
-    var seen = state.lastSeenChangelog || 0;
+    var seen = state.lastSeenChangelog || 0, F = global.QuestListFinder, all = log();
+    function paint() {
+    var entries = all.filter(e => F.matches(e, 'updates', [e.date,e.tag].concat(e.items)));
+
     root.innerHTML = '<section class="block"><p class="hint">网站有新内容时会记在这里；顶栏「我的进度」出现红点即表示有没看过的更新。机器可读版本：<a href="daily.json" target="_blank" rel="noopener">daily.json</a>。</p>' +
-      '<ol class="cl-list">' + log().map(function (e) {
+      F.html('updates','更新记录',entries.length,all.length,false,'updates-count') +
+      (entries.length ? '' : '<p>没有匹配的更新，试试日期或功能名。</p>') + '<ol class="cl-list">' + entries.map(function (e) {
         return '<li class="cl-item glass' + (e.id > seen ? ' is-new' : '') + '" data-cl="' + e.id + '"><div class="cl-head"><span class="pill">' + esc(e.tag) + '</span><time>' + esc(e.date) + '</time>' + (e.id > seen ? '<span class="new-badge">NEW</span>' : '') + '</div>' +
           '<h3>' + (e.href ? '<a href="' + esc(e.href) + '">' + esc(e.title) + '</a>' : esc(e.title)) + '</h3><ul>' + e.items.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul></li>';
       }).join('') + '</ol></section>';
+    F.bind(root,'updates',paint);
+    }
+    paint();
   }
 
   function todayCard(state) {

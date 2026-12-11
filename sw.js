@@ -6,7 +6,7 @@
  * 图片和字体走缓存优先。只缓存同源 GET 且 status === 200 的响应。
  * 新版本 install 后自动 skipWaiting；页面在 controllerchange 时刷新一次。
  * 仍接受页面 postMessage {type:'SKIP_WAITING'}。 */
-const CACHE_VERSION = 91;
+const CACHE_VERSION = 98;
 const CACHE_NAME = 'gefei-quest-v' + CACHE_VERSION;
 
 const PRECACHE = [
@@ -36,7 +36,7 @@ const PRECACHE = [
   './css/workspace.css',
   './js/icons.js',
   './js/theme.js',
-  './js/nav.js?v=d43bccc8d3a7',
+  './js/nav.js?v=f9068681b0ef',
   './js/workspace-ui.js',
   './js/save.js',
   './js/data.js',
@@ -59,6 +59,7 @@ const PRECACHE = [
   './js/stats.js',
   './js/rank-data.js',
   './js/collection-data.js',
+  './js/list-finder.js',
   './js/rank.js',
   './js/agent-money-data.js',
   './js/agent-money.js',

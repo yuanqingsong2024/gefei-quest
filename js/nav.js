@@ -624,17 +624,45 @@
       '<div><h4>关于项目</h4>' + footA('#dev', DEV_SECTION.label) + footA('#changelog', '更新日志') + '</div>' +
       '</div><p class="foot-note">© 2026 ' + SITE_NAME + ' · 不承诺收益 · 数据以官方为准 · <span class="foot-ver"><span class="pill">' + V.v + '</span></span> · <a href="daily.json" target="_blank" rel="noopener">daily.json</a> <button type="button" class="btn btn-sm" data-pwa-install hidden>安装到桌面</button><span class="pwa-ios-hint" hidden>Safari 分享 → 添加到主屏幕</span></p></div>';
   }
-  function renderSitemap(root) {
+  function isReadingHref(href) {
+    return /^#(?:geo-seo|sitemap|lib(?:-[\w-]+)?|guides|guide-[\w-]+|path-quests)$/.test(href);
+  }
+  function taskHref(href, task) {
+    return task && isReadingHref(href) ? href + '?task=' + encodeURIComponent(task.id) : href;
+  }
+  function renderSitemap(root, task) {
     if (!root) return;
     var groups = sitemapGroups();
     function li(l) {
-      return '<li><a href="' + l.href + '"' + extAttr(l.href) + '>' + esc(l.label) + '</a>' +
+      return '<li><a href="' + esc(taskHref(l.href, task)) + '"' + extAttr(l.href) + '>' + esc(l.label) + '</a>' +
         (l.children && l.children.length ? '<details><summary>' + esc(l.label) + '子目录（' + l.children.length + '）</summary><ul>' + l.children.map(li).join('') + '</ul></details>' : '') + '</li>';
     }
-    root.innerHTML = '<div class="sitemap-page"><p class="sitemap-lead">找方法，看「教程与参考」；找选词、建页和复盘工具，看「建站工具」；想找下一个选题，看「选题与机会」。</p><div class="sitemap-grid">' +
-      groups.map(function (g) {
-        return '<section><h2>' + esc(g.title) + '</h2><ul>' + g.links.map(li).join('') + '</ul></section>';
-      }).join('') + '</div></div>';
+    var F = global.QuestListFinder;
+    var all = [];
+    function index(links, path) {
+      links.forEach(function (l) {
+        all.push({ link: l, path: path });
+        if (l.children) index(l.children, path.concat(l.label));
+      });
+    }
+    groups.forEach(function (g) { index(g.links, [g.title]); });
+    function draw() {
+      var hits = all.filter(function (row) { return F.matches({ title: row.link.label }, 'directory', row.path); });
+      var html = F.html('directory', '目录入口', hits.length, all.length, false, 'directory-count');
+      if (F.active('directory')) {
+        html += hits.length ? '<ul class="directory-matches">' + hits.map(function (row) {
+          return '<li><a href="' + esc(taskHref(row.link.href, task)) + '"' + extAttr(row.link.href) + '>' + esc(row.link.label) +
+            '</a> <small>' + esc(row.path.join(' / ')) + '</small></li>';
+        }).join('') + '</ul>' : '<p>未找到入口。试试“选词”“手册”或“复盘”。</p>';
+      } else {
+        html += '<div class="sitemap-grid">' + groups.map(function (g) {
+          return '<section><h2>' + esc(g.title) + '</h2><ul>' + g.links.map(li).join('') + '</ul></section>';
+        }).join('') + '</div>';
+      }
+      root.innerHTML = '<div class="sitemap-page"><p class="sitemap-lead">按任务或入口名称查找；也可展开分类浏览。</p>' + html + '</div>';
+      F.bind(root, 'directory', draw);
+    }
+    draw();
   }
 
   function titleFor(route, extra) {
@@ -658,6 +686,6 @@
     parse: parse, canonical: canonical, fixHref: fixHref, fixLinks: fixLinks, navById: navById, guideById: guideById,
     locate: locate, pagesOwning: pagesOwning, pageOwns: pageOwns, mainFlow: mainFlow, nextInGroup: nextInGroup,
     isDevId: isDevId, renderTopNav: renderTopNav, renderSectionHead: renderSectionHead, renderFooter: renderFooter,
-    renderSitemap: renderSitemap, titleFor: titleFor, icon: I, iconName: iconName, iconFor: iconFor, esc: esc, version: version,
+    isReadingHref: isReadingHref, taskHref: taskHref, renderSitemap: renderSitemap, titleFor: titleFor, icon: I, iconName: iconName, iconFor: iconFor, esc: esc, version: version,
   };
 })(typeof window !== 'undefined' ? window : globalThis);

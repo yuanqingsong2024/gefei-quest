@@ -28,7 +28,7 @@
     return `<a href="${esc(p.url)}" target="_blank" rel="noopener noreferrer">打开原文 ↗</a>`;
   }
   function renderChannelCard(c) {
-    const hay = [c.name, c.blurb, c.how, c.caveat, c.id].join(' ').toLowerCase();
+    const hay = [c.name, c.blurb, c.how, c.caveat, c.id, c.url].join(' ').toLowerCase();
     return `
       <article class="peer-card channel-card" data-cat="${esc(c.cat)}" data-hay="${esc(hay)}">
         <h4>${esc(c.name)}</h4>
@@ -40,7 +40,7 @@
   }
 
   function renderPeerCard(p) {
-    const hay = [p.name, p.oneLiner, p.steal, p.caveat].join(' ').toLowerCase();
+    const hay = [p.name, p.oneLiner, p.steal, p.caveat, p.url].join(' ').toLowerCase();
     return `
       <article class="peer-card" data-hay="${esc(hay)}">
         <h4>${esc(p.name)}</h4>
@@ -57,7 +57,6 @@
    */
   function renderLibrary(root, opts) {
     if (!root) return;
-    const embedded = !!(opts && opts.embedded);
     const cats = global.QuestData.TRY_CHANNEL_CATEGORIES || [];
     const channels = global.QuestData.TRY_CHANNELS || [];
     const peers = global.QuestData.PEER_METHODS || [];
@@ -93,30 +92,13 @@
 
       <p class="res-count" id="res-count" aria-live="polite"></p>
 
-      <div class="res-sections" id="res-sections">
-        ${cats
-          .map((cat) => {
-            const items = channels.filter((c) => c.cat === cat.id);
-            if (!items.length) return '';
-            return `
-            <section class="res-section channel-cat" data-section="${esc(cat.id)}">
-              <h3 class="channel-cat-title"><span class="card-ico">${ico(cat.id)}</span>${esc(cat.name)} <span class="res-sec-n">(${items.length})</span></h3>
-              <div class="peer-grid">${items.map(renderChannelCard).join('')}</div>
-            </section>`;
-          })
-          .join('')}
-
-        <section class="res-section channel-cat" data-section="peers">
-          <h3 class="channel-cat-title"><span class="card-ico">${ico('peers')}</span>同路人方法 <span class="res-sec-n">(${peers.length})</span></h3>
-          <p class="panel-sub peers-intro">公开博主 / 官方框架摘要（非付费社群课）。</p>
-          <div class="peer-grid">${peers.map(renderPeerCard).join('')}</div>
-        </section>
-
-      </div>
-
+      <button id="res-clear" type="button" class="btn btn-sm" hidden>清除筛选</button>
+      <div id="lib-empty" role="status" hidden>没有匹配的资源。换一个词，或清除筛选查看所有分类。</div>
+      <div id="res-results"></div>
       <p class="hint res-foot">公开摘要，额度与规则以官网为准；收入≠保证。完整笔记见「手册与模板 › <a href="#guide-channels-and-tips">渠道与羊毛笔记</a>」。</p>`;
 
-    const sectionsRoot = root.querySelector('#res-sections');
+    // 筛选基础数据后再分页，避免找到的资源仍在旧分页或折叠的分类里。
+    const results = root.querySelector('#res-results');
     const countEl = root.querySelector('#res-count');
     const buttons = root.querySelectorAll('.res-filter-btn');
     const searchInput = root.querySelector('#res-search');
@@ -130,71 +112,66 @@
         btn.setAttribute('aria-selected', on ? 'true' : 'false');
       });
       const q = currentQ.trim().toLowerCase();
-      let visible = 0;
-      sectionsRoot.querySelectorAll('.res-section').forEach((sec) => {
-        const sid = sec.getAttribute('data-section');
-        const sectionOk = currentFilter === 'all' || sid === currentFilter;
-        if (!sectionOk) {
-          sec.hidden = true;
-          return;
-        }
-        let sectionVisible = 0;
-        sec.querySelectorAll('.peer-card, .res-doc-list li').forEach((card) => {
-          const hay = (card.getAttribute('data-hay') || card.textContent || '').toLowerCase();
-          const match = !q || hay.indexOf(q) >= 0;
-          card.hidden = !match;
-          if (match) {
-            sectionVisible += 1;
-            visible += 1;
-          }
+      const match = fields => !q || fields.join(' ').toLowerCase().includes(q);
+      const shownChannels = channels.filter(c => (currentFilter === 'all' || c.cat === currentFilter) &&
+        match([c.name, c.blurb, c.how, c.caveat, c.id, c.url]));
+      const shownPeers = currentFilter === 'all' || currentFilter === 'peers' ?
+        peers.filter(p => match([p.name, p.oneLiner, p.steal, p.caveat, p.url])) : [];
+      const visible = shownChannels.length + shownPeers.length;
+      results.innerHTML = `<div class="res-sections" id="res-sections">
+        ${cats
+          .map((cat) => {
+            const items = shownChannels.filter((c) => c.cat === cat.id);
+            if (!items.length) return '';
+            return `
+            <section class="res-section channel-cat" data-section="${esc(cat.id)}">
+              <h3 class="channel-cat-title"><span class="card-ico">${ico(cat.id)}</span>${esc(cat.name)} <span class="res-sec-n">(${items.length})</span></h3>
+              <div class="peer-grid">${items.map(renderChannelCard).join('')}</div>
+            </section>`;
+          })
+          .join('')}
+
+        ${shownPeers.length ? `<section class="res-section channel-cat" data-section="peers">
+          <h3 class="channel-cat-title"><span class="card-ico">${ico('peers')}</span>同路人方法 <span class="res-sec-n">(${shownPeers.length})</span></h3>
+          <p class="panel-sub peers-intro">公开博主 / 官方框架摘要（非付费社群课）。</p>
+          <div class="peer-grid">${shownPeers.map(renderPeerCard).join('')}</div>
+        </section>` : ''}
+      </div>`;
+      if (NV) {
+        NV.fixLinks(results);
+        root.querySelectorAll('.res-foot a, #res-results a').forEach(a => {
+          const href = NV.taskHref(a.getAttribute('href'), opts?.task);
+          if (a.getAttribute('href') !== href) a.setAttribute('href', href);
         });
-        sec.hidden = sectionVisible === 0;
-      });
+      }
+      root.querySelector('#res-clear').hidden = !q && currentFilter === 'all';
+      root.querySelector('#lib-empty').hidden = !!visible;
       const label =
         currentFilter === 'all'
           ? '全部'
           : (filterChips.find((f) => f.id === currentFilter) || {}).label || currentFilter;
-      let emptyEl = root.querySelector('#lib-empty');
-      if (!emptyEl) { emptyEl = document.createElement('div'); emptyEl.id = 'lib-empty'; emptyEl.className = 'empty-illo'; countEl.parentNode.insertBefore(emptyEl, countEl.nextSibling); }
-      emptyEl.hidden = visible > 0;
-      emptyEl.innerHTML = visible > 0 ? '' : global.QuestIcons.illo('search') + '<p><b>没有匹配的资源</b><br>换个关键词，或切回「全部」分类；也可以按 <kbd>/</kbd> 搜索全站。</p>';
       countEl.textContent = q
         ? `当前：${label} · 搜索「${currentQ.trim()}」· ${visible} 条`
         : `当前：${label} · ${visible} 条`;
     }
 
-    function filterFromHash() {
-      const h = (location.hash || '').replace(/^#/, '');
-      if (!h) return;
-      const known = filterChips.map((f) => f.id);
-      // support #tools / #xianyu / #cat-tools
-      let id = h;
-      if (id.indexOf('cat-') === 0) id = id.slice(4);
-      if (known.indexOf(id) >= 0) currentFilter = id;
+    function selectFilter(id) {
+      currentFilter = id;
+      history.replaceState(null, '', NV.taskHref(id === 'all' ? '#lib' : '#lib-' + id, opts?.task));
+      if (opts && opts.onFilter) opts.onFilter(id);
+      apply();
     }
-
-    buttons.forEach((btn) => {
-      btn.addEventListener('click', () => {
-        currentFilter = btn.getAttribute('data-filter');
-        try {
-          history.replaceState(null, '', currentFilter === 'all' ? '#lib' : '#lib-' + currentFilter);
-          if (opts && opts.onFilter) opts.onFilter(currentFilter);
-        } catch (_) {}
-        apply();
-      });
+    buttons.forEach(btn => btn.addEventListener('click', () => selectFilter(btn.dataset.filter)));
+    root.querySelector('#res-clear').addEventListener('click', () => {
+      currentQ = searchInput.value = '';
+      selectFilter('all');
+      searchInput.focus();
     });
     searchInput.addEventListener('input', () => {
       currentQ = searchInput.value || '';
       apply();
     });
     if (opts && opts.filter && filterChips.some((f) => f.id === opts.filter)) currentFilter = opts.filter;
-    if (false) {
-      filterFromHash();
-      window.addEventListener('hashchange', () => {
-        filterFromHash();
-        apply();
-      });
-    }
     apply();
   }
 

@@ -6,7 +6,7 @@
     root.innerHTML = `
       <div class="panel-head">
         <h2>偏好与存档</h2>
-        <p class="panel-sub">进度存在本机浏览器 · key: <code>${global.QuestSave.SAVE_KEY}</code></p>
+        <p class="panel-sub">无需注册。学习进度和站点记录保存在当前浏览器，不会自动同步到其他设备。</p>
       </div>
       <div class="settings-list">
         <label class="setting-row">
@@ -33,7 +33,7 @@
         <div class="setting-row">
           <span>
             <strong>导出 / 导入存档</strong>
-            <small>JSON 仅本机；换浏览器可带走进度</small>
+            <small>换设备前先导出 JSON；导入会替换当前进度，不包含外部账号密钥。</small>
           </span>
           <span class="setting-actions">
             <button type="button" class="btn btn-sm" id="set-export">导出</button>

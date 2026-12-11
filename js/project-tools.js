@@ -81,7 +81,7 @@
       const report = () => (site.weeklyNotes || []).find(r => r.week === week) || {};
       const field = (label,input) => '<label class="fld"><span>' + label + '</span>' + input + '</label>';
       const latest = QuestWork.stats28({...QuestApp.get(), imports:QuestApp.get().imports || []},site);
-      const stats = latest ? esc(latest.src) + '：点击 ' + latest.clicks + '，曝光 ' + latest.imp : '暂无本站数据';
+      const stats = latest ? esc(latest.src) + '：点击 ' + (latest.clicks ?? "未提供") + '，曝光 ' + (latest.imp ?? "未提供") : '暂无本站数据';
       let inputs, hint, button;
       if (view === 'share') {
         hint = '发出帖子后再登记。复制文案、浏览平台不会计入项目进度。';
@@ -100,7 +100,7 @@
       body.innerHTML = '<h3>' + titles[view] + '</h3><p class="hint">' + hint + '</p><form class="form-grid">' + inputs + '<div><button class="' + primary + '">' + button + '</button></div></form><p role="status"></p><ul class="project-words"></ul>';
       function history() {
         const lines = view === 'share' ? (site.distributions || []).slice().reverse().map(r => r.channel + ' · ' + r.url)
-          : view === 'analytics' ? (site.logs || []).slice().sort((a,b) => b.month.localeCompare(a.month)).map(r => r.month + ' · 点击 ' + r.clicks + ' / 曝光 ' + r.imp)
+          : view === 'analytics' ? (site.logs || []).slice().sort((a,b) => b.month.localeCompare(a.month)).map(r => r.month + ' · 点击 ' + (r.clicks ?? "未提供") + ' / 曝光 ' + (r.imp ?? "未提供"))
           : (site.weeklyNotes || []).slice().sort((a,b) => b.week.localeCompare(a.week)).map(r => r.week + ' · ' + r.did + ' → ' + r.next);
         $('ul').innerHTML = lines.map(t => '<li>' + esc(t) + '</li>').join('');
       }

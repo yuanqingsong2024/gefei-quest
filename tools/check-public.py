@@ -63,6 +63,13 @@ def check(browser, base, offline, server):
             })''',ready))
             cold.close()
         print(f'本地无缓存，首次可操作 UI（ms），{path}: {samples}',flush=True)
+    check_personal(browser, base)
+    check_rank_finder(browser, base)
+    check_info_finders(browser, base)
+    check_learning_return(browser, base)
+    check_reference_lookup(browser, base)
+    check_day_resume(browser, base)
+    check_missing_metrics(browser, base)
     check_release_safety(browser, base)
     check_fallback(browser, base)
     check_themes(browser, base)
@@ -226,6 +233,226 @@ def check(browser, base, offline, server):
     assert page.reload(wait_until='domcontentloaded').status == 404
     context.close()
     print('通过：仅访问首页后断网，仍可打开教程、清单和旧工作台书签；恢复网络后缺页正常返回 404', flush=True)
+
+
+def check_personal(browser, base):
+    ctx = browser.new_context()
+    p = ctx.new_page()
+    for route in ('me','me-stats','me-accounts','me-ai','changelog'):
+        p.goto(base+'app.html#'+route)
+        if route == 'me':
+            expect(p.locator('#me-settings')).to_contain_text('不会自动同步')
+        elif route == 'me-stats':
+            expect(p.locator('#stats-body')).to_contain_text('暂无记录')
+        elif route == 'me-accounts':
+            p.locator('#account-alternatives a').last.click()
+            expect(p).to_have_url(base+'app.html#me-analytics')
+        elif route == 'me-ai':
+            p.get_by_role('link', name='用内置模板建页 →').click()
+            expect(p).to_have_url(base+'app.html#war-kit')
+        else:
+            finder = p.locator('#stats-body .rank-finder input')
+            finder.fill('no-such-update-987'); finder.press('Enter')
+            expect(p.locator('#stats-body .cl-item')).to_have_count(0)
+            p.locator('#stats-body [data-clear-finder]').click()
+            expect(p.locator('#stats-body .cl-item').first).to_be_visible()
+    assert p.evaluate('QuestApp.get().sites.items.length === 0 && QuestApp.get().done.length === 0')
+    ctx.close()
+    print('通过：个人设置五页，无账号查看统计、走手动路径和查找更新，不增加项目或学习进度',flush=True)
+
+
+def check_rank_finder(browser, base):
+    with browser.new_context(viewport={'width': 390, 'height': 844}) as context:
+        page = context.new_page()
+        for slug in ('war-rank', 'war-rank-xianyu', 'war-rank-ai-life'):
+            page.goto(base + 'app.html#' + slug)
+            form = page.get_by_role('search', name='在当前列表中查找')
+            field = form.get_by_role('searchbox')
+            grid = page.locator('.rank-grid:visible')
+            cards = grid.locator('.rank-card')
+            expect(cards.first).to_be_visible()
+            total = cards.count()
+            title = cards.first.locator('h3').inner_text()
+            field.fill(title)
+            field.press('Enter')
+            expect(cards).to_have_count(1)
+            expect(cards.first.locator('h3')).to_have_text(title)
+            page.locator('.rank-card:visible [data-rank-detail]').first.click()
+            expect(page.locator('#rank-detail-title')).to_have_text(title)
+            page.keyboard.press('Escape')
+            field.fill('no-such-entry-fixture')
+            field.press('Enter')
+            expect(form.get_by_role('status')).to_contain_text(f'显示 0 / {total} 条')
+            form.get_by_role('button', name='清除筛选').click()
+            expect(cards).to_have_count(total)
+            expect(field).to_be_focused()
+            assert page.evaluate('document.documentElement.scrollWidth <= innerWidth + 1')
+    print('通过：三个榜单入口的精确查找、详情、无结果恢复、键盘焦点与手机宽度', flush=True)
+
+
+def check_info_finders(browser, base):
+    with browser.new_context(viewport={'width': 390, 'height': 844}, service_workers='block') as context:
+        page = context.new_page()
+        for slug, selector in [('war-rank-agent', '.rank-grid .rank-card'),
+                               ('war-rank-ai-wool', '.rank-grid .rank-card'),
+                               ('war-rank-opc', '#opc-archive-slot .opc-card'),
+                               ('war-tools', '.rank-grid .gf-card')]:
+            page.goto(base + 'app.html#' + slug)
+            form = page.get_by_role('search', name='在当前列表中查找')
+            box = form.get_by_role('searchbox')
+            cards = page.locator('.tab-panel:not([hidden])').locator(selector)
+            expect(cards.first).to_be_visible()
+            # 四个栏目均可先显示内嵌快照，等当前期次完成替换后再交互。
+            import json
+            folder = {'war-rank-opc': 'opc-briefs', 'war-tools': 'github-finds',
+                      'war-rank-agent': 'agent-money', 'war-rank-ai-wool': 'ai-wool'}[slug]
+            pack = json.loads((ROOT / 'data' / folder / 'latest.json').read_text())
+            expect(form.get_by_role('status')).to_contain_text(pack['updated'])
+            expect(cards).to_have_count(len(pack['items']))
+            total = cards.count()
+            title = cards.first.locator('h3').inner_text()
+            box.fill(title)
+            box.press('Enter')
+            expect(cards.first.locator('h3')).to_have_text(title)
+            box.fill('no-such-info-entry')
+            box.press('Enter')
+            expect(cards).to_have_count(0)
+            expect(form.get_by_role('status')).to_contain_text(f'0 / {total}')
+            form.get_by_role('button', name='清除筛选').click()
+            expect(cards).to_have_count(total)
+            expect(box).to_be_focused()
+        page.goto(base + 'app.html#pm')
+        box = page.get_by_role('searchbox', name='查找条目')
+        title = page.evaluate('QUEST_PLATFORMS.PLATFORMS[0].name')
+        box.fill(title)
+        box.press('Enter')
+        page.locator('.pm-find-results').get_by_role('link', name=title, exact=True).first.click()
+        expect(page.locator('#pm-detail-title')).to_have_text(title)
+        assert page.evaluate('document.documentElement.scrollWidth <= innerWidth + 1')
+    print('通过：四个资讯列表查找和恢复、平台目录查找并直达详情', flush=True)
+
+
+def check_learning_return(browser, base):
+    with browser.new_context(viewport={'width': 390, 'height': 844}) as ctx:
+        page = ctx.new_page()
+        page.goto(base + 'app.html?site=demo#path')
+        islands = page.locator('.map-scroll button')
+        expect(islands.first).to_contain_text('0 /')
+        islands.nth(1).click()
+        expect(page.locator('#map-tip')).to_contain_text('未解锁')
+        islands.first.click()
+        card = page.locator('.quest-card').filter(has=page.locator('[data-quest="q-p-02"]'))
+        card.locator('summary').click()
+        # 阅读行为不得改变完成项和经验；读取时保留外层项目参数。
+        before = page.evaluate('JSON.stringify([QuestApp.get().done, QuestApp.get().xp])')
+        card.get_by_role('link', name='查阅《完整主线说明》').click()
+        page.reload()
+        back = page.get_by_role('link', name='返回任务：选定你的职业牌')
+        expect(back.first).to_be_visible()
+        page.locator('.doc-end a[href^="#guides"]').click()
+        page.locator('.guide-card[href^="#guide-station-one-playbook"]').click()
+        back.first.click()
+        expect(card.locator('summary')).to_be_focused()
+        expect(card.locator('details')).to_have_attribute('open', '')
+        assert '?site=demo#path-quests?task=q-p-02' in page.url
+        assert before == page.evaluate('JSON.stringify([QuestApp.get().done, QuestApp.get().xp])')
+        # 普通书签、无效任务、尚未解锁的任务不能凭空获得“返回任务”入口。
+        locked = page.evaluate("QuestData.getQuestsByChapter('ch-stage1')[0].id")
+        for suffix in ('', '?task=unknown', '?task=' + locked):
+            page.goto(base + 'app.html#guide-full-method-playbook' + suffix)
+            expect(page.locator('#panel-guides .doc-meta')).to_be_visible()
+            expect(page.locator('#panel-guides .learn-return')).to_have_count(0)
+        assert page.evaluate('document.documentElement.scrollWidth <= innerWidth + 1')
+    print('通过：章节状态、任务查手册、刷新与跨手册返回、无效及锁定任务、阅读不结算 XP', flush=True)
+
+
+def check_reference_lookup(browser, base):
+    with browser.new_context(viewport={'width': 390, 'height': 844}, service_workers='block') as ctx:
+        page = ctx.new_page()
+        page.goto(base + 'app.html#path-quests?task=q-p-02')
+        task = page.locator('.quest-card').filter(has=page.locator('[data-quest="q-p-02"]'))
+        before = page.evaluate('JSON.stringify([QuestApp.get().done, QuestApp.get().xp])')
+        task.get_by_role('link', name='去资源目录找资料').click()
+        form = page.get_by_role('search', name='在当前列表中查找')
+        field = form.get_by_role('searchbox')
+        field.fill('同路人方法')
+        field.press('Enter')
+        results = page.locator('.directory-matches')
+        results.get_by_role('link', name='同路人方法', exact=True).click()
+        expect(page).to_have_url(base + 'app.html#lib-peers?task=q-p-02')
+        name = page.evaluate('QuestData.PEER_METHODS.slice(-1)[0].name')
+        search = page.locator('#res-search')
+        search.fill(name)
+        expect(page.locator('#res-results h4', has_text=name).first).to_be_visible()
+        expect(page.locator('#res-count')).to_contain_text(name)
+        search.fill('nonexistent-resource-fixture')
+        expect(page.locator('#lib-empty')).to_be_visible()
+        page.get_by_role('button', name='清除筛选').click()
+        expect(page).to_have_url(base + 'app.html#lib?task=q-p-02')
+        expect(search).to_be_focused()
+        page.reload()
+        page.locator('#workspace-route .learn-return').click()
+        expect(task.locator('summary')).to_be_focused()
+        assert before == page.evaluate('JSON.stringify([QuestApp.get().done, QuestApp.get().xp])')
+        # 旧资讯即便是唯一命中，也不能重标为最新。
+        import json
+        pack = {'updated':'2026-12-09','items':[
+            {'date':'2026-12-09','title':'新资料','source_url':'https://example.org/new'},
+            {'date':'2026-12-01','title':'历史资料','source_name':'旧来源','source_url':'https://example.org/old'}]}
+        page.route('**/data/geo-seo/latest.json', lambda r:r.fulfill(content_type='application/json', body=json.dumps(pack)))
+        page.goto(base + 'app.html#geo-seo')
+        expect(form.get_by_role('status')).to_contain_text(pack['updated'])
+        field.fill('旧来源')
+        field.press('Enter')
+        expect(page.locator('#geo-seo-history h3')).to_have_text('历史资料')
+        expect(page.locator('#geo-seo-latest')).to_have_count(0)
+        expect(page.locator('#geo-seo-history a')).to_have_attribute('href','https://example.org/old')
+        form.get_by_role('button',name='清除筛选').click()
+        expect(page.locator('#geo-seo-latest h3')).to_have_text('新资料')
+        expect(page.locator('#workspace-route .learn-return')).to_have_count(0)
+        assert page.evaluate('document.documentElement.scrollWidth <= innerWidth + 1')
+    print('通过：搜索目录子入口、跨分页查资源、清除分类后回原任务、按来源查历史资讯', flush=True)
+
+
+def check_day_resume(browser, base):
+    with browser.new_context(viewport={'width': 390, 'height': 844}) as ctx:
+        page = ctx.new_page()
+        page.goto(base + 'app.html#war')
+        resume = page.locator('#war-resume')
+        expect(resume).to_be_visible()
+        before = page.evaluate('JSON.stringify([QuestApp.get().xp,QuestApp.get().done])')
+        resume.click()
+        expect(page.locator('.war-day-today h3')).to_be_focused()
+        assert page.evaluate('JSON.stringify([QuestApp.get().xp,QuestApp.get().done])') == before
+        page.goto(base + 'app.html#war-s2')
+        expect(resume).to_contain_text('预览')
+        assert page.locator('.war-days input:enabled').count() == 0
+        page.evaluate("QuestApp.update(s => { s.done = QuestData.QUESTS.map(q => q.id); return s; })")
+        page.reload()
+        expect(page.locator('.war-complete')).to_be_visible()
+        expect(page.locator('.war-day-today')).to_have_count(0)
+        expect(resume).to_have_count(0)
+    print('通过：七天日程定位未完成日，锁定阶段只预览，完成后不再标记当前日', flush=True)
+
+
+def check_missing_metrics(browser, base):
+    with browser.new_context(service_workers='block') as context:
+        page = context.new_page()
+        page.goto(base + 'app.html#me-analytics')
+        page.locator('#imp-text').fill('Date,Clicks,Impressions\n2026-10-01,0,10\n2026-10-02,0,N/A')
+        page.locator('#imp-form button[type=submit]').click()
+        stats = page.locator('#an-view .stat')
+        expect(stats.filter(has_text='点击 合计').locator('b')).to_have_text('0')
+        expect(stats.filter(has_text='曝光 合计').locator('b')).to_have_text('未提供')
+        expect(stats.filter(has_text='平均排名').locator('b')).to_have_text('未提供')
+        values = page.evaluate("""() => {
+          const ds = QuestApp.get().imports.at(-1);
+          const site = {id:'fixture', logs:[{month:'2026-10',imp:81,usd:7}]};
+          QuestWorkbench.syncToSite({sites:{items:[site]}}, ds, site.id);
+          return [ds.rows[1].v.imp, site.logs[0].imp, site.logs[0].clicks, site.logs[0].usd];
+        }""")
+        assert values == [None, 81, 0, 7], values
+    print('通过：CSV 缺失列、不可用值和真实零值；不完整月份不覆盖已有指标', flush=True)
 
 
 def check_release_safety(browser, base):

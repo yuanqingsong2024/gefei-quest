@@ -78,26 +78,24 @@
     var illo = global.QuestIcons ? global.QuestIcons.illo('list') : '';
     if (!items.length) {
       return '<div class="empty-illo">' + illo +
-        '<p><b>还没有可展示的资讯</b><br>写入 data/geo-seo/latest.json 后会出现在这里。每条都要有可打开的 http(s) 来源。</p></div>';
+        '<p><b>还没有可展示的资讯</b><br>可以先查看下方原则要点和练站清单。</p></div>';
     }
     var parts = splitByDate(items);
-    var freshNote = esc(parts.latest) + (parts.fresh.length > 1 ? ' · 同日 ' + parts.fresh.length + ' 条' : '');
-    var html = '<section class="geo-seo-sec" id="geo-seo-latest"><h2>最新资讯</h2>' +
-      '<p class="hint">' + freshNote + (pack.updated ? ' · 数据更新 ' + esc(pack.updated) : '') + '</p>' +
-      '<div class="geo-seo-grid">' + parts.fresh.map(itemCard).join('') + '</div></section>';
-    html += '<section class="geo-seo-sec" id="geo-seo-history"><h2>历史资讯</h2>';
-    if (!parts.older.length) {
-      html += '<p class="geo-seo-history-note">还没有更早的条目。之后周二、周六的资讯会留在这里。</p>';
-    } else {
-      html += '<div class="geo-seo-grid">' + parts.older.map(itemCard).join('') + '</div>';
-    }
-    html += '</section>';
+    var F = global.QuestListFinder;
+    function matches(it) { return F.matches(it, 'geo-news', [it.source_name, it.takeaway, it.date]); }
+    // 先按整份数据分期，再筛选；旧文章不会因为是唯一命中而变成“最新”。
+    var fresh = parts.fresh.filter(matches), older = parts.older.filter(matches);
+    var html = F.html('geo-news', '资讯更新 ' + (pack.updated || '未记录'), fresh.length + older.length, items.length, false, 'geo-count');
+    if (!fresh.length && !older.length) return html + '<p>没有匹配的资讯。试试来源名称，或清除筛选。</p>';
+    if (fresh.length) html += '<section class="geo-seo-sec" id="geo-seo-latest"><h2>最新资讯</h2>' +
+      '<p class="hint">本期 ' + esc(parts.latest) + '</p><div class="geo-seo-grid">' + fresh.map(itemCard).join('') + '</div></section>';
+    if (older.length || !F.active('geo-news')) html += '<section class="geo-seo-sec" id="geo-seo-history"><h2>历史资讯</h2>' +
+      (older.length ? '<div class="geo-seo-grid">' + older.map(itemCard).join('') + '</div>' : '<p>暂无更早的条目。</p>') + '</section>';
     return html;
   }
   function introHtml() {
-    return '<p class="geo-seo-lead">AEO、GEO 和经典 SEO 这几个标签有重叠，不是三选一。本栏给原则要点，以及每条都附来源的公开资讯。可操作清单在两份练站页，这里不重写清单正文。</p>' +
-      '<p class="geo-seo-cadence">每周二、周六各一则 · 宁缺勿滥 · 不承诺流量或引用</p>' +
-      '<p class="hint">栏目今日上线（2026-11-25）。首刊用 launch，之后再进入周二、周六节奏。</p>';
+    return '<p class="geo-seo-lead">按主题或来源查找资讯，打开原文核对说法。想直接动手，可在资讯下方查看原则和练站清单。</p>';
+
   }
   function principlesHtml() {
     return '<section class="geo-seo-sec" id="geo-seo-principles"><h2>原则要点</h2>' +
@@ -154,7 +152,13 @@
     }).catch(function () { fetching = false; });
   }
   function paint(root, pack) {
-    root.innerHTML = introHtml() + principlesHtml() + checklistsHtml() + ctaHtml() + newsHtml(pack) + disclaimerHtml();
+    root.innerHTML = introHtml() + '<div class="geo-news-slot"></div>' + principlesHtml() + checklistsHtml() + ctaHtml() + disclaimerHtml();
+    var slot = root.querySelector('.geo-news-slot');
+    function showNews() {
+      slot.innerHTML = newsHtml(pack);
+      global.QuestListFinder.bind(slot, 'geo-news', showNews);
+    }
+    showNews();
     if (global.QuestNav && global.QuestNav.fixLinks) global.QuestNav.fixLinks(root);
     if (global.QuestShell && global.QuestShell.mountReveal) global.QuestShell.mountReveal(root);
   }

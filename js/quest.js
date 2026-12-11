@@ -28,12 +28,19 @@
     const done = new Set(state.done || []);
     const status = global.QuestProgress.chapterStatus(chapterId, state);
 
+    const guideId = {
+      'ch-prologue': 'full-method-playbook', 'ch-stage1': 'station-one-playbook',
+      'ch-stage2': 'station-two-playbook', 'ch-stage3': 'station-three-playbook',
+      'ch-monetize': 'monetize-playbook', 'ch-scale': 'scale-playbook',
+    }[chapterId];
+    const guide = guideId && global.QuestNav.guideById(guideId);
     root.innerHTML = `
       <div class="panel-head">
                 <h2 class="with-ico"><span class="card-ico">${global.QuestNav ? global.QuestNav.icon(ch.icon) : ch.emoji}</span>${ch.name}<small class="nick">${ch.nick || ''}</small></h2>
         <p class="panel-sub">${ch.blurb} · 状态：${
           status === 'cleared' ? '已通关' : status === 'active' ? '进行中' : '锁定'
-        }</p>
+        } · 已完成 ${quests.filter(q => done.has(q.id)).length} / ${quests.length} 项</p>
+        <a href="#path">返回学习路线</a>
       </div>
       <div class="quest-list">
         ${quests
@@ -63,16 +70,13 @@
                   <dt>完成标准</dt><dd>${q.doneCriteria}</dd>
                   ${q.pitfalls ? `<dt>常见坑</dt><dd>${q.pitfalls}</dd>` : ''}
                 </dl>
+                ${guide && status !== 'locked' ? `<a class="btn btn-sm" href="#guide-${guide.id}?task=${encodeURIComponent(q.id)}">查阅《${guide.title}》</a> <a class="btn btn-sm" href="#sitemap?task=${encodeURIComponent(q.id)}">去资源目录找资料</a>` : ''}
               </details>
             </article>`;
           })
           .join('')}
       </div>`;
 
-    const back = root.querySelector('#back-map');
-    if (back && onToggle) {
-      back.addEventListener('click', () => onToggle({ type: 'back' }));
-    }
 
     root.querySelectorAll('[data-quest]').forEach((box) => {
       box.addEventListener('change', (e) => {

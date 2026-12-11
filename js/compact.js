@@ -100,9 +100,11 @@
     var h2s = hs.filter(function (h) { return h.tagName === 'H2'; }), big = hs.length > 20, byH2 = big && h2s.length >= 4, RX = byH2 ? /^H2$/ : /^H[23]$/;
     var openN = !big ? 2 : (byH2 ? 0 : 1);
     if (byH2) hs = h2s;
+    // 页尾是跨页导航，不属于最后一个可收起的正文段落。
+    var footer = art.querySelector(':scope > .doc-end');
     hs.forEach(function (h, k) {
       var sec = document.createElement('section'); sec.className = 'cx-docsec'; h.before(sec); sec.appendChild(h);
-      var n = sec.nextSibling; while (n && !(n.nodeType === 1 && RX.test(n.tagName))) { var nx = n.nextSibling; sec.appendChild(n); n = nx; }
+      var n = sec.nextSibling; while (n && n !== footer && !(n.nodeType === 1 && RX.test(n.tagName))) { var nx = n.nextSibling; sec.appendChild(n); n = nx; }
       collapse(sec, { head: h.tagName.toLowerCase(), open: k < openN, more: '展开', less: '收起' });
     });
     if (big) more(art, '.cx-docsec', 12, '显示更多章节');

@@ -136,5 +136,21 @@
     });
   }
 
-  global.QuestGuides = { render: render, renderGuides: renderGuides, renderDev: renderDev, renderDoc: renderDoc, docTitle: docTitle };
+  // Only links within the handbook inherit a task. A direct bookmark stays independent.
+  function attachTask(root, task) {
+    if (!task) return;
+    var suffix = '?task=' + encodeURIComponent(task.id);
+    root.querySelectorAll('a[href]').forEach(function (a) {
+      var href = a.getAttribute('href');
+      if (href === '#guides' || /^#guide-[\w-]+$/.test(href)) a.setAttribute('href', href + suffix);
+    });
+    var anchor = root.querySelector('.doc-meta') || root.querySelector('.block');
+    if (!anchor) return;
+    var back = '<a class="btn btn-sm learn-return" href="#path-quests' + suffix + '">返回任务：' + esc(task.title) + '</a>';
+    anchor.insertAdjacentHTML('beforebegin', back);
+    var end = root.querySelector('.doc-end');
+    if (end) end.insertAdjacentHTML('afterbegin', back);
+  }
+
+  global.QuestGuides = { attachTask: attachTask, render: render, renderGuides: renderGuides, renderDev: renderDev, renderDoc: renderDoc, docTitle: docTitle };
 })(typeof window !== 'undefined' ? window : globalThis);

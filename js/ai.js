@@ -274,7 +274,7 @@
 
   function renderSettings(root) {
     var c = load(); save(c);
-    var html = '<section class="block"><h2 class="block-title">' + I('sparkle') + 'AI 模式</h2><div class="ai-modes" role="radiogroup" aria-label="AI 模式">' +
+    var html = '<section class="block"><h2 class="block-title">' + I('sparkle') + 'AI 模式</h2><p class="hint">生成第一页不需要 AI 或密钥。<a href="#war-kit">用内置模板建页 →</a></p><div class="ai-modes" role="radiogroup" aria-label="AI 模式">' +
       '<label class="ai-mode glass' + (c.mode !== 'custom' ? ' on' : '') + '"><input type="radio" name="ai-mode" value="grok"' + (c.mode !== 'custom' ? ' checked' : '') + ' /><span class="card-ico card-ico-lg">' + I('lighthouse') + '</span><span><b>Grok Bot（默认，推荐）</b><small>不用配置任何东西</small></span></label>' +
       '<label class="ai-mode glass' + (c.mode === 'custom' ? ' on' : '') + '"><input type="radio" name="ai-mode" value="custom"' + (c.mode === 'custom' ? ' checked' : '') + ' /><span class="card-ico card-ico-lg">' + I('gear') + '</span><span><b>自定义 · 我的服务商</b><small>OpenAI 兼容 / Anthropic / Ollama 本地，数量不限</small></span></label></div></section>';
     if (c.mode !== 'custom') {

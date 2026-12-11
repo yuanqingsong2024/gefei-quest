@@ -346,13 +346,15 @@
       if (global.QuestNav) global.QuestNav.fixLinks(root);
       return;
     }
+    var F = global.QuestListFinder;
     var list = day.items.filter(function (i) {
+      if (!F.matches(i, 'tools', [i.repo, i.category, i.url])) return false;
       return view.cat === 'all' || i.category === view.cat;
     });
     var sampleNote = day.sample
       ? '<p class="hint">当前为<strong>样例数据</strong>（正式发布后由「工具发掘大师」替换）。</p>'
       : '';
-    var emptyB = '这个类别今天没有条目';
+    var emptyB = '当前筛选没有匹配条目';
     root.innerHTML = disclaimer() +
       introHtml() +
       sampleNote +
@@ -364,16 +366,14 @@
         return '<button type="button" class="chip ' + catClass(c) + (view.cat === c ? ' active' : '') + '" data-gfcat="' + esc(c) + '">' + esc(c) + ' ' + n + '</button>';
       }).join('') +
       '</div></section>' +
-      '<p class="hint" id="gf-count">' + esc(day.date) +
-      (day.weekday ? ' · ' + (day.weekday === 'weekend' ? '周末' : '工作日') : '') +
-      (day.updated ? ' · 更新 ' + esc(day.updated) : '') +
-      ' · 显示 ' + list.length + ' / ' + day.items.length + ' 条</p>' +
+      F.html('tools', '工具收录日期 ' + (day.date || '未记录') + (day.updated ? ' · 更新 ' + day.updated : ''), list.length, day.items.length, view.cat !== "all", 'gf-count') +
       (list.length
         ? '<div class="rank-grid">' + list.map(card).join('') + '</div>'
         : '<div class="empty-illo">' + (global.QuestIcons ? global.QuestIcons.illo('search') : '') +
-          '<p><b>' + emptyB + '</b><br>切回「全部」看看。</p></div>');
+          '<p><b>' + emptyB + '</b><br>清除筛选可恢复本期全部条目。</p></div>');
 
     bindDateNav(state, root, ctx);
+    F.bind(root, 'tools', function () { paint(state, root, ctx, day); }, function () { view.cat = 'all'; });
     root.querySelectorAll('[data-gfcat]').forEach(function (b) {
       b.addEventListener('click', function () {
         view.cat = b.getAttribute('data-gfcat');

@@ -18,6 +18,7 @@
   function esc(s) { return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
   var TYPES = ['羊毛', '副业', '闲鱼非实物', '出海小站', '工具活动', '出海新词', '开发者羊毛', '奖金赛/悬赏', '平台激励', '联盟营销', '案例拆解', '数字产品/接单'];
   var view = { date: null, type: 'all', fav: false, resell: false };
+  var F = global.QuestListFinder, matches = F.matches, finder = F.html, bindFinder = F.bind;
   var COLS = [
     { id: 'xianyu-zero-cost', hash: 'war-rank-xianyu', tab: 'xianyu', label: '闲鱼零成本方案', rulesTitle: '闲鱼规则提醒', icon: 'fish', searchHay: '闲鱼 零成本 合集 规则' },
     { id: 'ai-life-wechat-topics', hash: 'war-rank-ai-life', tab: 'ai-life', label: 'AI生活起号选题', rulesTitle: '合规提醒', icon: 'sparkle', searchHay: 'AI 生活 起号 选题 公众号 合集 规则 提示词' },
@@ -328,7 +329,8 @@
       rules.map(function (rule) {
         return '<li class="rank-rule"><p>' + esc(rule.text) + '</p>' + (S ? S.render(rule.sources, { compact: true }) : '') + '</li>';
       }).join('') + '</ol></details>';
-    var cards = items.map(function (it) {
+    var visible = items.filter(function (it) { return matches(it, meta.id); });
+    var cards = visible.map(function (it) {
       return card(it, state, data.updated || '', {
         planKey: meta.id + ':' + it.rank,
       });
@@ -336,8 +338,8 @@
     // 合集走 QuestCompact.paginate（.rank-grid / 每页 6），深链 reveal 可翻到对应页
     root.innerHTML = switchHtml(meta.tab) +
       '<p class="rank-intro">' + esc(data.intro || '') + '</p>' +
-      rulesHtml +
-      (items.length ? '<div class="rank-grid" id="col-grid" data-reveal>' + cards + '</div>' : '<div class="empty-illo">' + global.QuestIcons.illo('list') + '<p><b>这组合集还没有条目</b></p></div>') +
+      rulesHtml + finder(meta.id, data.updated ? '合集更新 ' + data.updated : '合集更新时间未记录', visible.length, items.length, F.active(meta.id)) +
+      (visible.length ? '<div class="rank-grid" id="col-grid" data-reveal>' + cards + '</div>' : '<div class="empty-illo">' + global.QuestIcons.illo('list') + '<p><b>' + (items.length ? '没有匹配的条目' : '这组合集还没有条目') + '</b></p></div>') +
       planHtml(state);
     root.querySelectorAll('[data-fav]').forEach(function (b) { b.addEventListener('click', function (e) {
       e.stopPropagation();
@@ -367,6 +369,7 @@
       if (global.QuestModal) global.QuestModal.showToast('已加入本周实操：' + it.name);
       paintCollection(state, root, ctx, meta, data);
     }); });
+    bindFinder(root, meta.id, function () { paintCollection(state, root, ctx, meta, data); });
     bindRankCards(root, items, state, data.updated || '', ctx, {
       planKeyFor: function (it) { return meta.id + ':' + it.rank; },
       rerender: function () { paintCollection(state, root, ctx, meta, data); },
@@ -419,21 +422,25 @@
       var resellN = day.items.filter(hasResell).length;
       if (!resellN) view.resell = false;
       var list = day.items.filter(function (i) {
-        return (view.type === 'all' || i.type === view.type) && (!view.fav || state.rankFav.indexOf(i.name) >= 0) && (!view.resell || hasResell(i));
+        return matches(i, 'top') && (view.type === 'all' || i.type === view.type) && (!view.fav || state.rankFav.indexOf(i.name) >= 0) && (!view.resell || hasResell(i));
       });
-      var emptyB = view.resell && view.type !== 'all' ? '这个类型里没有闲鱼方案' : view.resell ? '今天没有闲鱼方案' : view.fav ? '还没有收藏' : '这个类型今天没有上榜';
-      var emptyS = view.resell && view.type !== 'all' ? '换个类型，或关掉「闲鱼方案」。' : view.resell ? '关掉「闲鱼方案」看看全部条目。' : view.fav ? '点卡片右上角的星标收藏感兴趣的方案。' : '切回「全部」看看。';
+      var filtered = F.active('top') || view.fav || view.resell || view.type !== 'all';
+      var emptyB = filtered ? '当前条件没有匹配的条目' : '这期榜单还没有条目';
+      var emptyS = filtered ? '清除筛选可以查看本期全部条目。' : '可以选择其他日期。';
       var resellChip = resellN ? '<button type="button" class="chip chip-resell' + (view.resell ? ' active' : '') + '" id="rank-only-resell" data-rresell="1" aria-pressed="' + (view.resell ? 'true' : 'false') + '">闲鱼方案 ' + resellN + '</button>' : '';
       root.innerHTML = '<div data-reveal class="rank-switch-wrap">' + switchHtml('top') + '</div>' + DISCLAIMER +
         '<section class="rank-bar has-banner"><div class="rank-date"><label class="fld"><span>' + I('calendar') + '榜单日期</span><select id="rank-date">' + r.dates.map(function (d) { return '<option value="' + d + '"' + (d === date ? ' selected' : '') + '>' + d + (d === r.latest ? '（最新）' : '') + '</option>'; }).join('') + '</select></label></div>' + pageBanner('rank') +
-        '<div class="chip-row rank-types" role="group" aria-label="按类型筛选"><button type="button" class="chip' + (view.type === 'all' ? ' active' : '') + '" data-rtype="all">全部 ' + day.items.length + '</button>' +
-        types.map(function (t) { var n = day.items.filter(function (i) { return i.type === t; }).length; return '<button type="button" class="chip ' + typeClass(t) + (view.type === t ? ' active' : '') + '" data-rtype="' + esc(t) + '">' + esc(t) + ' ' + n + '</button>'; }).join('') +
+        '<div class="chip-row rank-types" role="group" aria-label="按类型筛选"><button type="button" class="chip' + (view.type === 'all' ? ' active' : '') + '" aria-pressed="' + (view.type === 'all') + '" data-rtype="all">全部 ' + day.items.length + '</button>' +
+        types.map(function (t) { var n = day.items.filter(function (i) { return i.type === t; }).length; return '<button type="button" class="chip ' + typeClass(t) + (view.type === t ? ' active' : '') + '" aria-pressed="' + (view.type === t) + '" data-rtype="' + esc(t) + '">' + esc(t) + ' ' + n + '</button>'; }).join('') +
         resellChip +
         '<button type="button" class="chip chip-fav' + (view.fav ? ' active' : '') + '" id="rank-only-fav" aria-pressed="' + view.fav + '">' + I('star') + '只看收藏 ' + state.rankFav.length + '</button></div></section>' +
-        '<p class="hint" id="rank-count">' + esc(day.date) + ' · 显示 ' + list.length + ' / ' + day.items.length + ' 条 · 每天更新一次</p>' +
+        finder('top', '榜单日期 ' + day.date, list.length, day.items.length, filtered) +
         (list.length ? '<div class="rank-grid" data-reveal>' + list.map(function (i) { return card(i, state, day.date); }).join('') + '</div>'
           : '<div class="empty-illo">' + global.QuestIcons.illo('star') + '<p><b>' + emptyB + '</b><br>' + emptyS + '</p></div>') +
         planHtml(state);
+      bindFinder(root, 'top', function () { renderRank(state, root, ctx); }, function () {
+        view.type = 'all'; view.fav = false; view.resell = false;
+      });
       root.querySelector('#rank-date').addEventListener('change', function (e) { view.date = e.target.value; renderRank(state, root, ctx); });
       root.querySelectorAll('[data-rtype]').forEach(function (b) { b.addEventListener('click', function () { view.type = b.getAttribute('data-rtype'); renderRank(state, root, ctx); }); });
       var rsBtn = root.querySelector('#rank-only-resell');

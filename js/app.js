@@ -109,7 +109,7 @@
     return window.QuestPWA ? QuestPWA.backupHtml(state) : '';
   }
   function go(hash) {
-    if (location.hash === hash) { route = N.parse(hash); renderAll(); return; }
+    if (location.hash === hash) { onHash(); renderAll(); return; }
     location.hash = hash;
   }
 
@@ -235,6 +235,9 @@
     } else if (sec === 'path') {
       const root = $('#panel-path');
       const quests = route.view === 'quests';
+      const task = route.task && QuestData.getQuest(route.task);
+      if (quests && task && QuestProgress.chapterStatus(task.chapterId, state) !== 'locked') currentChapter = task.chapterId;
+      if (QuestProgress.chapterStatus(currentChapter, state) === 'locked') currentChapter = QuestProgress.getActiveChapterId(state);
       crumb = quests ? '任务清单' : '';
       root.innerHTML = groupTabs(route) +
         (quests ? chapterChips() : '') + `<p class="hint path-tools">动手工具：<a href="#war-keywords">${N.iconFor('#war-keywords')}选词练习板</a> · <a href="#war-kit">${N.iconFor('#war-kit')}站一实操助手</a> · <a href="#me-sites">${N.iconFor('#me-sites')}我的站点台账</a></p>` + '<div id="path-body"></div>';
@@ -242,12 +245,26 @@
         root.querySelectorAll('[data-ch]').forEach((b) => b.addEventListener('click', () => {
           const id = b.getAttribute('data-ch');
           if (QuestProgress.chapterStatus(id, state) === 'locked') { QuestModal.showToast('该章节尚未解锁：先完成上一章'); return; }
-          currentChapter = id; renderAll();
+          currentChapter = id;
+          if (route.task) go('#path-quests'); else renderAll();
         }));
         QuestBoard.renderBoard(state, currentChapter, $('#path-body'), (msg) => {
-          if (msg.type === 'back') { go('#path'); return; }
           if (msg.type === 'toggle') handleToggle(msg.questId, msg.checked, msg.el);
         });
+        if (task && task.chapterId === currentChapter && route.focusTask) {
+          route.focusTask = false;
+          const box = root.querySelector('[data-quest="' + task.id + '"]');
+          if (box) requestAnimationFrame(() => {
+            if (!box.isConnected || root.hidden) return;
+            const card = box.closest('.quest-card');
+            QuestCompact.apply(root);
+            QuestCompact.reveal(card);
+            const details = card.querySelector('details');
+            details.open = true;
+            details.querySelector('summary').focus({ preventScroll: true });
+            QuestShell.scrollToEl(card, 'auto');
+          });
+        }
       } else {
         QuestMap.renderMap(state, $('#path-body'), (chapterId) => { currentChapter = chapterId; go('#path-quests'); });
       }
@@ -323,11 +340,11 @@
       const c = N.LIB_CATS.find((x) => x.id === route.param);
       crumb = c ? c.label : '';
       QuestResources.renderLibrary($('#panel-lib'), {
-        embedded: true,
+        task: readingTask(),
         filter: route.param,
         onFilter(f) {
           const cc = N.LIB_CATS.find((x) => x.id === f);
-          route = N.parse(f === 'all' ? 'lib' : 'lib-' + f);
+          onHash();
           N.renderSectionHead(route, cc ? cc.label : '');
           N.titleFor(route, cc ? cc.label : '');
         },
@@ -340,11 +357,12 @@
         crumb = QuestGuides.docTitle(route.param, sec === 'dev');
         const want = route.hash, isDev = sec === 'dev', param = route.param;
         root.innerHTML = '<div class="skeleton-doc" aria-busy="true" aria-label="加载中">' + '<i class="sk sk-title"></i>' + '<i class="sk"></i><i class="sk"></i><i class="sk sk-short"></i>'.repeat(3) + '</div>';
-        setTimeout(() => { if (route.hash !== want) return; QuestGuides.renderDoc(root, param, isDev); N.fixLinks(root); if (!isDev) ensureGroupTabs(root); }, 16);
+        setTimeout(() => { if (route.hash !== want) return; QuestGuides.renderDoc(root, param, isDev); N.fixLinks(root); if (!isDev) { ensureGroupTabs(root); QuestGuides.attachTask(root, readingTask()); } }, 16);
       } else if (sec === 'dev') {
         QuestGuides.renderDev(root);
       } else {
         QuestGuides.renderGuides(root);
+        QuestGuides.attachTask(root, readingTask());
         ensureGroupTabs(root);
       }
     } else if (sec === 'weekly') {
@@ -440,12 +458,23 @@
         },
       });
     } else if (sec === 'sitemap') {
-      N.renderSitemap($('#panel-sitemap'));
+      N.renderSitemap($('#panel-sitemap'), readingTask());
     } else if (sec === 'start') {
       if (window.QuestStart) QuestStart.render($('#panel-start'), state);
     }
     renderShell(crumb);
     N.fixLinks(document.getElementById('app'));
+    const sourceTask = readingTask();
+    if (sourceTask && ['lib', 'geo-seo', 'sitemap'].includes(sec)) {
+      const actions = document.querySelector('#workspace-route .workspace-route-actions');
+      if (actions) {
+        const link = document.createElement('a');
+        link.className = 'workspace-action learn-return';
+        link.href = N.taskHref('#path-quests', sourceTask);
+        link.textContent = '返回任务：' + sourceTask.title;
+        actions.prepend(link);
+      }
+    }
     const at = document.querySelector('.tab-panel:not([hidden]) .sub-tab.active');
     if (at && at.parentNode.scrollWidth > at.parentNode.clientWidth) at.parentNode.scrollLeft = at.getBoundingClientRect().left - at.parentNode.getBoundingClientRect().left + at.parentNode.scrollLeft - 16;
     const changed = renderAll._last !== route.hash;
@@ -553,16 +582,28 @@
     renderAll();
   }
 
+  function readingTask() {
+    const task = QuestData.getQuest(route.task);
+    return task && QuestProgress.chapterStatus(task.chapterId, state) !== 'locked' ? task : null;
+  }
+
   function onHash() {
     let raw = (location.hash || '').replace(/^#/, '');
     let q = '';
     const iq = raw.indexOf('?');
     if (iq >= 0) { q = raw.slice(iq + 1); raw = raw.slice(0, iq); }
     const canon = N.canonical(raw);
-    if (canon !== raw || q) {
-      try { history.replaceState(null, '', '#' + canon); } catch (_) {}
-    }
     route = N.parse(canon);
+    const id = new URLSearchParams(q).get('task');
+    if (N.isReadingHref('#' + route.hash)) {
+      const task = QuestData.getQuest(id);
+      if (task && QuestProgress.chapterStatus(task.chapterId, state) !== 'locked') route.task = task.id;
+    }
+    route.focusTask = !!route.task && route.hash === 'path-quests';
+    const hash = '#' + canon + (route.task ? '?task=' + encodeURIComponent(route.task) : '');
+    if (canon !== raw || (q && hash !== location.hash)) {
+      try { history.replaceState(null, '', hash); } catch (_) {}
+    }
     route.tour = /(^|&)tour(=|&|$)/.test(q);
   }
 

@@ -59,7 +59,7 @@
       if (p.soft) continue;
       if (!p.complete) return i;
     }
-    return Math.max(0, days.length - 1);
+    return -1;
   }
 
   function chapterLockReason(chapterId) {
@@ -98,7 +98,7 @@
     return days
       .map((day, idx) => {
         const prog = dayProgress(state, day);
-        const isToday = !stationLocked && idx === focusIdx && !prog.soft;
+        const isToday = !stationLocked && idx === focusIdx && !prog.soft && !prog.complete;
         const rows = (day.questIds || [])
           .map((id) => {
             const q = global.QuestData.getQuest(id);
@@ -287,6 +287,14 @@
       mainTotal += p.total;
     });
 
+    const pending = days[firstIncompleteDayIndex(state, days)];
+    const resumable = pending && !stationLocked && pending.questIds.some(id => {
+      const q = global.QuestData.getQuest(id);
+      return q && !isDone(state, id) && chapterUnlocked(state, q.chapterId);
+    });
+    const resume = !pending
+      ? (mainTotal ? '<span class="war-complete">本阶段主线已完成</span>' : '')
+      : `<button type="button" class="btn btn-sm" id="war-resume">${resumable ? '继续' : '预览'} Day ${pending.day} · ${esc(pending.title)}</button>`;
     const starterBtn = meta.showStarter
       ? `<a class="btn btn-primary btn-sm" href="${meta.starterHref}" target="_blank" rel="noopener noreferrer">打开单页模板 ↗</a>`
       : '';
@@ -304,6 +312,7 @@
         <p class="panel-sub">${meta.sub}</p>
         <div class="war-toolbar">
           <span class="war-progress" aria-live="polite">主线进度 ${mainDone}/${mainTotal}</span>
+          ${resume}
           ${starterBtn}
           <a class="btn ${meta.showStarter ? 'btn-sm' : 'btn-primary btn-sm'}" href="${meta.playbookHref}">阅读本站手册</a>
           <button type="button" class="btn btn-sm" id="war-goto-quest">在学习路线查看</button>
@@ -339,6 +348,14 @@
           handlers.onToggle(id, e.target.checked, e.target);
         }
       });
+    });
+    root.querySelector('#war-resume')?.addEventListener('click', () => {
+      const section = root.querySelector('.war-day[data-day="' + pending.day + '"]');
+      if (!section) return;
+      const heading = section.querySelector('h3');
+      heading.tabIndex = -1;
+      heading.focus({ preventScroll: true });
+      global.QuestShell.scrollToEl(section, 'auto');
     });
     const gotoBtn = root.querySelector('#war-goto-quest');
     if (gotoBtn && handlers && handlers.onGotoQuest) {

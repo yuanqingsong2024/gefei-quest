@@ -96,12 +96,14 @@
       return;
     }
     var types = typesIn(day);
+    var F = global.QuestListFinder;
     var list = day.items.filter(function (i) {
+      if (!F.matches(i, 'agent', [i.agent_howto, i.agent_stack, i.cost])) return false;
       return (view.type === 'all' || i.type === view.type) &&
         (!view.fav || state.rankFav.indexOf(i.name) >= 0);
     });
-    var emptyB = view.fav ? '还没有收藏方案' : '这个类型今天没有条目';
-    var emptyS = view.fav ? '点卡片右上角星标收藏；收藏后可从「只看收藏」回看。' : '切回「全部」看看。';
+    var emptyB = '当前筛选没有匹配条目';
+    var emptyS = '清除筛选可恢复本期全部条目。';
     root.innerHTML = pageBanner('agent') + disclaimer() +
       '<p class="rank-intro" data-reveal>每天整理可执行的 Agent 进账路径（接单、小产品、平台激励等）。点卡片看步骤与来源；不承诺收益，以各平台官网规则为准。</p>' +
       '<section class="rank-bar"><div class="chip-row rank-types" role="group" aria-label="按类型筛选">' +
@@ -112,8 +114,7 @@
       }).join('') +
       '<button type="button" class="chip chip-fav' + (view.fav ? ' active' : '') + '" id="am-only-fav" aria-pressed="' + view.fav + '">' +
       I('star') + '只看收藏 ' + state.rankFav.length + '</button></div></section>' +
-      '<p class="hint" id="am-count">' + esc(day.date) + (day.updated ? ' · 更新 ' + esc(day.updated) : '') +
-      ' · 显示 ' + list.length + ' / ' + day.items.length + ' 条</p>' +
+      F.html('agent', '方案日期 ' + (day.date || '未记录') + (day.updated ? ' · 更新 ' + day.updated : ''), list.length, day.items.length, view.type !== "all" || view.fav, 'am-count') +
       (list.length
         ? '<div class="rank-grid" data-reveal>' + list.map(function (i) {
             return QR.card(i, state, day.date, { planKey: planKeyFor(i) });
@@ -121,6 +122,7 @@
         : '<div class="empty-illo">' + global.QuestIcons.illo('star') + '<p><b>' + emptyB + '</b><br>' + emptyS + '</p></div>') +
       QR.planHtml(state);
 
+    F.bind(root, 'agent', function () { paint(state, root, ctx, day); }, function () { view.type = 'all'; view.fav = false; });
     root.querySelectorAll('[data-amtype]').forEach(function (b) {
       b.addEventListener('click', function () {
         view.type = b.getAttribute('data-amtype');

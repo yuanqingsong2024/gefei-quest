@@ -8,19 +8,20 @@
   function ymd(d) { var z = new Date(d.getTime() - d.getTimezoneOffset() * 60000); return z.toISOString().slice(0, 10); }
   function weekStart(d) { d = new Date(d || Date.now()); d.setHours(0, 0, 0, 0); var w = (d.getDay() + 6) % 7; d.setDate(d.getDate() - w); return d; }
   function ensure(state) { global.QuestWorkbench.ensure(state); if (!Array.isArray(state.reviews)) state.reviews = []; if (!Array.isArray(state.shares)) state.shares = []; if (!state.sites) state.sites = { items: [] }; if (!Array.isArray(state.sites.items)) state.sites.items = []; return state; }
-  function fmt(n) { return (Math.round(n * 100) / 100).toLocaleString('zh-CN'); }
+  function fmt(n) { if (n == null) return "未提供"; return (Math.round(n * 100) / 100).toLocaleString('zh-CN'); }
 
   /** 某站 GSC 按日期数据：最近 28 天 vs 前 28 天 */
   function stats28(state, s) {
     var ds = state.imports.filter(function (x) { return x.kind === 'gsc-dates' && x.siteId === s.id; }).sort(function (a, b) { return a.at < b.at ? 1 : -1; })[0];
     if (ds && ds.rows.length) {
       var L = ds.rows.slice().sort(function (a, b) { return a.d < b.d ? -1 : 1; }), end = Date.parse(L[L.length - 1].d), cur = { clicks: 0, imp: 0 }, prev = { clicks: 0, imp: 0 };
-      L.forEach(function (r) { var t = Date.parse(r.d), age = (end - t) / DAY; var b = age < 28 ? cur : age < 56 ? prev : null; if (b) { b.clicks += r.v.clicks || 0; b.imp += r.v.imp || 0; } });
-      var pct = prev.clicks ? Math.round((cur.clicks - prev.clicks) / prev.clicks * 100) : null;
+      L.forEach(function (r) { var t = Date.parse(r.d), age = (end - t) / DAY; var b = age < 28 ? cur : age < 56 ? prev : null; if (b) ['clicks','imp'].forEach(k => { b[k] = b[k] !== null && Number.isFinite(r.v[k]) ? b[k] + r.v[k] : null; }); });
+      var pct = prev.clicks && cur.clicks !== null ? Math.round((cur.clicks - prev.clicks) / prev.clicks * 100) : null;
       return { src: (ds.via === 'api' ? 'Google API' : 'CSV 导入') + ' · 截至 ' + L[L.length - 1].d, clicks: cur.clicks, imp: cur.imp, pct: pct, label: '近 28 天' };
     }
     var lg = (s.logs || []).slice().sort(function (a, b) { return a.month < b.month ? 1 : -1; })[0];
-    if (lg) return { src: '台账 ' + lg.month, clicks: +lg.clicks || 0, imp: +lg.imp || 0, usd: +lg.usd || 0, pct: null, label: lg.month };
+    const metric = v => (typeof v === 'number' || (typeof v === 'string' && v.trim())) && Number.isFinite(Number(v)) ? Number(v) : null;
+    if (lg) return { src: '台账 ' + lg.month, clicks: metric(lg.clicks), imp: metric(lg.imp), usd: metric(lg.usd), pct: null, label: lg.month };
     return null;
   }
   function weekOf(state) { var ws = ymd(weekStart()); return state.reviews.filter(function (r) { return r.week === ws; })[0]; }
@@ -70,7 +71,7 @@
         (paused ? '<p class="hint">已暂停，不安排下一步。</p>' : nx ? '<div class="wk-next"><b>下一步 · ' + esc(nx.label) + '</b><p>' + esc(nx.todo) + '</p><a class="btn btn-sm btn-primary" href="' + nx.href + '">' + esc(nx.action) + '</a></div>' : '<p class="wk-next ok"><b>本周 6 步都完成了</b>继续按复盘里的「下周 3 件事」推进。</p>') +
         '<details class="wk-progress"><summary>查看进度 · 已完成 ' + st.filter(function (x) { return x.done; }).length + ' / 6 步</summary><ol class="wk-steps">' + st.map(function (x) { return '<li class="' + (x.done ? 'done' : !paused && x === nx ? 'next' : '') + '" data-step="' + x.id + '"><a href="' + x.href + '">' + (x.done ? '✓ ' : '') + esc(x.label) + '</a></li>'; }).join('') + '</ol></details>' +
         (nx && nx.href === checkHref(s) && !paused ? '<small>已验收 ' + checkCount(s) + ' / ' + global.QuestLaunchChecks.length + ' 项</small>' : '<a class="wk-check-link" href="' + checkHref(s) + '">上线清单 · ' + checkCount(s) + ' / ' + global.QuestLaunchChecks.length + ' 项</a>') +
-        (k ? '<div class="wk-kpi"><span><b>' + fmt(k.clicks) + '</b>点击</span><span><b>' + fmt(k.imp) + '</b>曝光</span>' + (k.usd ? '<span><b>$' + fmt(k.usd) + '</b>收入</span>' : '') + (k.pct != null ? '<span class="' + (k.pct > 0 ? 'up' : k.pct < 0 ? 'down' : '') + '"><b>' + (k.pct > 0 ? '+' : '') + k.pct + '%</b>点击环比</span>' : '') + '<small>' + esc(k.label) + ' · ' + esc(k.src) + '</small></div>' : '') + '</article>';
+        (k ? '<div class="wk-kpi"><span><b>' + fmt(k.clicks) + '</b>点击</span><span><b>' + fmt(k.imp) + '</b>曝光</span>' + (k.usd != null ? '<span><b>$' + fmt(k.usd) + '</b>收入</span>' : '') + (k.pct != null ? '<span class="' + (k.pct > 0 ? 'up' : k.pct < 0 ? 'down' : '') + '"><b>' + (k.pct > 0 ? '+' : '') + k.pct + '%</b>点击环比</span>' : '') + '<small>' + esc(k.label) + ' · ' + esc(k.src) + '</small></div>' : '') + '</article>';
     }).join('');
     root.innerHTML = '<div class="tool-wrap wb wk"><section class="block glass tool-card wk-heading"><h2 class="block-title">' + navI('#work') + '我的站点</h2>' +
       picker + (missing ? '<p role="status">本机没有这个项目，请重新选择。未更改任何项目记录。</p>' : '') +

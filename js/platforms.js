@@ -14,14 +14,14 @@
   function linkBadge(u) {
     var c = links().status[u];
     if (!c) return '<span class="pm-link unk">未核实</span>';
-    if (c === '200') return '<span class="pm-link ok">200 已核实</span>';
+    if (c === '200') return '<span class="pm-link ok">HTTP 200 可访问</span>';
     return '<span class="pm-link warn" title="自动检查被网站拦截或返回异常，请在浏览器手动打开">' + esc(c) + ' 自动检查被拦截</span>';
   }
   function platformSources(p) {
     var S = global.QuestSources;
     if (!S || !p.src || !p.src.length) return null;
     var own = S.ownHostsOf(p.src.map(function (s) { return s[1]; }));
-    var date = links().checked || p.up || '';
+    var date = ''; // 链接连通性和条目更新日期都不是规则核查日期。
     var sources = p.src.map(function (s) {
       var o = S.fromLegacy(s[1], date);
       o.title = s[0] || '';
@@ -66,7 +66,7 @@
   }
   function disclaimer() {
     var L = links();
-    return '<div class="pm-note">' + ico('lock') + '<div><b>阅读须知</b>：规则会变，所有数字均标注来源与日期；查不到可靠来源的写「' + esc(D().NA) + '」。本页不承诺任何收益，只列合法渠道；海外平台仅供身处支持地区或有合法海外主体者参考，本站不提供绕过地区限制的方法。共 <b>' + sourceCount() + '</b> 个来源、<b>' + figureCount() + '</b> 条带出处的规则，链接于 ' + esc(L.checked || '—') + ' 自动核实 ' + (L.ok || 0) + '/' + (L.total || 0) + ' 返回 200（其余为网站拦截机器访问，已逐条标注）。</div></div>';
+    return '<div class="pm-note">' + ico('lock') + '<div><b>阅读须知</b>：规则会变，所有数字均标注来源与日期；查不到可靠来源的写「' + esc(D().NA) + '」。本页不承诺任何收益，只列合法渠道；海外平台仅供身处支持地区或有合法海外主体者参考，本站不提供绕过地区限制的方法。共 <b>' + sourceCount() + '</b> 个来源、<b>' + figureCount() + '</b> 条带出处的规则，链接于 ' + esc(L.checked || '—') + ' 自动检查 ' + (L.ok || 0) + '/' + (L.total || 0) + ' 返回 200（此项仅检测链接可访问性，不代表分成规则已核实）。</div></div>';
   }
   function tabs(active) {
     var t = [['pm', '总览', 'compass'], ['pm-cn', '国内', 'flag'], ['pm-global', '海外', 'globe']];
@@ -198,7 +198,15 @@
     param = param || '';
     var sub = param.split('/'), id = sub[0], h = '';
     if (!id) {
-      h = tabs('pm') + '<div class="pm-hero"><h2>' + ico('coin') + '平台变现 · 国内 + 海外</h2><p>' + d.PLATFORMS.length + ' 个平台、' + d.CATS.length + ' 个分类，按同一格式整理：变现方式 / 门槛 / 分成规则 / 实操 / 适合谁 / 红线 / 来源。</p></div>' + disclaimer() + d.GROUPS.map(groupBlock).join('') + guide();
+      var F = global.QuestListFinder;
+      var results = d.PLATFORMS.filter(function (p) {
+        return F.matches(p, 'pm', [p.ways, p.gate, p.access, cat(p.cat).label].concat(p.src.map(function (x) { return x.join(' '); })));
+      });
+      var directory = F.html('pm', '平台目录', results.length, d.PLATFORMS.length, false, 'pm-count');
+      if (F.active('pm')) directory += results.length ? '<ul class="pm-find-results">' + results.map(function (p) {
+        return '<li><a href="#pm-' + esc(p.cat) + '/' + esc(p.id) + '">' + esc(p.name) + '</a> · ' + esc(cat(p.cat).label) + '</li>';
+      }).join('') + '</ul>' : '<p>没有匹配的平台，可以清除筛选或直接浏览下方分类。</p>';
+      h = tabs('pm') + '<div class="pm-hero"><h2>' + ico('coin') + '平台变现 · 国内 + 海外</h2><p>' + d.PLATFORMS.length + ' 个平台、' + d.CATS.length + ' 个分类，按同一格式整理：变现方式 / 门槛 / 分成规则 / 实操 / 适合谁 / 红线 / 来源。</p></div>' + directory + disclaimer() + d.GROUPS.map(groupBlock).join('') + guide();
     } else if (id === 'cn' || id === 'global') {
       var g = d.GROUPS.find(function (x) { return x.id === id; });
       h = tabs('pm-' + id) + disclaimer() + groupBlock(g) + '<h3 class="pm-h">' + ico('ledger') + '各分类对比表</h3>' + d.CATS.filter(function (c) { return c.group === id; }).map(function (c, k) { return '<details class="cx-details pm-det"><summary>' + ico(c.icon) + esc(c.label) + ' <small>' + inCat(c.id).length + ' 个平台</small></summary><p class="pm-det-link"><a href="#pm-' + c.id + '">打开「' + esc(c.label) + '」分类页 →</a></p>' + compare(inCat(c.id), id === 'global') + '</details>'; }).join('');
@@ -212,6 +220,7 @@
         '<div class="pm-more">' + d.CATS.filter(function (x) { return x.group === c.group && x.id !== id; }).map(function (x) { return '<a class="chip" href="#pm-' + x.id + '">' + esc(x.label) + '</a>'; }).join('') + '</div>';
     }
     el.innerHTML = '<div class="pm-page">' + h + '</div>';
+    if (!id) global.QuestListFinder.bind(el, 'pm', function () { render(el, ''); });
     function scrollPastNav(t, behavior) {
       if (!t) return;
       if (global.QuestShell && QuestShell.scrollToEl) QuestShell.scrollToEl(t, behavior || 'auto');

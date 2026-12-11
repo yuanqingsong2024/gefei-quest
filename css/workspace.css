@@ -103,3 +103,15 @@ html[data-theme="pixel"] .workspace-route { border-radius: 3px; }
 .project-editor textarea { font:inherit; color:var(--ink); background:var(--panel2); border:1px solid var(--line); border-radius:var(--radius); padding:10px; resize:vertical; }
 .project-editor summary { cursor:pointer; padding-block:12px; }
 .project-editor iframe { width:100%; }
+
+/* 榜单检索：日期与结果数跟着列表，而不是挤在翻页按钮里。 */
+.rank-finder { display:flex; align-items:center; flex-wrap:wrap; gap:.5rem; padding:.75rem 0; margin-bottom:.75rem; border-block:1px solid var(--line); }
+.rank-finder label { display:flex; align-items:center; gap:.7rem; min-width:0; }
+.rank-finder input { min-width:0; width:clamp(9rem,22vw,20rem); max-width:100%; padding:.5rem .65rem; border:1px solid var(--line); border-radius:var(--radius-nested); color:var(--ink); background:var(--panel); font:inherit; }
+.rank-finder small { margin-inline-start:auto; color:var(--muted); font-variant-numeric:tabular-nums; }
+@media (max-width:640px) { .rank-finder small { flex-basis:100%; } }
+
+#res-clear[hidden], #lib-empty[hidden] { display:none; }
+.directory-matches { padding-inline-start:1.25rem; }
+.directory-matches li { margin-block:.55rem; overflow-wrap:anywhere; }
+.directory-matches small { color:var(--muted); }

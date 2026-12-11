@@ -198,7 +198,7 @@
         '<p><b>还没有周报条目</b><br>采集写入 data/opc-briefs/latest.json 后会出现在这里。可先看上面的政策摘要和风险红线。</p></div>';
     }
     var types = typesIn(items);
-    var list = items.filter(function (it) { return view.type === 'all' || it.type === view.type; });
+    var list = items.filter(function (it) { return global.QuestListFinder.matches(it, 'opc', [it.region, it.action]) && (view.type === 'all' || it.type === view.type); });
     var chips = '<div class="chip-row" role="group" aria-label="按类型筛选">' +
       '<button type="button" class="chip' + (view.type === 'all' ? ' active' : '') + '" data-opctype="all" aria-pressed="' + (view.type === 'all') + '">全部 ' + items.length + '</button>' +
       types.map(function (t) {
@@ -207,10 +207,10 @@
         return '<button type="button" class="chip ' + typeClass(t) + (on ? ' active' : '') + '" data-opctype="' + esc(t) + '" aria-pressed="' + on + '">' + esc(t) + ' ' + n + '</button>';
       }).join('') +
       '</div>';
-    var head = '<p class="hint" id="opc-count">' + (pack.updated ? '更新 ' + esc(pack.updated) + ' · ' : '') + '显示 ' + list.length + ' / ' + items.length + ' 条</p>';
+    var head = global.QuestListFinder.html('opc', '周报更新 ' + (pack.updated || '未记录'), list.length, items.length, view.type !== 'all', 'opc-count');
     var body = list.length
       ? '<div class="opc-grid">' + list.map(briefCard).join('') + '</div>'
-      : '<div class="empty-illo">' + illo + '<p><b>这个类型还没有条目</b><br>切回「全部」看看。</p></div>';
+      : '<div class="empty-illo">' + illo + '<p><b>没有匹配的周报</b><br>清除筛选可查看本期全部短讯。</p></div>';
     return chips + head + body;
   }
   function evergreen() {
@@ -280,11 +280,12 @@
     }).catch(function () { fetching = false; });
   }
   function bindArchive(slot, pack) {
+    function refresh() { slot.innerHTML = archiveHtml(pack); bindArchive(slot, pack); }
+    global.QuestListFinder.bind(slot, 'opc', refresh, function () { view.type = 'all'; });
     slot.querySelectorAll('[data-opctype]').forEach(function (b) {
       b.addEventListener('click', function () {
         view.type = b.getAttribute('data-opctype') || 'all';
-        slot.innerHTML = archiveHtml(pack);
-        bindArchive(slot, pack);
+        refresh();
       });
     });
   }
@@ -306,7 +307,7 @@
       '<p class="rank-intro" data-reveal>一人有限责任公司的政策要点、常见合法业务和接活渠道。周报约每周 3 次，每条都附来源。</p>' +
       evergreen() +
       '<section id="opc-archive" class="opc-sec"><h2>周报归档</h2>' +
-      '<p class="hint">最新一批短讯。历史快照在 data/opc-briefs/日期.json，页面展示 latest。</p>' +
+      '<p class="hint">按地区、政策或渠道查本期短讯，再打开条目来源核对适用条件。</p>' +
       '<div id="opc-archive-slot"></div></section>';
     var slot = root.querySelector('#opc-archive-slot');
     if (slot) {

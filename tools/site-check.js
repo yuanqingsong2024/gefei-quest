@@ -2769,7 +2769,7 @@ const OLD = { '':'home', map:'path', quest:'path-quests', quests:'path-quests', 
       const unkFn = (u) => {
         const c = (window.QUEST_PLATFORM_LINKS && QUEST_PLATFORM_LINKS.status || {})[u];
         if (!c) return '未核实';
-        if (c === '200') return '200 已核实';
+        if (c === '200') return 'HTTP 200 可访问';
         return c + ' 自动检查被拦截';
       };
       const shown = [...document.querySelectorAll('.pm-card')].filter((c) => !c.classList.contains('cx-off'));

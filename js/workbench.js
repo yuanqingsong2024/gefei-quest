@@ -78,6 +78,7 @@
       return '<span class="wb-st">' + (p.cls === 'B' ? '需 Phase B 后端' : '计划中') + '</span>';
     };
     root.innerHTML = '<div class="tool-wrap wb">' + pipeline(state, '') +
+      '<p class="hint" id="account-alternatives">连接账号只用于自动发布或拉取数据。也可以<a href="#war-kit">下载页面手动部署</a>，或<a href="#me-analytics">导入已导出的 CSV</a>。</p>' +
       '<section class="block glass tool-card cx-fold"><h2 class="block-title">' + navI('#me-accounts') + '账号中心</h2><p class="hint">按官方接口能力分 4 类。只用官方 API 和官方导出文件，不爬虫、不模拟登录。Token 只存在这台浏览器的独立键里，不进存档导出，可一键忘记。</p>' +
       '<div class="wb-legend">' + Object.keys(CLS).map(function (k) { return '<span class="wb-cls wb-cls-' + k + '">' + k + '</span>' + CLS[k]; }).join('') + '</div></section>' +
       '<section class="block glass tool-card" id="gh-connect" data-tab="GitHub 连接"><h2 class="block-title">' + I('code') + 'GitHub 连接</h2>' +
@@ -253,7 +254,15 @@
     row.push(f); if (row.some(function (x) { return x.trim() !== ''; })) rows.push(row);
     return rows.map(function (r) { return r.map(function (x) { return x.trim(); }); });
   }
-  function num(v) { if (v == null) return 0; var s = String(v).replace(/[,\s¥$US€%]/g, '').replace(/^\((.*)\)$/, '-$1'); var n = parseFloat(s); if (/万$/.test(String(v).trim())) n *= 10000; return isFinite(n) ? n : 0; }
+  // CSV blanks, unavailable markers and non-numeric text are not measurements.
+  function num(v) {
+    var s = String(v == null ? '' : v).trim().replace(/^\((.*)\)$/, '-$1')
+      .replace(/^(?:US\$|[$¥€])\s*/, '').replace(/%$/, '');
+    var m = s.match(/^([+-]?(?:\d{1,3}(?:,\d{3})+|\d+)(?:\.\d+)?|[+-]?\.\d+)(万)?$/);
+    if (!m) return null;
+    var n = Number(m[1].replace(/,/g, '')) * (m[2] ? 10000 : 1);
+    return Number.isFinite(n) ? n : null;
+  }
   function normDate(v) {
     var s = String(v || '').trim(), m;
     if ((m = s.match(/^(\d{4})[-/.年](\d{1,2})[-/.月](\d{1,2})/))) return m[1] + '-' + ('0' + m[2]).slice(-2) + '-' + ('0' + m[3]).slice(-2);
@@ -271,18 +280,18 @@
     var base = { cols: h };
     if (hint !== 'generic' && cc >= 0 && ic >= 0 && (qc >= 0 || pc >= 0) && dc < 0) {
       var kc = qc >= 0 ? qc : pc, ctr = findCol(h, RE.ctr), pos = findCol(h, RE.pos);
-      return Object.assign(base, { kind: qc >= 0 ? 'gsc-queries' : 'gsc-pages', platform: 'gsc', rows: body.map(function (r) { return { q: r[kc], clicks: num(r[cc]), imp: num(r[ic]), ctr: ctr >= 0 ? num(r[ctr]) : 0, pos: pos >= 0 ? num(r[pos]) : 0 }; }).filter(function (r) { return r.q; }) });
+      return Object.assign(base, { kind: qc >= 0 ? 'gsc-queries' : 'gsc-pages', platform: 'gsc', rows: body.map(function (r) { return { q: r[kc], clicks: num(r[cc]), imp: num(r[ic]), ctr: ctr >= 0 ? num(r[ctr]) : null, pos: pos >= 0 ? num(r[pos]) : null }; }).filter(function (r) { return r.q; }) });
     }
     if (hint !== 'generic' && dc >= 0 && cc >= 0 && ic >= 0 && ec < 0) {
       var ctr2 = findCol(h, RE.ctr), pos2 = findCol(h, RE.pos);
-      return Object.assign(base, { kind: 'gsc-dates', platform: 'gsc', metrics: ['clicks', 'imp', 'ctr', 'pos'], rows: body.map(function (r) { return { d: normDate(r[dc]), v: { clicks: num(r[cc]), imp: num(r[ic]), ctr: ctr2 >= 0 ? num(r[ctr2]) : 0, pos: pos2 >= 0 ? num(r[pos2]) : 0 } }; }).filter(function (r) { return r.d; }) });
+      return Object.assign(base, { kind: 'gsc-dates', platform: 'gsc', metrics: ['clicks', 'imp', 'ctr', 'pos'], rows: body.map(function (r) { return { d: normDate(r[dc]), v: { clicks: num(r[cc]), imp: num(r[ic]), ctr: ctr2 >= 0 ? num(r[ctr2]) : null, pos: pos2 >= 0 ? num(r[pos2]) : null } }; }).filter(function (r) { return r.d; }) });
     }
     if (hint !== 'generic' && dc >= 0 && ec >= 0) {
       var pv = findCol(h, RE.pv);
-      return Object.assign(base, { kind: 'adsense', platform: 'adsense', metrics: ['earn', 'pv', 'clicks', 'imp'], rows: body.map(function (r) { return { d: normDate(r[dc]), v: { earn: num(r[ec]), pv: pv >= 0 ? num(r[pv]) : 0, clicks: cc >= 0 ? num(r[cc]) : 0, imp: ic >= 0 ? num(r[ic]) : 0 } }; }).filter(function (r) { return r.d; }) });
+      return Object.assign(base, { kind: 'adsense', platform: 'adsense', metrics: ['earn', 'pv', 'clicks', 'imp'], rows: body.map(function (r) { return { d: normDate(r[dc]), v: { earn: num(r[ec]), pv: pv >= 0 ? num(r[pv]) : null, clicks: cc >= 0 ? num(r[cc]) : null, imp: ic >= 0 ? num(r[ic]) : null } }; }).filter(function (r) { return r.d; }) });
     }
     if (dc < 0) throw new Error('没找到日期列（表头需含 日期 / Date）。');
-    var mcols = h.map(function (x, i) { return i; }).filter(function (i) { return i !== dc && body.some(function (r) { return r[i] && !isNaN(num(r[i])) && /\d/.test(r[i]); }); }).slice(0, 8);
+    var mcols = h.map(function (x, i) { return i; }).filter(function (i) { return i !== dc && body.some(function (r) { return r[i] && Number.isFinite(num(r[i])) && /\d/.test(r[i]); }); }).slice(0, 8);
     if (!mcols.length) throw new Error('没找到数字列。');
     return Object.assign(base, { kind: 'generic', metrics: mcols.map(function (i) { return h[i]; }), rows: body.map(function (r) { var v = {}; mcols.forEach(function (i) { v[h[i]] = num(r[i]); }); return { d: normDate(r[dc]), v: v }; }).filter(function (r) { return r.d; }) });
   }
@@ -291,18 +300,23 @@
   var GEN_PLATS = [['xhs', '小红书'], ['douyin', '抖音'], ['bilibili', 'B 站'], ['wechat', '公众号'], ['toutiao', '头条号'], ['weibo', '微博'], ['ga4', 'GA4'], ['youtube', 'YouTube'], ['other', '其他']];
   function platName(id) { var p = PLATFORMS.filter(function (x) { return x.id === id; })[0]; if (p) return p.name; var g = GEN_PLATS.filter(function (x) { return x[0] === id; })[0]; return g ? g[1] : id; }
 
-  function monthly(ds) { var m = {}; ds.rows.forEach(function (r) { var k = r.d.slice(0, 7); m[k] = m[k] || {}; Object.keys(r.v).forEach(function (x) { if (x === 'ctr' || x === 'pos') return; m[k][x] = (m[k][x] || 0) + r.v[x]; }); }); return m; }
+  function monthly(ds) { var m = {}; ds.rows.forEach(function (r) { var k = r.d.slice(0, 7); m[k] = m[k] || {}; Object.keys(r.v).forEach(function (x) { if (x === 'ctr' || x === 'pos') return; if (m[k][x] !== null) m[k][x] = Number.isFinite(r.v[x]) ? (m[k][x] || 0) + r.v[x] : null; }); }); return m; }
   function syncToSite(state, ds, siteId) {
     var s = state.sites.items.filter(function (x) { return x.id === siteId; })[0]; if (!s || (ds.kind !== 'gsc-dates' && ds.kind !== 'adsense')) return 0;
     var m = monthly(ds), n = 0;
     Object.keys(m).forEach(function (k) {
-      var l = (s.logs = s.logs || []).filter(function (x) { return x.month === k; })[0];
-      if (!l) { l = { month: k, imp: 0, clicks: 0, usd: 0, cny: 0, note: '' }; s.logs.push(l); }
-      if (ds.kind === 'gsc-dates') { l.imp = Math.round(m[k].imp || 0); l.clicks = Math.round(m[k].clicks || 0); }
-      else l.usd = Math.round((m[k].earn || 0) * 100) / 100;
+      var source = m[k], patch = {};
+      if (ds.kind === 'gsc-dates') {
+        if (Number.isFinite(source.imp)) patch.imp = Math.round(source.imp);
+        if (Number.isFinite(source.clicks)) patch.clicks = Math.round(source.clicks);
+      } else if (Number.isFinite(source.earn)) patch.usd = Math.round(source.earn * 100) / 100;
+      if (!Object.keys(patch).length) return;
+      var l = (s.logs = s.logs || []).find(function (x) { return x.month === k; });
+      if (!l) { l = { month:k, note:'' }; s.logs.push(l); }
+      Object.assign(l, patch);
       l.note = (l.note && l.note.indexOf('导入') >= 0 ? l.note : ((l.note ? l.note + ' · ' : '') + '导入 ' + KIND_LABEL[ds.kind])); n++;
     });
-    s.logs.sort(function (a, b) { return a.month < b.month ? -1 : 1; });
+    (s.logs || []).sort(function (a, b) { return a.month < b.month ? -1 : 1; });
     return n;
   }
 
@@ -313,27 +327,34 @@
     function x(i) { return n === 1 ? W / 2 : P + i * (W - 2 * P) / (n - 1); }
     var cls = ['c-click', 'c-inc', 'c-third'];
     var lines = keys.slice(0, 3).map(function (k, j) {
-      var vals = L.map(function (r) { return r.v[k] || 0; }), max = Math.max.apply(null, vals.concat([1e-9]));
-      return '<polyline class="' + cls[j] + '" points="' + vals.map(function (v, i) { return x(i).toFixed(1) + ',' + (H - P - v / max * (H - 2 * P)).toFixed(1); }).join(' ') + '"/>';
+      var vals = L.map(r => r.v[k]), max = Math.max(1e-9, ...vals.filter(Number.isFinite));
+      var segments = [], points = [];
+      vals.concat([null]).forEach(function(v,i) {
+        if (Number.isFinite(v)) points.push(x(i).toFixed(1) + ',' + (H-P-v/max*(H-2*P)).toFixed(1));
+        else if (points.length) { segments.push(points); points = []; }
+      });
+      return segments.map(ps => ps.length > 1 ? '<polyline class="' + cls[j] + '" points="' + ps.join(' ') + '"/>' :
+        '<circle class="' + cls[j] + '" cx="' + ps[0].split(',')[0] + '" cy="' + ps[0].split(',')[1] + '" r="2"/>').join('');
     }).join('');
     var step = Math.max(1, Math.ceil(n / 6));
     return '<figure class="site-chart wb-chart"><svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="趋势图"><line class="ax" x1="' + P + '" y1="' + (H - P) + '" x2="' + (W - P) + '" y2="' + (H - P) + '"/>' + lines +
       L.map(function (r, i) { return i % step ? '' : '<text x="' + x(i) + '" y="' + (H - 8) + '" text-anchor="middle">' + esc(r.d.slice(5)) + '</text>'; }).join('') + '</svg><figcaption>' +
       keys.slice(0, 3).map(function (k, j) { return '<span class="lg lg-' + ['click', 'inc', 'third'][j] + '"></span>' + esc(MET_LABEL[k] || k) + '（各自归一化）'; }).join(' ') + '</figcaption></figure>';
   }
-  function fmt(v) { return Math.abs(v) >= 100 ? Math.round(v).toLocaleString() : (Math.round(v * 100) / 100).toString(); }
+  function fmt(v) { if (!Number.isFinite(v)) return "未提供"; return Math.abs(v) >= 100 ? Math.round(v).toLocaleString() : (Math.round(v * 100) / 100).toString(); }
   function summarize(ds) {
     if (/gsc-(queries|pages)/.test(ds.kind)) {
-      var t = ds.rows.reduce(function (a, r) { a.clicks += r.clicks; a.imp += r.imp; return a; }, { clicks: 0, imp: 0 });
+      var sum = k => ds.rows.length && ds.rows.every(r => Number.isFinite(r[k])) ? ds.rows.reduce((a,r) => a+r[k],0) : null;
+      var t = {clicks:sum('clicks'), imp:sum('imp')};
       var top = ds.rows.slice().sort(function (a, b) { return b.clicks - a.clicks || b.imp - a.imp; }).slice(0, 15);
       var opp = ds.rows.filter(function (r) { return r.pos >= 8 && r.pos <= 20 && r.imp >= 10; }).sort(function (a, b) { return b.imp - a.imp; }).slice(0, 10);
-      return { totals: { '条目': ds.rows.length, '点击': t.clicks, '曝光': t.imp, '点击率 %': t.imp ? Math.round(t.clicks / t.imp * 10000) / 100 : 0 }, top: top, opp: opp };
+      return { totals: { '条目': ds.rows.length, '点击': t.clicks, '曝光': t.imp, '点击率 %': t.imp && t.clicks != null ? Math.round(t.clicks / t.imp * 10000) / 100 : null }, top: top, opp: opp };
     }
     var keys = ds.metrics, tot = {}, L = ds.rows.slice().sort(function (a, b) { return a.d < b.d ? -1 : 1; });
-    keys.forEach(function (k) { if (k === 'ctr' || k === 'pos') { tot[MET_LABEL[k]] = L.length ? Math.round(L.reduce(function (a, r) { return a + (r.v[k] || 0); }, 0) / L.length * 100) / 100 : 0; } else tot[MET_LABEL[k] || k] = L.reduce(function (a, r) { return a + (r.v[k] || 0); }, 0); });
+    keys.forEach(function (k) { if (!L.length || L.some(r => !Number.isFinite(r.v[k]))) { tot[MET_LABEL[k] || k] = null; return; } if (k === 'ctr' || k === 'pos') { tot[MET_LABEL[k]] = L.length ? Math.round(L.reduce(function (a, r) { return a + (r.v[k] || 0); }, 0) / L.length * 100) / 100 : 0; } else tot[MET_LABEL[k] || k] = L.reduce(function (a, r) { return a + (r.v[k] || 0); }, 0); });
     var k0 = keys[0], half = Math.min(7, Math.floor(L.length / 2)), last = 0, prev = 0;
     for (var i = 0; i < half; i++) { last += L[L.length - 1 - i].v[k0] || 0; prev += L[L.length - 1 - half - i].v[k0] || 0; }
-    return { totals: tot, range: L.length ? L[0].d + ' ~ ' + L[L.length - 1].d : '', days: L.length, trend: half ? { k: MET_LABEL[k0] || k0, n: half, last: last, prev: prev, pct: prev ? Math.round((last - prev) / prev * 1000) / 10 : null } : null, months: monthly(ds) };
+    return { totals: tot, range: L.length ? L[0].d + ' ~ ' + L[L.length - 1].d : '', days: L.length, trend: half && L.slice(-2*half).every(r => Number.isFinite(r.v[k0])) ? { k: MET_LABEL[k0] || k0, n: half, last: last, prev: prev, pct: prev ? Math.round((last - prev) / prev * 1000) / 10 : null } : null, months: monthly(ds) };
   }
   function aiPrompt(ds, S, site) {
     var lines = ['你是出海小站与内容运营数据分析师。下面是我导入的「' + (KIND_LABEL[ds.kind]) + '」数据（平台：' + platName(ds.platform) + (site ? '，站点：' + site.name + ' ' + (site.domain || '') : '') + '）。', '汇总：' + JSON.stringify(S.totals)];
@@ -356,10 +377,10 @@
       var S = summarize(sel), site = sites.filter(function (s) { return s.id === sel.siteId; })[0];
       body = '<section class="block glass tool-card" id="an-view" data-kind="' + sel.kind + '"><h2 class="block-title">' + navI('#me-analytics') + esc(sel.name) + ' <span class="pill">' + esc(KIND_LABEL[sel.kind]) + '</span> <span class="pill">' + esc(platName(sel.platform)) + '</span></h2>' +
         (S.range ? '<p class="hint">' + esc(S.range) + ' · ' + S.days + ' 天' + (site ? ' · 已关联站点「' + esc(site.name) + '」' : '') + '</p>' : '') +
-        '<div class="stat-grid">' + Object.keys(S.totals).map(function (k) { return '<div class="stat"><b>' + fmt(S.totals[k]) + '</b><small>' + esc(k) + (S.range && k !== '点击率 %' && k !== '平均排名' ? ' 合计' : '') + '</small></div>'; }).join('') + '</div>' +
+        '<p class="hint">未提供表示报告没有该指标、记录不完整或比率无法计算；0 表示有记录且数值为零。缺测日期不连线。</p><div class="stat-grid">' + Object.keys(S.totals).map(function (k) { return '<div class="stat"><b>' + fmt(S.totals[k]) + '</b><small>' + esc(k) + (S.range && k !== '点击率 %' && k !== '平均排名' ? ' 合计' : '') + '</small></div>'; }).join('') + '</div>' +
         (S.trend ? '<p class="wb-trend ' + (S.trend.pct > 0 ? 'up' : S.trend.pct < 0 ? 'down' : '') + '" id="an-trend">最近 ' + S.trend.n + ' 天「' + esc(S.trend.k) + '」' + fmt(S.trend.last) + '，前 ' + S.trend.n + ' 天 ' + fmt(S.trend.prev) + (S.trend.pct == null ? '' : '（' + (S.trend.pct > 0 ? '+' : '') + S.trend.pct + '%）') + '</p>' : '') +
         (sel.metrics ? lineChart(sel.rows, sel.metrics.filter(function (k) { return k !== 'pos'; })) : '') +
-        (S.top ? '<h3 class="wb-h">点击最多</h3><div class="tbl-wrap"><table class="wb-top"><thead><tr><th>' + (sel.kind === 'gsc-pages' ? '网页' : '查询') + '</th><th>点击</th><th>曝光</th><th>点击率</th><th>排名</th></tr></thead><tbody>' + S.top.map(function (r) { return '<tr><td>' + esc(r.q) + '</td><td>' + r.clicks + '</td><td>' + r.imp + '</td><td>' + r.ctr + '</td><td>' + r.pos + '</td></tr>'; }).join('') + '</tbody></table></div>' +
+        (S.top ? '<h3 class="wb-h">点击最多</h3><div class="tbl-wrap"><table class="wb-top"><thead><tr><th>' + (sel.kind === 'gsc-pages' ? '网页' : '查询') + '</th><th>点击</th><th>曝光</th><th>点击率</th><th>排名</th></tr></thead><tbody>' + S.top.map(function (r) { return '<tr><td>' + esc(r.q) + '</td><td>' + fmt(r.clicks) + '</td><td>' + fmt(r.imp) + '</td><td>' + fmt(r.ctr) + '</td><td>' + fmt(r.pos) + '</td></tr>'; }).join('') + '</tbody></table></div>' +
           '<h3 class="wb-h">机会词（排名 8–20、曝光≥10）</h3>' + (S.opp.length ? '<ul class="wb-opp">' + S.opp.map(function (r) { return '<li><b>' + esc(r.q) + '</b> 曝光 ' + r.imp + ' · 排名 ' + r.pos + '</li>'; }).join('') + '</ul>' : '<p class="empty-hint">暂时没有。</p>') : '') +
         '<div class="tool-actions"><button type="button" class="btn btn-sm ai-btn" id="an-ai">' + I('sparkle') + 'AI 分析这份数据</button><button type="button" class="btn btn-sm btn-danger" id="an-del">删除这份数据</button></div><div id="an-ai-out"></div></section>';
     }

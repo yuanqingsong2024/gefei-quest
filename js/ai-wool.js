@@ -300,13 +300,15 @@
     }
     var types = typesIn(day);
     var origins = originsIn(day);
+    var F = global.QuestListFinder;
     var list = day.items.filter(function (i) {
+      if (!F.matches(i, 'wool', [i.provider, i.region, i.origin, i.value])) return false;
       return (view.type === 'all' || i.type === view.type) &&
         (view.origin === 'all' || i.origin === view.origin) &&
         (!view.fav || state.rankFav.indexOf(i.name) >= 0);
     });
-    var emptyB = view.fav ? '还没有收藏条目' : (view.origin !== 'all' ? '这个来源今天没有条目' : '这个类型今天没有条目');
-    var emptyS = view.fav ? '点卡片右上角星标收藏；收藏后可从「只看收藏」回看。' : '切回「全部」看看。';
+    var emptyB = '当前筛选没有匹配条目';
+    var emptyS = '清除筛选可恢复本期全部条目。';
     var originBar = origins.length
       ? '<div class="chip-row rank-origins" role="group" aria-label="按来源性质筛选">' +
         '<button type="button" class="chip' + (view.origin === 'all' ? ' active' : '') + '" data-woolorigin="all">全部来源 ' + day.items.length + '</button>' +
@@ -326,13 +328,13 @@
       }).join('') +
       '<button type="button" class="chip chip-fav' + (view.fav ? ' active' : '') + '" id="wool-only-fav" aria-pressed="' + view.fav + '">' +
       I('star') + '只看收藏 ' + state.rankFav.length + '</button></div></section>' +
-      '<p class="hint" id="wool-count">' + esc(day.date) + (day.updated ? ' · 更新 ' + esc(day.updated) : '') +
-      ' · 显示 ' + list.length + ' / ' + day.items.length + ' 条</p>' +
+      F.html('wool', '优惠资料日期 ' + (day.date || '未记录') + (day.updated ? ' · 更新 ' + day.updated : ''), list.length, day.items.length, view.type !== "all" || view.fav || view.origin !== "all", 'wool-count') +
       (list.length
         ? '<div class="rank-grid" data-reveal>' + list.map(function (i) { return card(i, state); }).join('') + '</div>'
         : '<div class="empty-illo">' + (global.QuestIcons ? global.QuestIcons.illo('star') : '') + '<p><b>' + emptyB + '</b><br>' + emptyS + '</p></div>') +
       QR.planHtml(state);
 
+    F.bind(root, 'wool', function () { paint(state, root, ctx, day); }, function () { view.type = view.origin = 'all'; view.fav = false; });
     root.querySelectorAll('[data-wooltype]').forEach(function (b) {
       b.addEventListener('click', function () {
         view.type = b.getAttribute('data-wooltype');
