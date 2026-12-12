@@ -1,0 +1,22 @@
+{
+  "updated": "2026-12-12",
+  "items": [
+    {
+      "date": "2026-12-12",
+      "title": "一人公司可用个人账号在Product Hunt发布已上线数字产品做推广",
+      "source_url": "https://help.producthunt.com/en/articles/479557-how-to-post-a-product",
+      "region": "全球（Product Hunt 为海外英文产品发布社区；中国大陆访问可用性未核验）",
+      "type": "工具",
+      "summary": "创始人可用注册满一周的个人账号，把已上线的自有数字产品提交Product Hunt做发布推广；公司账号不能发产品。不得求赞、买赞或组织刷票，不承诺首页推荐。",
+      "action": "先确认产品是已上线、可直接使用的数字产品或服务（官方 Featuring Guidelines 载明只推荐已上线产品；候补名单产品、目录站、模板、课程、服务、电商站等不推荐上首页；是否推荐由官方编辑决定，符合条件也不保证）。用创始人本人的个人账号发布：官方载明公司账号（公司名、品牌名，或与网站域名同名）不能发布产品、评论或投票，账号须注册满一周才能发布，不需要 hunter，官方建议自己发布以便掌控发布节奏；登录后点右上角 Submit，未准备好可先存草稿。发布页写清产品用途，附真实截图或演示，并在评论区回复提问、收集反馈。推广时只做自然分享：官方鼓励在社交媒体自然分享、回复评论、在自己已活跃的相关社区介绍发布；禁止群发邮件或私信求赞、用折扣或赠品换赞、组织集中投票，社区规范还禁止用机器人或任何人为抬高互动的方式，违规可能导致内容被移除或失去发布权限。发布后把反馈用于改进产品和落地页。不承诺首页推荐、访问量、注册或收入。来源（Product Hunt 官方帮助中心）：发布产品 https://help.producthunt.com/en/articles/479557-how-to-post-a-product ；推荐准则 https://help.producthunt.com/en/articles/9883485-product-hunt-featuring-guidelines ；分享规范 https://help.producthunt.com/en/articles/2690626-how-do-i-share-my-post ；个人与公司账号 https://help.producthunt.com/en/articles/771527-personal-account-vs-company-account ；社区规范 https://help.producthunt.com/en/articles/3615694-community-guidelines 。",
+      "tags": [
+        "Product Hunt",
+        "产品发布",
+        "出海推广",
+        "一人公司",
+        "官方规则"
+      ],
+      "risk_level": "info"
+    }
+  ]
+}
