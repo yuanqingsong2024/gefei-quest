@@ -1,0 +1,141 @@
+{
+  "date": "2026-12-12",
+  "updated": "2026-12-12T10:34:21+08:00",
+  "weekday": "weekend",
+  "items": [
+    {
+      "id": "zengtao227-health-tracker-app",
+      "rank": 1,
+      "name": "Personal Health Records（家庭体征测量记录本，不做诊断）",
+      "category": "生活",
+      "summary": "本地优先的 Android 健康测量记录应用（GPL-3.0-or-later，约 4 星，GitHub 最新发行 v1.1.7+6，2026-08-10 00:38 亚洲/上海）。记录血压、心率、体重，可在设置里打开血糖和尿酸模块；支持同一台手机建多个「家庭成员」档案并切换当前用户，按 7 天、30 天、1 年、全部查看趋势，可导入/导出 CSV 和导出 Excel（.xlsx）。血压可连续测几次，按「去掉第一次、取后两次平均」等方式算出一条记录。界面有中文和英文。README 写明：无需账号，Android 清单不申请 INTERNET 权限，没有统计、广告或追踪；健康数据不进 Android 云备份，但换机时的设备间迁移可能带走数据库。F-Droid 包名 com.taotao.healthtracker，建议版 1.1.7。README 明确说明它是个人记录工具，不是医疗器械，不做诊断、治疗或临床建议。",
+      "why": "家庭健康资料整理（周末给爸妈量血压、称体重后统一记下来，不做诊断）：1）周末回家给父母各建一个档案（姓名、身高、出生年份），把这次量的血压、心率、体重录进去，下次复诊或体检前在「历史」里按人翻出来，不用再翻纸质小本；2）家里已有纸质或表格记录的，整理成 CSV 后导入，再用导出功能存一份 Excel 备份到自己电脑，复诊时给医生看原始记录。应用里的「WHO 血压分级参考」「BMI 指南」和颜色标注只当作记录参考，不要据此判断病情或调整用药。可打包「家庭成员建档表 + 每周测量记录模板 + 复诊前导出清单」跟做。不承诺改善健康结果。",
+      "url": "https://github.com/zengtao227/health-tracker-app",
+      "repo": "zengtao227/health-tracker-app",
+      "stars": 4,
+      "tags": [
+        "家庭健康资料",
+        "体征记录",
+        "血压",
+        "家庭成员",
+        "本地存储",
+        "中文",
+        "安卓",
+        "F-Droid",
+        "不做诊断"
+      ],
+      "steps": [
+        "从 F-Droid 安装 Personal Health Records（包名 com.taotao.healthtracker，https://f-droid.org/packages/com.taotao.healthtracker/ ，建议版 1.1.7），或从 GitHub Releases 下载 PersonalHealthRecords-1.1.7-6.apk",
+        "在设置里确认界面为中文，为每位家庭成员建档案并切换到对应的人，再录入血压、心率、体重；需要时打开血糖、尿酸模块",
+        "定期导出 CSV 或 Excel 备份到自己保管的位置；颜色和分级标注只作记录参考，不做诊断，身体不适请咨询医生"
+      ],
+      "risk": "项目很小（约 4 星），最新发行停在 2026-08-10（亚洲/上海），最近提交约 2026-11-19。应用会显示血压分级、BMI 分类和「注意/预警」「高度危险」等颜色标签，这些不是诊断结论，也不构成用药建议；另有「今日黄历」趣味内容，与健康无关。早期需求文档写的是单用户，当前代码已有多成员档案，具体交互以实际版本为准。导出文件离开手机后需自行保管。F-Droid 构建还声明了通知、开机启动、前台服务等权限，安装前请看权限列表。GPL-3.0-or-later，做跟做教程可以，改头换面闭源分发不行。不做诊断。",
+      "sources": [
+        {
+          "title": "README.md（功能、隐私、非医疗器械声明、许可）",
+          "url": "https://github.com/zengtao227/health-tracker-app/blob/main/README.md"
+        },
+        {
+          "title": "L10n.kt（中文界面、家庭成员、分级标签）",
+          "url": "https://github.com/zengtao227/health-tracker-app/blob/main/app/src/main/java/com/taotao/healthtracker/ui/L10n.kt"
+        },
+        {
+          "title": "F-Droid 页面",
+          "url": "https://f-droid.org/packages/com.taotao.healthtracker/"
+        },
+        {
+          "title": "GitHub Release v1.1.7+6",
+          "url": "https://github.com/zengtao227/health-tracker-app/releases/tag/v1.1.7%2B6"
+        }
+      ]
+    },
+    {
+      "id": "super12138-vervedo",
+      "rank": 2,
+      "name": "VerveDo（中文今日待办与四象限优先级）",
+      "category": "生活",
+      "summary": "简约的中文 Android 待办应用（GPL-3.0，约 163 星，最新发行 3.6.1，2026-11-01 12:21 亚洲/上海），Material 3 Expressive 设计，支持 Android 8.0 及以上。功能包括任务分类、优先级（界面提供「重要」「紧急」「不重要」「不紧急」）、截止日期（今天、明天、下周等）、置顶、搜索、排序、「今日任务」和「今日任务进度」，以及临近任务提示；可把数据备份为 zip、从 zip 恢复，并导出全部任务为 CSV。README 指定的安全下载渠道是 GitHub Releases 和 F-Droid（包名 cn.super12138.todo，建议版 3.6.1）；应用不会自动更新。F-Droid 页面列出中文说明。安装包约 3.4 MB。",
+      "why": "早晨/日程效率（起床后 5 分钟排好今天要做的家庭事）：1）早上把今天的事逐条加进待办并设截止日期为「今天」，按重要/紧急标优先级，把最要紧的一条置顶，出门前看「今日任务」就知道先做哪件；2）周末早上把一周的家庭琐事（缴费、取快递、给孩子准备材料、联系维修）分到「家庭」「个人」等分类，并设好截止日期，之后每天早上只看今天和临近的任务，晚上看「今日任务进度」收尾。可打包「早晨 5 分钟三步：倒出来→标四象限→置顶一件」加一张四象限分类表跟做。不承诺效率提升幅度。",
+      "url": "https://github.com/Super12138/VerveDo",
+      "repo": "Super12138/VerveDo",
+      "stars": 163,
+      "tags": [
+        "早晨",
+        "日程效率",
+        "待办",
+        "四象限",
+        "中文",
+        "安卓",
+        "F-Droid"
+      ],
+      "steps": [
+        "从 F-Droid 安装 VerveDo（包名 cn.super12138.todo，https://f-droid.org/packages/cn.super12138.todo/ ，建议版 3.6.1），或从 GitHub Releases 下载 vervedo-3.6.1-release.apk；不要用来源不明的安装包",
+        "在设置的分类管理里建「家庭」「个人」等分类，早上把今天要做的事加成任务，设截止日期和重要/紧急优先级",
+        "把今天最要紧的一条置顶，按「今日任务」执行；定期用「备份数据」导出 zip 自己保管"
+      ],
+      "risk": "应用不会自动更新，需要自己留意 F-Droid 或 GitHub Release。它是个人待办，不是共享家庭日历，也没有看到跨设备同步功能，换机要靠 zip 备份和恢复。README 功能列表提到「时间划分功能」，但中文说明和 3.6.1 更新内容没有展开，具体表现以实际版本为准。GPL-3.0-only。",
+      "sources": [
+        {
+          "title": "README.md（功能、下载渠道、许可）",
+          "url": "https://github.com/Super12138/VerveDo/blob/main/README.md"
+        },
+        {
+          "title": "中文商店说明",
+          "url": "https://github.com/Super12138/VerveDo/blob/main/fastlane/metadata/android/zh-CN/full_description.txt"
+        },
+        {
+          "title": "GitHub Release 3.6.1",
+          "url": "https://github.com/Super12138/VerveDo/releases/tag/3.6.1"
+        },
+        {
+          "title": "F-Droid 页面",
+          "url": "https://f-droid.org/packages/cn.super12138.todo/"
+        }
+      ]
+    },
+    {
+      "id": "alunoadsnoite-onde-guardei",
+      "rank": 3,
+      "name": "Onde Guardei?（家里东西放哪了：拍照收纳定位）",
+      "category": "生活",
+      "summary": "Android 家中物品收纳定位应用（MIT，约 4 星，Flutter 编写），名字是葡萄牙语「我放哪了？」。给物品拍一张照片、起个名字（或只填其一），再写清它放在哪，位置可以层层嵌套，例如「卧室 → 衣柜 → 箱子」，路径会一直显示；支持按名称或位置路径搜索，物品挪了位置可点「Mudei de lugar」（我换了地方）并保留变动历史，登记到一半可以存草稿，之后继续。可导出包含照片的备份并恢复，恢复会在确认后替换现有目录。数据只在本机，无账号、广告、追踪或云服务；备份文件不加密。源码支持巴西葡萄牙语、英语和西班牙语三种界面（F-Droid 英文说明仍写「只有巴西葡萄牙语」，与源码不一致），没有中文。F-Droid 包名 br.com.valdenor.ondeguardei，建议版 0.5.1；GitHub 上 v0.5.1 正式发行没有附 APK，带 APK 的是 v0.5.1-preview，README 提示不同渠道签名可能不同，换渠道前先看迁移说明。",
+      "why": "家务/家庭琐事（装完就能用，不用搭服务器）：1）周末换季收纳时，把棉被、厚外套、证件、备用充电器等不常用的东西逐件拍照登记，位置写成「房间 → 柜子 → 箱子」，下次找东西直接搜名字，不用翻箱倒柜；2）家里有人把东西挪走后，用「换了地方」更新位置，变动历史能看到它之前放在哪；整理完导出一份带照片的备份，发给家人时注意备份不加密、含照片。可打包「换季收纳登记表（物品 / 照片 / 位置路径 / 日期）」跟做模板。不承诺一定找得到。",
+      "url": "https://github.com/alunoadsnoite/onde-guardei",
+      "repo": "alunoadsnoite/onde-guardei",
+      "stars": 4,
+      "tags": [
+        "家务",
+        "收纳",
+        "物品定位",
+        "照片",
+        "离线",
+        "安卓",
+        "F-Droid"
+      ],
+      "steps": [
+        "优先从 F-Droid 安装 Onde Guardei?（包名 br.com.valdenor.ondeguardei，https://f-droid.org/packages/br.com.valdenor.ondeguardei/ ，建议版 0.5.1）；若改用 GitHub 的 preview APK，先看 docs/MIGRACAO.md，避免签名不同导致无法覆盖更新",
+        "在「Configurações e backup → Idioma」（设置和备份 → 语言）里把界面改成 English (US)",
+        "登记 5–10 件不常用物品：拍照、命名、填写嵌套位置；之后用搜索找东西，并定期导出带照片的备份"
+      ],
+      "risk": "项目很小（约 4 星），最近推送约 2026-11-23（亚洲/上海），版本仍是 0.x。没有中文界面，需要切到英文使用。F-Droid 英文说明写界面只有巴西葡萄牙语，但源码 lib/ui/strings.dart 列出了英语和西班牙语，以实际安装版本为准。备份不加密且含照片，不要随手传到公开位置；卸载会删除应用内数据，卸载前先备份。单张照片上限 15 MiB，导出照片合计上限 70 MiB，导入文件上限 100 MiB。MIT 许可。",
+      "sources": [
+        {
+          "title": "README.md（功能、备份、语言、许可）",
+          "url": "https://github.com/alunoadsnoite/onde-guardei/blob/main/README.md"
+        },
+        {
+          "title": "lib/ui/strings.dart（支持 pt-BR、en-US、es）",
+          "url": "https://github.com/alunoadsnoite/onde-guardei/blob/main/lib/ui/strings.dart"
+        },
+        {
+          "title": "docs/MIGRACAO.md（渠道与签名迁移）",
+          "url": "https://github.com/alunoadsnoite/onde-guardei/blob/main/docs/MIGRACAO.md"
+        },
+        {
+          "title": "F-Droid 页面",
+          "url": "https://f-droid.org/packages/br.com.valdenor.ondeguardei/"
+        }
+      ]
+    }
+  ]
+}
