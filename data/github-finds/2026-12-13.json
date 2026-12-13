@@ -1,0 +1,122 @@
+{
+  "date": "2026-12-13",
+  "updated": "2026-12-13T10:41:54+08:00",
+  "weekday": "weekend",
+  "items": [
+    {
+      "id": "battor-freshmate",
+      "rank": 1,
+      "name": "FreshMate 食刻（冰箱食材保鲜与临期分桶）",
+      "category": "生活",
+      "summary": "本地优先的 Android 食材保鲜管理应用，中文名「食刻」（GPL-3.0-or-later，约 4 星，F-Droid 包名 com.battor.freshmate，建议版 0.2.8）。录入食材的名称、分类、生产日期和保质期（按天/月/年，常用时长可一键选），首页按剩余保鲜时间分成「已过期 / 即将过期 / 仍然新鲜」三桶，每张卡片显示剩余天数倒计时；到期前可发定时通知；吃完或扔掉的条目会进历史，可一键找回。界面支持简体中文、繁體中文和英文，有深浅色主题，首次启动有新手引导。完全离线，无需账号、无广告、无统计、无追踪；唯一联网是更新检查（手动触发，启动时自动检查默认关闭）。GitHub 上没有 Release 安装包，README 写 F-Droid「上架流程进行中」，但 F-Droid 主仓库已收录 0.2.8。",
+      "why": "饮食/厨房清库存（周末打开冰箱，先吃快过期的）：1）周末采购回来，把蔬菜、肉、奶、剩菜逐样录进 FreshMate，写上生产日期和保质期，之后每天打开看「即将过期」一桶，决定今晚先做哪几样，减少放到坏掉才发现；2）把「已过期」里的东西清掉，「即将过期」的食材名抄下来，配合之前推过的 HowToCook 食材反查，挑出能用掉这些食材的菜，再把缺的配料写进买菜清单。可打包「冰箱清库存三步：录一笔 → 看临期桶 → 按临期食材找菜」加一张冰箱食材登记表跟做。不承诺减少多少浪费，也不做食品安全或营养判断。",
+      "url": "https://github.com/Battor/freshmate",
+      "repo": "Battor/freshmate",
+      "stars": 4,
+      "tags": [
+        "饮食",
+        "厨房清库存",
+        "冰箱",
+        "临期",
+        "保质期",
+        "简体中文",
+        "离线",
+        "安卓",
+        "F-Droid"
+      ],
+      "steps": [
+        "从 F-Droid 安装 FreshMate 食刻（包名 com.battor.freshmate，https://f-droid.org/packages/com.battor.freshmate/ ，建议版 0.2.8）；GitHub 没有 Release 安装包，不要从第三方站点下载",
+        "首次打开按新手引导看一遍主界面，在设置里把语言切到简体中文",
+        "把冰箱里的食材逐样录入（名称、分类、生产日期、保质期），之后优先处理「已过期」和「即将过期」两桶"
+      ],
+      "risk": "项目很小（约 4 星），版本 0.2.8，最近提交约 2026-10-07（亚洲/上海）。它只按你填的日期算剩余时间，不判断食物是否真的还能吃；临期或过期食材能不能吃，以包装说明和实际情况为准。0.2.8 起默认语言改为英文，中文用户需在设置里切换。它不做菜谱推荐，找菜要配合其他菜谱来源。GPL-3.0-or-later，做跟做教程可以，改头换面闭源分发不行。",
+      "sources": [
+        {
+          "title": "README.md（功能、隐私、下载、许可）",
+          "url": "https://github.com/Battor/freshmate/blob/main/README.md"
+        },
+        {
+          "title": "F-Droid 页面（中文名「食刻」、版本 0.2.8）",
+          "url": "https://f-droid.org/packages/com.battor.freshmate/"
+        }
+      ]
+    },
+    {
+      "id": "mablanco-pricegrab",
+      "rank": 2,
+      "name": "PriceGrab（超市单价比价：哪款更划算）",
+      "category": "生活",
+      "summary": "Android 单价比较应用（MIT，约 15 星），专门回答超市里的一个问题：「这几款不同规格的，哪个按单位算更便宜？」输入最多 6 个选项的价格、数量和单位，它按每 kg、每 L、每 m 或每件算出单价，指出最便宜的那个，并给出相对第二便宜的节省金额和百分比。支持 g / kg / ml / L / cm / m / 件，以及美制 oz / lb / fl oz / gal / in / ft；可自动按地区显示货币符号或自定义；有重置和撤销、浅色/深色主题。完全离线，不收集个人数据，计算逻辑有自动测试覆盖。界面有西班牙语、英语、意大利语，没有中文。README 写最新版为 v0.1.17，但 GitHub Releases 最新是 v0.1.16（2026-12-12 07:26 亚洲/上海）；F-Droid 为 0.1.13。不上架 Google Play。",
+      "why": "消费决策/轻理财（买东西前 1 分钟算清哪款更划算）：1）超市里同一商品有 500g 装 12.9 元和大包装 1.2kg 装 28.5 元，把两款的价格和规格填进去，直接看每 kg 单价和差价百分比，不用心算；2）家庭囤货时把纸巾、洗衣液、米面等 3–6 个不同规格一起比，记下每单位价格，作为以后比价的参考，不被「大包装一定便宜」或促销标签带着走。可打包「家庭囤货单价比价表（商品 / 规格 / 价格 / 单价 / 结论）」跟做。只做单价比较，不是理财或购物建议。",
+      "url": "https://github.com/mablanco/pricegrab",
+      "repo": "mablanco/pricegrab",
+      "stars": 15,
+      "tags": [
+        "消费决策",
+        "比价",
+        "单价",
+        "超市",
+        "离线",
+        "安卓",
+        "F-Droid"
+      ],
+      "steps": [
+        "从 GitHub Releases 下载签名 APK（https://github.com/mablanco/pricegrab/releases ，当前最新 v0.1.16），或从 F-Droid 安装（包名 com.mablanco.pricegrab，https://f-droid.org/packages/com.mablanco.pricegrab/ ，版本 0.1.13）",
+        "打开后如界面不是英文，在系统或应用语言里切到 English；货币符号可保持自动或改成 ¥",
+        "输入两三款商品的价格、数量和单位，看哪个每 kg / 每 L 更便宜，以及节省多少"
+      ],
+      "risk": "没有中文界面，需要用英文、西班牙语或意大利语。README 写的 v0.1.17 在 GitHub Releases 和标签里都没有，以实际发布的 v0.1.16 为准；F-Droid 版本更旧。项目较小（约 15 星）。它只比较单价，不考虑品质、保质期、家里是否用得完，大包装单价低也不代表值得买。与 11-23 推过的 My Price Log（到店比价记录本）不同，PriceGrab 是当场算单价。MIT 许可。",
+      "sources": [
+        {
+          "title": "README.md（功能、版本、分发、许可）",
+          "url": "https://github.com/mablanco/pricegrab/blob/main/README.md"
+        },
+        {
+          "title": "GitHub Releases",
+          "url": "https://github.com/mablanco/pricegrab/releases"
+        },
+        {
+          "title": "F-Droid 页面",
+          "url": "https://f-droid.org/packages/com.mablanco.pricegrab/"
+        }
+      ]
+    },
+    {
+      "id": "notoriouslab-health-workbench",
+      "rank": 3,
+      "name": "HealthWorkbench 個人健康資料工作台（家庭健康资料整理，不做诊断）",
+      "category": "生活",
+      "summary": "macOS / Windows 桌面应用（MIT，约 100 星，最新版 v0.9.2，2026-11-17 16:40 亚洲/上海），把台湾健保「健康存摺」、Apple 健康导出文件和 ResMed CPAP 呼吸器 SD 卡的数据整理进同一个本机数据库。支持多位家庭成员，可新增、改名、切换，导错人的文件可以改归属。界面分总览、就医、用药、检验、测量、睡眠呼吸六个分页，可全文搜索；重复导入会自动跳过。可导出单文件 HTML 或 EPUB 给家人看，也能打印一页「看诊摘要卡」和「用药清单」。全程本机，不注册、不上传、不追踪；启动时可检查新版本，首次启动会先询问。macOS 版（Apple Silicon）已签名并公证，Windows 安装包未签名。README 免责声明：只做个人健康资料的备份、汇整、搜索与可视化排版，不提供任何医疗诊断、治疗、用药或其他医疗判断建议。",
+      "why": "家庭健康资料整理（把散落的健康数据归到每个人名下，不做诊断）：1）家里有人用 iPhone 和 Apple 手表，定期在「健康」App 导出所有健康数据，把 zip 拖进 HealthWorkbench 并选择对应的家庭成员，体重、血压、心率、睡眠、步数会按时间汇总，复诊前导出一份 HTML 或 EPUB 给家人或医生参考原始记录；2）在一台电脑上给父母、孩子各建一位成员，各自导入自己的 Apple 健康导出，之后右上角切换成员分别查看；数据库文件可整体导出备份。界面里的参考值区间、「近日用药」「资料里的变化」只陈述记录内容，不做诊断，也不构成用药建议。可打包「家庭健康资料归档清单（成员 / 来源 / 导出日期 / 备份位置）」跟做。",
+      "url": "https://github.com/notoriouslab/health-workbench",
+      "repo": "notoriouslab/health-workbench",
+      "stars": 100,
+      "tags": [
+        "家庭健康资料",
+        "Apple 健康",
+        "家庭成员",
+        "本地",
+        "桌面",
+        "macOS",
+        "Windows",
+        "不做诊断"
+      ],
+      "steps": [
+        "从 GitHub Releases 下载 v0.9.2（https://github.com/notoriouslab/health-workbench/releases/latest ）：Apple Silicon Mac 选 HealthWorkbench_0.9.2_aarch64.dmg，Windows 选 .msi 或 .exe；Intel Mac 暂无安装包",
+        "为每位家庭成员新增成员；在 iPhone「健康」App 里导出所有健康数据，把导出文件传到电脑后拖进 App，选择对应成员导入",
+        "在「资料检视」查看，需要时导出 HTML 或 EPUB 并妥善保管；所有内容只作记录整理，不做诊断"
+      ],
+      "risk": "主要数据源是台湾健保「健康存摺」，大陆用户一般用不上；大陆用户主要能用的是 Apple 健康导出，需要家里有 iPhone。README 没有提到可以直接导入医院 PDF 或拍照的纸质报告，这类资料不适合指望它整理。macOS 安装包只有 Apple Silicon 版。界面为繁体中文。导出的 HTML/EPUB 和数据库备份含完整个人健康资料，不要外传；EPUB 放进 Apple Books 且开启 iCloud 同步时会备份到 iCloud。CPAP 只实测过 ResMed S9 AutoSet。README 提到的「连续三次落在参考值之外」等提示只是数据陈述，不是诊断。MIT 许可。不做诊断。",
+      "sources": [
+        {
+          "title": "README.md（功能、导入来源、安装、隐私、免责声明）",
+          "url": "https://github.com/notoriouslab/health-workbench/blob/main/README.md"
+        },
+        {
+          "title": "GitHub Release v0.9.2",
+          "url": "https://github.com/notoriouslab/health-workbench/releases/tag/v0.9.2"
+        }
+      ]
+    }
+  ]
+}
