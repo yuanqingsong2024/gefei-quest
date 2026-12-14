@@ -2,9 +2,9 @@
   "site": "出海小站练站营",
   "url": "https://yuanqingsong2024.github.io/gefei-quest/",
   "schema": 1,
-  "generatedAt": "2026-12-10T00:41:57.091Z",
-  "latestId": 133,
-  "latestDate": "2026-12-10",
+  "generatedAt": "2026-12-14T00:44:18.556Z",
+  "latestId": 138,
+  "latestDate": "2026-12-14",
   "links": {
     "stats": "https://yuanqingsong2024.github.io/gefei-quest/#me-stats",
     "changelog": "https://yuanqingsong2024.github.io/gefei-quest/#changelog",
@@ -13,6 +13,60 @@
     "rank": "https://yuanqingsong2024.github.io/gefei-quest/#war-rank"
   },
   "entries": [
+    {
+      "id": 138,
+      "date": "2026-12-14",
+      "tag": "赚钱榜",
+      "title": "每日赚钱榜 · 2026-12-14",
+      "items": [
+        "No.1 Namecheap Affiliate：写域名注册、域名转移或建站入门教程，官方佣金说明（2025-02-12更新）写明新客户首单中：域名注册/转移约20%、主机套餐（Stellar、Reseller、VPS、独立服务器）约35%、SSL 证书约35%、Private Email 与 PremiumDNS 约20%；官方联盟 FAQ 写明跟踪 Cookie 有效期约30天，自己购买不计佣，只为推荐来的新客户付佣（以官方页面为准）",
+        "No.2 Alamy 投稿：上传自己拍摄或创作的照片、插画、矢量图或视频，供品牌、媒体、出版机构等授权使用；官方投稿页写明每笔销售最高约50%佣金（学生约100%，为期两年），并写明平台不接受任何 AI 生成图片（以官方页面为准）",
+        "No.3 Bunny Storage 静态站点托管：按官方文档把英文工具或指南静态小站上传到 Bunny Storage，再经 Bunny CDN 对外提供访问；官方定价写明按用量计费、每月最低约1美元，Storage 到 CDN 的流量免费，只对最终用户的 CDN 分发计费；定价页提供约14天免费试用、无须绑卡（以官方文档与定价页为准）"
+      ],
+      "url": "https://yuanqingsong2024.github.io/gefei-quest/#war-rank"
+    },
+    {
+      "id": 137,
+      "date": "2026-12-12",
+      "tag": "内容",
+      "title": "AI生活合集新增「年度照片回顾整理员」场景文选题",
+      "items": [
+        "「AI生活起号选题方案」合集置顶新增：让AI当年度照片回顾整理员——先自己按月留候选，再让它先淘汰、后配短句；证件、他人正脸、门牌别上传，挑哪张本人拍板；含跟做闭环、提示词两则、小红书与闲鱼跟做包角度",
+        "此为自己的生活照片整理成年底回顾的方法稿，先自己按月留候选，再让AI先淘汰失焦、重复和不适合公开的内容，后配短句；证件票据、他人清晰正脸、门牌不要上传到云端AI；不是小工具开发教程或产品测评；方法稿非实测。与搬家打包清单员、10-31周末断舍离区分。SW 缓存 100"
+      ],
+      "url": "https://yuanqingsong2024.github.io/gefei-quest/#war-rank-ai-life"
+    },
+    {
+      "id": 136,
+      "date": "2026-12-12",
+      "tag": "内容",
+      "title": "OPC 合集新增「Product Hunt 个人账号发布已上线数字产品」推广条目",
+      "items": [
+        "「一人公司情报」合集置顶新增：一人公司可用个人账号在Product Hunt发布已上线数字产品做推广（工具）；创始人可用注册满一周的个人账号提交已上线的自有数字产品，公司账号不能发产品；不得求赞、买赞或组织刷票；来源为 Product Hunt 官方帮助中心；不承诺首页推荐、访问量或收入。SW 缓存 88"
+      ],
+      "url": "https://yuanqingsong2024.github.io/gefei-quest/#war-rank-opc"
+    },
+    {
+      "id": 135,
+      "date": "2026-12-10",
+      "tag": "内容",
+      "title": "AI生活合集新增「搬家打包清单员」场景文选题",
+      "items": [
+        "「AI生活起号选题方案」合集置顶新增「让AI当搬家打包清单员——先按房间盘点，再出打包、箱号标签和费用三张表」；先按房间自己盘点，再让AI出打包、箱号标签和费用三张表；没有实际报价写「待询价」；标签别写证件和详细地址；含跟做闭环、提示词两则、小红书与闲鱼跟做包角度",
+        "此为家庭搬家打包、箱号标签和费用整理方法稿，费用只整理已有报价，没有实际报价写「待询价」；不是搬家公司测评、代叫车或家庭代办智能体测评；方法稿非实测。与10-31周末断舍离、11-14冰箱清库存参谋、11-24售后工单整理员区分。SW 缓存 87"
+      ],
+      "url": "https://yuanqingsong2024.github.io/gefei-quest/#war-rank-ai-life"
+    },
+    {
+      "id": 134,
+      "date": "2026-12-10",
+      "tag": "内容",
+      "title": "OPC 合集新增「程序员客栈签约开发者承接远程外包」接活渠道条目",
+      "items": [
+        "「一人公司情报」合集置顶新增：一人公司可签约程序员客栈开发者承接远程外包（接活渠道）；程序员客栈只向签约审核通过的开发者派单，按方向、技能、作品、接单意愿、评价与权重匹配，跳单、转包、一人多号会重度降权；来源为程序员客栈官方帮助中心；不承诺派单量或收入。SW 缓存 86"
+      ],
+      "url": "https://yuanqingsong2024.github.io/gefei-quest/#war-rank-opc"
+    },
     {
       "id": 133,
       "date": "2026-12-10",
@@ -69,87 +123,30 @@
         "No.3 Cloudflare Pages：按官方限制文档（约2026-11-28更新）用免费档部署英文工具或指南小站做验证；免费档每月最多约500次构建、同时1次构建、单次构建约20分钟超时，每个项目最多约100个自定义域名，单站最多约2万个文件、单文件最大约25 MiB；有稳定访问后再申请 AdSense 或相关联盟（以官方文档为准）"
       ],
       "url": "https://yuanqingsong2024.github.io/gefei-quest/#war-rank"
-    },
-    {
-      "id": 128,
-      "date": "2026-12-07",
-      "tag": "赚钱榜",
-      "title": "每日赚钱榜 · 2026-12-07",
-      "items": [
-        "No.1 Cloudways Affiliate：写云主机或托管教程，官方联盟页写明可在 Slab、Hybrid 或 Custom 三种模型中选择：Slab 按表现分档，一次性佣金最高约125美元/单；Hybrid 为每单约30美元加约7%终身循环佣金；Cookie 约90天，须用 Cloudways 账户开通联盟面板后推广（打款与核准规则以联盟后台和官方说明为准）",
-        "No.2 Fourthwall：上架自己拥有版权的数字下载、电子书或课程，官方费用说明写明 Free 档无月费，数字产品成交收约5%平台费（按原价标价计算，优惠码不降低该费用）；可选 Pro 约19美元/月或约180美元/年，数字产品平台费为0%；打款默认走 Stripe Connect，余额满约25美元后，会尝试在次月头几天发放上月收益（可能再等最多约7个工作日，以官方说明为准）",
-        "No.3 Firebase Hosting Spark：按官方定价页与 Hosting 产品页，用无须先绑卡的 Spark（No-cost）档部署英文工具或指南小站做验证；官方写明免费额度含存储约10 GB、传输约360 MB/天，并含自定义域名、全球 CDN 与 SSL；用量文档（约2026-12-03更新）亦写明无费用传输约合每月10 GB，超出后若未升级到按量的 Blaze 档，站点可能在宽限期后被停用至下月初（以官方说明为准）"
-      ],
-      "url": "https://yuanqingsong2024.github.io/gefei-quest/#war-rank"
-    },
-    {
-      "id": 127,
-      "date": "2026-12-05",
-      "tag": "内容",
-      "title": "AI生活合集新增「征信报告翻译员」场景文选题",
-      "items": [
-        "「AI生活起号选题方案」合集置顶新增：让AI当征信报告翻译员——先官方查询、再本地打码，只让它标查询、账户和逾期线索；回原页复核，别让它下结论，更别把整份PDF直接丢上去；含跟做闭环、提示词两则、小红书与闲鱼跟做包角度",
-        "此为常青方法稿，不要写成我方或读者实测。先经官方渠道查询，再在本地打码摘录，不上传完整PDF。不是征信修复或贷款中介。与11-21年终账单复盘、12-01年底报销台账员、11-28证件到期提醒员区分。SW 缓存 83"
-      ],
-      "url": "https://yuanqingsong2024.github.io/gefei-quest/#war-rank-ai-life"
-    },
-    {
-      "id": 126,
-      "date": "2026-12-04",
-      "tag": "赚钱榜",
-      "title": "每日赚钱榜 · 2026-12-04",
-      "items": [
-        "No.1 InMotion Hosting Affiliate：写主机或 WordPress 教程，官方联盟页写明合资格产品成交可拿一次性佣金、最高约200美元，并提供 Shared、WordPress、VPS、独立服务器和云主机等产品；跟踪 Cookie 约90天，按月打款；申请经 Impact Radius 提交，须审核通过（以官方联盟页为准）",
-        "No.2 SendOwl：上架自己拥有版权的数字下载、软件授权或会员内容，官方定价页标题写明不对营业额抽成；Launch 档展示约39美元/月（页上另列约32.50美元/月并标注2 months free，以结账页为准），滚动12个月约5000笔订单或约1万美元销售额、每月约20GB带宽，超量会通知并升级；支付走 Stripe 或 PayPal，另计支付处理费（以官方定价页为准）",
-        "No.3 AWS Amplify Basic：按官方定价页用每月约0美元的 Basic 档部署英文工具或指南小站做验证；官方写明最多约25个应用、计算约5个 vCPU 小时、内存约400个 GB 小时、流量约100GB、请求约100万次，额度用尽后该资源会暂停到下个账期，Basic 不会产生费用；有稳定需求后再考虑约20美元/月的 Pro 档，并申请 AdSense 或联盟（以官方定价页为准）"
-      ],
-      "url": "https://yuanqingsong2024.github.io/gefei-quest/#war-rank"
-    },
-    {
-      "id": 125,
-      "date": "2026-12-03",
-      "tag": "新功能",
-      "title": "工具发掘可按已发布日期翻看往期",
-      "items": [
-        "工具发掘（#war-tools）可用日期下拉和「上一日 / 下一日」翻看已发布往期；默认仍是最新一天，缺失日直接跳过",
-        "不承诺收益。SW 缓存 82"
-      ],
-      "url": "https://yuanqingsong2024.github.io/gefei-quest/#war-tools"
-    },
-    {
-      "id": 124,
-      "date": "2026-12-03",
-      "tag": "内容",
-      "title": "AI生活合集新增「家电故障码翻译员」场景文选题",
-      "items": [
-        "「AI生活起号选题方案」合集置顶新增：让AI当家电故障码翻译员——先拍屏幕和铭牌，对照说明书再动手；燃气、拆机、带电的别自己修；含跟做闭环、提示词两则、小红书与闲鱼跟做包角度",
-        "此为常青方法稿，不要写成我方或读者实测。按原厂说明书翻译这一次的故障码，不是维修代办，也不是 JoyAI／维修 App 测评。方法依据 IT Yes, OK!（2026-11-07）与「我不加班」（2026-10-25），法规依据《城镇燃气管理条例》（2016年修订）及深圳市住建局「四步」应急页。与11-07家庭事务盯梢员、11-24售后工单整理员区分。SW 缓存 81"
-      ],
-      "url": "https://yuanqingsong2024.github.io/gefei-quest/#war-rank-ai-life"
     }
   ],
   "rank": {
-    "date": "2026-12-10",
+    "date": "2026-12-14",
     "url": "https://yuanqingsong2024.github.io/gefei-quest/#war-rank",
     "json": "https://yuanqingsong2024.github.io/gefei-quest/data/rank.json",
     "top3": [
       {
         "rank": 1,
-        "name": "Bluehost Affiliate：写主机或 WordPress 建站教程，官方联盟 FAQ 写明每笔合资格主机购买佣金约65美元，经 PayPal 发放且由 Bluehost 承担支付手续费；首次打款须累计达到约100美元（约2单），之后单笔销售也可结算；销售在产生后约45–60天审核处理，在当月16日至月末之间打款；加购项和主机续费不另计佣金；跟踪窗口口径不一：FAQ 写 Cookie 约90天，联盟条款把点击链接超过约30天后的购买列为不合资格（以官方联盟 FAQ 与条款为准）",
+        "name": "Namecheap Affiliate：写域名注册、域名转移或建站入门教程，官方佣金说明（2025-02-12更新）写明新客户首单中：域名注册/转移约20%、主机套餐（Stellar、Reseller、VPS、独立服务器）约35%、SSL 证书约35%、Private Email 与 PremiumDNS 约20%；官方联盟 FAQ 写明跟踪 Cookie 有效期约30天，自己购买不计佣，只为推荐来的新客户付佣（以官方页面为准）",
         "type": "联盟营销",
-        "source_url": "https://bluehost-cdn.com/hosting/help/affiliates-faq"
+        "source_url": "https://www.namecheap.com/support/knowledgebase/article.aspx/9933/55/what-are-the-namecheap-commission-rates/"
       },
       {
         "rank": 2,
-        "name": "RouteNote 音乐发行：把你拥有版权的原创音乐发行到 Spotify 等流媒体平台，官方支持中心（2026-03-06）写明免费发行方案下你保留全部净收入的约85%；付费 Premium 方案下你保留流媒体与下载收入的100%（以官方支持中心为准）",
+        "name": "Alamy 投稿：上传自己拍摄或创作的照片、插画、矢量图或视频，供品牌、媒体、出版机构等授权使用；官方投稿页写明每笔销售最高约50%佣金（学生约100%，为期两年），并写明平台不接受任何 AI 生成图片（以官方页面为准）",
         "type": "数字产品/接单",
-        "source_url": "https://support.routenote.com/kb-article/what-percentage-does-routenote-take/"
+        "source_url": "https://www.alamy.com/contributor/"
       },
       {
         "rank": 3,
-        "name": "Cloudflare Workers 静态资源（Static Assets）：按官方文档用 Worker 托管英文工具或指南静态小站做验证；官方计费与限制文档写明对静态资源的请求免费且不限量，存储资源不另收费；官方限制页写明 Workers 免费档每个 Worker 版本最多约2万个静态资源文件、单个文件最大约25 MiB，会调用 Worker 脚本的请求在免费档每天约10万次；自定义域名文档写明绑定自定义域名须有一个在 Cloudflare 上的活动区域（zone），由 Cloudflare 代建 DNS 记录并签发证书（以官方文档为准）",
+        "name": "Bunny Storage 静态站点托管：按官方文档把英文工具或指南静态小站上传到 Bunny Storage，再经 Bunny CDN 对外提供访问；官方定价写明按用量计费、每月最低约1美元，Storage 到 CDN 的流量免费，只对最终用户的 CDN 分发计费；定价页提供约14天免费试用、无须绑卡（以官方文档与定价页为准）",
         "type": "出海小站",
-        "source_url": "https://developers.cloudflare.com/workers/static-assets/billing-and-limitations/"
+        "source_url": "https://bunny.net/docs/storage/static-site-hosting"
       }
     ]
   }
