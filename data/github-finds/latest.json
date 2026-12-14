@@ -1,120 +1,201 @@
 {
-  "date": "2026-12-13",
-  "updated": "2026-12-13T10:41:54+08:00",
-  "weekday": "weekend",
+  "date": "2026-12-14",
+  "updated": "2026-12-14T09:35:26+08:00",
+  "weekday": "weekday",
   "items": [
     {
-      "id": "battor-freshmate",
+      "id": "seo-skills-seomator-seo-audit",
       "rank": 1,
-      "name": "FreshMate 食刻（冰箱食材保鲜与临期分桶）",
-      "category": "生活",
-      "summary": "本地优先的 Android 食材保鲜管理应用，中文名「食刻」（GPL-3.0-or-later，约 4 星，F-Droid 包名 com.battor.freshmate，建议版 0.2.8）。录入食材的名称、分类、生产日期和保质期（按天/月/年，常用时长可一键选），首页按剩余保鲜时间分成「已过期 / 即将过期 / 仍然新鲜」三桶，每张卡片显示剩余天数倒计时；到期前可发定时通知；吃完或扔掉的条目会进历史，可一键找回。界面支持简体中文、繁體中文和英文，有深浅色主题，首次启动有新手引导。完全离线，无需账号、无广告、无统计、无追踪；唯一联网是更新检查（手动触发，启动时自动检查默认关闭）。GitHub 上没有 Release 安装包，README 写 F-Droid「上架流程进行中」，但 F-Droid 主仓库已收录 0.2.8。",
-      "why": "饮食/厨房清库存（周末打开冰箱，先吃快过期的）：1）周末采购回来，把蔬菜、肉、奶、剩菜逐样录进 FreshMate，写上生产日期和保质期，之后每天打开看「即将过期」一桶，决定今晚先做哪几样，减少放到坏掉才发现；2）把「已过期」里的东西清掉，「即将过期」的食材名抄下来，配合之前推过的 HowToCook 食材反查，挑出能用掉这些食材的菜，再把缺的配料写进买菜清单。可打包「冰箱清库存三步：录一笔 → 看临期桶 → 按临期食材找菜」加一张冰箱食材登记表跟做。不承诺减少多少浪费，也不做食品安全或营养判断。",
-      "url": "https://github.com/Battor/freshmate",
-      "repo": "Battor/freshmate",
-      "stars": 4,
+      "name": "SEOmator（seo-audit-skill，398 条规则的本地 SEO / AI-GEO 就绪度审计）",
+      "category": "项目",
+      "summary": "开源 SEO 审计工具（MIT，约 1244 星），npm 包 @seomator/seo-audit，package.json 版本与最新 tag 均为 8.1.0（GitHub Releases 页最新列出的是 v5.0.0，以 tag 为准）。按 398 条规则、20 个类别检查网站：技术 SEO、Core Web Vitals、结构化数据、可访问性、安全响应头、内容质量，以及 AI/GEO 就绪度。AI/GEO 就绪度类别有 13 条规则，包括语义化 HTML、标题层级、引用类 AI 爬虫是否被 robots.txt 放行（训练类爬虫如 GPTBot 只报告不扣分）、/llms.txt、JSON-LD 是否与页面可见内容一致、robots.txt 里的 Content-Signal、AGENTS.md、.well-known 下的 MCP / agent-card 清单、Markdown 版本页面等。另有 E-E-A-T 类别（16 条规则）。提供 CLI、Electron 桌面应用和 Claude Code 技能三种用法；支持单页和多页爬取（默认 10 页，命令行单次最多 1000 页），输出控制台、JSON、HTML、Markdown 和给 AI 用的 XML 五种格式；爬取时还会算站内 Link Score（站内链接的 PageRank，0–100），用来找需要补内链的页面。审计历史存在本地 SQLite。有稳定退出码（0 通过、1 门槛未过、2 运行失败）和 MCP 服务，可接 CI。可作为库调用：import { Auditor, createAuditor } from '@seomator/seo-audit'。",
+      "why": "对 autograph-ai（Vue3 + FastAPI 的 SEO/GEO 内容 SaaS，含站点审计）的对照点是「站点审计引擎」这一块。可执行价值：1）对照它的 AI/GEO 就绪度 13 条规则，检查 autograph 的站点审计和 GEO 评分是否覆盖 llms.txt、AI 爬虫 robots 规则、JSON-LD 与可见内容一致性、Markdown 版本等，列一张差异表；2）借鉴「测不到的检查标为 not measured / could not verify，而不是当作通过」，检查 autograph 审计结果里有没有把抓取失败或渲染失败算成通过的情况；3）借鉴 Link Score（站内链接 PageRank）给 autograph 的站内链接建议加一个可解释的指标；4）用它的 JSON 或 --format llm 输出，在本地对一个 autograph 用户站点跑一次，作为审计结果的参照。也可以考虑在后端旁路调用它的 CLI，但属于 Node 依赖，需先评估。不承诺排名或 AI 引用。",
+      "url": "https://github.com/seo-skills/seo-audit-skill",
+      "repo": "seo-skills/seo-audit-skill",
+      "stars": 1244,
       "tags": [
-        "饮食",
-        "厨房清库存",
-        "冰箱",
-        "临期",
-        "保质期",
-        "简体中文",
-        "离线",
-        "安卓",
-        "F-Droid"
+        "autograph-ai",
+        "站点审计",
+        "SEO",
+        "GEO",
+        "llms.txt",
+        "MIT"
       ],
       "steps": [
-        "从 F-Droid 安装 FreshMate 食刻（包名 com.battor.freshmate，https://f-droid.org/packages/com.battor.freshmate/ ，建议版 0.2.8）；GitHub 没有 Release 安装包，不要从第三方站点下载",
-        "首次打开按新手引导看一遍主界面，在设置里把语言切到简体中文",
-        "把冰箱里的食材逐样录入（名称、分类、生产日期、保质期），之后优先处理「已过期」和「即将过期」两桶"
+        "本机 Node.js 20.18.1 以上，npm install -g @seomator/seo-audit，必要时 npx playwright install chromium",
+        "对一个 autograph 目标站点运行 seomator audit https://example.com --crawl --format json",
+        "把输出里的 AI/GEO Readiness、E-E-A-T、Structured Data 三类结果与 autograph 现有审计项逐条对照"
       ],
-      "risk": "项目很小（约 4 星），版本 0.2.8，最近提交约 2026-10-07（亚洲/上海）。它只按你填的日期算剩余时间，不判断食物是否真的还能吃；临期或过期食材能不能吃，以包装说明和实际情况为准。0.2.8 起默认语言改为英文，中文用户需在设置里切换。它不做菜谱推荐，找菜要配合其他菜谱来源。GPL-3.0-or-later，做跟做教程可以，改头换面闭源分发不行。",
+      "risk": "Node.js 工具，autograph 后端是 FastAPI，直接集成需要额外部署 Node 进程或用 CLI 子进程，属于中等成本。AI/GEO 就绪度类别只占总分 2% 权重，它本质是技术 SEO 审计，不是 AI 回答里的品牌可见度监测。Core Web Vitals 和 JS 渲染分析依赖 Playwright；README 提醒浏览器渲染模式（--render）目前不会做内网地址检查。CLI 每天后台请求一次 downloads.seomator.com 检查更新，会带上版本、系统和安装方式，可用 SEOMATOR_NO_UPDATE_CHECK=1 关闭。GitHub Releases 页与 tag 版本号不一致。作者另有 seomator.com 托管版。不承诺效果。",
       "sources": [
         {
-          "title": "README.md（功能、隐私、下载、许可）",
-          "url": "https://github.com/Battor/freshmate/blob/main/README.md"
+          "title": "README.md（规则类别、AI/GEO 就绪度、程序化调用）",
+          "url": "https://github.com/seo-skills/seo-audit-skill/blob/main/README.md"
         },
         {
-          "title": "F-Droid 页面（中文名「食刻」、版本 0.2.8）",
-          "url": "https://f-droid.org/packages/com.battor.freshmate/"
+          "title": "docs/ 目录（配置、CI 门槛、架构）",
+          "url": "https://github.com/seo-skills/seo-audit-skill/tree/main/docs"
+        },
+        {
+          "title": "LICENSE（MIT）",
+          "url": "https://github.com/seo-skills/seo-audit-skill/blob/main/LICENSE"
         }
       ]
     },
     {
-      "id": "mablanco-pricegrab",
+      "id": "yi1108-printfilm",
       "rank": 2,
-      "name": "PriceGrab（超市单价比价：哪款更划算）",
-      "category": "生活",
-      "summary": "Android 单价比较应用（MIT，约 15 星），专门回答超市里的一个问题：「这几款不同规格的，哪个按单位算更便宜？」输入最多 6 个选项的价格、数量和单位，它按每 kg、每 L、每 m 或每件算出单价，指出最便宜的那个，并给出相对第二便宜的节省金额和百分比。支持 g / kg / ml / L / cm / m / 件，以及美制 oz / lb / fl oz / gal / in / ft；可自动按地区显示货币符号或自定义；有重置和撤销、浅色/深色主题。完全离线，不收集个人数据，计算逻辑有自动测试覆盖。界面有西班牙语、英语、意大利语，没有中文。README 写最新版为 v0.1.17，但 GitHub Releases 最新是 v0.1.16（2026-12-12 07:26 亚洲/上海）；F-Droid 为 0.1.13。不上架 Google Play。",
-      "why": "消费决策/轻理财（买东西前 1 分钟算清哪款更划算）：1）超市里同一商品有 500g 装 12.9 元和大包装 1.2kg 装 28.5 元，把两款的价格和规格填进去，直接看每 kg 单价和差价百分比，不用心算；2）家庭囤货时把纸巾、洗衣液、米面等 3–6 个不同规格一起比，记下每单位价格，作为以后比价的参考，不被「大包装一定便宜」或促销标签带着走。可打包「家庭囤货单价比价表（商品 / 规格 / 价格 / 单价 / 结论）」跟做。只做单价比较，不是理财或购物建议。",
-      "url": "https://github.com/mablanco/pricegrab",
-      "repo": "mablanco/pricegrab",
-      "stars": 15,
+      "name": "PRINTFILM（React + FastAPI 的 AI 漫剧与短视频创作平台）",
+      "category": "项目",
+      "summary": "开源 AI 漫剧与 AI 短视频创作平台（MIT，约 7084 星，最新发行 v0.3.0，2026-10-15 18:46 亚洲/上海；README 里写的版本是 0.2.0）。两条产品线：AI 漫剧按「项目 → 分集 → 分镜 → 镜内段」组织，有大纲、剧情摘要、剧本，资产库管理角色、场景、道具，剧本解析成镜后进入分镜编辑与画布；AI 短视频走分步流程「创作设置 → 文案与分镜 → 参考图生图 → 图生视频 → 合成预览」，每个阶段完成后停下等用户检查，下一步由用户启动。短视频每镜使用固定画风参考图，并参考前一镜图片延续角色与视觉风格；提供 3D 动画、二维动漫、绘本插画、国风水墨四种非真人画风。技术栈：后端 Python 3.12 + FastAPI + SQLAlchemy + PostgreSQL + Redis，前端 React 19 + TypeScript + Vite 8，另有管理后台（用户、订单、模板、任务中心、模型路由）。任务平台在进程内运行 scheduler / executor / poller，不需要单独的 Celery Worker。Docker 一键启动，无 Key 时可用 ARK_MOCK=true 看界面。仓库 docs 下有 PROJECT_ARCHITECTURE.md、EPISODE_RULES.md（漫剧分集规则）、SHOT_SPLITTING.md（拆镜指南）、TASK_SCHEDULING.md 等文档。",
+      "why": "对 soloforge-storyfactory（React + FastAPI 的 AI 漫剧故事工厂）是同技术栈的架构对照。可执行价值：1）对照它的对象层级「项目 → 分集 → 分镜 → 镜内段」和 EPISODE_RULES.md 里的时长常量（单镜自动拆分上限 15 秒、镜内段 3–12 秒、对白按约 3 字/秒估算），检查 StoryFactory 的分镜拆分规则是否有明确常量和校验；2）对照「每个阶段完成后停下等待检查，下一步由用户启动」和架构文档里提到的「确认剧本 → 生成分镜 → 确认分镜 → 生成视频」验收点，检查 StoryFactory 是否缺少人工确认环节；3）对照角色/场景/道具资产库按项目复用、分镜绑定参考资产，以及「尾帧衔接」开启后按镜序执行、上一镜失败则停止后续依赖镜头的做法，检查 StoryFactory 的角色一致性和镜头衔接流程；4）对照进程内 scheduler / poller / watchdog 和 TaskRun 状态机，检查 StoryFactory 长任务的失败恢复。",
+      "url": "https://github.com/yi1108/printfilm",
+      "repo": "yi1108/printfilm",
+      "stars": 7084,
       "tags": [
-        "消费决策",
-        "比价",
-        "单价",
-        "超市",
-        "离线",
-        "安卓",
-        "F-Droid"
+        "soloforge-storyfactory",
+        "AI漫剧",
+        "分镜",
+        "角色一致性",
+        "React",
+        "FastAPI",
+        "MIT"
       ],
       "steps": [
-        "从 GitHub Releases 下载签名 APK（https://github.com/mablanco/pricegrab/releases ，当前最新 v0.1.16），或从 F-Droid 安装（包名 com.mablanco.pricegrab，https://f-droid.org/packages/com.mablanco.pricegrab/ ，版本 0.1.13）",
-        "打开后如界面不是英文，在系统或应用语言里切到 English；货币符号可保持自动或改成 ¥",
-        "输入两三款商品的价格、数量和单位，看哪个每 kg / 每 L 更便宜，以及节省多少"
+        "先读 docs/PROJECT_ARCHITECTURE.md 第 5 节（漫剧业务：剧本、资产、分集、分镜）和第 6 节（统一任务平台）",
+        "再读 docs/EPISODE_RULES.md 与 docs/SHOT_SPLITTING.md，把分集、开幕镜、切镜条件整理成规则清单",
+        "对照 StoryFactory 现有流程列出差异，挑一个确认环节或资产绑定点做小改动验证"
       ],
-      "risk": "没有中文界面，需要用英文、西班牙语或意大利语。README 写的 v0.1.17 在 GitHub Releases 和标签里都没有，以实际发布的 v0.1.16 为准；F-Droid 版本更旧。项目较小（约 15 星）。它只比较单价，不考虑品质、保质期、家里是否用得完，大包装单价低也不代表值得买。与 11-23 推过的 My Price Log（到店比价记录本）不同，PriceGrab 是当场算单价。MIT 许可。",
+      "risk": "开源版文字、图片、视频统一走 TokenFree New API（OpenAI 兼容），没有 Key 只能用 ARK_MOCK 看界面，不能真实生图生视频；换其他模型供应商可能要改代码。README 写的版本 0.2.0 与最新发行 v0.3.0 不一致。仓库里有计费、钱包、应用商店等面向运营的模块和多份内部设计文档，阅读时要区分哪些是开源自托管可用的。README 引导加微信入群。对照架构时注意两边的数据模型差异，不建议直接合并代码。",
       "sources": [
         {
-          "title": "README.md（功能、版本、分发、许可）",
-          "url": "https://github.com/mablanco/pricegrab/blob/main/README.md"
+          "title": "README.md（功能、技术栈、部署）",
+          "url": "https://github.com/yi1108/printfilm/blob/main/README.md"
         },
         {
-          "title": "GitHub Releases",
-          "url": "https://github.com/mablanco/pricegrab/releases"
+          "title": "docs/PROJECT_ARCHITECTURE.md",
+          "url": "https://github.com/yi1108/printfilm/blob/main/docs/PROJECT_ARCHITECTURE.md"
         },
         {
-          "title": "F-Droid 页面",
-          "url": "https://f-droid.org/packages/com.mablanco.pricegrab/"
+          "title": "docs/EPISODE_RULES.md（漫剧分集规则）",
+          "url": "https://github.com/yi1108/printfilm/blob/main/docs/EPISODE_RULES.md"
+        },
+        {
+          "title": "LICENSE（MIT）",
+          "url": "https://github.com/yi1108/printfilm/blob/main/LICENSE"
         }
       ]
     },
     {
-      "id": "notoriouslab-health-workbench",
+      "id": "outsourc-e-hermes-workspace",
       "rank": 3,
-      "name": "HealthWorkbench 個人健康資料工作台（家庭健康资料整理，不做诊断）",
-      "category": "生活",
-      "summary": "macOS / Windows 桌面应用（MIT，约 100 星，最新版 v0.9.2，2026-11-17 16:40 亚洲/上海），把台湾健保「健康存摺」、Apple 健康导出文件和 ResMed CPAP 呼吸器 SD 卡的数据整理进同一个本机数据库。支持多位家庭成员，可新增、改名、切换，导错人的文件可以改归属。界面分总览、就医、用药、检验、测量、睡眠呼吸六个分页，可全文搜索；重复导入会自动跳过。可导出单文件 HTML 或 EPUB 给家人看，也能打印一页「看诊摘要卡」和「用药清单」。全程本机，不注册、不上传、不追踪；启动时可检查新版本，首次启动会先询问。macOS 版（Apple Silicon）已签名并公证，Windows 安装包未签名。README 免责声明：只做个人健康资料的备份、汇整、搜索与可视化排版，不提供任何医疗诊断、治疗、用药或其他医疗判断建议。",
-      "why": "家庭健康资料整理（把散落的健康数据归到每个人名下，不做诊断）：1）家里有人用 iPhone 和 Apple 手表，定期在「健康」App 导出所有健康数据，把 zip 拖进 HealthWorkbench 并选择对应的家庭成员，体重、血压、心率、睡眠、步数会按时间汇总，复诊前导出一份 HTML 或 EPUB 给家人或医生参考原始记录；2）在一台电脑上给父母、孩子各建一位成员，各自导入自己的 Apple 健康导出，之后右上角切换成员分别查看；数据库文件可整体导出备份。界面里的参考值区间、「近日用药」「资料里的变化」只陈述记录内容，不做诊断，也不构成用药建议。可打包「家庭健康资料归档清单（成员 / 来源 / 导出日期 / 备份位置）」跟做。",
-      "url": "https://github.com/notoriouslab/health-workbench",
-      "repo": "notoriouslab/health-workbench",
-      "stars": 100,
+      "name": "Hermes Workspace（Hermes Agent 的网页工作台与 Swarm 多角色编排）",
+      "category": "项目",
+      "summary": "Hermes Agent 的原生网页工作台（MIT，约 6884 星，README 标注版本 2.3.0，最新发行 Hermes-Workspace v2.3.0，2026-05-08；仓库最近推送 2026-12-05 凌晨 亚洲/上海）。把聊天、文件、记忆、技能、MCP、终端放在一个界面：实时 SSE 流式聊天与工具调用展示、记忆浏览编辑、技能浏览（README 写 2,000+ 技能）、MCP 目录、Monaco 文件浏览器和 PTY 终端、多代理 Operations 面板、Dashboard（会话、模型占比、成本账本）。v2 是 zero-fork：直接跑 Nous 官方安装的原版 hermes-agent，通过网关 :8642 和 dashboard :9119 连接。Swarm Mode 是面向 Hermes Agent 的控制面：多个持久化 tmux worker，一个 orchestrator 负责派发；角色预设包括 Orchestrator、Builder、Reviewer、Triage、Lab、Sage、Scribe、Foundation、QA 等；worker 以带证据的 checkpoint 回报；Kanban TaskBoard 分 backlog、ready、running、review、blocked、done；Reports + Inbox 收集需要人工判断的检查点；Greenlight Gate 是不可逆或对外操作的人工审批边界。安全方面：每个路由有鉴权中间件、CSP、路径穿越防护、远程绑定时失败即拒绝。",
+      "why": "对 star-river-dev-team（Hermes Agent 多角色 AI 研发团队）和 clawkit（AI 研发编排）的对照点是「多角色编排的可视化和审批」。可执行价值：1）对照它的角色预设表（每个角色有专长、默认技能、默认模型、适用场景和项目规格文件），检查 star-river 的角色定义是否同样写清默认技能和交接规格；2）对照 SwarmBrief（orchestrator 发给 worker 的标准任务格式）和带证据的 checkpoint，检查 star-river 角色之间的任务下发和回报是否有统一结构、是否要求附证据；3）对照 Greenlight Gate 和 Reports + Inbox，检查 clawkit 对不可逆操作（推送、发布、发消息）是否有明确的人工审批点和集中待审列表；4）对照 Kanban 的 blocked 列和 Repair playbook（已知故障对应的安全修复），看能否给编排失败增加可见的阻塞状态。",
+      "url": "https://github.com/outsourc-e/hermes-workspace",
+      "repo": "outsourc-e/hermes-workspace",
+      "stars": 6884,
       "tags": [
-        "家庭健康资料",
-        "Apple 健康",
-        "家庭成员",
-        "本地",
-        "桌面",
-        "macOS",
-        "Windows",
-        "不做诊断"
+        "star-river-dev-team",
+        "clawkit",
+        "Hermes Agent",
+        "多角色编排",
+        "Swarm",
+        "MIT"
       ],
       "steps": [
-        "从 GitHub Releases 下载 v0.9.2（https://github.com/notoriouslab/health-workbench/releases/latest ）：Apple Silicon Mac 选 HealthWorkbench_0.9.2_aarch64.dmg，Windows 选 .msi 或 .exe；Intel Mac 暂无安装包",
-        "为每位家庭成员新增成员；在 iPhone「健康」App 里导出所有健康数据，把导出文件传到电脑后拖进 App，选择对应成员导入",
-        "在「资料检视」查看，需要时导出 HTML 或 EPUB 并妥善保管；所有内容只作记录整理，不做诊断"
+        "先读 docs/swarm/README.md、docs/swarm/ROLES.md 和 docs/swarm/ARCHITECTURE.md，整理角色、SwarmBrief、checkpoint、Greenlight Gate 的定义",
+        "如需实际体验，在已有 hermes-agent 的机器上按 README 的「Attach to existing hermes-agent」方式接入，并先确认网关和 dashboard 的健康检查",
+        "把对照结果整理成 star-river / clawkit 的角色契约和审批点清单"
       ],
-      "risk": "主要数据源是台湾健保「健康存摺」，大陆用户一般用不上；大陆用户主要能用的是 Apple 健康导出，需要家里有 iPhone。README 没有提到可以直接导入医院 PDF 或拍照的纸质报告，这类资料不适合指望它整理。macOS 安装包只有 Apple Silicon 版。界面为繁体中文。导出的 HTML/EPUB 和数据库备份含完整个人健康资料，不要外传；EPUB 放进 Apple Books 且开启 iCloud 同步时会备份到 iCloud。CPAP 只实测过 ResMed S9 AutoSet。README 提到的「连续三次落在参考值之外」等提示只是数据陈述，不是诊断。MIT 许可。不做诊断。",
+      "risk": "它是 Hermes 的界面层，不是可嵌入的编排库；Swarm 依赖 tmux 持久化 worker。README 顶部在推广作者的另一个产品 Aurora，并提到一次性的迁移提示卡片。最新发行 v2.3.0 在 2026-05，之后仍有提交，但版本号未变。接入需要 Hermes 网关开启 API_SERVER_ENABLED，并可能涉及 API_SERVER_KEY，远程访问建议只在可信网络内。README 提到部分功能（如 Conductor）依赖上游端点。",
       "sources": [
         {
-          "title": "README.md（功能、导入来源、安装、隐私、免责声明）",
-          "url": "https://github.com/notoriouslab/health-workbench/blob/main/README.md"
+          "title": "README.md（功能、Swarm Mode、接入方式）",
+          "url": "https://github.com/outsourc-e/hermes-workspace/blob/main/README.md"
         },
         {
-          "title": "GitHub Release v0.9.2",
-          "url": "https://github.com/notoriouslab/health-workbench/releases/tag/v0.9.2"
+          "title": "docs/swarm/README.md",
+          "url": "https://github.com/outsourc-e/hermes-workspace/blob/main/docs/swarm/README.md"
+        },
+        {
+          "title": "docs/swarm/ROLES.md（角色预设）",
+          "url": "https://github.com/outsourc-e/hermes-workspace/blob/main/docs/swarm/ROLES.md"
+        },
+        {
+          "title": "LICENSE（MIT）",
+          "url": "https://github.com/outsourc-e/hermes-workspace/blob/main/LICENSE"
+        }
+      ]
+    },
+    {
+      "id": "hy4hy-planly",
+      "rank": 4,
+      "name": "Planly（单文件离线日计划：按时间块排今天）",
+      "category": "生活",
+      "summary": "极简的浏览器日计划应用（MIT，约 18 星，最新 tag v1.0.4，提交于 2026-12-10 17:33 亚洲/上海）。整个应用就是一个 HTML 文件，不需要账号和服务器，离线可用，可以装到手机主屏幕。日视图是竖向时间轴，每个任务块的高度就是它的时长；点时间添加，拖动改时间，拉底边改时长，重叠的任务会并排分列；列表视图把同一天按行显示，并标出任务之间的空档。支持每天或指定星期几重复；未定时的任务放在自建文件夹里，有四个优先级，最高的「紧急」会标红框，可以排进空档或自动安排。另有笔记、按天归档（两周后自动删除）、把一段时间里的安排整批退回任务列表重新规划。特色是「任务 ⇄ 笔记」：把任务导出成文本笔记，交给大模型重新整理，再粘贴回来点「To tasks」，每行带 ^id，往返不会重复。数据存在本机浏览器 localStorage；可选同步需要自己部署（Cloudflare Pages + KV 或 Docker）。界面支持六种语言，包括中文。README 提供在线演示 https://planly.site。",
+      "why": "早晨/日程效率（早上 10 分钟把今天排成时间块）：1）起床后打开演示页或本地页面，把今天必须做的事按大概时长放进时间轴，比如 7:30–8:00 送孩子、9:00–11:00 写稿，一眼看出哪段是空的、哪两件事撞在一起；2）把没排时间的杂事（缴费、取快递、回电话）先放进「家庭」「个人」文件夹，再拖进空档；3）把今天的任务导出成笔记，连同「按上午做需要专注的事、给接送和吃饭留出时间」这类要求发给常用 AI，让它重新排，再粘贴回来，得到一张可执行的今日时间表。可以打包成「早晨时间块三步：倒出来 → 排时长 → AI 重排」的跟做方案。",
+      "url": "https://github.com/hy4hy/Planly",
+      "repo": "hy4hy/Planly",
+      "stars": 18,
+      "tags": [
+        "早晨",
+        "日程效率",
+        "时间块",
+        "离线",
+        "PWA",
+        "MIT"
+      ],
+      "steps": [
+        "打开 https://planly.site 试用；想完全本地用，可下载仓库后在目录里运行 python3 -m http.server 4321，再打开 http://localhost:4321",
+        "在设置里把语言切到中文，在日视图里点时间添加今天的事，拖动调整",
+        "把未定时任务导出成笔记交给 AI 重排，粘贴回来点「To tasks」"
+      ],
+      "risk": "星数少（约 18），属于小众项目。数据只存在当前浏览器，清理浏览器数据或删除主屏幕应用会丢；多设备同步要自己部署。在线演示的同步是作者实例、仅限邀请，演示本身可以直接用。它不做自动读取日历或邮件，需要手动录入。「任务交给 AI 重排」是把文本交给你自己选的 AI，注意不要贴入敏感信息。",
+      "sources": [
+        {
+          "title": "README.md（功能、本地试用、部署）",
+          "url": "https://github.com/hy4hy/Planly/blob/main/README.md"
+        },
+        {
+          "title": "LICENSE（MIT）",
+          "url": "https://github.com/hy4hy/Planly/blob/main/LICENSE"
+        }
+      ]
+    },
+    {
+      "id": "tidyquest-tidyquest",
+      "rank": 5,
+      "name": "TidyQuest（家庭家务分工：按房间列清单、金币换奖励）",
+      "category": "生活",
+      "summary": "自托管的家庭家务分工网页应用（AGPL-3.0，约 138 星，最新发行 v0.20.2，2026-12-03 04:01 亚洲/上海）。家务按周期到期：每隔几天、固定星期几、每月（如「第一个周六」）或一次性待办；每项家务有一个「健康条」，没人做就会下降；可按房间、区域、图标分类，带倒计时。每个房间就是一张待办清单，逾期的排最前，然后是今天到期和之后的，可以只看自己的。完成家务得金币，金币可在家庭自定价格的奖励商店兑换，有每周目标和奖励，孩子兑换需家长同意；家务可以共享或分给多人。另有每月的家庭桌游式 Quest Trail、连续天数、等级徽章、家庭排行榜等游戏化元素，都可以在设置里关闭。家庭角色分家长、成员、孩子，有简化的儿童模式、严格模式（家长审核孩子完成的家务，可选上传照片）、假期暂停。通知可走网页推送、Telegram、ntfy 或 Home Assistant。单个 Docker 容器，数据在一个文件夹；README 标注为早期项目，更新前要备份。",
+      "why": "家务/家庭琐事自动化（周末 10 分钟定好一周家务分工）：1）按房间把家务列出来（厨房、卫生间、客厅、孩子房间），给每项定周期和负责人，之后每天只看「今天到期」和「已逾期」，不用靠记忆或反复催；2）让孩子打开自己房间的清单，从上往下做，做完得金币，周末按家庭约定的奖励兑换，把「谁该做什么」变成看得见的清单；3）用「任务清单 + 周期 + 负责人 + 奖励」这套结构，做成一张家庭家务分工表，交给 AI 按家里人数、孩子年龄和空闲时间生成初稿，再全家确认。适合做成「家庭家务分工表 + AI 生成提示词」的跟做方案。",
+      "url": "https://github.com/TidyQuest/TidyQuest",
+      "repo": "TidyQuest/TidyQuest",
+      "stars": 138,
+      "tags": [
+        "家务",
+        "家庭琐事",
+        "家务分工",
+        "儿童奖励",
+        "自托管",
+        "AGPL-3.0"
+      ],
+      "steps": [
+        "不想部署时，直接借用它的结构：按房间列家务、写周期和负责人、约定金币和奖励，做成一张表",
+        "想自己运行时，按 README 用 docker compose 启动单个容器（需设置 JWT_SECRET），打开 http://localhost:3020，第一个注册的账号是家长",
+        "按设置向导添加房间、家务和家庭成员，不需要的游戏化功能在 Settings → Features 里关掉"
+      ],
+      "risk": "自托管需要 Docker，对普通家庭有门槛；手机通知和添加到主屏幕需要 HTTPS。界面语言有英语、法语、德语、西班牙语、意大利语、荷兰语，没有中文。README 标注为早期项目，变化快，更新前要备份。AGPL-3.0：如果改动后给别人用，需要向这些人提供修改后的源码；做成模板包时只借鉴分工表的结构，不要直接打包或改版分发它的程序。",
+      "sources": [
+        {
+          "title": "README.md（功能、安装、许可证）",
+          "url": "https://github.com/TidyQuest/TidyQuest/blob/main/README.md"
+        },
+        {
+          "title": "GitHub Release v0.20.2",
+          "url": "https://github.com/TidyQuest/TidyQuest/releases/tag/v0.20.2"
         }
       ]
     }
