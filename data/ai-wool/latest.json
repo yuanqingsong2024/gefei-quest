@@ -1,204 +1,133 @@
 {
-  "date": "2026-12-14",
-  "updated": "2026-12-14T09:56:34+08:00",
+  "date": "2026-12-15",
+  "updated": "2026-12-15T09:44:42+08:00",
   "items": [
     {
       "rank": 1,
-      "name": "豆包工作·教师工作台：认证教师身份免费领 6 个月教师专属会员（按月发放，累计价值超 1000 元），活动 2026-12-10 至 2027-01-31",
-      "type": "学生教育",
-      "provider": "字节跳动（豆包教育 / 豆包工作）",
-      "region": "国内",
+      "name": "WorkBuddy 国际版：DeepSeek-V4.1-Flash-1214 上线并免费至 12 月 31 日（免费期内对话和跑任务不消耗积分，免绑卡）",
+      "type": "限时促销",
+      "provider": "腾讯（WorkBuddy 国际版 workbuddy.ai）",
+      "region": "海外",
       "origin": "官方",
-      "summary": "2026年12月14日核验，豆包教育官方活动页 https://www.doubao.com/education 写明：「豆包工作，为全国老师每人送 1000 元教师专属会员」，活动时间 2026.12.10 - 2027.1.31。权益按月发放，共计 6 个月，累计价值超 1000 元：含每月 68 元标准套餐等价额度，加赠每月价值超百元的创作额度包（内含 Seedance 视频创作权益和 Seedream 图片创作权益），并支持高峰期优先通道、定时任务不限量；配套教师工作台可批量批改作业/作文、出题组卷、做交互式课件和学情报告。领取流程：登录豆包或飞书账号 → 填写姓名、身份证、学校并上传教师资质证明 → 审核通过后短信通知，再到豆包电脑版「工作台-教师工作台」领取。页面另有「学校团体申请」入口。限制：每个认证账号、每个身份证号和教师资格证号在活动期内只能领一次，任一条件命中即不可重复领取。通用、视频和图片额度按开通日起算、每满一个月刷新。IT之家（12/10 10:55）与光明网（12/10 11:19）报道该活动 12 月 10 日宣布，晚于 12-10 基线生成时间 09:44。",
-      "value": "6 个月教师专属会员，按月发放：每月 68 元标准套餐等价额度 + 每月价值超百元创作额度包，官方标称累计价值超 1000 元",
-      "deadline": "2027-01-31（活动期 2026.12.10 - 2027.1.31；页面未写具体时刻，建议提前留出审核时间）",
-      "cost": "认证与领取免费；额度按月刷新，当月用完后可按需付费加购 AI 用量套餐。",
-      "difficulty": 2,
-      "threshold": "需具备真实教师身份，提交本人姓名、身份证、学校并上传教师资质证明，经审核通过。严禁冒用他人教师资格或伪造证明。",
-      "time": "填写认证约 10 分钟；审核时长官方未写明，通过后需到豆包电脑版领取。",
-      "fit": "中小学及高校教师做备课、课件、作业/作文批改、出题组卷和学情分析；也可整理成「老师如何用 AI 减负」的生活场景教程素材（不代认证）。",
-      "why": "官方活动页写明活动期与权益，额度面值明确、窗口到 2027-01-31；12 月 10 日上午宣布，晚于 12-10 基线（09:44），此前各期榜单均未收录豆包教师会员。",
+      "summary": "2026年12月15日核验，WorkBuddy 官方 X 账号 @WorkBuddy_AI 于 2026-12-14 18:56 UTC（北京时间 12-15 02:56）发帖：「DeepSeek-V4.1-Flash-1214 is now live on WorkBuddy, and FREE through the end of December!」，并附「小票」图：MODEL UPGRADE RECEIPT 12/14/2026，DeepSeek V4.1 Flash，LATEST · 1214，TOTAL $0.00，FREE TILL DEC 31，workbuddy.ai。该帖引用 DeepSeek 官方 12-14 发布 DeepSeek-V4.1-Flash-1214 的帖子。此前一轮 WorkBuddy 国际版 DeepSeek V4.1 Flash 限免为 12/1–12/14，本次随 1214 版上线延续到 12 月底。使用方式：登录 WorkBuddy 国际版客户端或 Web（workbuddy.ai/app），在模型列表选择 DeepSeek V4.1 Flash（客户端可能仍显示旧版本号，官方已切到 1214 版），免费期内使用该模型不消耗积分。限制：仅限国际版，国内版不适用；只覆盖该模型本身，联网搜索、网页抓取、云沙箱等附加能力仍可能扣积分；官方未公布每日用量上限，也未写明 12/31 的具体截止时刻和时区，以客户端模型列表实时显示为准。",
+      "value": "WorkBuddy 国际版内免费使用 DeepSeek-V4.1-Flash-1214 至 2026-12-31，免费期内该模型调用不消耗积分",
+      "deadline": "2026-12-31（官方只写 through the end of December / FREE TILL DEC 31，未写具体时刻与时区）",
+      "cost": "免费，免绑卡、无需预充值；其他模型和联网、沙箱等附加能力按积分正常计费。",
+      "difficulty": 1,
+      "threshold": "注册/登录 WorkBuddy 国际版账号即可；国内版不适用。仅限在 WorkBuddy 内使用，不能导出为 API。不要多开账号刷量。",
+      "time": "登录并在模型列表切换模型约 3–5 分钟。",
+      "fit": "想免费体验 DeepSeek 新版 1214 做文档整理、报表、写代码或跑 Agent 任务的办公人群；适合做「免费 AI 办公助手」教程素材。",
+      "why": "官方账号 12-15 02:56（北京时间）宣布，晚于 12-14 基线生成时间 09:56；是接续 12/1–12/14 那轮之后新开的免费窗口，并切换到 1214 新版。历史各期（11-01 至 12-14）均未收录 WorkBuddy 的 DeepSeek 限免。",
       "steps": [
-        "打开官方活动页 https://www.doubao.com/education ，核对「活动时间：2026.12.10 - 2027.1.31」和权益说明",
-        "用本人豆包或飞书账号登录；也可在豆包内发送口令「教师认证」进入认证（以页面指引为准）",
-        "填写姓名、身份证、学校等信息，按要求上传本人教师资质证明并提交",
-        "等待审核，通过后会收到短信通知",
-        "下载豆包电脑版，登录认证的账号，进入「工作台-教师工作台」领取教师专属会员",
-        "每月留意额度刷新日（按开通日起算每满一个月刷新），按月用完备课、批改等任务"
+        "打开 WorkBuddy 官方 X 帖 https://x.com/WorkBuddy_AI/status/2132550219271479469 ，确认「FREE through the end of December」和配图「FREE TILL DEC 31」",
+        "访问 https://www.workbuddy.ai/ ，下载国际版客户端，或直接打开 workbuddy.ai/app 使用网页版",
+        "登录账号（无需绑卡）",
+        "在模型列表中选择 DeepSeek V4.1 Flash，确认该模型显示免费或 0 积分倍率",
+        "在免费期内用它处理文档、表格、代码或 Agent 任务；注意联网、沙箱等附加能力可能仍扣积分，用量过大可能触发冷却",
+        "12/31 前后再看一次模型列表的计费显示，免费期结束后如需继续使用再决定是否消耗积分"
       ],
-      "risk": "需提交身份证号和教师资质证明，注意只在官方页面提交；审核结果以官方为准，非教师身份或材料不符可能不通过。额度按月刷新、用不完不累积；上传学生作业和成绩前注意去除姓名、学号等个人信息。不得伪造教师资质。不承诺能领到或省多少。",
+      "risk": "官方未写每日用量上限和具体截止时刻，免费不等于无限量；仅国际版适用，国内用户需自行确认能否正常访问和使用；活动可能提前调整。不要多开账号或使用非官方渠道。不承诺能领到或省多少。",
       "risk_level": "低",
-      "reason": "官方活动页今日仍展示活动时间 2026.12.10 - 2027.1.31；IT之家、光明网 12/10 上午报道为当日宣布；X 博主 @QQTeng 12/11、12/13 羊毛清单均列出。12-10 基线及 12-01 至 12-10 各期未收录。",
+      "reason": "WorkBuddy 官方 X 账号 12-15 02:56（北京时间）发布并附 $0.00 / FREE TILL DEC 31 配图；X 博主 @QQTeng 12/15 06:37 羊毛清单第 6 条、aihr 日报48、赛博鸡蛋 556 号条目均列出，且都写明仅国际版。历史各期未收录。",
       "tags": [
-        "豆包",
-        "豆包工作",
-        "教师",
-        "教育优惠",
-        "会员",
-        "国内渠道"
+        "WorkBuddy",
+        "DeepSeek",
+        "DeepSeek V4.1 Flash",
+        "限时免费",
+        "AI办公",
+        "海外"
       ],
       "sources": [
         {
-          "title": "豆包教师工作台 · 教师专属会员（活动时间 2026.12.10 - 2027.1.31）",
-          "url": "https://www.doubao.com/education",
-          "publisher": "豆包教育官网",
-          "published": "页面未标发布日期；写明活动时间 2026.12.10 - 2027.1.31",
+          "title": "DeepSeek-V4.1-Flash-1214 is now live on WorkBuddy, and FREE through the end of December! Receipt attached.",
+          "url": "https://x.com/WorkBuddy_AI/status/2132550219271479469",
+          "publisher": "WorkBuddy 官方 X 账号 @WorkBuddy_AI",
+          "published": "2026-12-15 02:56（北京时间）",
           "kind": "official",
-          "checked": "2026-12-14"
+          "checked": "2026-12-15"
         },
         {
-          "title": "豆包工作宣布面向全国教师赠送 6 个月会员，每人价值 1000 元",
-          "url": "https://www.ithome.com/1/039/666.htm",
-          "publisher": "IT之家",
-          "published": "2026-12-10 10:55（北京时间）",
-          "kind": "news",
-          "checked": "2026-12-14"
+          "title": "WorkBuddy 国际版官网",
+          "url": "https://www.workbuddy.ai/",
+          "publisher": "WorkBuddy",
+          "published": "官网首页未写本次活动信息；活动以官方 X 公告和客户端显示为准",
+          "kind": "official",
+          "checked": "2026-12-15"
         },
         {
-          "title": "豆包工作面向全体教师免费送会员 每人价值超1000元",
-          "url": "https://economy.gmw.cn/2026-12/10/content_39147595.htm",
-          "publisher": "光明网",
-          "published": "2026-12-10 11:19（北京时间）",
-          "kind": "news",
-          "checked": "2026-12-14"
-        },
-        {
-          "title": "12月11日 AI 羊毛清单（第 4 条：豆包工作给全国教师送 6 个月会员）",
-          "url": "https://x.com/QQTeng/status/2131177683149299905",
+          "title": "12月15日 AI 羊毛清单（第 6 条：WorkBuddy 国际版 DeepSeek V4.1 Flash 免费到 12 月 31 日）",
+          "url": "https://x.com/QQTeng/status/2132605938591039863",
           "publisher": "X 博主 @QQTeng",
-          "published": "2026-12-11 08:02（北京时间）",
+          "published": "2026-12-15 06:37（北京时间）",
           "kind": "community",
-          "checked": "2026-12-14"
+          "checked": "2026-12-15"
+        },
+        {
+          "title": "WorkBuddy 国际版 DeepSeek V4.1 Flash 1214 版免费至 12 月 31 日",
+          "url": "https://jidan.si/free/556-workbuddy-deepseek-v41-flash-1214-free-dec-31",
+          "publisher": "赛博鸡蛋",
+          "published": "页面标注更新 2026-12-14",
+          "kind": "community",
+          "checked": "2026-12-15"
         }
       ],
-      "source_url": "https://www.doubao.com/education",
-      "claim_howto": "豆包教育活动页登录 → 提交姓名/身份证/学校与教师资质证明 → 审核通过收短信 → 豆包电脑版「工作台-教师工作台」领取。"
+      "source_url": "https://x.com/WorkBuddy_AI/status/2132550219271479469",
+      "claim_howto": "登录 WorkBuddy 国际版客户端或 Web → 模型列表选 DeepSeek V4.1 Flash → 免费期内使用不消耗积分，至 12/31。"
     },
     {
       "rank": 2,
-      "name": "Claude Duet 12 月推广额度：支持地区的付费 Pro / Max / Ultra / Team 用户每周自动获 $500 Duet 专用推广额度，至 2027-01-08 23:59 PT（北京时间 2027-01-09 15:59）",
-      "type": "Token福利",
-      "provider": "Anthropic（Claude Duet）",
-      "region": "海外",
-      "origin": "官方",
-      "summary": "2026年12月14日核验，Claude 帮助中心《Claude Duet promotional credit (December offer)》写明：From December 10, 2026 to January 8, 2027 at 11:59 PM PT，在支持国家/地区、持有付费 Pro、Max、Ultra 或付费 Team 的 Claude Duet 用户，每周获 $500 美元推广额度，打开 Claude Duet 即自动生效，无需领取。额度优先于套餐用量扣除；每周未用完的额度在个人每周重置时过期、不结转；部分账号可能有每 24 小时 $75 的上限（在 Settings > Usage 查看）。不覆盖 Claude Cowork 会话、由 Duet 发起的 Claude Code 会话、fast mode、Pro 与 Team Standard 席位上的 Claude Fable，以及需要 usage credits 的长上下文。每人只能享受一份；已持有 11 月 23 日那份额度的账号保留原额度、不再获得本期。Enterprise、发票/经销商计费的 Team、Team 试用、政府部门 Team 等不包含。地区按付费套餐的账单国家判断：Duet 支持 153 个国家/地区，列表含台湾、美国、日本、新加坡等，不含中国大陆、香港、澳门，英国、瑞士和欧洲经济区暂未开放。",
-      "value": "每周 $500 美元 Claude Duet 推广额度（按周重置、不结转），至 2027-01-08 23:59 PT",
-      "deadline": "2027-01-09 15:59（北京时间；即 2027-01-08 23:59 PT）",
-      "cost": "需已订阅付费 Claude 套餐（Pro / Max / Ultra 或付费 Team）；额度本身免费、自动生效。",
-      "difficulty": 2,
-      "threshold": "付费 Claude 套餐且账单国家在 Claude Duet 支持列表内；中国大陆、香港、澳门账单不符合。已有 11/23 额度的账号不重复获得。不要共享账号或用他人订阅。",
-      "time": "打开 Claude Duet 后额度可能几分钟后显示，在网页 Settings > Usage 确认，约 5 分钟。",
-      "fit": "已订阅 Claude 付费套餐、账单在支持地区的用户，用 Duet 处理邮件、日程、资料整理等日常事务；适合做「Claude 付费会员怎么用满每周额度」的教程素材。",
-      "why": "每周 $500 的专用额度价值高，官方帮助页写清了资格、限制和截止；页面最后更新 2026-12-11 02:23（北京时间），晚于 12-10 基线，且随 Duet 12/10 正式开放推出，此前各期榜单未收录任何 Claude Duet 额度。",
-      "steps": [
-        "打开官方说明 https://support.claude.com/en/articles/18709048-claude-duet-promotional-credit-december-offer ，核对资格与不覆盖范围",
-        "确认自己的付费套餐账单国家在 https://support.claude.com/en/articles/17631495-get-started-with-claude-duet 的支持国家列表内",
-        "用付费账号打开 Claude Duet（网页或 Mac 应用）",
-        "在网页 Settings > Usage 查看推广额度是否到账、余额和是否有每 24 小时 $75 上限",
-        "优先在 Duet 内完成任务以消耗本周额度；注意每周重置时未用额度清零，且 Cowork、Duet 发起的 Claude Code 会话等不计入该额度"
-      ],
-      "risk": "仅限付费套餐且账单地区受支持，大多数国内账单用户不符合；部分账号有 24 小时 $75 上限，周额度不一定能用满；额度不结转、不能兑换现金或转让；Anthropic 可随时调整或提前结束活动。不要共享登录或购买他人账号。不承诺能领到或省多少。",
-      "risk_level": "低",
-      "reason": "官方帮助中心 12 月优惠页明确 12/10 起至 2027-01-08 23:59 PT 每周 $500；X 上多名用户晒出账户到账（如 @hey_abhiK 12/12 北京时间），中文博主 @LUMOSNET 12/14 凌晨、@Jonnyhlkw 12/12 列出并提示大陆账单大概率不符合。12-10 基线及此前各期未收录。",
-      "tags": [
-        "Claude",
-        "Claude Duet",
-        "Anthropic",
-        "推广额度",
-        "付费会员",
-        "海外"
-      ],
-      "sources": [
-        {
-          "title": "Claude Duet promotional credit (December offer)",
-          "url": "https://support.claude.com/en/articles/18709048-claude-duet-promotional-credit-december-offer",
-          "publisher": "Claude Help Center",
-          "published": "页面未标发布日期；最后更新 2026-12-11 02:23（北京时间）；优惠自 2026-12-10 起",
-          "kind": "official",
-          "checked": "2026-12-14"
-        },
-        {
-          "title": "Get started with Claude Duet（含支持国家列表）",
-          "url": "https://support.claude.com/en/articles/17631495-get-started-with-claude-duet",
-          "publisher": "Claude Help Center",
-          "published": "页面未标发布日期；最后更新 2026-12-11 03:23（北京时间）",
-          "kind": "official",
-          "checked": "2026-12-14"
-        },
-        {
-          "title": "12月13日 晚间分享日报（第 1 条：Claude Duet 12 月福利每周 $500）",
-          "url": "https://x.com/LUMOSNET/status/2132160213436321879",
-          "publisher": "X 博主 @LUMOSNET",
-          "published": "2026-12-14 01:06（北京时间）",
-          "kind": "community",
-          "checked": "2026-12-14"
-        },
-        {
-          "title": "My Claude account now shows $500 of free Claude Duet credit. Every week.",
-          "url": "https://x.com/hey_abhiK/status/2131425109143626219",
-          "publisher": "X 用户 @hey_abhiK",
-          "published": "2026-12-12 00:25（北京时间）",
-          "kind": "community",
-          "checked": "2026-12-14"
-        }
-      ],
-      "source_url": "https://support.claude.com/en/articles/18709048-claude-duet-promotional-credit-december-offer",
-      "claim_howto": "无需领取：符合条件的付费账号打开 Claude Duet 后自动生效，在网页 Settings > Usage 查看到账与余额。"
-    },
-    {
-      "rank": 3,
-      "name": "Replit 假日活动：新用户用合格公司域名的工作邮箱注册，免费获 2 个月 Replit Pro，免绑卡、到期不自动扣费，至 2026-12-31 23:59 PST（北京时间 2027-01-01 15:59）",
+      "name": "TRAE 中国版 Agent Team：中国版会员限时免费使用 Agent Team 功能，2026-12-14 00:00 至 12-20 23:59",
       "type": "限时促销",
-      "provider": "Replit",
-      "region": "海外",
+      "provider": "字节跳动（TRAE 中国版）",
+      "region": "国内",
       "origin": "官方",
-      "summary": "2026年12月14日核验，Replit 官方活动页 https://replit.com/holiday-promo-2026 条款写明：Valid December 10, 2026 through December 31, 2026, 11:59 p.m. PST。仅限活动期内用合格公司域名的工作邮箱注册的新用户；个人邮箱和已关联 Replit 账号的邮箱不符合；公司域名是否合格由 Replit 判定。验证邮箱的合格用户从验证时起获得 2 个月 Replit Pro；无需信用卡，促销期结束后不会自动扣费；每人限一次；不适用于 Core 或 Enterprise。页面介绍 Pro 含最多 15 名构建者、最多 10 个并行 Agent 任务、多种 Agent 模式，以及带预算控制、可结转下月的共享 Workspace credits。",
-      "value": "2 个月 Replit Pro 免费（Replit 定价页 Pro 标 $100/月，年付折合 $90/月）",
-      "deadline": "2027-01-01 15:59（北京时间；即 2026-12-31 23:59 PST）",
-      "cost": "免费，无需信用卡，到期不自动扣费；税费、附加项、第三方费用及不合格用量由用户承担。",
+      "summary": "2026年12月15日核验，TRAE 官方中文社区于 2026-12-14 12:33（北京时间）发布「【有奖测评送 Ultra】TRAE『Agent Team』上线」，其中写明「上新福利：2026 年 12 月 14 日 00:00 至 12 月 20 日 23:59，TRAE 中国版会员可免费使用 Agent Team 功能。功能正在逐步放量，请更新至最新版本体验。」Agent Team 让用户按项目组建 Agent 团队，由「团队助理」统筹产品、设计、研发、测试等专业 Agent，并可用 Agent Flow 串联步骤、在云端持续执行。使用入口：打开最新版 TRAE，在 Agent 模式中切换至「Agent Team」。注意：官方写的是「中国版会员」，免费用户是否可用未写明；该帖同时包含发帖测评送奖活动（投稿 12/14–12/27），本条只涉及会员限免，不涉及测评投稿。",
+      "value": "TRAE 中国版会员在 12/14–12/20 期间免费使用新上线的 Agent Team 功能（一周）",
+      "deadline": "2026-12-20 23:59（北京时间）",
+      "cost": "Agent Team 功能在限免期内对会员免费；需已是 TRAE 中国版会员（会员本身为付费套餐）。",
       "difficulty": 2,
-      "threshold": "新用户，且使用合格公司域名的工作邮箱注册；个人邮箱、已注册过 Replit 的邮箱不行。需遵守所在公司对外部工具的规定。不要用临时邮箱或伪造工作邮箱绕过资格。",
-      "time": "注册并验证工作邮箱约 5–10 分钟。",
-      "fit": "有公司工作邮箱、想零成本试用 AI 编程/做应用的职场人，可用来搭生活或工作小工具；也可作为「不用写代码做小工具」教程素材。",
-      "why": "两个月 Pro 价值较高、免绑卡且不自动续费，官方页条款完整；活动自 12 月 10 日起，此前各期榜单未收录 Replit；X 博主 @yuanxiao9428 12/14 凌晨日报列出。",
+      "threshold": "需为 TRAE 中国版会员，并更新到最新版本；功能逐步放量，暂时看不到入口可稍后再试。不要为了体验而冲动购买会员。",
+      "time": "更新客户端并切换到 Agent Team 约 5–10 分钟。",
+      "fit": "已订阅 TRAE 中国版会员、想体验多 Agent 协作开发的开发者和产品人员。",
+      "why": "官方社区帖 12-14 12:33（北京时间）发布，晚于 12-14 基线生成时间 09:56；Agent Team 为 12/14 新上线功能，会员限免窗口到 12/20。历史各期未收录 TRAE Agent Team。",
       "steps": [
-        "打开官方活动页 https://replit.com/holiday-promo-2026 ，阅读底部 Terms（活动期、工作邮箱要求）",
-        "确认自己有合格公司域名的工作邮箱，且该邮箱从未注册过 Replit；先确认公司允许使用此类工具",
-        "点击「Claim two free months」，用该工作邮箱注册新账号",
-        "完成邮箱验证，从验证时起获得 2 个月 Replit Pro",
-        "在账户中确认 Pro 状态和到期时间；促销结束后不会自动扣费，如需继续使用再自行决定是否订阅"
+        "打开 TRAE 官方中文社区公告 https://forum.trae.cn/t/612674 ，核对「上新福利」一段的时间和「中国版会员」范围",
+        "确认自己的账号是 TRAE 中国版会员，并把 TRAE 更新到最新版本",
+        "在 Agent 模式中切换至「Agent Team」",
+        "向团队助理说明项目背景、目标和验收要求，按需配置产品、设计、研发、测试等角色",
+        "用一个真实小任务跑通一次 Agent Flow，12/20 23:59 前完成体验"
       ],
-      "risk": "门槛较高：必须是新用户且用合格公司域名邮箱，个人邮箱用户无法参加，公司域名是否合格由 Replit 判定；每人一次。活动可能因违规被撤销。不要用临时邮箱或他人公司邮箱规避限制。不承诺能领到或省多少。",
+      "risk": "仅面向已付费的中国版会员，免费用户未必可用；功能逐步放量，部分账号可能暂时看不到入口；限免结束后的计费方式官方未在该帖说明。不要为薅这一周福利而新购会员。不承诺能领到或省多少。",
       "risk_level": "低",
-      "reason": "官方活动页今日可打开并写明 12/10–12/31 条款；X 博主 @yuanxiao9428 12/14 凌晨日报第 1 条列出，描述与官方条款一致。12-10 基线及此前各期未收录。",
+      "reason": "TRAE 官方中文社区公告明确写出会员限免时间段；凤凰网（12/14 16:15）、量子位等报道 TRAE 12/14 上线 Agent Team 并推出一周会员限免。受众仅限会员，价值弱于面向大众的免费额度，故排第 2。",
       "tags": [
-        "Replit",
-        "Replit Pro",
+        "TRAE",
+        "Agent Team",
+        "字节跳动",
+        "会员限免",
         "AI编程",
-        "订阅福利",
-        "工作邮箱",
-        "海外"
+        "国内"
       ],
       "sources": [
         {
-          "title": "Two free months of Replit Pro",
-          "url": "https://replit.com/holiday-promo-2026",
-          "publisher": "Replit 官网",
-          "published": "页面未标发布日期；写明 Valid December 10, 2026 through December 31, 2026, 11:59 p.m. PST",
+          "title": "【有奖测评送 Ultra】TRAE「Agent Team」上线｜晒出你的超级开发团队（含「上新福利」：12/14 00:00–12/20 23:59 中国版会员免费使用 Agent Team）",
+          "url": "https://forum.trae.cn/t/612674",
+          "publisher": "TRAE 官方中文社区",
+          "published": "2026-12-14 12:33（北京时间）",
           "kind": "official",
-          "checked": "2026-12-14"
+          "checked": "2026-12-15"
         },
         {
-          "title": "12月13日 今日分享日报（第 1 条：Replit Pro 白送两个月）",
-          "url": "https://x.com/yuanxiao9428/status/2132171055619776880",
-          "publisher": "X 博主 @yuanxiao9428",
-          "published": "2026-12-14 01:49（北京时间）",
-          "kind": "community",
-          "checked": "2026-12-14"
+          "title": "一个人也能组建 AI 开发团队，TRAE 上线 Agent Team",
+          "url": "https://baby.ifeng.com/c/8yqoyPrAy9i",
+          "publisher": "凤凰网（华夏早报）",
+          "published": "2026-12-14 16:15（北京时间）",
+          "kind": "news",
+          "checked": "2026-12-15"
         }
       ],
-      "source_url": "https://replit.com/holiday-promo-2026",
-      "claim_howto": "活动页点「Claim two free months」→ 用合格公司域名工作邮箱注册新账号 → 验证邮箱后获得 2 个月 Pro。"
+      "source_url": "https://forum.trae.cn/t/612674",
+      "claim_howto": "TRAE 中国版会员更新到最新版 → Agent 模式切换到「Agent Team」→ 限免期内使用，至 12/20 23:59。"
     }
   ]
 }

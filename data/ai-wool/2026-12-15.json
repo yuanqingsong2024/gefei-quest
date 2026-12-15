@@ -1,0 +1,133 @@
+{
+  "date": "2026-12-15",
+  "updated": "2026-12-15T09:44:42+08:00",
+  "items": [
+    {
+      "rank": 1,
+      "name": "WorkBuddy 国际版：DeepSeek-V4.1-Flash-1214 上线并免费至 12 月 31 日（免费期内对话和跑任务不消耗积分，免绑卡）",
+      "type": "限时促销",
+      "provider": "腾讯（WorkBuddy 国际版 workbuddy.ai）",
+      "region": "海外",
+      "origin": "官方",
+      "summary": "2026年12月15日核验，WorkBuddy 官方 X 账号 @WorkBuddy_AI 于 2026-12-14 18:56 UTC（北京时间 12-15 02:56）发帖：「DeepSeek-V4.1-Flash-1214 is now live on WorkBuddy, and FREE through the end of December!」，并附「小票」图：MODEL UPGRADE RECEIPT 12/14/2026，DeepSeek V4.1 Flash，LATEST · 1214，TOTAL $0.00，FREE TILL DEC 31，workbuddy.ai。该帖引用 DeepSeek 官方 12-14 发布 DeepSeek-V4.1-Flash-1214 的帖子。此前一轮 WorkBuddy 国际版 DeepSeek V4.1 Flash 限免为 12/1–12/14，本次随 1214 版上线延续到 12 月底。使用方式：登录 WorkBuddy 国际版客户端或 Web（workbuddy.ai/app），在模型列表选择 DeepSeek V4.1 Flash（客户端可能仍显示旧版本号，官方已切到 1214 版），免费期内使用该模型不消耗积分。限制：仅限国际版，国内版不适用；只覆盖该模型本身，联网搜索、网页抓取、云沙箱等附加能力仍可能扣积分；官方未公布每日用量上限，也未写明 12/31 的具体截止时刻和时区，以客户端模型列表实时显示为准。",
+      "value": "WorkBuddy 国际版内免费使用 DeepSeek-V4.1-Flash-1214 至 2026-12-31，免费期内该模型调用不消耗积分",
+      "deadline": "2026-12-31（官方只写 through the end of December / FREE TILL DEC 31，未写具体时刻与时区）",
+      "cost": "免费，免绑卡、无需预充值；其他模型和联网、沙箱等附加能力按积分正常计费。",
+      "difficulty": 1,
+      "threshold": "注册/登录 WorkBuddy 国际版账号即可；国内版不适用。仅限在 WorkBuddy 内使用，不能导出为 API。不要多开账号刷量。",
+      "time": "登录并在模型列表切换模型约 3–5 分钟。",
+      "fit": "想免费体验 DeepSeek 新版 1214 做文档整理、报表、写代码或跑 Agent 任务的办公人群；适合做「免费 AI 办公助手」教程素材。",
+      "why": "官方账号 12-15 02:56（北京时间）宣布，晚于 12-14 基线生成时间 09:56；是接续 12/1–12/14 那轮之后新开的免费窗口，并切换到 1214 新版。历史各期（11-01 至 12-14）均未收录 WorkBuddy 的 DeepSeek 限免。",
+      "steps": [
+        "打开 WorkBuddy 官方 X 帖 https://x.com/WorkBuddy_AI/status/2132550219271479469 ，确认「FREE through the end of December」和配图「FREE TILL DEC 31」",
+        "访问 https://www.workbuddy.ai/ ，下载国际版客户端，或直接打开 workbuddy.ai/app 使用网页版",
+        "登录账号（无需绑卡）",
+        "在模型列表中选择 DeepSeek V4.1 Flash，确认该模型显示免费或 0 积分倍率",
+        "在免费期内用它处理文档、表格、代码或 Agent 任务；注意联网、沙箱等附加能力可能仍扣积分，用量过大可能触发冷却",
+        "12/31 前后再看一次模型列表的计费显示，免费期结束后如需继续使用再决定是否消耗积分"
+      ],
+      "risk": "官方未写每日用量上限和具体截止时刻，免费不等于无限量；仅国际版适用，国内用户需自行确认能否正常访问和使用；活动可能提前调整。不要多开账号或使用非官方渠道。不承诺能领到或省多少。",
+      "risk_level": "低",
+      "reason": "WorkBuddy 官方 X 账号 12-15 02:56（北京时间）发布并附 $0.00 / FREE TILL DEC 31 配图；X 博主 @QQTeng 12/15 06:37 羊毛清单第 6 条、aihr 日报48、赛博鸡蛋 556 号条目均列出，且都写明仅国际版。历史各期未收录。",
+      "tags": [
+        "WorkBuddy",
+        "DeepSeek",
+        "DeepSeek V4.1 Flash",
+        "限时免费",
+        "AI办公",
+        "海外"
+      ],
+      "sources": [
+        {
+          "title": "DeepSeek-V4.1-Flash-1214 is now live on WorkBuddy, and FREE through the end of December! Receipt attached.",
+          "url": "https://x.com/WorkBuddy_AI/status/2132550219271479469",
+          "publisher": "WorkBuddy 官方 X 账号 @WorkBuddy_AI",
+          "published": "2026-12-15 02:56（北京时间）",
+          "kind": "official",
+          "checked": "2026-12-15"
+        },
+        {
+          "title": "WorkBuddy 国际版官网",
+          "url": "https://www.workbuddy.ai/",
+          "publisher": "WorkBuddy",
+          "published": "官网首页未写本次活动信息；活动以官方 X 公告和客户端显示为准",
+          "kind": "official",
+          "checked": "2026-12-15"
+        },
+        {
+          "title": "12月15日 AI 羊毛清单（第 6 条：WorkBuddy 国际版 DeepSeek V4.1 Flash 免费到 12 月 31 日）",
+          "url": "https://x.com/QQTeng/status/2132605938591039863",
+          "publisher": "X 博主 @QQTeng",
+          "published": "2026-12-15 06:37（北京时间）",
+          "kind": "community",
+          "checked": "2026-12-15"
+        },
+        {
+          "title": "WorkBuddy 国际版 DeepSeek V4.1 Flash 1214 版免费至 12 月 31 日",
+          "url": "https://jidan.si/free/556-workbuddy-deepseek-v41-flash-1214-free-dec-31",
+          "publisher": "赛博鸡蛋",
+          "published": "页面标注更新 2026-12-14",
+          "kind": "community",
+          "checked": "2026-12-15"
+        }
+      ],
+      "source_url": "https://x.com/WorkBuddy_AI/status/2132550219271479469",
+      "claim_howto": "登录 WorkBuddy 国际版客户端或 Web → 模型列表选 DeepSeek V4.1 Flash → 免费期内使用不消耗积分，至 12/31。"
+    },
+    {
+      "rank": 2,
+      "name": "TRAE 中国版 Agent Team：中国版会员限时免费使用 Agent Team 功能，2026-12-14 00:00 至 12-20 23:59",
+      "type": "限时促销",
+      "provider": "字节跳动（TRAE 中国版）",
+      "region": "国内",
+      "origin": "官方",
+      "summary": "2026年12月15日核验，TRAE 官方中文社区于 2026-12-14 12:33（北京时间）发布「【有奖测评送 Ultra】TRAE『Agent Team』上线」，其中写明「上新福利：2026 年 12 月 14 日 00:00 至 12 月 20 日 23:59，TRAE 中国版会员可免费使用 Agent Team 功能。功能正在逐步放量，请更新至最新版本体验。」Agent Team 让用户按项目组建 Agent 团队，由「团队助理」统筹产品、设计、研发、测试等专业 Agent，并可用 Agent Flow 串联步骤、在云端持续执行。使用入口：打开最新版 TRAE，在 Agent 模式中切换至「Agent Team」。注意：官方写的是「中国版会员」，免费用户是否可用未写明；该帖同时包含发帖测评送奖活动（投稿 12/14–12/27），本条只涉及会员限免，不涉及测评投稿。",
+      "value": "TRAE 中国版会员在 12/14–12/20 期间免费使用新上线的 Agent Team 功能（一周）",
+      "deadline": "2026-12-20 23:59（北京时间）",
+      "cost": "Agent Team 功能在限免期内对会员免费；需已是 TRAE 中国版会员（会员本身为付费套餐）。",
+      "difficulty": 2,
+      "threshold": "需为 TRAE 中国版会员，并更新到最新版本；功能逐步放量，暂时看不到入口可稍后再试。不要为了体验而冲动购买会员。",
+      "time": "更新客户端并切换到 Agent Team 约 5–10 分钟。",
+      "fit": "已订阅 TRAE 中国版会员、想体验多 Agent 协作开发的开发者和产品人员。",
+      "why": "官方社区帖 12-14 12:33（北京时间）发布，晚于 12-14 基线生成时间 09:56；Agent Team 为 12/14 新上线功能，会员限免窗口到 12/20。历史各期未收录 TRAE Agent Team。",
+      "steps": [
+        "打开 TRAE 官方中文社区公告 https://forum.trae.cn/t/612674 ，核对「上新福利」一段的时间和「中国版会员」范围",
+        "确认自己的账号是 TRAE 中国版会员，并把 TRAE 更新到最新版本",
+        "在 Agent 模式中切换至「Agent Team」",
+        "向团队助理说明项目背景、目标和验收要求，按需配置产品、设计、研发、测试等角色",
+        "用一个真实小任务跑通一次 Agent Flow，12/20 23:59 前完成体验"
+      ],
+      "risk": "仅面向已付费的中国版会员，免费用户未必可用；功能逐步放量，部分账号可能暂时看不到入口；限免结束后的计费方式官方未在该帖说明。不要为薅这一周福利而新购会员。不承诺能领到或省多少。",
+      "risk_level": "低",
+      "reason": "TRAE 官方中文社区公告明确写出会员限免时间段；凤凰网（12/14 16:15）、量子位等报道 TRAE 12/14 上线 Agent Team 并推出一周会员限免。受众仅限会员，价值弱于面向大众的免费额度，故排第 2。",
+      "tags": [
+        "TRAE",
+        "Agent Team",
+        "字节跳动",
+        "会员限免",
+        "AI编程",
+        "国内"
+      ],
+      "sources": [
+        {
+          "title": "【有奖测评送 Ultra】TRAE「Agent Team」上线｜晒出你的超级开发团队（含「上新福利」：12/14 00:00–12/20 23:59 中国版会员免费使用 Agent Team）",
+          "url": "https://forum.trae.cn/t/612674",
+          "publisher": "TRAE 官方中文社区",
+          "published": "2026-12-14 12:33（北京时间）",
+          "kind": "official",
+          "checked": "2026-12-15"
+        },
+        {
+          "title": "一个人也能组建 AI 开发团队，TRAE 上线 Agent Team",
+          "url": "https://baby.ifeng.com/c/8yqoyPrAy9i",
+          "publisher": "凤凰网（华夏早报）",
+          "published": "2026-12-14 16:15（北京时间）",
+          "kind": "news",
+          "checked": "2026-12-15"
+        }
+      ],
+      "source_url": "https://forum.trae.cn/t/612674",
+      "claim_howto": "TRAE 中国版会员更新到最新版 → Agent 模式切换到「Agent Team」→ 限免期内使用，至 12/20 23:59。"
+    }
+  ]
+}
