@@ -1,133 +1,403 @@
 {
-  "date": "2026-12-15",
-  "updated": "2026-12-15T09:44:42+08:00",
+  "date": "2026-12-16",
+  "updated": "2026-12-16T09:45:09+08:00",
   "items": [
     {
       "rank": 1,
-      "name": "WorkBuddy 国际版：DeepSeek-V4.1-Flash-1214 上线并免费至 12 月 31 日（免费期内对话和跑任务不消耗积分，免绑卡）",
+      "name": "OpenCode：DeepSeek V4.1 Flash 1214 版限时免费（模型 ID deepseek-v4.1-flash-free，输入/输出/缓存读取均为 Free）",
       "type": "限时促销",
-      "provider": "腾讯（WorkBuddy 国际版 workbuddy.ai）",
-      "region": "海外",
+      "provider": "OpenCode（Anomaly）",
+      "region": "全球",
       "origin": "官方",
-      "summary": "2026年12月15日核验，WorkBuddy 官方 X 账号 @WorkBuddy_AI 于 2026-12-14 18:56 UTC（北京时间 12-15 02:56）发帖：「DeepSeek-V4.1-Flash-1214 is now live on WorkBuddy, and FREE through the end of December!」，并附「小票」图：MODEL UPGRADE RECEIPT 12/14/2026，DeepSeek V4.1 Flash，LATEST · 1214，TOTAL $0.00，FREE TILL DEC 31，workbuddy.ai。该帖引用 DeepSeek 官方 12-14 发布 DeepSeek-V4.1-Flash-1214 的帖子。此前一轮 WorkBuddy 国际版 DeepSeek V4.1 Flash 限免为 12/1–12/14，本次随 1214 版上线延续到 12 月底。使用方式：登录 WorkBuddy 国际版客户端或 Web（workbuddy.ai/app），在模型列表选择 DeepSeek V4.1 Flash（客户端可能仍显示旧版本号，官方已切到 1214 版），免费期内使用该模型不消耗积分。限制：仅限国际版，国内版不适用；只覆盖该模型本身，联网搜索、网页抓取、云沙箱等附加能力仍可能扣积分；官方未公布每日用量上限，也未写明 12/31 的具体截止时刻和时区，以客户端模型列表实时显示为准。",
-      "value": "WorkBuddy 国际版内免费使用 DeepSeek-V4.1-Flash-1214 至 2026-12-31，免费期内该模型调用不消耗积分",
-      "deadline": "2026-12-31（官方只写 through the end of December / FREE TILL DEC 31，未写具体时刻与时区）",
-      "cost": "免费，免绑卡、无需预充值；其他模型和联网、沙箱等附加能力按积分正常计费。",
-      "difficulty": 1,
-      "threshold": "注册/登录 WorkBuddy 国际版账号即可；国内版不适用。仅限在 WorkBuddy 内使用，不能导出为 API。不要多开账号刷量。",
-      "time": "登录并在模型列表切换模型约 3–5 分钟。",
-      "fit": "想免费体验 DeepSeek 新版 1214 做文档整理、报表、写代码或跑 Agent 任务的办公人群；适合做「免费 AI 办公助手」教程素材。",
-      "why": "官方账号 12-15 02:56（北京时间）宣布，晚于 12-14 基线生成时间 09:56；是接续 12/1–12/14 那轮之后新开的免费窗口，并切换到 1214 新版。历史各期（11-01 至 12-14）均未收录 WorkBuddy 的 DeepSeek 限免。",
+      "summary": "2026年12月16日核验，OpenCode 官方 X 账号 @opencode 于 2026-12-15 12:03 UTC（北京时间 12-15 20:03）发帖：「DeepSeek V4.1 Flash 1214 is now free in OpenCode」。OpenCode Console 模型文档的 Pricing 表中，「DeepSeek V4.1 Flash Free」（模型 ID deepseek-v4.1-flash-free）的 Input、Output、Cached Read 均标为 Free；文档「Free models」一节写明「DeepSeek V4.1 Flash Free is free on OpenCode for a limited time. Its provider follows a zero-retention policy and does not use your data for model training.」文档同时说明：免费档聊天模型需在 OpenCode 内使用（Free-tier chat models require OpenCode），其他客户端请使用付费模型或 Go。官方未公布本次免费的截止日期。使用方式：安装 OpenCode，运行 /connect 选择 OpenCode 并登录 OpenCode 账号，运行 /models 选择 DeepSeek V4.1 Flash Free。",
+      "value": "在 OpenCode 内限时免费使用 DeepSeek-V4.1-Flash-1214 写代码、跑 Agent 任务，输入、输出与缓存读取均不计费",
+      "deadline": "官方未公布截止（文档只写 for a limited time，可能随时结束）",
+      "cost": "该免费模型本身输入、输出、缓存读取均为 Free；其他付费模型和 Console 按量计费。",
+      "difficulty": 2,
+      "threshold": "安装 OpenCode 客户端并使用 OpenCode 账号；免费档模型只能在 OpenCode 内使用，不能当作通用免费 API 在其他客户端调用。不要多开账号刷量。",
+      "time": "安装、登录并切换模型约 5–10 分钟。",
+      "fit": "用 AI 写代码、做小工具或跑编程 Agent 的开发者和 AI 编程入门用户；适合做「免费 AI 编程工具」教程素材。",
+      "why": "OpenCode 官方 X 帖 12-15 20:03（北京时间）发布，晚于 12-15 基线生成时间 09:44；历史各期（11-01 至 12-15）未收录 OpenCode 的 DeepSeek V4.1 Flash 1214 限免（11-11 收录的是 OpenCode Console 的早期 DeepSeek Flash 等免费模型，属不同一轮）。",
       "steps": [
-        "打开 WorkBuddy 官方 X 帖 https://x.com/WorkBuddy_AI/status/2132550219271479469 ，确认「FREE through the end of December」和配图「FREE TILL DEC 31」",
-        "访问 https://www.workbuddy.ai/ ，下载国际版客户端，或直接打开 workbuddy.ai/app 使用网页版",
-        "登录账号（无需绑卡）",
-        "在模型列表中选择 DeepSeek V4.1 Flash，确认该模型显示免费或 0 积分倍率",
-        "在免费期内用它处理文档、表格、代码或 Agent 任务；注意联网、沙箱等附加能力可能仍扣积分，用量过大可能触发冷却",
-        "12/31 前后再看一次模型列表的计费显示，免费期结束后如需继续使用再决定是否消耗积分"
+        "打开 OpenCode 官方 X 帖 https://x.com/opencode/status/2132808706794668426 ，确认「DeepSeek V4.1 Flash 1214 is now free in OpenCode」",
+        "打开 OpenCode Console 模型文档 https://opencode.ai/docs/console/models/ ，在 Pricing 表确认 DeepSeek V4.1 Flash Free 的输入、输出、缓存读取均为 Free",
+        "从 https://opencode.ai/ 安装 OpenCode 客户端并启动",
+        "在 TUI 中运行 /connect，选择 OpenCode，登录 OpenCode 账号",
+        "运行 /models，选择 DeepSeek V4.1 Flash Free，先用小任务测试",
+        "留意官方公告或模型列表变化；限免可能随时结束，结束后该模型会按正常价格计费"
       ],
-      "risk": "官方未写每日用量上限和具体截止时刻，免费不等于无限量；仅国际版适用，国内用户需自行确认能否正常访问和使用；活动可能提前调整。不要多开账号或使用非官方渠道。不承诺能领到或省多少。",
+      "risk": "官方未写截止日期和用量上限，限免可能随时结束；免费档只能在 OpenCode 内使用；社区对上下文长度的说法不一（有 1M 也有 200K），以客户端显示为准。不要多开账号或使用非官方渠道。不承诺能领到或省多少。",
       "risk_level": "低",
-      "reason": "WorkBuddy 官方 X 账号 12-15 02:56（北京时间）发布并附 $0.00 / FREE TILL DEC 31 配图；X 博主 @QQTeng 12/15 06:37 羊毛清单第 6 条、aihr 日报48、赛博鸡蛋 556 号条目均列出，且都写明仅国际版。历史各期未收录。",
+      "reason": "OpenCode 官方 X 账号 12-15 20:03（北京时间）宣布，官方文档价格表确认 deepseek-v4.1-flash-free 全部 Free；赛博鸡蛋 559 号条目、aihr 日报49、X 博主 @Su6689 12/16 羊毛日报等均列出。历史各期未收录。",
       "tags": [
-        "WorkBuddy",
+        "OpenCode",
         "DeepSeek",
         "DeepSeek V4.1 Flash",
         "限时免费",
-        "AI办公",
-        "海外"
+        "AI编程",
+        "免费模型"
       ],
       "sources": [
         {
-          "title": "DeepSeek-V4.1-Flash-1214 is now live on WorkBuddy, and FREE through the end of December! Receipt attached.",
-          "url": "https://x.com/WorkBuddy_AI/status/2132550219271479469",
-          "publisher": "WorkBuddy 官方 X 账号 @WorkBuddy_AI",
-          "published": "2026-12-15 02:56（北京时间）",
+          "title": "DeepSeek V4.1 Flash 1214 is now free in OpenCode",
+          "url": "https://x.com/opencode/status/2132808706794668426",
+          "publisher": "OpenCode 官方 X 账号 @opencode",
+          "published": "2026-12-15 20:03（北京时间）",
           "kind": "official",
-          "checked": "2026-12-15"
+          "checked": "2026-12-16"
         },
         {
-          "title": "WorkBuddy 国际版官网",
-          "url": "https://www.workbuddy.ai/",
-          "publisher": "WorkBuddy",
-          "published": "官网首页未写本次活动信息；活动以官方 X 公告和客户端显示为准",
+          "title": "Console models | OpenCode（Pricing 表：DeepSeek V4.1 Flash Free 输入/输出/缓存读取均为 Free；Free models 一节写明 limited time）",
+          "url": "https://opencode.ai/docs/console/models/",
+          "publisher": "OpenCode 官方文档",
+          "published": "文档未标发布日期",
           "kind": "official",
-          "checked": "2026-12-15"
+          "checked": "2026-12-16"
         },
         {
-          "title": "12月15日 AI 羊毛清单（第 6 条：WorkBuddy 国际版 DeepSeek V4.1 Flash 免费到 12 月 31 日）",
-          "url": "https://x.com/QQTeng/status/2132605938591039863",
-          "publisher": "X 博主 @QQTeng",
-          "published": "2026-12-15 06:37（北京时间）",
-          "kind": "community",
-          "checked": "2026-12-15"
-        },
-        {
-          "title": "WorkBuddy 国际版 DeepSeek V4.1 Flash 1214 版免费至 12 月 31 日",
-          "url": "https://jidan.si/free/556-workbuddy-deepseek-v41-flash-1214-free-dec-31",
+          "title": "OpenCode DeepSeek V4.1 Flash 1214 版限时免费，100 万上下文写代码",
+          "url": "https://jidan.si/free/559-opencode-deepseek-v41-flash-1214-free",
           "publisher": "赛博鸡蛋",
-          "published": "页面标注更新 2026-12-14",
+          "published": "页面标注发布 2026-12-15 20:37（北京时间）",
           "kind": "community",
-          "checked": "2026-12-15"
+          "checked": "2026-12-16"
+        },
+        {
+          "title": "AI薅羊毛日报49：Linen AI今日收官、TRAE Kuka-T明日中午下线（今日新增列 OpenCode DeepSeek V4.1 Flash 1214 版）",
+          "url": "https://www.aihr.wang/21819.html",
+          "publisher": "AI工具网 aihr.wang",
+          "published": "2026-12-16 日报",
+          "kind": "community",
+          "checked": "2026-12-16"
         }
       ],
-      "source_url": "https://x.com/WorkBuddy_AI/status/2132550219271479469",
-      "claim_howto": "登录 WorkBuddy 国际版客户端或 Web → 模型列表选 DeepSeek V4.1 Flash → 免费期内使用不消耗积分，至 12/31。"
+      "source_url": "https://x.com/opencode/status/2132808706794668426",
+      "claim_howto": "安装 OpenCode → /connect 选 OpenCode 并登录 → /models 选 DeepSeek V4.1 Flash Free → 限免期内使用不计费（官方未写截止）。"
     },
     {
       "rank": 2,
-      "name": "TRAE 中国版 Agent Team：中国版会员限时免费使用 Agent Team 功能，2026-12-14 00:00 至 12-20 23:59",
-      "type": "限时促销",
-      "provider": "字节跳动（TRAE 中国版）",
-      "region": "国内",
+      "name": "Sakana Code 上线活动：从 Sakana Code 登录 Sakana API Platform 即送 $10 Credits，先到先得前 5,000 个账号，至 2027-01-31 23:59（日本时间）",
+      "type": "免费额度",
+      "provider": "Sakana AI（Sakana Code / Sakana API Platform）",
+      "region": "全球",
       "origin": "官方",
-      "summary": "2026年12月15日核验，TRAE 官方中文社区于 2026-12-14 12:33（北京时间）发布「【有奖测评送 Ultra】TRAE『Agent Team』上线」，其中写明「上新福利：2026 年 12 月 14 日 00:00 至 12 月 20 日 23:59，TRAE 中国版会员可免费使用 Agent Team 功能。功能正在逐步放量，请更新至最新版本体验。」Agent Team 让用户按项目组建 Agent 团队，由「团队助理」统筹产品、设计、研发、测试等专业 Agent，并可用 Agent Flow 串联步骤、在云端持续执行。使用入口：打开最新版 TRAE，在 Agent 模式中切换至「Agent Team」。注意：官方写的是「中国版会员」，免费用户是否可用未写明；该帖同时包含发帖测评送奖活动（投稿 12/14–12/27），本条只涉及会员限免，不涉及测评投稿。",
-      "value": "TRAE 中国版会员在 12/14–12/20 期间免费使用新上线的 Agent Team 功能（一周）",
-      "deadline": "2026-12-20 23:59（北京时间）",
-      "cost": "Agent Team 功能在限免期内对会员免费；需已是 TRAE 中国版会员（会员本身为付费套餐）。",
+      "summary": "2026年12月16日核验，Sakana AI 官方博客于 2026-12-15 发布开源编码 Agent「Sakana Code」与编排模型 Fugu Max v2，博客写明「we're offering $10 in credits for a limited time until January 31, 2027 (while supplies last)」。Sakana Code 官方产品页「About the launch credits」写明：2026 年 12 月 15 日至 2027 年 1 月 31 日 23:59（日本时间，即北京时间 22:59）期间，从 Sakana Code 登录 Sakana API Platform 且符合官方条件的账号，每账号一次性获得 $10 Credits，新老账号均可；先到先得前 5,000 个账号，满额提前结束；额度自发放起 1 个月有效，计入 console.sakana.ai 的账号余额；资格由 Sakana AI 判定，官方不保证说明判定标准。客户端：桌面版仅 macOS，CLI 支持 macOS 与 Linux，暂无 Windows 版。应用与 CLI 免费，模型用量按量计费；Fugu Max v2 价格为每百万 Token 输入 $1、输出 $4.5、缓存输入 $0.1。",
+      "value": "符合条件的账号可获 $10 Sakana API Credits，可用于 Sakana Code 默认模型 Fugu Max v2 等模型用量",
+      "deadline": "2027-01-31 22:59（北京时间；即 2027-01-31 23:59 日本时间），先到先得前 5,000 个账号，满额提前结束；额度自发放起 1 个月有效",
+      "cost": "应用与 CLI 免费；登录送 $10 Credits，额度用完后按量计费。官方页未写明注册是否需要绑卡。",
       "difficulty": 2,
-      "threshold": "需为 TRAE 中国版会员，并更新到最新版本；功能逐步放量，暂时看不到入口可稍后再试。不要为了体验而冲动购买会员。",
-      "time": "更新客户端并切换到 Agent Team 约 5–10 分钟。",
-      "fit": "已订阅 TRAE 中国版会员、想体验多 Agent 协作开发的开发者和产品人员。",
-      "why": "官方社区帖 12-14 12:33（北京时间）发布，晚于 12-14 基线生成时间 09:56；Agent Team 为 12/14 新上线功能，会员限免窗口到 12/20。历史各期未收录 TRAE Agent Team。",
+      "threshold": "需有 macOS（桌面版或 CLI）或 Linux（CLI）；必须从 Sakana Code 登录才会发放，只在网站注册不一定到账；先到先得 5,000 个账号；资格由官方判定。",
+      "time": "安装、登录并查看余额约 10 分钟。",
+      "fit": "想低成本体验新开源编码 Agent 的开发者；macOS / Linux 用户。",
+      "why": "Sakana AI 12-15 发布 Sakana Code 并同步推出登录送 $10 活动（官方 X 英文发布帖为 12-15 09:43 北京时间），历史各期（11-01 至 12-15）均未收录 Sakana；12-15 基线未收录，当前仍有效。",
       "steps": [
-        "打开 TRAE 官方中文社区公告 https://forum.trae.cn/t/612674 ，核对「上新福利」一段的时间和「中国版会员」范围",
-        "确认自己的账号是 TRAE 中国版会员，并把 TRAE 更新到最新版本",
-        "在 Agent 模式中切换至「Agent Team」",
-        "向团队助理说明项目背景、目标和验收要求，按需配置产品、设计、研发、测试等角色",
-        "用一个真实小任务跑通一次 Agent Flow，12/20 23:59 前完成体验"
+        "打开 Sakana Code 官方页 https://sakana.ai/code/ ，阅读「About the launch credits」中的时间、5,000 名额和 1 个月有效期",
+        "下载 macOS 桌面版，或在 macOS / Linux 上运行官方安装命令 curl -fsSL https://dl.code.sakana.ai/cli/install.sh | sh",
+        "打开 Sakana Code，用 Sakana API Platform 账号登录；没有账号先注册",
+        "登录 console.sakana.ai 查看余额是否到账 $10 Credits",
+        "在 Sakana Code 中用默认模型 Fugu Max v2 跑一个真实小任务，额度按用量抵扣",
+        "记下额度发放后 1 个月的有效期，过期前用完；额度未到账时不要急于充值"
       ],
-      "risk": "仅面向已付费的中国版会员，免费用户未必可用；功能逐步放量，部分账号可能暂时看不到入口；限免结束后的计费方式官方未在该帖说明。不要为薅这一周福利而新购会员。不承诺能领到或省多少。",
+      "risk": "先到先得前 5,000 个账号，可能提前结束；资格由官方判定且不解释标准，不保证每个账号都能拿到；必须从 Sakana Code 登录，暂无 Windows 版；额度 1 个月后过期。不承诺能领到或省多少。",
       "risk_level": "低",
-      "reason": "TRAE 官方中文社区公告明确写出会员限免时间段；凤凰网（12/14 16:15）、量子位等报道 TRAE 12/14 上线 Agent Team 并推出一周会员限免。受众仅限会员，价值弱于面向大众的免费额度，故排第 2。",
+      "reason": "Sakana 官方产品页和官方博客均写明 $10 Credits 活动规则与截止；X 博主 @QQTeng 12/16 07:32 羊毛清单第 4 条、赛博鸡蛋 560 号条目、aihr 日报49 均列出。历史各期未收录。",
       "tags": [
-        "TRAE",
-        "Agent Team",
-        "字节跳动",
-        "会员限免",
+        "Sakana AI",
+        "Sakana Code",
+        "Fugu Max v2",
+        "免费额度",
         "AI编程",
-        "国内"
+        "开源Agent"
       ],
       "sources": [
         {
-          "title": "【有奖测评送 Ultra】TRAE「Agent Team」上线｜晒出你的超级开发团队（含「上新福利」：12/14 00:00–12/20 23:59 中国版会员免费使用 Agent Team）",
-          "url": "https://forum.trae.cn/t/612674",
-          "publisher": "TRAE 官方中文社区",
-          "published": "2026-12-14 12:33（北京时间）",
+          "title": "Sakana Code 官方产品页（About the launch credits：$10、每账号一次、至 2027-01-31 23:59 JST、前 5,000 个账号）",
+          "url": "https://sakana.ai/code/",
+          "publisher": "Sakana AI",
+          "published": "活动期 2026-12-15 起",
           "kind": "official",
-          "checked": "2026-12-15"
+          "checked": "2026-12-16"
         },
         {
-          "title": "一个人也能组建 AI 开发团队，TRAE 上线 Agent Team",
-          "url": "https://baby.ifeng.com/c/8yqoyPrAy9i",
-          "publisher": "凤凰网（华夏早报）",
-          "published": "2026-12-14 16:15（北京时间）",
-          "kind": "news",
-          "checked": "2026-12-15"
+          "title": "Sakana Code and Fugu Max v2: Closing the Loop for Evolving Agents",
+          "url": "https://sakana.ai/sakana-code-release/",
+          "publisher": "Sakana AI 官方博客",
+          "published": "2026-12-15",
+          "kind": "official",
+          "checked": "2026-12-16"
+        },
+        {
+          "title": "12月16日 AI 羊毛清单（第 4 条：Sakana Code 上线送 $10 额度，前 5000 名）",
+          "url": "https://x.com/QQTeng/status/2132982063431405834",
+          "publisher": "X 博主 @QQTeng",
+          "published": "2026-12-16 07:32（北京时间）",
+          "kind": "community",
+          "checked": "2026-12-16"
+        },
+        {
+          "title": "Sakana Code 登录送 10 美元 Credits，免费试用 Fugu Max v2，先到先得 5,000 个账号",
+          "url": "https://jidan.si/free/560-sakana-code-login-10-usd-credits-fugu-max-v2",
+          "publisher": "赛博鸡蛋",
+          "published": "页面标注发布 2026-12-15 22:45（北京时间）",
+          "kind": "community",
+          "checked": "2026-12-16"
         }
       ],
-      "source_url": "https://forum.trae.cn/t/612674",
-      "claim_howto": "TRAE 中国版会员更新到最新版 → Agent 模式切换到「Agent Team」→ 限免期内使用，至 12/20 23:59。"
+      "source_url": "https://sakana.ai/code/",
+      "claim_howto": "安装 Sakana Code（macOS 桌面版或 macOS/Linux CLI）→ 用 Sakana API Platform 账号从 Sakana Code 登录 → 符合条件即发放 $10 Credits，在 console.sakana.ai 查看。"
+    },
+    {
+      "rank": 3,
+      "name": "Vercel AI Gateway：QuiverAI Arrow 2.5（SVG 矢量图生成）免费至 2026-12-18（模型 ID quiverai/arrow-2.5）",
+      "type": "免费额度",
+      "provider": "Vercel（AI Gateway）/ QuiverAI",
+      "region": "全球",
+      "origin": "官方",
+      "summary": "2026年12月16日核验，Vercel 官方 Changelog 于 15 Dec 2026 发布「QuiverAI Arrow 2.5 and Arrow 2.5 Telos now available on AI Gateway for free」，正文写明「Arrow 2.5 is free through Friday, December 18, 2026.」两款均为预览模型，可从文字、图片或已有 SVG 代码生成、编辑、矢量化 SVG 并做动画。AI Gateway 模型页显示 Arrow 2.5 当前在 Vercel AI Gateway 上 no usage charge，上下文 131K，单次最多输出约 66K Token。同批上线的 Arrow 2.5 Telos 为更高精细度版本，Changelog 只写 Arrow 2.5 免费，Telos 不在免费范围内。使用方式：登录 Vercel，在 AI Gateway 创建 API Key，调用时模型名填 quiverai/arrow-2.5；也可先在模型页 Playground 试用。",
+      "value": "通过 Vercel AI Gateway 免费调用 Arrow 2.5 生成可编辑 SVG 图标、插图，至 12/18",
+      "deadline": "2026-12-18（官方写 through Friday, December 18, 2026，未写具体时刻与时区）",
+      "cost": "Arrow 2.5 免费期内在 AI Gateway 上无使用费；Arrow 2.5 Telos 按量收费。免费期后 Arrow 2.5 按模型页价格计费。",
+      "difficulty": 2,
+      "threshold": "需注册/登录 Vercel 账号并创建 AI Gateway API Key；仅 Arrow 2.5 免费。",
+      "time": "创建 Key 并跑通一次调用约 10–15 分钟。",
+      "fit": "需要批量做图标、插图、界面矢量素材的设计、前端和内容创作者。",
+      "why": "Vercel 官方 Changelog 标注 15 Dec 2026 发布 Arrow 2.5，免费至 12/18；12-15 基线未收录，历史各期（11-01 至 12-15）未收录 QuiverAI；当前仍有效，窗口只剩约 2 天。",
+      "steps": [
+        "打开 Vercel 官方 Changelog https://vercel.com/changelog/quiverai-arrow-2-5-and-arrow-2-5-telos-now-available-on-ai-gateway-for-free ，确认「Arrow 2.5 is free through Friday, December 18, 2026」",
+        "登录 Vercel，打开模型页 https://vercel.com/ai-gateway/models/quiverai/arrow-2.5 ，确认价格显示 Free，可先在 Playground 试用",
+        "在 AI Gateway 创建 API Key",
+        "调用时模型名填 quiverai/arrow-2.5，输入文字描述或参考图片/SVG 生成 SVG",
+        "也可运行 npx vercel@latest ai-gateway setup，在 Claude Code、Codex 或 Cursor 中选择该模型",
+        "12/18 前完成需要的图标素材；之后如继续使用先看模型页价格"
+      ],
+      "risk": "免费窗口只到 12/18，官方未写具体时刻；只覆盖 Arrow 2.5，Telos 收费；预览模型输出质量可能不稳定。不要把 Key 泄露或共享。不承诺能领到或省多少。",
+      "risk_level": "低",
+      "reason": "Vercel 官方 Changelog 与模型页均确认 Arrow 2.5 免费；赛博鸡蛋 563 号条目、aihr 日报49 列出。用途偏 SVG 图标生成，受众窄于通用大模型，故排第 3。",
+      "tags": [
+        "Vercel AI Gateway",
+        "QuiverAI",
+        "SVG",
+        "图标生成",
+        "限时免费",
+        "API"
+      ],
+      "sources": [
+        {
+          "title": "QuiverAI Arrow 2.5 and Arrow 2.5 Telos now available on AI Gateway for free",
+          "url": "https://vercel.com/changelog/quiverai-arrow-2-5-and-arrow-2-5-telos-now-available-on-ai-gateway-for-free",
+          "publisher": "Vercel Changelog",
+          "published": "15 Dec 2026",
+          "kind": "official",
+          "checked": "2026-12-16"
+        },
+        {
+          "title": "Arrow 2.5 - QuiverAI（模型页：no usage charge on Vercel AI Gateway）",
+          "url": "https://vercel.com/ai-gateway/models/quiverai/arrow-2.5",
+          "publisher": "Vercel AI Gateway",
+          "published": "模型页写明 Arrow 2.5 发布于 December 15, 2026",
+          "kind": "official",
+          "checked": "2026-12-16"
+        },
+        {
+          "title": "Vercel AI 网关免费开放 QuiverAI Arrow 2.5 生成 SVG 图标至 12 月 18 日",
+          "url": "https://jidan.si/free/563-vercel-ai-gateway-quiverai-arrow-2-5-free-dec-18",
+          "publisher": "赛博鸡蛋",
+          "published": "页面标注发布 2026-12-16 07:00（北京时间）",
+          "kind": "community",
+          "checked": "2026-12-16"
+        }
+      ],
+      "source_url": "https://vercel.com/changelog/quiverai-arrow-2-5-and-arrow-2-5-telos-now-available-on-ai-gateway-for-free",
+      "claim_howto": "登录 Vercel → 创建 AI Gateway API Key → 模型名填 quiverai/arrow-2.5 → 免费至 12/18。"
+    },
+    {
+      "rank": 4,
+      "name": "Qoder Bot 限时体验：Qoder / Qoder CN 个人版与企业版订阅用户可领 1,000 Qoder Bot 专属 Credits，领取与使用均截至 2026-12-17 23:59",
+      "type": "Token福利",
+      "provider": "Qoder（阿里）",
+      "region": "全球",
+      "origin": "官方",
+      "summary": "2026年12月16日核验，Qoder 官方文档「Qoder Bot limited-time free trial」写明：2026 年 12 月 2 日 10:00 至 12 月 17 日 23:59（新加坡时间 UTC+8），Qoder 向所有个人和企业订阅用户提供 1,000 Qoder Bot Credits 体验该功能，领取与使用截止时间相同。Qoder CN 文档同页写明同期向 Qoder CN 个人订阅用户、Teams 及 Enterprise 订阅用户提供 1,000 Qoder Bot 专属 Credits。资格为个人、Teams、Enterprise 订阅用户；这 1,000 Credits 只适用于 Qoder Bot 自己执行的任务，Qoder Bot 委派给 Qoder 或 Qoder Cloud Agents 的任务不能使用；企业订阅用户的 Qoder Bot 默认关闭，需管理员在后台开启后才下发。领取方式：更新 Qoder 到最新版，打开头像菜单进入权益中心领取，然后创建 Bot 发起会话。活动期内新订阅或升级也可领取。",
+      "value": "订阅用户获 1,000 Qoder Bot 专属 Credits，用于体验云端 7×24 在线的 Qoder Bot",
+      "deadline": "2026-12-17 23:59（北京时间，官方写新加坡时间 UTC+8；领取与使用同截止）",
+      "cost": "Credits 免费领取，但需已是 Qoder 个人或企业订阅用户。",
+      "difficulty": 2,
+      "threshold": "仅限 Qoder / Qoder CN 的个人、Teams、Enterprise 订阅用户；非订阅用户不可领。不要为领这 1,000 Credits 而新购订阅。",
+      "time": "更新客户端并领取约 5 分钟。",
+      "fit": "已订阅 Qoder 的开发者和团队，想体验云端常驻 Agent。",
+      "why": "活动 12-02 开始，但历史各期（11-01 至 12-15）均未收录 Qoder Bot Credits；当前仍有效，12/17 23:59 截止，剩约 1 天半。",
+      "steps": [
+        "打开 Qoder 官方文档 https://docs.qoder.com/events/qbot （国内版见 https://docs.qoder.cn/events/qbot ），核对活动时间与订阅用户资格",
+        "确认自己的账号是 Qoder 个人、Teams 或 Enterprise 订阅用户",
+        "把 Qoder 更新到最新版本，打开头像菜单进入权益中心（benefits center）领取 1,000 Qoder Bot Credits",
+        "创建 Bot 并发起会话，Qoder Bot 会优先消耗这些专属 Credits",
+        "12/17 23:59 前用完；注意委派给 Qoder 客户端或 Cloud Agents 的任务不能使用这些 Credits"
+      ],
+      "risk": "仅订阅用户可领；Credits 只能用于 Qoder Bot 自身任务，领取与使用都在 12/17 23:59 截止；企业用户需管理员先开启 Qoder Bot。不要为薅福利冲动订阅。不承诺能领到或省多少。",
+      "risk_level": "低",
+      "reason": "Qoder 官方文档（国际版与 CN 版）写明活动规则和截止；X 博主 @QQTeng 12/16 羊毛清单第 3 条、AI羊毛站、aihr 日报49 均列出。受众限订阅用户且明天截止，故排第 4。",
+      "tags": [
+        "Qoder",
+        "Qoder Bot",
+        "Credits",
+        "订阅附赠",
+        "AI编程",
+        "限时"
+      ],
+      "sources": [
+        {
+          "title": "Qoder Bot limited-time free trial",
+          "url": "https://docs.qoder.com/events/qbot",
+          "publisher": "Qoder 官方文档",
+          "published": "活动期 2026-12-02 10:00 至 12-17 23:59（UTC+8）",
+          "kind": "official",
+          "checked": "2026-12-16"
+        },
+        {
+          "title": "Qoder Bot 限时体验（Qoder CN 文档）",
+          "url": "https://docs.qoder.cn/events/qbot",
+          "publisher": "Qoder CN 官方文档",
+          "published": "活动期 2026-12-02 10:00 至 12-17 23:59",
+          "kind": "official",
+          "checked": "2026-12-16"
+        },
+        {
+          "title": "12月16日 AI 羊毛清单（第 3 条：Qoder Bot 送 1000 专属 Credits）",
+          "url": "https://x.com/QQTeng/status/2132982063431405834",
+          "publisher": "X 博主 @QQTeng",
+          "published": "2026-12-16 07:32（北京时间）",
+          "kind": "community",
+          "checked": "2026-12-16"
+        },
+        {
+          "title": "Qoder订阅用户：送1000积分",
+          "url": "https://aiyangmaozhan.com/offer/qoder-subscriber-1000-points",
+          "publisher": "AI羊毛站",
+          "published": "页面标注最后更新 2026-12-16",
+          "kind": "community",
+          "checked": "2026-12-16"
+        }
+      ],
+      "source_url": "https://docs.qoder.com/events/qbot",
+      "claim_howto": "Qoder 订阅用户更新到最新版 → 头像菜单 → 权益中心领取 1,000 Qoder Bot Credits → 12/17 23:59 前在 Qoder Bot 中用完。"
+    },
+    {
+      "rank": 5,
+      "name": "LangSmith Plus：新用户 1 个 Plus 席位免费至 2026-12-31 23:59:59 UTC（北京时间 2027-01-01 07:59:59）",
+      "type": "限时促销",
+      "provider": "LangChain（LangSmith）",
+      "region": "全球",
+      "origin": "官方",
+      "summary": "2026年12月16日核验，LangSmith 官方定价页顶部横幅写明「New: LangSmith Managed Agents. The simplest way to build and deploy persistent agents. New users can build for free through 12/31.」，Plus 档（$39 / seat per month）下标注「Free for new users until 12/31」。LangSmith Cloud 更新日志写明「Free Plus seats now end at 2026-12-31 23:59:59 UTC for every organization, so the December promo no longer runs into January.」即免费席位统一在北京时间 2027-01-01 07:59:59 结束，1 月起按席位正常计费。赛博鸡蛋 558 号条目补充：活动面向 12 月 7 日至 31 日新升级 Plus 的用户，含 1 个免费席位；含 Engine 的 Plus 套餐另有 Engine 每月免费 1,000 LSU 至 12/31；超出包含额度的轨迹、Agent Server 等用量仍按量计费。",
+      "value": "新用户可免费使用 1 个 LangSmith Plus 席位（原价 $39/席位/月）至 12/31，体验 Agent 追踪、评测与托管 Agent",
+      "deadline": "2027-01-01 07:59:59（北京时间；即 2026-12-31 23:59:59 UTC）",
+      "cost": "免费期内免 1 个 Plus 席位费；超出包含额度的用量按量计费；免费期结束后按正常价格续费。",
+      "difficulty": 2,
+      "threshold": "仅限新用户/新升级 Plus；需注册 LangSmith 并升级到 Plus。注意免费期结束后的自动续费，不用就提前取消。",
+      "time": "注册并升级约 10 分钟。",
+      "fit": "做 Agent 应用、需要追踪和评测 Agent 运行的开发者。",
+      "why": "活动约 12-07 起，但历史各期（11-01 至 12-15）均未收录 LangSmith；当前仍有效至 12/31。",
+      "steps": [
+        "打开 LangSmith 官方定价页 https://www.langchain.com/pricing ，确认横幅「New users can build for free through 12/31」和 Plus 档「Free for new users until 12/31」",
+        "注册或登录 LangSmith 账号",
+        "升级到 Plus，确认账单中少计 1 个席位",
+        "用它追踪、评测自己的 Agent，或试用 Managed Agents",
+        "在 12/31 前决定是否续费；不续费就提前取消，避免 1 月自动扣费"
+      ],
+      "risk": "仅新用户适用；只免席位费，超量用量仍计费；免费期结束后会按正常价格计费，需留意自动续费；升级可能需要绑定支付方式，以页面为准。不承诺能领到或省多少。",
+      "risk_level": "中",
+      "reason": "LangSmith 官方定价页和更新日志写明新用户 Plus 免费至 12/31 及统一截止时刻；赛博鸡蛋 558 号条目、aihr 日报49 列出。面向开发者、且有续费风险，故排第 5。",
+      "tags": [
+        "LangSmith",
+        "LangChain",
+        "Plus",
+        "免费试用",
+        "Agent开发",
+        "限时"
+      ],
+      "sources": [
+        {
+          "title": "LangSmith Plans and Pricing（New users can build for free through 12/31；Plus：Free for new users until 12/31）",
+          "url": "https://www.langchain.com/pricing",
+          "publisher": "LangChain 官方定价页",
+          "published": "页面未标发布日期",
+          "kind": "official",
+          "checked": "2026-12-16"
+        },
+        {
+          "title": "LangSmith Cloud changelog（Free Plus seats now end at 2026-12-31 23:59:59 UTC）",
+          "url": "https://docs.langchain.com/langsmith/changelog",
+          "publisher": "LangChain 官方文档",
+          "published": "更新日志未单独标注该条日期",
+          "kind": "official",
+          "checked": "2026-12-16"
+        },
+        {
+          "title": "LangSmith Plus 新用户免费用到年底，Engine 每月免费 1,000 LSU",
+          "url": "https://jidan.si/free/558-langsmith-plus-free-seat-engine-1000-lsu-year-end",
+          "publisher": "赛博鸡蛋",
+          "published": "页面标注发布 2026-12-15 13:02（北京时间）",
+          "kind": "community",
+          "checked": "2026-12-16"
+        }
+      ],
+      "source_url": "https://www.langchain.com/pricing",
+      "claim_howto": "注册 LangSmith → 升级 Plus → 新用户 1 个席位免费至 2026-12-31 23:59:59 UTC → 不续费提前取消。"
+    },
+    {
+      "rank": 6,
+      "name": "GitHub Copilot 代码审查假期优惠：自动触发的 Adaptive 级别代码审查用量减免 30%，2026-12-15 00:00 至 12-31 23:59:59（太平洋时间）",
+      "type": "订阅折扣",
+      "provider": "GitHub（Copilot）",
+      "region": "全球",
+      "origin": "官方",
+      "summary": "2026年12月16日核验，GitHub Docs 促销条款页「Copilot code review holiday offer: 30% off automatic Adaptive reviews」写明：From 12:00 a.m. December 15, 2026 through 11:59:59 p.m. December 31, 2026, Pacific Time，符合条件的自动 Copilot 代码审查在 Adaptive 强度下获得 30% off。折扣自动生效，无需报名；减免的是每次符合条件审查记录的 AI credits（或按套餐为 premium requests），在套餐费率之前先减 30%。符合条件的自动审查指由 ruleset 或个人自动审查设置（含新推送触发的审查）请求的审查；手动请求的审查、Lite / Balanced / Max 强度的审查不符合。仅适用于 GitHub.com 和 GHE.com，不适用于 GitHub Enterprise Server。订阅费、Actions 分钟等不打折。官方提示页面上的活动提示按钮会修改真实设置（如开启新推送审查），且 12/31 后不会自动恢复，可能导致用量增加，30% off 不保证账单更低。",
+      "value": "已开启自动 Adaptive 代码审查的 Copilot 用户，这部分审查用量在 12/15–12/31 自动减免 30%",
+      "deadline": "2027-01-01 15:59:59（北京时间；即 2026-12-31 23:59:59 太平洋时间）",
+      "cost": "无额外费用；仅对符合条件的自动 Adaptive 审查用量减免 30%，需本身使用按量计费的 Copilot 代码审查。",
+      "difficulty": 2,
+      "threshold": "需已使用 Copilot 代码审查，且审查为自动触发、有效强度为 Adaptive；手动审查和其他强度不享受。",
+      "time": "核对设置约 5–10 分钟。",
+      "fit": "团队或个人已在用 Copilot 自动代码审查的开发者。",
+      "why": "优惠自 12-15 00:00 太平洋时间（北京时间 12-15 16:00）开始，晚于 12-15 基线生成时间 09:44；历史各期未收录该代码审查优惠（11-24 收录的是 Copilot 使用 Fusion 的模型费 7 折，属不同活动）。",
+      "steps": [
+        "打开 GitHub Docs 条款页 https://docs.github.com/en/site-policy/promotional-discount-terms/copilot-code-review-holiday-promotion-2026 ，核对时间、Adaptive 与自动审查条件",
+        "检查仓库或组织是否已开启自动 Copilot 代码审查（ruleset 或个人自动审查设置）",
+        "确认相关审查的有效强度为 Adaptive；已保存为 Lite / Balanced / Max 的 PR 不会因此变为 Adaptive",
+        "不要随意点击会改设置的活动提示按钮，它们可能开启新推送审查并增加用量，且 12/31 后不会自动恢复",
+        "在账单或用量中查看审查记录的 AI credits 是否减少"
+      ],
+      "risk": "只覆盖自动触发的 Adaptive 审查，适用范围窄；活动提示按钮会改变真实设置并可能增加总用量；官方可调整或提前结束活动。不承诺能领到或省多少。",
+      "risk_level": "低",
+      "reason": "GitHub 官方条款页写明折扣范围与时间；赛博鸡蛋 561 号条目、aihr 日报49 列出。属于用量折扣且受众窄，故排第 6。",
+      "tags": [
+        "GitHub Copilot",
+        "代码审查",
+        "订阅折扣",
+        "Adaptive",
+        "AI编程",
+        "限时"
+      ],
+      "sources": [
+        {
+          "title": "Copilot code review holiday offer: 30% off automatic Adaptive reviews",
+          "url": "https://docs.github.com/en/site-policy/promotional-discount-terms/copilot-code-review-holiday-promotion-2026",
+          "publisher": "GitHub Docs",
+          "published": "优惠期 2026-12-15 00:00 至 12-31 23:59:59 PT",
+          "kind": "official",
+          "checked": "2026-12-16"
+        },
+        {
+          "title": "GitHub Copilot 自动代码审查 7 折：Adaptive 级别用量减免 30% 至年底",
+          "url": "https://jidan.si/free/561-github-copilot-automatic-adaptive-code-review-30-off-dec2026",
+          "publisher": "赛博鸡蛋",
+          "published": "页面标注发布 2026-12-16 01:15（北京时间）",
+          "kind": "community",
+          "checked": "2026-12-16"
+        }
+      ],
+      "source_url": "https://docs.github.com/en/site-policy/promotional-discount-terms/copilot-code-review-holiday-promotion-2026",
+      "claim_howto": "无需报名：已开启的自动 Adaptive Copilot 代码审查在 12/15–12/31（PT）自动减免 30% 用量。"
     }
   ]
 }
