@@ -2,9 +2,9 @@
   "site": "出海小站练站营",
   "url": "https://yuanqingsong2024.github.io/gefei-quest/",
   "schema": 1,
-  "generatedAt": "2026-12-16T00:36:02.294Z",
-  "latestId": 141,
-  "latestDate": "2026-12-16",
+  "generatedAt": "2026-12-17T00:43:59.204Z",
+  "latestId": 142,
+  "latestDate": "2026-12-17",
   "links": {
     "stats": "https://yuanqingsong2024.github.io/gefei-quest/#me-stats",
     "changelog": "https://yuanqingsong2024.github.io/gefei-quest/#changelog",
@@ -13,6 +13,18 @@
     "rank": "https://yuanqingsong2024.github.io/gefei-quest/#war-rank"
   },
   "entries": [
+    {
+      "id": 142,
+      "date": "2026-12-17",
+      "tag": "赚钱榜",
+      "title": "每日赚钱榜 · 2026-12-17",
+      "items": [
+        "No.1 Moz Affiliate：写 SEO、关键词研究、站点审计或本地 SEO 工具教程，官方联盟页写明 Moz Pro 注册最高约350美元、Moz Local 推荐最高约250美元；申请经审核后通过 Impact 后台获取专属链接，佣金每月结算，约在产生合资格销售的月份结束后约30天支付；应避免竞价 Moz 商标词或发送未经请求的商业邮件（以官方联盟页与条款为准）",
+        "No.2 Storyblocks 投稿：申请成为 Storyblocks 投稿者，上传自己拥有版权的视频素材、动画或 After Effects 模板；官方投稿页写明 Storyblocks 是订阅制平台，会员支付月费或年费访问 Member Library，投稿者按自己内容在该库中的下载情况获得报酬；视频上传为非独家，可继续在其他渠道分发（以官方投稿页为准）",
+        "No.3 Neocities 静态托管：按官方支持者页的对比表，用免费档发布英文工具或指南静态小站做验证；官方写明免费档存储约1 GB、流量约200 GB，提供免费子域名和子域名 SSL，站点统计保留约90天；自定义域名、自定义域名 SSL 和更多站点需 Supporter 档（约5美元/月）（以官方页面为准）"
+      ],
+      "url": "https://yuanqingsong2024.github.io/gefei-quest/#war-rank"
+    },
     {
       "id": 141,
       "date": "2026-12-16",
@@ -113,42 +125,30 @@
         "No.3 Cloudflare Workers 静态资源（Static Assets）：按官方文档用 Worker 托管英文工具或指南静态小站做验证；官方计费与限制文档写明对静态资源的请求免费且不限量，存储资源不另收费；官方限制页写明 Workers 免费档每个 Worker 版本最多约2万个静态资源文件、单个文件最大约25 MiB，会调用 Worker 脚本的请求在免费档每天约10万次；自定义域名文档写明绑定自定义域名须有一个在 Cloudflare 上的活动区域（zone），由 Cloudflare 代建 DNS 记录并签发证书（以官方文档为准）"
       ],
       "url": "https://yuanqingsong2024.github.io/gefei-quest/#war-rank"
-    },
-    {
-      "id": 132,
-      "date": "2026-12-09",
-      "tag": "赚钱榜",
-      "title": "每日赚钱榜 · 2026-12-09",
-      "items": [
-        "No.1 Pressable Affiliate：写托管 WordPress 教程或评测，官方联盟页写明每位推荐成交最高约300美元佣金，并写明另加首笔付款的100%，高表现联盟另有特别奖励；跟踪 Cookie 约180天；佣金在客户购买后先保留约45天（对应约45天取消期），每月底统计后经 Impact 结算（以官方联盟页为准）",
-        "No.2 Vecteezy 投稿：上传自己拥有版权的矢量、照片或视频素材，官方投稿博客写明 Free 许可按固定费率结算：矢量与照片每约1000次下载约5美元、视频每约1000次下载约10美元；Pro 许可按订阅分成模型，先扣除支付手续费等费用，剩余部分在 Vecteezy 与投稿者之间约50/50 分成，再按该订阅用户下载中你的素材占比计算；协议非独家（以官方投稿博客为准）",
-        "No.3 EdgeOne Makers（腾讯云 EdgeOne Pages）：按官方限制文档用免费版部署英文工具或指南小站做验证；免费版最多约40个项目、每月约500次构建、同时1次构建、单次构建约20分钟超时，总存储约5 GB、单文件最大约25 MB、单项目最多约2万个文件，自定义域名最多约200个并支持免费 SSL；文档注明免费版目前面向个人作品、学习项目、创意验证和演示站，商业化后配额可能调整（以官方文档为准）"
-      ],
-      "url": "https://yuanqingsong2024.github.io/gefei-quest/#war-rank"
     }
   ],
   "rank": {
-    "date": "2026-12-16",
+    "date": "2026-12-17",
     "url": "https://yuanqingsong2024.github.io/gefei-quest/#war-rank",
     "json": "https://yuanqingsong2024.github.io/gefei-quest/data/rank.json",
     "top3": [
       {
         "rank": 1,
-        "name": "Mangools Affiliate：写关键词研究、SERP 分析或排名跟踪等 SEO 工具教程，官方联盟页写明被推荐用户每次全价付款可获最高约35%终身循环佣金（分约25%、30%、35%三档）；Cookie 约30天，用户需在点击后约30天内注册；每月通过 PayPal 结算，满约150美元可申请提现；注册免费账户即可参加，无须审核；优惠券站、直接链接到 Mangools 的 PPC 广告、自我推荐等属于禁止行为（以官方联盟页为准）",
+        "name": "Moz Affiliate：写 SEO、关键词研究、站点审计或本地 SEO 工具教程，官方联盟页写明 Moz Pro 注册最高约350美元、Moz Local 推荐最高约250美元；申请经审核后通过 Impact 后台获取专属链接，佣金每月结算，约在产生合资格销售的月份结束后约30天支付；应避免竞价 Moz 商标词或发送未经请求的商业邮件（以官方联盟页与条款为准）",
         "type": "联盟营销",
-        "source_url": "https://mangools.com/affiliate"
+        "source_url": "https://moz.com/moz-affiliate"
       },
       {
         "rank": 2,
-        "name": "Depositphotos 投稿：上传自己拥有版权的照片、插画或视频，供买家授权下载；官方投稿页写明投稿者收入取决于投稿等级，约从每次下载0.25美元起，卖出的文件越多等级和收入越高，佣金还受授权类型和购买分辨率影响；须年满约18岁（以官方投稿页为准）",
+        "name": "Storyblocks 投稿：申请成为 Storyblocks 投稿者，上传自己拥有版权的视频素材、动画或 After Effects 模板；官方投稿页写明 Storyblocks 是订阅制平台，会员支付月费或年费访问 Member Library，投稿者按自己内容在该库中的下载情况获得报酬；视频上传为非独家，可继续在其他渠道分发（以官方投稿页为准）",
         "type": "数字产品/接单",
-        "source_url": "https://www.depositphotos.com/contributors.html"
+        "source_url": "https://contributor.storyblocks.com/"
       },
       {
         "rank": 3,
-        "name": "tiiny.host 静态托管：按官方定价页用免费档上传英文工具或指南静态小站做验证；官方写明免费档约0美元/月，可放1个项目、单个项目上传上限约3 MB、每月约5000次访问、约5 GB 流量，自定义域名从 Solo 档（按年付费约13美元/月）起提供；免费链接只要每约3个月登录一次账户就会一直保留（以官方定价页为准）",
+        "name": "Neocities 静态托管：按官方支持者页的对比表，用免费档发布英文工具或指南静态小站做验证；官方写明免费档存储约1 GB、流量约200 GB，提供免费子域名和子域名 SSL，站点统计保留约90天；自定义域名、自定义域名 SSL 和更多站点需 Supporter 档（约5美元/月）（以官方页面为准）",
         "type": "出海小站",
-        "source_url": "https://www.tiiny.host/pricing/"
+        "source_url": "https://neocities.org/supporter"
       }
     ]
   }
