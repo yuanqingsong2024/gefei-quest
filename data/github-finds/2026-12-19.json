@@ -1,0 +1,126 @@
+{
+  "date": "2026-12-19",
+  "updated": "2026-12-19T10:39:20+08:00",
+  "weekday": "weekend",
+  "items": [
+    {
+      "id": "solar642-solar-flow",
+      "rank": 1,
+      "name": "Solar Flow（人民币离线优先记账 PWA：微信/支付宝账单本地导入去重 + 五桶资金分配）",
+      "category": "生活",
+      "summary": "中文原生、离线优先的个人收支管理 PWA（MIT，约 1 星，最近推送 2026-10-09，在线即用 https://solar642.github.io/solar-flow/ ）。以人民币为默认单位、金额按「分」存，无需注册登录即可在浏览器本机记账并离线使用，手机（Android Chrome / iPhone Safari）可添加到主屏幕当 App。核心能力：1）手动记账与多独立账本（新账本从 ¥0 起算，互不串账）；2）支持微信/支付宝等导出的 XLSX、XLS、CSV、OFX 账单在浏览器本地解析，先预览、改分类、按「来源标签 + 流水号」或指纹去重、识别内部转账，再确认入账；3）单一总资产基准口径，消费按顺序从「生活资金 / 未分配其他资金 / 自由资金 / 计划资金 / 紧急资金」五档扣除；4）提供日历、趋势柱状图、分类构成与月度/年度回顾，并支持单步撤销（最近 30 次）和导出账本备份；可选邮箱验证后的 Firebase 云同步。",
+      "why": "消费决策/轻理财（把微信/支付宝散落的账单快速归拢，看清这个月还能花多少）：1）周末花 10 分钟从微信和支付宝导出近一个月账单文件，在浏览器里本地导入 Solar Flow，核对预览里的内部转账和重复行后一键入账，立刻看到分类占比和月度花费趋势；2）按「生活资金 / 自由资金 / 紧急资金」设好五档资金分配，买大件前先看自由资金和生活资金还剩多少，用数据替冲动消费踩刹车。适合做成「5 分钟把微信支付宝账单做成个人财务仪表盘」图文跟做教程 + 分类对照表/资金分配比例模板包。不做任何投资或理财建议。",
+      "url": "https://github.com/Solar642/solar-flow",
+      "repo": "Solar642/solar-flow",
+      "stars": 1,
+      "tags": [
+        "消费决策",
+        "轻理财",
+        "离线记账",
+        "账单导入",
+        "微信支付宝",
+        "PWA",
+        "简体中文",
+        "MIT"
+      ],
+      "steps": [
+        "直接打开 https://solar642.github.io/solar-flow/ ，先在「账本管理」建一个测试账本并设置「总资产基准」与截至日期",
+        "从微信或支付宝导出近 30 天账单（CSV/XLSX），点「导入账单」并固定一个来源标签，核对预览中的分类与内部转账后再导入",
+        "建议保持本机离线使用，每周点一次「导出当前账本」留备份；手机端可按浏览器菜单添加到主屏幕"
+      ],
+      "risk": "早期极小项目（约 1 星、无正式 Release）。采用单一总资产口径，不维护微信/支付宝/银行卡各自余额，跨平台互转在预览时仍需人工核对。公开演示站的可选云同步走项目方配置的 Firebase 且不是端到端加密（项目管理员在技术上可访问云端记录），在意财务隐私请勿登录云同步，只用本机离线模式并定期导出备份。",
+      "sources": [
+        {
+          "title": "README.md（功能、隐私边界与数据规则）",
+          "url": "https://github.com/Solar642/solar-flow/blob/main/README.md"
+        },
+        {
+          "title": "用户指南 docs/USER_GUIDE.md（账单导入去重与总资产基准）",
+          "url": "https://github.com/Solar642/solar-flow/blob/main/docs/USER_GUIDE.md"
+        },
+        {
+          "title": "在线 PWA 体验页",
+          "url": "https://solar642.github.io/solar-flow/"
+        }
+      ]
+    },
+    {
+      "id": "jinjinov-openhabittracker",
+      "rank": 2,
+      "name": "OpenHabitTracker（中文全平台习惯+任务+笔记三合一：按超期比例打卡、不断签焦虑）",
+      "category": "生活",
+      "summary": "免费开源的个人日常管理工具，把 Markdown 笔记、带计时器的任务清单和习惯追踪合在一个界面里（GPL-3.0，约 317 星，最新发行 1.2.7，最近推送 2026-12-18）。无广告、无追踪、无需账号、无订阅内购，所有数据默认留在设备本地（仅在用户自建服务端时同步）。支持 Web PWA（https://pwa.openhabittracker.net ）以及 Windows、Linux、Android、iOS、macOS 全平台客户端，内置简体中文等 20 种语言。核心能力：1）习惯按「超期比例」而非「连续不断签」衡量（如每 10 天一次的习惯超期 2 天显示 120%），支持周一/周四、每月 1 号与 15 号、每月最后一个周五等灵活周期；2）任务支持计划时间、预计时长、子清单与倒计时器（结束响铃、计时中可调暗屏幕）；3）Markdown 笔记在列表直接渲染，免点击即可扫读；4）内置每日到期/超期汇总通知与现成模板，支持 JSON/YAML/TSV/Markdown 导入导出，以及从 Google Keep、Loop Habit Tracker、HabitNow 等迁移。",
+      "why": "早晨/日程效率（用一张页管住晨间流程、低频家务习惯和今日待办，不再因为漏一天就彻底放弃）：1）把早起后的固定动作做成带子清单和倒计时器的任务（如 15 分钟整理书桌/看日程），配合每日汇总通知，早上打开一页就能照着推进；2）把「每 3 天浇一次花」「每 10 天换床单」「每月 1 号对账」这类非每日事项建为按超期比例排序的习惯，哪项超过 100% 就先做哪项，不用靠脑子记周期。适合做成「不断签焦虑的晨间+周期家务打卡模板包（附可导入的 JSON/YAML 模板文件）」。",
+      "url": "https://github.com/Jinjinov/OpenHabitTracker",
+      "repo": "Jinjinov/OpenHabitTracker",
+      "stars": 317,
+      "tags": [
+        "早晨",
+        "日程效率",
+        "习惯打卡",
+        "待办计时器",
+        "全平台",
+        "PWA",
+        "简体中文",
+        "GPL-3.0"
+      ],
+      "steps": [
+        "打开网页版 https://pwa.openhabittracker.net （或在对应应用商店装桌面/手机端），在设置里把界面切到中文",
+        "先建 3 条核心条目：1 个带子清单的「晨间启动」任务 + 2 个按间隔天数的周期习惯（如每 7 天换床单、每 3 天运动），打开每日汇总通知",
+        "定期用内置导出功能存一份 JSON/YAML 备份到网盘或本地文件夹"
+      ],
+      "risk": "界面自定义开关极多（侧栏、统计块、筛选条都能单独开关），新手初次打开容易觉得信息偏密，建议先用默认布局跑一周再精简。跨设备自动同步需要自建服务器，普通用户建议单设备使用或靠手动导入导出 JSON/YAML 迁移。GPL-3.0 许可，做教程和配置模板包没问题，改源码闭源分发不行。",
+      "sources": [
+        {
+          "title": "README.md（功能、多平台商店与数据导入导出）",
+          "url": "https://github.com/Jinjinov/OpenHabitTracker/blob/main/README.md"
+        },
+        {
+          "title": "网页版 PWA（免安装即用）",
+          "url": "https://pwa.openhabittracker.net"
+        }
+      ]
+    },
+    {
+      "id": "secuso-privacy-friendly-shopping-list",
+      "rank": 3,
+      "name": "Privacy Friendly Shopping List（零联网权限的离线买菜与家庭采购清单）",
+      "category": "生活",
+      "summary": "由德国卡尔斯鲁厄理工学院（KIT）SECUSO 隐私友好应用团队维护的开源 Android 购物清单应用（Apache-2.0，约 66 星，最新发行 v1.2.1，最近推送 2026-12-17，F-Droid 包名 privacyfriendlyshoppinglist.secuso.org.privacyfriendlyshoppinglist，构建目标 Android 14 / targetSdk 34）。核心功能不申请联网、定位、通讯录等任何敏感权限（仅在给商品拍照时才可选请求相机权限），无广告、无统计追踪，全部清单和消费统计仅存手机本地且可随时一键彻底清空。支持建立多份独立采购清单（按超市/场景分开）、增删改商品条目与勾选状态、在不读取通讯录的前提下把清单文本分享给家人，并可通过配套的 Privacy Friendly Backup 做数据备份与换机迁移。",
+      "why": "家务/家庭琐事自动化（出门买菜和补日用品不再临时靠想，也不被带广告的清单 App 弹推送）：1）按「生鲜买菜 / 商超日用品 / 药箱补货」建 3 份常驻清单，平时家里缺什么随手记中文商品名，周末去超市直接逐项勾选；2）出门前把勾选好的清单直接以文本分享到微信家庭群，谁路过超市谁顺手买齐，避免家里重复买同一瓶酱油。适合作为「家庭采买防漏买 SOP + 常备日用品分类清单模板」的轻量工具配角。",
+      "url": "https://github.com/SecUSo/privacy-friendly-shopping-list",
+      "repo": "SecUSo/privacy-friendly-shopping-list",
+      "stars": 66,
+      "tags": [
+        "家务",
+        "家庭琐事",
+        "购物清单",
+        "买菜",
+        "零权限",
+        "离线",
+        "安卓",
+        "F-Droid",
+        "Apache-2.0"
+      ],
+      "steps": [
+        "从 F-Droid 安装 Privacy Friendly Shopping List（v1.2.1，https://f-droid.org/packages/privacyfriendlyshoppinglist.secuso.org.privacyfriendlyshoppinglist/ ）",
+        "新建「周末买菜」和「日用品补货」两份清单，把家里常买物品用中文录进去，出门采购时按清单勾选并在需要时分享文本给家人"
+      ],
+      "risk": "仅支持 Android（无 iOS 和网页版）。虽然源码里有 values-zh-rCN 目录，但仅汉化了极少数词条，界面主体仍为英文（清单名和商品名可正常填中文）。不支持多人实时云端协作同步，只适合单机使用或导出文本发给家人。另外 README 里的 Target SDK 25 已过期，实际 app/build.gradle 已升至 targetSdkVersion 34。",
+      "sources": [
+        {
+          "title": "README.md（零权限动机、备份与许可）",
+          "url": "https://github.com/SecUSo/privacy-friendly-shopping-list/blob/master/README.md"
+        },
+        {
+          "title": "F-Droid 商店页（版本 1.2.1）",
+          "url": "https://f-droid.org/packages/privacyfriendlyshoppinglist.secuso.org.privacyfriendlyshoppinglist/"
+        },
+        {
+          "title": "应用完整特性说明（fastlane full_description.txt）",
+          "url": "https://github.com/SecUSo/privacy-friendly-shopping-list/blob/master/fastlane/metadata/android/en-US/full_description.txt"
+        }
+      ]
+    }
+  ]
+}

@@ -1,212 +1,124 @@
 {
-  "date": "2026-12-16",
-  "updated": "2026-12-16T09:33:34+08:00",
-  "weekday": "weekday",
+  "date": "2026-12-19",
+  "updated": "2026-12-19T10:39:20+08:00",
+  "weekday": "weekend",
   "items": [
     {
-      "id": "ankurmans-caldrin-search-oss",
+      "id": "solar642-solar-flow",
       "rank": 1,
-      "name": "Caldrin Search 开源版（自托管 SEO + AI 可见度工作台：关键词、排名、站点审计、AI 回答监测、内容工作室与发布质检）",
-      "category": "项目",
-      "summary": "可自托管的 SEO 与 AI 可见度工作台开源版（AGPL-3.0，约 808 星，最近推送 2026-12-04 00:33 亚洲/上海，最新发行 v0.1.27）。README 说明它在自己的 Cloudflare 账号（Workers、D1、KV、R2）上运行单个项目，数据来自用户自带的服务商 Key（如 DataForSEO、模型服务商），不经过第三方计费或代理。核心能力：1）关键词研究、Google 排名追踪与本地排名网格；2）站点审计，问题按严重程度分组；3）AI 回答监测，覆盖 ChatGPT、Gemini、Google AI Overviews、Perplexity 等引擎，保留来源证据，可看可见度趋势、竞品排行和品牌印象热力图；4）Content Studio 内容工作室，源码里有简报生成、质检规则（qualityChecks.ts）和发布策略（publishPolicy.ts）；5）Change Ledger 变更台账，把已执行并发布的页面改动和后续 GSC / GA4 数据对照；6）只读 REST API（docs/API.md）和带权限范围的 MCP 服务，可导出 AI 可见度 CSV。开源版不含托管钱包与结账、托管客户登录、白标和跨客户的代理商自动化。",
-      "why": "对 autograph-ai（Vue3 + FastAPI 的 SEO/GEO 内容 SaaS：关键词研究、citability/GEO 评分、E-E-A-T、schema、多模型写作、站点审计）来说，它是同类产品里少见的可直接读源码的对照样本，覆盖从监测到写作再到发布后复盘的整条链路。可执行价值：1）对照 content/rules/qualityChecks.ts：质检分成 block（阻断）和 warn（提醒）两级，未填的占位符、没有来源的百分比或“研究表明”类说法、“we tested / customers say”这类无数据支撑的亲测或用户评价，都会阻断；标题 15–70 字符、meta 标题 ≤60、描述 70–160、内链少于 2 条、标题与已有文章相似度 ≥0.6 等只提醒。可据此检查 autograph 的 E-E-A-T / 写作评分是否把“编造经历”和“无来源数据”列为阻断项。2）对照 publishPolicy.ts：没跑过质检的版本不能批准；批准绑定具体 revision，草稿一改旧批准就失效；幂等键按“资产 + 版本 + 动作”生成，同一版本重试不会重复发布。可检查 autograph 多平台发布有没有同样的版本绑定和防重复。3）对照 ledger/rules/measurable.ts：只有已执行、已发布、有目标 URL 和执行时间的改动才进入效果衡量，草稿不算。可参考 autograph 做“发布后效果追踪”时的口径。4）对照 AI 可见度的只读 API 设计：引擎没有给出回答时，CSV 里的品牌列留空，表示“未知”而不是“未提及”；可检查 autograph 的 GEO 评分是否区分“没提到”和“没拿到回答”。不承诺排名或 AI 引用。 建议下一步：只读 qualityChecks.ts，把阻断项和提醒项整理成 autograph 写作评分的对照清单。",
-      "url": "https://github.com/ankurmans/caldrin-search-oss",
-      "repo": "ankurmans/caldrin-search-oss",
-      "stars": 808,
-      "tags": [
-        "autograph-ai",
-        "SEO",
-        "GEO",
-        "AI可见度",
-        "内容质检",
-        "发布门禁",
-        "变更台账",
-        "MCP",
-        "AGPL-3.0"
-      ],
-      "steps": [
-        "先读 src/server/features/content/rules/qualityChecks.ts 和 publishPolicy.ts，把阻断项、提醒项和批准规则整理成清单",
-        "按 README 的本地快速开始在本机跑起来（没有 .env.local 时不需要登录，只能本机用），对照 autograph 的写作评分与发布流程列差异表"
-      ],
-      "risk": "AGPL-3.0：修改后通过网络向用户提供服务时，需要向这些用户提供对应源码；autograph 若复用代码需先评估许可证，建议只借鉴设计。技术栈是 TypeScript + React + TanStack Start + Cloudflare Workers，部署依赖 Cloudflare 账号，不是 autograph 的 Vue3 + FastAPI。README 列出的已知限制：花费上限目前不统计用户或 Agent 手动发起的关键词、排名、AI 可见度查询；内置聊天 Agent 可能在未确认时改数据（自托管时聊天默认关闭）；线上服务商集成只用替身做过测试，需要用自己的 Key 验证。关键词和排名数据依赖 DataForSEO 等付费服务商。 接入成本：轻（只读源码对照）；若要本地部署体验则为中。",
-      "sources": [
-        {
-          "title": "README.md（能力范围、本地启动、已知限制、许可证）",
-          "url": "https://github.com/ankurmans/caldrin-search-oss/blob/main/README.md"
-        },
-        {
-          "title": "src/server/features/content/rules/qualityChecks.ts（内容质检规则）",
-          "url": "https://github.com/ankurmans/caldrin-search-oss/blob/main/src/server/features/content/rules/qualityChecks.ts"
-        },
-        {
-          "title": "src/server/features/content/rules/publishPolicy.ts（批准与幂等发布）",
-          "url": "https://github.com/ankurmans/caldrin-search-oss/blob/main/src/server/features/content/rules/publishPolicy.ts"
-        },
-        {
-          "title": "docs/API.md（只读 REST API）",
-          "url": "https://github.com/ankurmans/caldrin-search-oss/blob/main/docs/API.md"
-        },
-        {
-          "title": "docs/SELF_HOSTING.md（Cloudflare 自托管）",
-          "url": "https://github.com/ankurmans/caldrin-search-oss/blob/main/docs/SELF_HOSTING.md"
-        }
-      ]
-    },
-    {
-      "id": "swayingleaves-novanova-studio",
-      "rank": 2,
-      "name": "Novanova Studio（Agent 驱动的 AI 漫剧 / 短剧工作台：共享剧本 → 视觉资产 → 镜头清单 → 分镜板 → 成片导出）",
-      "category": "项目",
-      "summary": "开源的 AI 视觉创作与漫剧 / 短剧全流程平台（MIT，约 1284 星，最近推送 2026-12-15 22:01 亚洲/上海，最新发行 v1.2.1，2026-12-13）。技术栈：前端 Next.js 16 + React 19 + React Flow，后端 Java 21 + Spring Boot 3.5 + AgentScope，数据与队列用 PostgreSQL + Redis Stream，SSE 推送进度，Docker Compose 一键启动。核心能力：1）剧本创作：解析小说或灵感，生成梗概、大纲、人物关系、世界观和分集分场正文；2）漫剧创作工作台，按“生产准备 → 生产设置 → 镜头清单 → 视觉分镜板 → 视觉资产 / 声音对白 / 画布联动 / 待更新项”推进，剧本与漫剧共用一份数据；3）视觉资产支持多版本（常服、战损、夜雨等），镜头绑定具体资产版本；4）AI 拆镜头先生成草稿，审核确认后才成为正式镜头；5）分镜板有时间轴和网格板，可批量生成，导出时缺失镜头保留黑画面；6）上游变更联动：剧本修改后受影响的镜头和资产只标记“需要更新”，不自动重生成。另有无限画布、3D 导演台、失败恢复 Agent，以及用户、团队、积分计费等运营后台。",
-      "why": "对 soloforge-storyfactory（React + FastAPI 的 AI 漫剧故事工厂）是近期活跃、许可证宽松（MIT）的同类对照，适合看“剧本到镜头”的阶段设计和变更处理。可执行价值：1）对照 docs/zh-cn/using-studio/comic-drama.mdx 的“生产准备度检查”：逐项检查故事梗概、分集结构、剧本正文、主要人物、场景地点、待确认 AI 草稿，状态分为“已具备 / 建议补充 / 缺失项”，且不自动补写剧本；可检查 StoryFactory 从故事进入分镜前有没有类似的缺项提示。2）对照“待更新项”：改大纲或分集顺序会标记全部镜头与资产，改某一集或某一场只标记对应范围，用户可选“保留旧结果”或“确认更新”，确认后也只打标记、不自动重生成、不重复扣费；可评估 StoryFactory 改剧本后对已生成分镜的处理。3）对照镜头字段与审核：每个镜头记录来源集数和场次、时长、景别、构图、动作、运镜、光线、对白、引用资产版本、最终提示词和制作状态；拆分草稿必须审核确认。可参考 StoryFactory 的分镜数据结构和人工确认点。4）对照 server/config/prompts/agent-recovery.md 的失败恢复规则：只允许“调整后重试 / 原样重试 / 询问用户 / 停止”四种动作，只有提交阶段的 429 或 5xx 才原样重试，鉴权、额度、超时等一律停止；可参考 StoryFactory 生成任务失败时的重试边界。 建议下一步：只读 docs/zh-cn/using-studio/comic-drama.mdx 的“待更新项”一节，对照 StoryFactory 改剧本后的分镜处理。",
-      "url": "https://github.com/Swayingleaves/novanova-studio",
-      "repo": "Swayingleaves/novanova-studio",
-      "stars": 1284,
-      "tags": [
-        "soloforge-storyfactory",
-        "AI漫剧",
-        "短剧",
-        "分镜",
-        "视觉资产",
-        "上游变更联动",
-        "任务队列",
-        "MIT"
-      ],
-      "steps": [
-        "先读 docs/zh-cn/using-studio/comic-drama.mdx，把 8 个生产阶段、镜头字段和待更新项规则整理成一页",
-        "对照 StoryFactory 的故事 → 分镜流程，列出缺项检查、草稿审核和剧本改动后的处理差异"
-      ],
-      "risk": "后端是 Java / Spring，不是 StoryFactory 的 FastAPI，适合借鉴设计，直接集成成本高。docs-api/漫剧创作功能规格.md 里仍保留 2026-09-20 的旧状态说明（当时漫剧工作台还是占位页），而用户文档和 v1.2.x 发行说明显示漫剧工作台已重构并加入“一键出集”，以用户文档和实际部署为准。自部署需要 Docker、PostgreSQL、Redis，以及图片 / 视频模型渠道的 Key，生成会产生费用。README 有较多赞助商和官方渠道推广内容。仓库带默认管理员账号，公网部署前要改默认密码。 接入成本：中（设计对照轻；本地跑通需 Docker、数据库和模型 Key）。",
-      "sources": [
-        {
-          "title": "README.md（核心能力、架构、部署、许可证）",
-          "url": "https://github.com/Swayingleaves/novanova-studio/blob/master/README.md"
-        },
-        {
-          "title": "docs/zh-cn/using-studio/comic-drama.mdx（漫剧创作阶段与待更新项）",
-          "url": "https://github.com/Swayingleaves/novanova-studio/blob/master/docs/zh-cn/using-studio/comic-drama.mdx"
-        },
-        {
-          "title": "server/config/prompts/agent-recovery.md（失败恢复规则）",
-          "url": "https://github.com/Swayingleaves/novanova-studio/blob/master/server/config/prompts/agent-recovery.md"
-        },
-        {
-          "title": "docs-api/漫剧创作功能规格.md（功能规格，含旧状态说明）",
-          "url": "https://github.com/Swayingleaves/novanova-studio/blob/master/docs-api/%E6%BC%AB%E5%89%A7%E5%88%9B%E4%BD%9C%E5%8A%9F%E8%83%BD%E8%A7%84%E6%A0%BC.md"
-        }
-      ]
-    },
-    {
-      "id": "rlaope-oh-my-hermes",
-      "rank": 3,
-      "name": "oh-my-hermes（Hermes Agent 之上的多角色并行编排层：按任务类型分配模型、DAG 并行执行、证据分级后再报“完成”）",
-      "category": "项目",
-      "summary": "Hermes Agent 的运行层（MIT，约 6710 星，最近推送 2026-12-15 17:15 亚洲/上海，最新发行 v5.0.7，2026-12-15）。README 说明它不修改、不替换 Hermes，也不会把计划中的工作报成已完成。核心能力：1）每条执行通道按工作类别（ultrabrain、deep、visual-engineering、quick 等）选择模型链和推理强度，模型链可编辑，某个模型被拒绝时换下一个，不会悄悄降级；2）/dag-ulw 把目标拆成小节点组成的图，就绪的节点并行执行，同时运行的节点不共享写入范围，另有独立节点核对目标，失败节点修复后再汇报；3）内置一百多个 omh-* 专家技能（前端、后端、安全审查、验证关卡等），由路由按需加载；4）状态分三级：Plan · not run、Code · reported done、Test · verified，只有测试、审查或 CI 关卡真正通过才算 verified；5）长期记忆不会悄悄写入，每条候选都记录保留、拒绝或延后及原因；6）本地模型支持：检测 Ollama、llama.cpp、LM Studio 等，并处理本地模型常见的工具调用泄漏、重复循环等问题。提供自有 TUI 和 omher 桌面应用。",
-      "why": "对 star-river-dev-team 与 clawkit（Hermes 多角色 AI 研发团队 / AI 研发编排）是直接相关的对照：同样围绕 Hermes 做多角色分工，但更强调模型分配和完成证据。可执行价值：1）对照“按工作类别分配模型链”的做法，检查 star-river 各角色是否固定用同一个模型，能否按任务类型分配并设置失败时的备选模型。2）对照三级状态 Plan · not run / Code · reported done / Test · verified，检查多角色汇报里“已完成”是否区分“报告完成”和“验证通过”。3）对照 /dag-ulw 的并行约束：同时运行的节点不共享写入范围，并由独立节点核对目标，可参考并行开发任务的冲突规避和验收设计。4）对照 docs/ORCHESTRATION_PATTERNS.md 的证据规则：准备好的编排模式元数据不算运行证据，只有记录到的运行观察才能推进状态；边界违规按“取消或拒绝 → 回到检查点 → 重试”处理，并记录 rule_id 等审计信息。 建议下一步：只读 README 中的证据分级说明，对照 star-river-dev-team 的“完成”汇报口径。",
-      "url": "https://github.com/rlaope/oh-my-hermes",
-      "repo": "rlaope/oh-my-hermes",
-      "stars": 6710,
-      "tags": [
-        "star-river-dev-team",
-        "clawkit",
-        "Hermes Agent",
-        "多角色编排",
-        "DAG并行",
-        "完成证据",
-        "模型路由",
-        "MIT"
-      ],
-      "steps": [
-        "先读 README 的 What you get 和 Graph Engineering 两节，以及 docs/CAPABILITY_IMPACT.md 的证据维度表，整理模型分配、状态分级和证据规则",
-        "对照 star-river-dev-team 的角色分工与完成汇报方式，列出可借鉴的差异点"
-      ],
-      "risk": "它是 Hermes Agent 的非官方外层，需要先装好 Hermes；上游 Hermes 版本更新较快，兼容性要按实际版本确认。README 的安装方式是 curl 管道执行远程脚本，建议先下载查看再运行。docs/CAPABILITY_IMPACT.md 写明：比其他方案“更好”的结论尚未经过外部评估，原生工具是否真正加载也需要在实际会话中观察。文档量大，概念较多，上手需要时间。 接入成本：中（需已安装 Hermes Agent；只读文档对照为轻）。",
-      "sources": [
-        {
-          "title": "README.md（能力、DAG、证据分级、许可证）",
-          "url": "https://github.com/rlaope/oh-my-hermes/blob/main/README.md"
-        },
-        {
-          "title": "docs/ORCHESTRATION_PATTERNS.md（编排模式与证据规则）",
-          "url": "https://github.com/rlaope/oh-my-hermes/blob/main/docs/ORCHESTRATION_PATTERNS.md"
-        },
-        {
-          "title": "docs/CAPABILITY_IMPACT.md（能力影响与证据维度）",
-          "url": "https://github.com/rlaope/oh-my-hermes/blob/main/docs/CAPABILITY_IMPACT.md"
-        }
-      ]
-    },
-    {
-      "id": "alexanderj-carter-mycook",
-      "rank": 4,
-      "name": "MyCook（709 道家常菜一站查阅：开冰箱按食材反查、一周菜单、做菜多计时器、一键复制菜谱给 AI）",
+      "name": "Solar Flow（人民币离线优先记账 PWA：微信/支付宝账单本地导入去重 + 五桶资金分配）",
       "category": "生活",
-      "summary": "中文家常菜谱网站（MIT，约 10 星，最近推送 2026-12-15 02:25 亚洲/上海）。把 CookLikeHOC、HowToCook 等开源菜谱合并成一个“厨房桌面”，每天自动同步上游菜谱。当前规模：709 道菜谱、18 篇技巧、599 条食材反查。核心能力：1）“开冰箱”反查：勾选手头食材，匹配能做的菜；2）厨助手：问“今天吃什么”“冰箱里有鸡蛋和番茄能做什么”，先检索菜谱再由 AI 润色，给出可点的菜谱链接；3）今日推荐、随机“转一转”、一周菜单规划；4）菜谱页有难度星级、精确到克和秒的步骤，支持收藏、多计时器、打印；5）“复制给 AI”：一键把整道菜谱打包成提示词，拿到任意聊天 AI 里追问替换食材或火候；6）PWA 可装到手机主屏、离线可看，另有 MCP Server 供 AI Agent 查菜谱。有在线站，无需安装。",
-      "why": "饮食 / 厨房清库存场景（开冰箱看剩菜、决定今天吃什么、排一周菜单）。可执行：1）下班前打开在线站，进“开冰箱”勾选冰箱里剩下的两三样食材，看能做哪些菜，优先消耗快放不住的；2）周末用“一周菜单”排好下周工作日晚餐，再按菜单列采购清单，减少重复买菜和浪费；3）做菜时打开菜谱页的多计时器，同时处理煮饭、炖汤等步骤；4）点“复制给 AI”，把菜谱交给常用的聊天 AI，问“没有料酒怎么替换”“两个人吃份量怎么改”。 建议下一步：打开在线站，用冰箱里现有的两三样食材试一次“开冰箱”反查。 上手成本：轻。 适合跟做方案：适合，可做成“开冰箱 3 步定晚餐 + 一周菜单”的公众号 / 小红书跟做教程，以及一周菜单模板包。",
-      "url": "https://github.com/AlexanderJ-Carter/MyCook",
-      "repo": "AlexanderJ-Carter/MyCook",
-      "stars": 10,
+      "summary": "中文原生、离线优先的个人收支管理 PWA（MIT，约 1 星，最近推送 2026-10-09，在线即用 https://solar642.github.io/solar-flow/ ）。以人民币为默认单位、金额按「分」存，无需注册登录即可在浏览器本机记账并离线使用，手机（Android Chrome / iPhone Safari）可添加到主屏幕当 App。核心能力：1）手动记账与多独立账本（新账本从 ¥0 起算，互不串账）；2）支持微信/支付宝等导出的 XLSX、XLS、CSV、OFX 账单在浏览器本地解析，先预览、改分类、按「来源标签 + 流水号」或指纹去重、识别内部转账，再确认入账；3）单一总资产基准口径，消费按顺序从「生活资金 / 未分配其他资金 / 自由资金 / 计划资金 / 紧急资金」五档扣除；4）提供日历、趋势柱状图、分类构成与月度/年度回顾，并支持单步撤销（最近 30 次）和导出账本备份；可选邮箱验证后的 Firebase 云同步。",
+      "why": "消费决策/轻理财（把微信/支付宝散落的账单快速归拢，看清这个月还能花多少）：1）周末花 10 分钟从微信和支付宝导出近一个月账单文件，在浏览器里本地导入 Solar Flow，核对预览里的内部转账和重复行后一键入账，立刻看到分类占比和月度花费趋势；2）按「生活资金 / 自由资金 / 紧急资金」设好五档资金分配，买大件前先看自由资金和生活资金还剩多少，用数据替冲动消费踩刹车。适合做成「5 分钟把微信支付宝账单做成个人财务仪表盘」图文跟做教程 + 分类对照表/资金分配比例模板包。不做任何投资或理财建议。",
+      "url": "https://github.com/Solar642/solar-flow",
+      "repo": "Solar642/solar-flow",
+      "stars": 1,
       "tags": [
-        "饮食",
-        "厨房清库存",
-        "开冰箱反查",
-        "一周菜单",
-        "家常菜谱",
-        "中文",
+        "消费决策",
+        "轻理财",
+        "离线记账",
+        "账单导入",
+        "微信支付宝",
         "PWA",
+        "简体中文",
         "MIT"
       ],
       "steps": [
-        "打开在线站 https://cook.alexander.xin ，进入“开冰箱”",
-        "勾选冰箱里现有的食材，查看匹配的菜谱",
-        "选一道菜，试一下多计时器或“复制给 AI”"
+        "直接打开 https://solar642.github.io/solar-flow/ ，先在「账本管理」建一个测试账本并设置「总资产基准」与截至日期",
+        "从微信或支付宝导出近 30 天账单（CSV/XLSX），点「导入账单」并固定一个来源标签，核对预览中的分类与内部转账后再导入",
+        "建议保持本机离线使用，每周点一次「导出当前账本」留备份；手机端可按浏览器菜单添加到主屏幕"
       ],
-      "risk": "项目较小（约 10 星）。在线站由作者托管在 GitHub Pages，国内访问速度可能不稳定。菜谱内容来自上游开源项目，每天同步。“开冰箱”是按食材搭配匹配菜谱，README 没有提到临期提醒或库存数量记录，临期判断要自己来。一周菜单、收藏存在浏览器本地（localStorage），换设备不会同步。厨助手的 AI 润色依赖站点服务，具体可用性以在线站为准。 上手成本：轻，打开网页即可用，无需账号。",
+      "risk": "早期极小项目（约 1 星、无正式 Release）。采用单一总资产口径，不维护微信/支付宝/银行卡各自余额，跨平台互转在预览时仍需人工核对。公开演示站的可选云同步走项目方配置的 Firebase 且不是端到端加密（项目管理员在技术上可访问云端记录），在意财务隐私请勿登录云同步，只用本机离线模式并定期导出备份。",
       "sources": [
         {
-          "title": "README.md（功能、数据来源、部署、许可证）",
-          "url": "https://github.com/AlexanderJ-Carter/MyCook/blob/main/README.md"
+          "title": "README.md（功能、隐私边界与数据规则）",
+          "url": "https://github.com/Solar642/solar-flow/blob/main/README.md"
         },
         {
-          "title": "在线站",
-          "url": "https://cook.alexander.xin"
+          "title": "用户指南 docs/USER_GUIDE.md（账单导入去重与总资产基准）",
+          "url": "https://github.com/Solar642/solar-flow/blob/main/docs/USER_GUIDE.md"
+        },
+        {
+          "title": "在线 PWA 体验页",
+          "url": "https://solar642.github.io/solar-flow/"
         }
       ]
     },
     {
-      "id": "xiaolongoba-java-grow-with-time",
-      "rank": 5,
-      "name": "Grow with Time 日进（本地优先的今日计划桌面端：今日汇总、周历叠加日历并提示重叠、智能排程先预览）",
+      "id": "jinjinov-openhabittracker",
+      "rank": 2,
+      "name": "OpenHabitTracker（中文全平台习惯+任务+笔记三合一：按超期比例打卡、不断签焦虑）",
       "category": "生活",
-      "summary": "中文本地优先的待办与时间管理桌面应用（Apache-2.0，约 15 星，最新发行 v1.8.0，2026-11-03，基于 Tauri 2 + React + SQLite）。核心能力：1）“今日”页集中显示今日计划、今天截止和逾期任务，同一任务只出现一次；2）周历可拖入任务、提示时间重叠，并可只读叠加本地 .ics 文件或 HTTPS 日历订阅，任务也能导出为 .ics；3）智能排程先预览再应用，应用后的日期和时间会锁定；4）今日页汇总已填预计耗时的总量，以 8 小时为容量参考，并标出未估时的任务；5）支持自然语言快速录入，如“明天下午3点 开会 p1”，以及子任务、重复、多次提醒、前置依赖；6）桌面组件可显示问候日期、今日计划、月历等，晚间可做今日收尾和复盘。数据存在本机 SQLite，不需要账号，默认每 6 小时自动备份。",
-      "why": "早晨 / 日程效率场景（今日重点、日程冲突检查、安排一天）。可执行：1）早上打开“今日”，一眼看到今天计划、今天截止和逾期事项，把最重要的几件排进今日计划；2）把手机或工作日历导出的 .ics 文件或日历订阅叠到周历上，把任务拖进空档，看到重叠提示就调整时间，避免任务和已有安排撞车；3）看今日页的预计耗时总量是否超过 8 小时参考线，超量就顺延或移出今日；4）用智能排程先预览建议，再决定是否应用，晚上做今日收尾，顺延没完成的任务。 建议下一步：安装后把今天的任务放进“今日”，叠加一份自己的日历，看一次重叠提示。 上手成本：中。 适合跟做方案：适合做成“早晨 10 分钟排今天：今日汇总 + 日历重叠检查”的跟做教程；闲鱼模板包需改用表格或清单形式，因为软件本身要安装。",
-      "url": "https://github.com/xiaolongoba-java/Grow-with-Time",
-      "repo": "xiaolongoba-java/Grow-with-Time",
-      "stars": 15,
+      "summary": "免费开源的个人日常管理工具，把 Markdown 笔记、带计时器的任务清单和习惯追踪合在一个界面里（GPL-3.0，约 317 星，最新发行 1.2.7，最近推送 2026-12-18）。无广告、无追踪、无需账号、无订阅内购，所有数据默认留在设备本地（仅在用户自建服务端时同步）。支持 Web PWA（https://pwa.openhabittracker.net ）以及 Windows、Linux、Android、iOS、macOS 全平台客户端，内置简体中文等 20 种语言。核心能力：1）习惯按「超期比例」而非「连续不断签」衡量（如每 10 天一次的习惯超期 2 天显示 120%），支持周一/周四、每月 1 号与 15 号、每月最后一个周五等灵活周期；2）任务支持计划时间、预计时长、子清单与倒计时器（结束响铃、计时中可调暗屏幕）；3）Markdown 笔记在列表直接渲染，免点击即可扫读；4）内置每日到期/超期汇总通知与现成模板，支持 JSON/YAML/TSV/Markdown 导入导出，以及从 Google Keep、Loop Habit Tracker、HabitNow 等迁移。",
+      "why": "早晨/日程效率（用一张页管住晨间流程、低频家务习惯和今日待办，不再因为漏一天就彻底放弃）：1）把早起后的固定动作做成带子清单和倒计时器的任务（如 15 分钟整理书桌/看日程），配合每日汇总通知，早上打开一页就能照着推进；2）把「每 3 天浇一次花」「每 10 天换床单」「每月 1 号对账」这类非每日事项建为按超期比例排序的习惯，哪项超过 100% 就先做哪项，不用靠脑子记周期。适合做成「不断签焦虑的晨间+周期家务打卡模板包（附可导入的 JSON/YAML 模板文件）」。",
+      "url": "https://github.com/Jinjinov/OpenHabitTracker",
+      "repo": "Jinjinov/OpenHabitTracker",
+      "stars": 317,
       "tags": [
-        "早晨日程",
-        "今日计划",
-        "日程冲突",
-        "日历订阅",
-        "时间块",
-        "本地优先",
-        "中文",
+        "早晨",
+        "日程效率",
+        "习惯打卡",
+        "待办计时器",
+        "全平台",
+        "PWA",
+        "简体中文",
+        "GPL-3.0"
+      ],
+      "steps": [
+        "打开网页版 https://pwa.openhabittracker.net （或在对应应用商店装桌面/手机端），在设置里把界面切到中文",
+        "先建 3 条核心条目：1 个带子清单的「晨间启动」任务 + 2 个按间隔天数的周期习惯（如每 7 天换床单、每 3 天运动），打开每日汇总通知",
+        "定期用内置导出功能存一份 JSON/YAML 备份到网盘或本地文件夹"
+      ],
+      "risk": "界面自定义开关极多（侧栏、统计块、筛选条都能单独开关），新手初次打开容易觉得信息偏密，建议先用默认布局跑一周再精简。跨设备自动同步需要自建服务器，普通用户建议单设备使用或靠手动导入导出 JSON/YAML 迁移。GPL-3.0 许可，做教程和配置模板包没问题，改源码闭源分发不行。",
+      "sources": [
+        {
+          "title": "README.md（功能、多平台商店与数据导入导出）",
+          "url": "https://github.com/Jinjinov/OpenHabitTracker/blob/main/README.md"
+        },
+        {
+          "title": "网页版 PWA（免安装即用）",
+          "url": "https://pwa.openhabittracker.net"
+        }
+      ]
+    },
+    {
+      "id": "secuso-privacy-friendly-shopping-list",
+      "rank": 3,
+      "name": "Privacy Friendly Shopping List（零联网权限的离线买菜与家庭采购清单）",
+      "category": "生活",
+      "summary": "由德国卡尔斯鲁厄理工学院（KIT）SECUSO 隐私友好应用团队维护的开源 Android 购物清单应用（Apache-2.0，约 66 星，最新发行 v1.2.1，最近推送 2026-12-17，F-Droid 包名 privacyfriendlyshoppinglist.secuso.org.privacyfriendlyshoppinglist，构建目标 Android 14 / targetSdk 34）。核心功能不申请联网、定位、通讯录等任何敏感权限（仅在给商品拍照时才可选请求相机权限），无广告、无统计追踪，全部清单和消费统计仅存手机本地且可随时一键彻底清空。支持建立多份独立采购清单（按超市/场景分开）、增删改商品条目与勾选状态、在不读取通讯录的前提下把清单文本分享给家人，并可通过配套的 Privacy Friendly Backup 做数据备份与换机迁移。",
+      "why": "家务/家庭琐事自动化（出门买菜和补日用品不再临时靠想，也不被带广告的清单 App 弹推送）：1）按「生鲜买菜 / 商超日用品 / 药箱补货」建 3 份常驻清单，平时家里缺什么随手记中文商品名，周末去超市直接逐项勾选；2）出门前把勾选好的清单直接以文本分享到微信家庭群，谁路过超市谁顺手买齐，避免家里重复买同一瓶酱油。适合作为「家庭采买防漏买 SOP + 常备日用品分类清单模板」的轻量工具配角。",
+      "url": "https://github.com/SecUSo/privacy-friendly-shopping-list",
+      "repo": "SecUSo/privacy-friendly-shopping-list",
+      "stars": 66,
+      "tags": [
+        "家务",
+        "家庭琐事",
+        "购物清单",
+        "买菜",
+        "零权限",
+        "离线",
+        "安卓",
+        "F-Droid",
         "Apache-2.0"
       ],
       "steps": [
-        "从 GitHub Releases 下载对应系统的安装包（Windows x64 或 macOS Apple Silicon）并安装",
-        "在“今日”添加今天要做的事，给其中几件填上预计耗时",
-        "打开周历，叠加自己的 .ics 日历，查看任务与日程是否重叠"
+        "从 F-Droid 安装 Privacy Friendly Shopping List（v1.2.1，https://f-droid.org/packages/privacyfriendlyshoppinglist.secuso.org.privacyfriendlyshoppinglist/ ）",
+        "新建「周末买菜」和「日用品补货」两份清单，把家里常买物品用中文录进去，出门采购时按清单勾选并在需要时分享文本给家人"
       ],
-      "risk": "项目较小（约 15 星）。需要下载安装桌面应用：Windows 安装包未做代码签名，可能出现 SmartScreen 未知发布者提示；macOS 版是 ad-hoc 签名、未公证，首次打开可能被 Gatekeeper 拦截，且只提供 Apple Silicon 版，没有 Intel Mac 正式构建。只从项目发行页下载。日历订阅是只读叠加，不会写回原日历。AI 拆解和排期建议默认关闭，开启需自备 OpenAI 兼容 API。README 未提到通勤时间预估功能。 上手成本：中，需要下载安装桌面应用。",
+      "risk": "仅支持 Android（无 iOS 和网页版）。虽然源码里有 values-zh-rCN 目录，但仅汉化了极少数词条，界面主体仍为英文（清单名和商品名可正常填中文）。不支持多人实时云端协作同步，只适合单机使用或导出文本发给家人。另外 README 里的 Target SDK 25 已过期，实际 app/build.gradle 已升至 targetSdkVersion 34。",
       "sources": [
         {
-          "title": "README.md（今日与周历能力、数据与安装、许可证）",
-          "url": "https://github.com/xiaolongoba-java/Grow-with-Time/blob/main/README.md"
+          "title": "README.md（零权限动机、备份与许可）",
+          "url": "https://github.com/SecUSo/privacy-friendly-shopping-list/blob/master/README.md"
         },
         {
-          "title": "GitHub Releases（安装包）",
-          "url": "https://github.com/xiaolongoba-java/Grow-with-Time/releases/latest"
+          "title": "F-Droid 商店页（版本 1.2.1）",
+          "url": "https://f-droid.org/packages/privacyfriendlyshoppinglist.secuso.org.privacyfriendlyshoppinglist/"
+        },
+        {
+          "title": "应用完整特性说明（fastlane full_description.txt）",
+          "url": "https://github.com/SecUSo/privacy-friendly-shopping-list/blob/master/fastlane/metadata/android/en-US/full_description.txt"
         }
       ]
     }
