@@ -2,9 +2,9 @@
   "site": "出海小站练站营",
   "url": "https://yuanqingsong2024.github.io/gefei-quest/",
   "schema": 1,
-  "generatedAt": "2026-12-17T00:43:59.204Z",
-  "latestId": 142,
-  "latestDate": "2026-12-17",
+  "generatedAt": "2026-12-19T01:58:41.684Z",
+  "latestId": 143,
+  "latestDate": "2026-12-18",
   "links": {
     "stats": "https://yuanqingsong2024.github.io/gefei-quest/#me-stats",
     "changelog": "https://yuanqingsong2024.github.io/gefei-quest/#changelog",
@@ -13,6 +13,17 @@
     "rank": "https://yuanqingsong2024.github.io/gefei-quest/#war-rank"
   },
   "entries": [
+    {
+      "id": 143,
+      "date": "2026-12-18",
+      "tag": "新功能",
+      "title": "首页新增「搜索意图三栏卡」：候选词分三栏，定今天推进的 1 个词",
+      "items": [
+        "首页今日任务带新增可折叠「搜索意图三栏卡」：把候选词分到信息型 / 工具型 / 交易型，每栏最多留 1 个准备继续做的词，再从中标出今日主推",
+        "词、折叠和今日主推只存本机。不调用付费接口或外部 AI。SW 缓存 102"
+      ],
+      "url": "https://yuanqingsong2024.github.io/gefei-quest/#home-today"
+    },
     {
       "id": 142,
       "date": "2026-12-17",
@@ -113,18 +124,6 @@
         "「一人公司情报」合集置顶新增：一人公司可签约程序员客栈开发者承接远程外包（接活渠道）；程序员客栈只向签约审核通过的开发者派单，按方向、技能、作品、接单意愿、评价与权重匹配，跳单、转包、一人多号会重度降权；来源为程序员客栈官方帮助中心；不承诺派单量或收入。SW 缓存 86"
       ],
       "url": "https://yuanqingsong2024.github.io/gefei-quest/#war-rank-opc"
-    },
-    {
-      "id": 133,
-      "date": "2026-12-10",
-      "tag": "赚钱榜",
-      "title": "每日赚钱榜 · 2026-12-10",
-      "items": [
-        "No.1 Bluehost Affiliate：写主机或 WordPress 建站教程，官方联盟 FAQ 写明每笔合资格主机购买佣金约65美元，经 PayPal 发放且由 Bluehost 承担支付手续费；首次打款须累计达到约100美元（约2单），之后单笔销售也可结算；销售在产生后约45–60天审核处理，在当月16日至月末之间打款；加购项和主机续费不另计佣金；跟踪窗口口径不一：FAQ 写 Cookie 约90天，联盟条款把点击链接超过约30天后的购买列为不合资格（以官方联盟 FAQ 与条款为准）",
-        "No.2 RouteNote 音乐发行：把你拥有版权的原创音乐发行到 Spotify 等流媒体平台，官方支持中心（2026-03-06）写明免费发行方案下你保留全部净收入的约85%；付费 Premium 方案下你保留流媒体与下载收入的100%（以官方支持中心为准）",
-        "No.3 Cloudflare Workers 静态资源（Static Assets）：按官方文档用 Worker 托管英文工具或指南静态小站做验证；官方计费与限制文档写明对静态资源的请求免费且不限量，存储资源不另收费；官方限制页写明 Workers 免费档每个 Worker 版本最多约2万个静态资源文件、单个文件最大约25 MiB，会调用 Worker 脚本的请求在免费档每天约10万次；自定义域名文档写明绑定自定义域名须有一个在 Cloudflare 上的活动区域（zone），由 Cloudflare 代建 DNS 记录并签发证书（以官方文档为准）"
-      ],
-      "url": "https://yuanqingsong2024.github.io/gefei-quest/#war-rank"
     }
   ],
   "rank": {

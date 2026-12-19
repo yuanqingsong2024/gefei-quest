@@ -651,6 +651,7 @@
       '<div class="kw-card-slot home-kw-slot"></div>' +
       '<div class="dig15-card-slot home-dig15-slot"></div>' +
       '<div class="gap-card-slot home-gap-slot"></div>' +
+      '<div class="intent-card-slot home-intent-slot"></div>' +
       '</div></section>' +
       '<section class="home-band band-b" id="home-split" data-reveal><div class="home-inner">' +
       '<details class="home-more">' +
@@ -674,6 +675,10 @@
     var gap = root.querySelector('.home-gap-slot');
     if (gap && global.QuestGapCard && typeof QuestGapCard.mount === 'function') {
       QuestGapCard.mount(gap);
+    }
+    var intent = root.querySelector('.home-intent-slot');
+    if (intent && global.QuestIntentCard && typeof QuestIntentCard.mount === 'function') {
+      QuestIntentCard.mount(intent);
     }
     if (global.QuestShell && QuestShell.mountReveal) QuestShell.mountReveal(root);
   }

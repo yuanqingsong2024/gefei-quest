@@ -286,3 +286,10 @@
 - 已存条目可折叠；删除走 `QuestModal.confirmAsk`（无 `window.confirm`）。复制大纲：`目标词：` / `竞品：` / `已覆盖：` / `没写到：` / `我这一页补上：`；多卡空行 + `---`。
 - 自测：`node --check`；vm 逻辑（坏 JSON、formatOne/formatAll、独立存档）；Playwright 1280/390：折叠卡、保存刷新仍在、不 fetch 竞品 URL、复制大纲、编辑、页内删除、390 scrollWidth=390。
 - 未改 site-check、nav.js、挖词卡 / 15 分钟卡 / 选词练习板既有逻辑。
+
+## 搜索意图三栏卡（2026-12-18，CACHE 102 / changelog #143）
+- 首页 `#home-today` 今日任务带，`.home-gap-slot` 之后新增 `.intent-card-slot.home-intent-slot`，`QuestIntentCard.mount`。
+- 数据独立 key `gefei-intent-card-v1`。候选词分信息型 / 工具型 / 交易型；去重（忽略大小写和首尾空格）；每栏最多 1 个准备继续做的词，新选替换旧的；今日主推只能从 keep 词里单选。改意图后取消该词 keep，不覆盖新栏已有 keep。删除或不再是 keep 时清掉今日主推。
+- 重置走 `QuestModal.confirmAsk`（无 `window.confirm`；无 QuestModal 时再点一次确认）。复制摘要为纯文本三栏，keep 词标 `※准备继续`，末行 `今日主推：`。不发网络请求，不接付费接口。
+- 自测：`node --check` js/intent-card.js、js/home.js、sw.js、js/changelog.js。vm：三栏添加、去重、同栏第二个 keep 替换、每栏 keep ≤1、今日主推切换/取消、改意图与删除后的一致性、localStorage 往返、坏 JSON 回退、重置清空。Playwright（Chrome）：卡片在缺口卡之后、默认收起、操作后刷新仍在、收起/展开会记住、复制摘要、页内删除与重置、HTML 转义、三主题 390 scrollWidth=375（≤390，窄屏单列）、1280 三列、无控制台报错。
+- 未改选词练习板 / 15 分钟挖词卡 / 竞品缺口卡既有逻辑。未合 main。
