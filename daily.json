@@ -2,9 +2,9 @@
   "site": "出海小站练站营",
   "url": "https://yuanqingsong2024.github.io/gefei-quest/",
   "schema": 1,
-  "generatedAt": "2026-12-19T01:58:41.684Z",
-  "latestId": 143,
-  "latestDate": "2026-12-18",
+  "generatedAt": "2026-12-21T00:31:23.478Z",
+  "latestId": 145,
+  "latestDate": "2026-12-21",
   "links": {
     "stats": "https://yuanqingsong2024.github.io/gefei-quest/#me-stats",
     "changelog": "https://yuanqingsong2024.github.io/gefei-quest/#changelog",
@@ -13,6 +13,29 @@
     "rank": "https://yuanqingsong2024.github.io/gefei-quest/#war-rank"
   },
   "entries": [
+    {
+      "id": 145,
+      "date": "2026-12-21",
+      "tag": "赚钱榜",
+      "title": "每日赚钱榜 · 2026-12-21",
+      "items": [
+        "No.1 Kinsta Affiliate：写 WordPress 托管、站点迁移或性能评测教程，官方联盟页写明推荐 Managed Hosting for WordPress 客户可获一次性奖金最高约500美元，外加终身每月约10%循环佣金，追踪 Cookie 为60天；免费申请、需人工审核自有域名与真实内容页，约3个工作日反馈（以官方联盟页与条款为准）",
+        "No.2 itch.io 数字商品销售：上架自己拥有版权的独立工具、电子书、素材包或小游戏，官方文档写明采用 Open Revenue Sharing 开放分成模式，卖家可在0%–100%之间自设平台分成比例（默认10%），另扣 PayPal 或 Stripe 支付通道费（常见约2.9%+0.30美元），支持直收或平台代收后提现",
+        "No.3 Render Static Sites（Hobby 免费档）：连接 Git 仓库部署英文工具或指南静态小站，官方定价页写明 Hobby 档月费0美元（不含额外计算费），支持最多25个服务、全球 CDN、自定义域名、防火墙与 DDoS 防护，包含约5 GB 带宽额度，适合低成本验证 SEO/GEO 单页"
+      ],
+      "url": "https://yuanqingsong2024.github.io/gefei-quest/#war-rank"
+    },
+    {
+      "id": 144,
+      "date": "2026-12-19",
+      "tag": "内容",
+      "title": "AI生活合集新增「家庭药箱盘账整理员」场景文选题",
+      "items": [
+        "「AI生活起号选题方案」合集置顶新增：让AI当家庭药箱盘账整理员——先分批拍药盒与说明书，再排总表和爸妈复诊用药清单（只做抄录归类，绝不问AI该吃哪种药）；含跟做闭环、提示词三则、小红书与闲鱼跟做包角度",
+        "这是年底把家庭药箱拍成总表和爸妈复诊用药清单的方法稿；每种药分批拍药盒正面、日期批号区与说明书，AI 出家庭用药总表和爸妈大字号复诊用药清单；AI 只做抄录、归类、排序，绝不问 AI 该吃哪种药或能不能一起吃；人工守住开封效期（开封即写日期）、三无散装药与变质药，过期药与吃剩处方药投回收箱或破坏密封处置；不是医疗科普、用药推荐或产品测评；方法稿非实测。与 10-25 家庭健康档案参谋、10-31 周末断舍离区分。SW 缓存 103"
+      ],
+      "url": "https://yuanqingsong2024.github.io/gefei-quest/#war-rank-ai-life"
+    },
     {
       "id": 143,
       "date": "2026-12-18",
@@ -103,51 +126,30 @@
         "「一人公司情报」合集置顶新增：一人公司可用个人账号在Product Hunt发布已上线数字产品做推广（工具）；创始人可用注册满一周的个人账号提交已上线的自有数字产品，公司账号不能发产品；不得求赞、买赞或组织刷票；来源为 Product Hunt 官方帮助中心；不承诺首页推荐、访问量或收入。SW 缓存 88"
       ],
       "url": "https://yuanqingsong2024.github.io/gefei-quest/#war-rank-opc"
-    },
-    {
-      "id": 135,
-      "date": "2026-12-10",
-      "tag": "内容",
-      "title": "AI生活合集新增「搬家打包清单员」场景文选题",
-      "items": [
-        "「AI生活起号选题方案」合集置顶新增「让AI当搬家打包清单员——先按房间盘点，再出打包、箱号标签和费用三张表」；先按房间自己盘点，再让AI出打包、箱号标签和费用三张表；没有实际报价写「待询价」；标签别写证件和详细地址；含跟做闭环、提示词两则、小红书与闲鱼跟做包角度",
-        "此为家庭搬家打包、箱号标签和费用整理方法稿，费用只整理已有报价，没有实际报价写「待询价」；不是搬家公司测评、代叫车或家庭代办智能体测评；方法稿非实测。与10-31周末断舍离、11-14冰箱清库存参谋、11-24售后工单整理员区分。SW 缓存 87"
-      ],
-      "url": "https://yuanqingsong2024.github.io/gefei-quest/#war-rank-ai-life"
-    },
-    {
-      "id": 134,
-      "date": "2026-12-10",
-      "tag": "内容",
-      "title": "OPC 合集新增「程序员客栈签约开发者承接远程外包」接活渠道条目",
-      "items": [
-        "「一人公司情报」合集置顶新增：一人公司可签约程序员客栈开发者承接远程外包（接活渠道）；程序员客栈只向签约审核通过的开发者派单，按方向、技能、作品、接单意愿、评价与权重匹配，跳单、转包、一人多号会重度降权；来源为程序员客栈官方帮助中心；不承诺派单量或收入。SW 缓存 86"
-      ],
-      "url": "https://yuanqingsong2024.github.io/gefei-quest/#war-rank-opc"
     }
   ],
   "rank": {
-    "date": "2026-12-17",
+    "date": "2026-12-21",
     "url": "https://yuanqingsong2024.github.io/gefei-quest/#war-rank",
     "json": "https://yuanqingsong2024.github.io/gefei-quest/data/rank.json",
     "top3": [
       {
         "rank": 1,
-        "name": "Moz Affiliate：写 SEO、关键词研究、站点审计或本地 SEO 工具教程，官方联盟页写明 Moz Pro 注册最高约350美元、Moz Local 推荐最高约250美元；申请经审核后通过 Impact 后台获取专属链接，佣金每月结算，约在产生合资格销售的月份结束后约30天支付；应避免竞价 Moz 商标词或发送未经请求的商业邮件（以官方联盟页与条款为准）",
+        "name": "Kinsta Affiliate：写 WordPress 托管、站点迁移或性能评测教程，官方联盟页写明推荐 Managed Hosting for WordPress 客户可获一次性奖金最高约500美元，外加终身每月约10%循环佣金，追踪 Cookie 为60天；免费申请、需人工审核自有域名与真实内容页，约3个工作日反馈（以官方联盟页与条款为准）",
         "type": "联盟营销",
-        "source_url": "https://moz.com/moz-affiliate"
+        "source_url": "https://kinsta.com/affiliates/"
       },
       {
         "rank": 2,
-        "name": "Storyblocks 投稿：申请成为 Storyblocks 投稿者，上传自己拥有版权的视频素材、动画或 After Effects 模板；官方投稿页写明 Storyblocks 是订阅制平台，会员支付月费或年费访问 Member Library，投稿者按自己内容在该库中的下载情况获得报酬；视频上传为非独家，可继续在其他渠道分发（以官方投稿页为准）",
+        "name": "itch.io 数字商品销售：上架自己拥有版权的独立工具、电子书、素材包或小游戏，官方文档写明采用 Open Revenue Sharing 开放分成模式，卖家可在0%–100%之间自设平台分成比例（默认10%），另扣 PayPal 或 Stripe 支付通道费（常见约2.9%+0.30美元），支持直收或平台代收后提现",
         "type": "数字产品/接单",
-        "source_url": "https://contributor.storyblocks.com/"
+        "source_url": "https://itch.io/docs/creators/payments"
       },
       {
         "rank": 3,
-        "name": "Neocities 静态托管：按官方支持者页的对比表，用免费档发布英文工具或指南静态小站做验证；官方写明免费档存储约1 GB、流量约200 GB，提供免费子域名和子域名 SSL，站点统计保留约90天；自定义域名、自定义域名 SSL 和更多站点需 Supporter 档（约5美元/月）（以官方页面为准）",
+        "name": "Render Static Sites（Hobby 免费档）：连接 Git 仓库部署英文工具或指南静态小站，官方定价页写明 Hobby 档月费0美元（不含额外计算费），支持最多25个服务、全球 CDN、自定义域名、防火墙与 DDoS 防护，包含约5 GB 带宽额度，适合低成本验证 SEO/GEO 单页",
         "type": "出海小站",
-        "source_url": "https://neocities.org/supporter"
+        "source_url": "https://render.com/pricing"
       }
     ]
   }
