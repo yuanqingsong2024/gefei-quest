@@ -1,0 +1,189 @@
+{
+  "date": "2026-12-21",
+  "updated": "2026-12-21T09:29:52+08:00",
+  "weekday": "weekday",
+  "items": [
+    {
+      "id": "crawlseo-crawlseo",
+      "rank": 1,
+      "name": "crawlseo（开源自托管 SEO + Google AI Overviews/AI Mode 监测 + 隐藏词分析 + 只读 MCP 工作台）",
+      "category": "项目",
+      "summary": "MIT 开源的自托管 SEO 与 AI 可见度监测工作台（TypeScript / Next.js 16 + Prisma / PostgreSQL + MCP SDK，约 747 星，最新 v0.4.0，最近推送 2026-12-20）。核心能力：1）对接自有 Google OAuth 与 Search Console，把近 28 天点击/曝光变化、Google AI Overviews 与 AI Mode 点击曝光、以及 GSC 隐藏查询（hidden queries）归因到具体着陆页；2）内置全站爬虫（默认单次最多 2,000 页，CRAWL_MAX_PAGES 可调），每次抓取自动核查死链、noindex、结构化数据、Open Graph 社交标签与 llms.txt 真实性；3）整合移动端/桌面端 Core Web Vitals（LCP/CLS/INP/TTFB）与 Sitemap URL 索引状态巡检；4）可选接 Bing Webmaster Tools 与 DataForSEO（无 key 时用 Google 自动补全给种子词建议）；5）自带只读 MCP Server（packages/mcp），用可撤销 access key 让 Claude/Cursor 直接查询 GSC 与抓取问题且不执行任何写入。",
+      "why": "面向 autograph-ai（Vue3 + FastAPI SEO/GEO 内容 SaaS）：1）直接对照 lib/ai-search-metrics.ts 与 lib/hidden-queries-core.ts，把「Google AI Overviews / AI Mode 流量归因 + GSC 隐藏查询占比」做成 autograph-ai 的发布后复盘模块；2）复用其爬虫检查清单（结构化数据、OG 标签、llms.txt 真实文件校验、CWV 与索引掉页巡检），补齐 autograph-ai 站点审计的 GEO 基础项；3）参考其「只读 MCP + 可撤销 access key + 外发域名白名单（outbound-hosts.json）」设计，给 autograph-ai 客户开放安全只读 MCP，让用户在 Cursor/Claude 里直接问站点数据。",
+      "url": "https://github.com/crawlseo/crawlseo",
+      "repo": "crawlseo/crawlseo",
+      "stars": 747,
+      "tags": [
+        "autograph-ai",
+        "SEO",
+        "GEO",
+        "GSC",
+        "AI Overviews",
+        "llms.txt",
+        "MCP",
+        "MIT"
+      ],
+      "steps": [
+        "阅读 lib/ai-search-metrics.ts、lib/hidden-queries-core.ts 与 packages/mcp，列出可迁移到 autograph-ai FastAPI 后端的 3 个接口与指标口径",
+        "用 Docker Compose 跑起 seed:demo 样例数据，验证 AI Mode 指标与隐藏词看板的产品呈现"
+      ],
+      "risk": "技术栈为 Next.js 16 + Prisma + PostgreSQL，与 autograph-ai 的 Vue3 + FastAPI 异构，不能直接当组件嵌入；GSC/PageSpeed 需自建 Google OAuth 凭据，且 v0.4.0 仍处快速迭代期。",
+      "sources": [
+        {
+          "title": "README.md（功能、隐私边界与架构）",
+          "url": "https://github.com/crawlseo/crawlseo/blob/main/README.md"
+        },
+        {
+          "title": "最新发行 v0.4.0",
+          "url": "https://github.com/crawlseo/crawlseo/releases/tag/v0.4.0"
+        },
+        {
+          "title": "核心逻辑目录 lib/",
+          "url": "https://github.com/crawlseo/crawlseo/tree/main/lib"
+        }
+      ]
+    },
+    {
+      "id": "anning01-novelvids",
+      "rank": 2,
+      "name": "猫影短剧 · NovelVids（开源 AI 漫剧/短剧全流程工作台：俯视空间定位图 + 风格库批量重绘 + 无限画布 + 出海多语译制）",
+      "category": "项目",
+      "summary": "MIT 开源的 AI 漫剧与短剧全流程创作工作台（Python FastAPI + Tortoise-ORM + pydantic-ai[ag-ui] + deepagents + langgraph-checkpoint-sqlite + scenedetect，前端 Vue 3 + @vue-flow/core；约 435 星，最新 v3.6.0，最近推送 2026-12-20）。核心能力：1）从小说文本到分章、角色/场景/道具资产库、分镜设计、AI 生图/生视频与剪辑成片的一体化流水线；2）3.0 视觉风格库支持按项目风格批量重绘角色/场景/道具及衍生形态，并在生成记录中留存每次参考图血缘；3）支持为单镜生成「俯视空间定位图」并一键补齐整集缺图，直观核查人物站位与机位方向；4）内置「重制工坊」基于 scenedetect 拆解原片镜头节奏并换角复刻；5）创作助手基于 AG-UI 协议支持选中单镜逐镜微调剧本/画面参数；6）短剧出海译制支持多语言配音、双语字幕与已有 SRT 译文导入配音。",
+      "why": "面向 soloforge-storyfactory（React + FastAPI AI 漫剧故事工厂）：1）后端同为 FastAPI，可直接对照其 prompts/、services/ 与 langgraph-checkpoint-sqlite，引入「俯视空间定位图（人物走位+机位方向）」解决漫剧分镜人物穿帮痛点；2）借鉴其「视觉风格库批量重绘 + 生成记录参考图血缘」模型，强化 StoryFactory 的跨集角色/场景一致性回溯；3）参考其「重制工坊（scenedetect 镜头拆解）+ 出海多语配音/SRT 译制」能力，规划 StoryFactory 商业化增值模块。",
+      "url": "https://github.com/Anning01/novelvids",
+      "repo": "Anning01/novelvids",
+      "stars": 435,
+      "tags": [
+        "soloforge-storyfactory",
+        "AI漫剧",
+        "短剧",
+        "FastAPI",
+        "空间定位图",
+        "风格一致性",
+        "MIT"
+      ],
+      "steps": [
+        "重点读 prompts/、services/ 与 models/，把「俯视空间定位图」与「参考图血缘字段」抽象成 StoryFactory 的独立 PR 草案"
+      ],
+      "risk": "前端是 Vue 3 + Element Plus + @vue-flow/core，与 StoryFactory 的 React 前端栈不同，画布组件不可直接照搬；后端依赖较新的 FastAPI 0.128+ 与 pydantic-ai/deepagents 锁死版本，本地全链路跑通需配齐 LLM/生图/生视频 API 密钥且有不小算力/API 费用。",
+      "sources": [
+        {
+          "title": "README.md（3.0 亮点、快速开始与功能说明）",
+          "url": "https://github.com/Anning01/novelvids/blob/main/README.md"
+        },
+        {
+          "title": "最新发行 v3.6.0",
+          "url": "https://github.com/Anning01/novelvids/releases/tag/v3.6.0"
+        },
+        {
+          "title": "后端依赖 pyproject.toml",
+          "url": "https://github.com/Anning01/novelvids/blob/main/pyproject.toml"
+        }
+      ]
+    },
+    {
+      "id": "electricsheephq-lcm-x",
+      "rank": 3,
+      "name": "LCM-X（Hermes Agent 无损长记忆上下文引擎：SQLite + DAG 替代一次性压缩，兼支持 Claude Code）",
+      "category": "项目",
+      "summary": "MIT 开源的 Hermes Agent 无损记忆插件与上下文引擎（Python，约 910 星，最新 v0.33.1，最近推送 2026-12-21）。核心能力：1）基于 SQLite + DAG（lcm.db）替代传统一次性上下文压缩，在保持活跃 prompt 有界的同时保留每一轮原始对话，并提供 lcm_status 等 5 个召回工具按需取回精确细节；2）两条命令即可接入 Hermes Agent（hermes plugins install hermes-lcm-x --enable && hermes config set context.engine lcm-x），默认本地模式零 API Key 即可跑，亦可选配云端向量与 Voyage 重排；3）支持按正则过滤敏感信息脱敏（LCM_SENSITIVE_PATTERNS_ENABLED）与忽略/无状态会话规则，并提供 /lcm doctor 体检与备份清理；4）额外提供 LCM-X for Claude Code 插件适配器（macOS/Linux）以及从 Claude Code 只读查询 Hermes 记忆库的模式。",
+      "why": "面向 star-river-dev-team / clawkit（Hermes 多角色 AI 研发团队与编排）：1）直接解决多角色研发长会话触发 compaction 后丢失早期接口约定、报错堆栈与决策依据的核心痛点；2）默认本地 SQLite 无外部 Key 依赖，能以极低成本挂进现有 Hermes 研发环境实测召回质量；3）自带 Claude Code 适配器与只读跨端查库能力，方便在 Hermes 团队与 Claude Code 之间打通统一研发历史上下文。",
+      "url": "https://github.com/electricsheephq/lcm-x",
+      "repo": "electricsheephq/lcm-x",
+      "stars": 910,
+      "tags": [
+        "star-river-dev-team",
+        "clawkit",
+        "Hermes",
+        "无损记忆",
+        "上下文引擎",
+        "SQLite",
+        "MIT"
+      ],
+      "steps": [
+        "在本地 Hermes 测试 profile 执行 `hermes plugins install hermes-lcm-x --enable && hermes config set context.engine lcm-x`，重启后跑一次长研发任务并调用 `lcm_status` 验证召回与上下文压力"
+      ],
+      "risk": "v0.24.0 起插件名与引擎名从 hermes-lcm 改为 hermes-lcm-x / lcm-x，旧版本有破坏性迁移；Hermes 官方目录固定版本可能落后 GitHub 最新 release 几天；长会话全量落盘会持续占用本地 SQLite 空间，需配置敏感词脱敏规则防止密钥明文入库。",
+      "sources": [
+        {
+          "title": "README.md（安装、架构与评测说明）",
+          "url": "https://github.com/electricsheephq/lcm-x/blob/main/README.md"
+        },
+        {
+          "title": "最新发行 v0.33.1",
+          "url": "https://github.com/electricsheephq/lcm-x/releases/tag/v0.33.1"
+        }
+      ]
+    },
+    {
+      "id": "adamguidarini-meditrak",
+      "rank": 4,
+      "name": "MediTrak（自带中文的安卓本地家庭用药提醒与多成员服药档案本，不做诊断）",
+      "category": "生活",
+      "summary": "GPL-2.0 开源的 Android 10+ 本地家庭服药提醒与记录应用（Java / SQLite，约 112 星，最新 v0.17.20，最近推送 2026-11-17，内置简体中文 values-zh）。核心能力：1）支持同时添加多位家庭成员（老人、孩子、自己）的用药清单，统一管理不串号；2）支持多种时间间隔的服药提醒与打卡记录；3）支持为每种药品附加备注，记录服药后不适反应或医生叮嘱，复诊时直接翻看；4）纯本地 SQLite 存储、免注册、无广告、数据不上传开发者或第三方；5）可直接从 GitHub Releases、IzzyOnDroid（F-Droid）或 Google Play 安装 APK。",
+      "why": "家庭健康资料整理（非诊疗，不做诊断与用药建议）：1）家里有老人吃慢性病药或孩子生病期间需要按点喂药时，花 5 分钟按成员录好药名与提醒时段，全家不再靠纸条或脑子记「刚刚到底吃没吃」；2）每次服药后如有不适或需问医生的问题随手记在药品备注里，下次去医院复查直接对照清单沟通，信息不遗漏。非常适合做成「家里老人/娃吃药不漏服：5 分钟搭一套免费无广告家庭服药档案本（附复诊沟通清单模板）」图文跟做教程或闲鱼整理包。",
+      "url": "https://github.com/AdamGuidarini/MediTrak",
+      "repo": "AdamGuidarini/MediTrak",
+      "stars": 112,
+      "tags": [
+        "家庭健康资料",
+        "服药提醒",
+        "多成员档案",
+        "中文",
+        "Android",
+        "离线",
+        "不做诊断",
+        "GPL-2.0"
+      ],
+      "steps": [
+        "在安卓手机从 GitHub Releases 或 F-Droid（IzzyOnDroid）安装 MediTrak，先建 1 个家庭成员档案并录入 2 条日常提醒，实测 1 天打卡与备注记录"
+      ],
+      "risk": "仅支持 Android 10+（无 iOS/网页版）；国产安卓机需在系统设置里放行后台自启与通知权限，否则可能漏弹窗；仅做个人/家庭服药提醒与记录归档，绝不做医疗诊断或用药建议，具体剂量与停药务必遵医嘱。",
+      "sources": [
+        {
+          "title": "README.md（功能与安装渠道）",
+          "url": "https://github.com/AdamGuidarini/MediTrak/blob/main/README.md"
+        },
+        {
+          "title": "最新发行 v0.17.20",
+          "url": "https://github.com/AdamGuidarini/MediTrak/releases/tag/v0.17.20"
+        }
+      ]
+    },
+    {
+      "id": "nhuhuy-79-algidy",
+      "rank": 5,
+      "name": "Algidy（免账号扫码+OCR 识别保质期的安卓厨房临期提醒本，带桌面小组件与浪费统计）",
+      "category": "生活",
+      "summary": "Apache-2.0 开源的现代安卓食材保质期管理应用（Kotlin / Jetpack Compose Material 3 + Room 本地数据库 + CameraX + Google ML Kit，约 59 星，最新 v2.0.0，最近推送 2026-10-11）。核心能力：1）按冷藏（Fridge）、冷冻（Freezer）、储藏室（Pantry）分区登记食材库存；2）内置条码扫描与 Google ML Kit 保质期日期 OCR 识别，买完菜对着包装一扫即录入；3）临期自动推送提醒，并带桌面小组件（Home Screen Widgets）在手机主屏直接看快过期食材与本周保鲜进度；4）提供保鲜/浪费可视化统计，帮助复盘哪些品类总买多放坏；5）免注册、无广告、无埋点，数据纯本地存储并支持手机生物识别锁。",
+      "why": "饮食/厨房清库存（减少冰箱囤货放过期）：1）周末采买回家花 5 分钟扫一圈牛奶、酸奶、酱料和冷冻肉的条码与日期，按冷藏/冷冻/储藏室归档，把小组件放到手机桌面，每天做饭前扫一眼先吃快过期的；2）月底看一眼消耗与浪费统计，直接调整下月采购量，帮普通家庭省下「隐形烂菜钱」。很适合做成「冰箱不再长蘑菇：扫码建厨房临期提醒 + AI 清库存菜谱提示词」小红书/公众号跟做方案与闲鱼模板包。",
+      "url": "https://github.com/NhuHuy-79/Algidy",
+      "repo": "NhuHuy-79/Algidy",
+      "stars": 59,
+      "tags": [
+        "饮食",
+        "厨房清库存",
+        "临期提醒",
+        "扫码OCR",
+        "桌面小组件",
+        "Android",
+        "离线",
+        "Apache-2.0"
+      ],
+      "steps": [
+        "从 GitHub Releases 下载安装 Algidy APK，把家里冰箱现有 5 件最容易过期的乳制品/酱料扫码入库，并把临期小组件添加到桌面"
+      ],
+      "risk": "仅支持 Android（无 iOS 版），且目前仅英文界面（无 values-zh 中文资源），老人上手需配一份中英文分区对照图；从 GitHub Releases 侧载安装需开启允许未知来源，且无云端多机同步。",
+      "sources": [
+        {
+          "title": "README.md（功能、隐私与权限说明）",
+          "url": "https://github.com/NhuHuy-79/Algidy/blob/main/README.md"
+        },
+        {
+          "title": "最新发行 v2.0.0",
+          "url": "https://github.com/NhuHuy-79/Algidy/releases/tag/v2.0.0"
+        }
+      ]
+    }
+  ]
+}
