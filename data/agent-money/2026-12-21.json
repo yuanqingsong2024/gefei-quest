@@ -1,0 +1,485 @@
+{
+  "date": "2026-12-21",
+  "updated": "2026-12-21T08:42:20+08:00",
+  "items": [
+    {
+      "rank": 1,
+      "name": "支付宝 SkillPay：上架付费 Skill（成交实时进支付宝，公开页未列统一费率）",
+      "type": "Agent工具/小产品",
+      "summary": "2026-12-21 复核支付宝官方 SkillPay 官网、FAQ 与更新日志：结算口径相对 12-14 未改。仍可将自有 Skill 上架为商品，在用户确认后通过支付宝 AI 付收费。上架前须完成 SkillPay 协议和即刻收协议签署；提交后先经安全检测，通过后即可销售。收费支持一次性买断与周期付费：买断后消费者获得 Skill 明文；周期付费仅提供当期使用权，不交付明文，也不会自动续费。FAQ 写明消费者付款成功后，款项实时进入开发者支付宝账户，无需经 SkillPay 中转、无需等待结算；退款须先与开发者协商，再由开发者在产品页手动发起实时退款，周期付费订单将整单全额退还。更新日志最新一条仍为 2026-11-25 的 v0.14（微信分享与履约下载体验），公开 FAQ 与官网仍未列出统一平台服务费率，费率、资质与可用范围以签署协议和商户页为准。",
+      "cost": "0 公开上架费；须签署 SkillPay 与即刻收协议。公开页未列统一费率，以签约和账单为准",
+      "difficulty": 2,
+      "threshold": "能交付可被 Agent 安装的原创 Skill；有实名支付宝并完成协议签署与安全检测",
+      "time": "有现成 Skill 时，签约与检测可能数天；从零开发视复杂度约 3–10 天",
+      "fit": "国内个人或 OPC，已有可重复售卖的原创 Skill，希望走人民币、实时到支付宝",
+      "why": "12-21 复核官网、FAQ 与更新日志均 HTTP 200 且实时到账口径未改，仍是国内零门槛、可直接进账的官方 Skill 货架，保留首位。",
+      "steps": [
+        "打开 skillpay.alipay.com，用本人支付宝完成 SkillPay 协议和即刻收协议签署，严禁代实名",
+        "整理原创 Skill（含说明、价格与买断/周期付费选择），提交并通过安全检测后再上架，勿上架他人作品",
+        "在官方支持的 Agent 环境（如 Cursor、Claude Code、Codex、WorkBuddy、千问办公等）自测购买与履约",
+        "成交后在官方订单页对账；退款须与消费者协商后由你在产品页发起，费率以签约页和账单为准"
+      ],
+      "risk": "风险等级：中。公开页未列统一费率，实际扣费以签约协议和账单为准；平台可审核、下架或调整规则；周期付费退款为整单全额。须原创、依法纳税。不承诺收益。",
+      "risk_level": "中",
+      "reason": "12-21 复核支付宝官方通道正常在线，国内实时收款可核验；公开费率缺失须在签约环节自行确认，标中等风险。",
+      "tags": [
+        "支付宝",
+        "SkillPay",
+        "付费Skill",
+        "国内收款",
+        "即刻收"
+      ],
+      "sources": [
+        {
+          "title": "SkillPay｜让你的有价值的 Skill 为你创造价值",
+          "url": "https://skillpay.alipay.com/",
+          "publisher": "支付宝 SkillPay",
+          "published": "2026",
+          "kind": "official",
+          "checked": "2026-12-21"
+        },
+        {
+          "title": "常见问题｜SkillPay",
+          "url": "https://skillpay.alipay.com/faq",
+          "publisher": "支付宝 SkillPay",
+          "published": "2026",
+          "kind": "official",
+          "checked": "2026-12-21"
+        },
+        {
+          "title": "更新日志｜SkillPay",
+          "url": "https://skillpay.alipay.com/changelog",
+          "publisher": "支付宝 SkillPay",
+          "published": "2026-11-25",
+          "kind": "official",
+          "checked": "2026-12-21"
+        }
+      ],
+      "source_url": "https://skillpay.alipay.com/",
+      "agent_howto": "用 Cursor/Claude/千问等按目标 Agent 的技能格式编写 SKILL.md、测试用例和商品说明；签约、定价、上架与退款由你本人在支付宝/SkillPay 后台完成，Agent 不代操作账户。",
+      "agent_stack": [
+        "支付宝 SkillPay",
+        "Cursor/Claude",
+        "Claude Code"
+      ]
+    },
+    {
+      "rank": 2,
+      "name": "MCPize：托管并售卖 MCP Server（保留 80% 收入，0 前期上架费，满 $50 结款）",
+      "type": "Agent工具/小产品",
+      "summary": "本次新增收录。MCPize 是面向 MCP Server 创作者的托管与变现市场：支持 TypeScript 与 Python 项目通过 GitHub 仓库或 CLI（mcpize deploy）一键部署，并自动将 STDIO 传输桥接为 HTTP。变现方式支持按月/按年订阅、用量分档与基于 Base 链 USDC 的 x402 按次计费。官方条款写明，2026-06-10 及之后开通变现的服务器由平台收取成交总额 20% 作为平台费（含 Stripe 支付手续费、税务合规、托管基础设施与客服支持），创作者保留 80%（免费层托管 0 美元起步，付费托管月付 9 美元起）。开发者变现页写明余额满 50 美元自动结款，覆盖 32 个 Stripe 国家，其余国家支持 PayPal，到账周期 2–7 个工作日；需注意其服务条款正文目前主要写 Stripe Connect，且写明违规封号将没收待结款，国内开发者投入前须先在后台核实 PayPal 收款是否可用。",
+      "cost": "0 美元前期上架与免费层托管费（付费托管 9 美元/月起）；平台抽成总成交额 20%",
+      "difficulty": 3,
+      "threshold": "能开发并维护原创 TypeScript/Python MCP Server；完成身份与税务资料校验并绑定可用收款方式",
+      "time": "已有可用 MCP Server 时部署与上架约 1–3 天；从零开发与测试约 5–14 天",
+      "fit": "会写脚本或轻量 API 封装的独立开发者与 OPC，想把工具能力直接卖给海外 Claude/ChatGPT/Gemini 等 Agent 用户",
+      "why": "相比需预付 124.50 美元门槛的 Skillry，MCPize 零前期费用、创作者留 80%，且支持订阅/用量/x402 三种直接收款模式，是当前海外 MCP 变现的高性价比新通道。",
+      "steps": [
+        "先在 mcpize.com 注册开发者账号并核实后台是否对你所在地区开放 PayPal 收款（或你有合规海外 Stripe Connect 账户）",
+        "选定刚需细分场景（如行业数据查询、工作流连接器、合规文档校验），用 TypeScript 或 Python 写出稳定原创 MCP Server",
+        "通过 GitHub 关联或 mcpize deploy 完成部署与自动安全扫描，并在免费网关额度内完成全链路自测",
+        "设置订阅档位（建议基础/专业分档或年付折扣）或按次价格，补充清晰使用示例与日志维护，持续响应用户反馈"
+      ],
+      "risk": "风险等级：中。开发者页写明非 Stripe 地区可走 PayPal，但服务条款正文主要列明 Stripe Connect，上线前务必先核实实际可提现通道；条款写明账号因违规/垃圾内容被封将没收待结款；海外收入须自行合规申报纳税。不承诺收益。",
+      "risk_level": "中",
+      "reason": "官方分成（80%）与免费部署条款公开透明，但国内收款依赖 PayPal 核验且条款存在封号没收待结款风险，故标中等风险。",
+      "tags": [
+        "MCPize",
+        "MCP变现",
+        "出海",
+        "80%分成",
+        "Agent工具"
+      ],
+      "sources": [
+        {
+          "title": "How to Monetize an MCP Server: Subscriptions, Usage and x402",
+          "url": "https://mcpize.com/developers/monetize-mcp-servers",
+          "publisher": "MCPize",
+          "published": "2026",
+          "kind": "official",
+          "checked": "2026-12-21"
+        },
+        {
+          "title": "MCPize Pricing: Free Tier, Hosting Plans and Revenue Share",
+          "url": "https://mcpize.com/pricing",
+          "publisher": "MCPize",
+          "published": "2026",
+          "kind": "official",
+          "checked": "2026-12-21"
+        },
+        {
+          "title": "Terms of Service | MCPize",
+          "url": "https://mcpize.com/terms",
+          "publisher": "MCPize",
+          "published": "2026",
+          "kind": "official",
+          "checked": "2026-12-21"
+        }
+      ],
+      "source_url": "https://mcpize.com/developers/monetize-mcp-servers",
+      "agent_howto": "用 Cursor/Claude Code 快速生成 MCP Server 模板、单元与集成测试及 mcpize.yaml 配置，并用 Agent 自动补齐英文文档与示例用例；收款绑定、定价与合规审核由你本人确认。",
+      "agent_stack": [
+        "MCPize",
+        "Cursor/Claude Code",
+        "TypeScript/Python"
+      ]
+    },
+    {
+      "rank": 3,
+      "name": "SkillHub SkillPay：上架 Pay Skill 按次收费（官方称暂不收技术服务费，微信/支付宝实时结算）",
+      "type": "Agent工具/小产品",
+      "summary": "2026-12-21 复核 SkillHub 官方页 skillhub.cn/skillpay：按次计费、价格由商家自定、在 Agent 对话内确认支付后再执行服务等口径相对 12-14 未改。官方写明支持微信支付与支付宝两种渠道，个人/企业均可接入；FAQ 写明「平台暂不收取技术服务费」（未写优惠截止日，属阶段性政策，后续可能调整），用户支付完成后收益按所选微信或支付宝渠道规则实时结算至绑定账户，无需手动提现；退款由用户在微信/支付宝账单发起咨询或退款，平台按渠道规则协助处理。Pay Skill 依赖商家自有后端服务，源文件不能脱离后端独立使用，与支付宝 SkillPay（售卖可安装 Skill 文件/周期使用权）属不同产品形态。",
+      "cost": "平台称暂不收技术服务费（支付渠道费率及后续政策调整以入驻页为准）；需自备后端服务器与模型/接口成本",
+      "difficulty": 3,
+      "threshold": "能部署并维护稳定后端接口；个人需实名认证并开通收款能力，企业需完成企业认证与商户号绑定",
+      "time": "有现成后端服务时约 2–5 天完成入驻与联调；从零开发后端约 5–14 天",
+      "fit": "手上有垂直数据接口、计算能力或封装好后端工作流的个人/OPC，希望按次收费且避免暴露 Skill 源码",
+      "why": "12-21 复核口径未变，支持微信与支付宝双通道实时结算且当前暂不收平台技术服务费，适合把高价值后端能力包装成按次付费 Skill。",
+      "steps": [
+        "确认你的服务适合按次收费且有稳定后端，评估单次调用的服务器与模型成本后再定售价",
+        "前往 skillhub.cn/skillpay 完成实名/企业认证与微信或支付宝收款渠道绑定，核对最新协议与费率",
+        "按官方规范封装 Pay Skill 并在沙箱/测试对话中验证「确认支付 → 回调执行 → 异常退款」全链路",
+        "上架后持续监控接口可用率与错误率，确保按次扣费后交付稳定，避免集中退款纠纷"
+      ],
+      "risk": "风险等级：中。「暂不收取技术服务费」无明确截止日，后续可能恢复收费；依赖自有后端稳定运行，超时或故障易引发退款；入驻页面同时展示企业认证/微信商户号步骤，个人实际可用能力以入驻页为准。不承诺收益。",
+      "risk_level": "中",
+      "reason": "支持微信/支付宝实时结算且当前免技术服务费，但需自运维后端且个人入驻细则需在后台确认，标中等风险。",
+      "tags": [
+        "SkillHub",
+        "PaySkill",
+        "按次收费",
+        "微信支付宝",
+        "国内收款"
+      ],
+      "sources": [
+        {
+          "title": "SkillPay - AI2AI 支付 - SkillHub",
+          "url": "https://skillhub.cn/skillpay",
+          "publisher": "SkillHub",
+          "published": "2026",
+          "kind": "official",
+          "checked": "2026-12-21"
+        }
+      ],
+      "source_url": "https://skillhub.cn/skillpay",
+      "agent_howto": "用 Cursor/Claude Code 编写后端 API、鉴权回调、幂等校验与 SKILL.md 描述文件；认证、商户绑定与资金核对由你本人完成。",
+      "agent_stack": [
+        "SkillHub",
+        "Cursor/Claude Code",
+        "自有后端API"
+      ]
+    },
+    {
+      "rank": 4,
+      "name": "TRAE 轻量版（原扣子）技能商店：上架付费技能（按次/订阅，国内收款）",
+      "type": "Agent工具/小产品",
+      "summary": "2026-12-21 复核字节官方结算文档 docs.coze.cn/cozespace_skill_revenue_settlement：口径相对 12-14 未改。扣子已于 2026-12-11 更名为 TRAE 轻量版（官网迁至 lite.trae.cn，旧网址过渡跳转至 2027-01-07）。个人版、团队版、企业版均可商户入驻（团队/企业须超级管理员操作），收款账户支持支付宝与抖音支付（微信渠道仍标注「正在审核中」）。抖音、支付宝渠道按用户实付金额在购买技能 30 天后可手动提现；苹果与按次购买（积分）于每月 10 号生成上月结算单，确认后打款至注册银行账户，苹果渠道扣除 30% 渠道佣金及代扣个税。开通商户仅代表获得提交资格，最终上架以内容审核为准。",
+      "cost": "0 公开入驻费；苹果渠道扣 30% 佣金及代扣个税，积分换算与具体扣费以结算单和协议为准",
+      "difficulty": 2,
+      "threshold": "实名个人或企业主体；按官方格式准备原创付费技能并通过内容审核",
+      "time": "商户审核与技能审核通常 3–10 天",
+      "fit": "熟悉原扣子/TRAE 生态、希望面向国内大众用户售卖按次或订阅技能的个人与小团队",
+      "why": "12-21 复核官方结算文档未改，支持个人/小微商户直接收人民币（支付宝/抖音支付），国内生态流量基础扎实。",
+      "steps": [
+        "在 TRAE 轻量版商户管理页签署服务协议，选择个人/小微或企业主体并开通支付宝或抖音支付收款账户",
+        "围绕高频办公、电商或内容场景打磨原创技能，明确输入输出边界与免费/付费分层",
+        "提交技能至技能商店（lite.trae.cn/skills）等待质量审核，不搬运他人模板或违规内容",
+        "上线后按 30 天提现周期（支付宝/抖音）或次月 10 号结算单（苹果/积分）核对收入并合规纳税"
+      ],
+      "risk": "风险等级：中。微信收款渠道仍在审核中；支付宝/抖音需购买满 30 天方可手动提现，资金回笼慢于实时结算；苹果渠道扣佣较高且平台审核决定能否上架。不承诺收益。",
+      "risk_level": "中",
+      "reason": "大厂官方国内结算通道稳定，但有 30 天提现账期及内容审核不确定性，标中等风险。",
+      "tags": [
+        "TRAE轻量版",
+        "原扣子",
+        "付费技能",
+        "支付宝",
+        "抖音支付"
+      ],
+      "sources": [
+        {
+          "title": "技能收入结算",
+          "url": "https://docs.coze.cn/cozespace_skill_revenue_settlement",
+          "publisher": "TRAE 轻量版（原扣子）",
+          "published": "2026-12-10",
+          "kind": "docs",
+          "checked": "2026-12-21"
+        },
+        {
+          "title": "字节“扣子”品牌 12 月 11 日起将升级为 TRAE 轻量版",
+          "url": "https://www.ithome.com/1/037/209.htm",
+          "publisher": "IT之家",
+          "published": "2026-12-04",
+          "kind": "news",
+          "checked": "2026-12-21"
+        }
+      ],
+      "source_url": "https://docs.coze.cn/cozespace_skill_revenue_settlement",
+      "agent_howto": "用 Agent 设计技能提示词、工作流节点、边界测试用例与商店介绍页文案；商户入驻、实名证件上传与提现由你本人操作。",
+      "agent_stack": [
+        "TRAE 轻量版",
+        "Cursor/Claude"
+      ]
+    },
+    {
+      "rank": 5,
+      "name": "支付宝 AI 付 Token Pay：AI 连续订阅与团体席位收款（2026-12-17 文档更新，限企业支付宝）",
+      "type": "Agent工具/小产品",
+      "summary": "本次新增收录。2026-12-17 支付宝 AI 付开发者文档更新《Token Pay 产品介绍》：面向自建 AI SaaS、Agent 应用或工作流产品的连续订阅与自动续费基础设施，支持日/月/季/年个人订阅、企业团队按席位增减与套餐灵活升降级，提供低代码商品套餐前端页、用户自助订阅管理门户、实名认证与一键开票。开发者可通过 npx -y @alipay/alipay-aipay@latest install 安装官方 Skill，在 Vibe Coding 模式下由 Agent 协助完成接入。官方准入条件明确写明：目前仅针对满足条件的「支付宝企业账号」开放并需审核通过，适用软件开发服务（B0121）、互联网数据服务（B0120）等指定 MCC 类目；营销工具包中的试用期与自动续购能力暂为定向邀约，且优惠后价格不得低于正价 1/3。",
+      "cost": "具体签约费率与审核周期以商户签约页为准；需自备企业主体（如一人公司/个体工商户企业支付宝）与产品运维成本",
+      "difficulty": 3,
+      "threshold": "须持有合规支付宝企业账号且符合指定软件/数据类 MCC；自有可合法售卖的 AI/Agent 订阅制产品",
+      "time": "企业账号审核与签约约 3–10 天；低代码与 Skill 辅助联调约 1–3 天",
+      "fit": "已注册公司或一人公司（OPC）、正在做自建 AI SaaS/Agent 订阅产品并需要国内合规自动续费与开票能力的开发者",
+      "why": "12-17 官方文档刚更新，直接补齐国内 AI 产品的「连续订阅 + 团体席位 + 自助门户 + 一键开票」短板，且支持 Agent Skill 低代码接入。",
+      "steps": [
+        "确认自身已具备合规支付宝企业账号及对应软件/数据服务类 MCC，不借用他人主体或代实名",
+        "前往 aipay.alipay.com/products/token-pay 与开发者文档核对最新准入、签约费率与退款规范",
+        "执行 npx -y @alipay/alipay-aipay@latest install 加载 alipay-aipay Skill，由 Agent 协助在沙箱完成商品配置与低代码订阅页联调",
+        "通过正式签约与上线验收后，配置清晰套餐价格（注意优惠不低于正价 1/3）与用户自助退订入口"
+      ],
+      "risk": "风险等级：中。目前明确仅限支付宝企业账号开放，个人开发者不可直接开通；试用期与自动续购需定向邀约；具体费率与审核结果以官方签约为准，且需自负产品获客与客服合规责任。不承诺收益。",
+      "risk_level": "中",
+      "reason": "支付宝官方 12-17 更新文档的新基础设施，合规与开票链路清晰，但有企业主体门槛与审核不确定性，标中等风险。",
+      "tags": [
+        "支付宝",
+        "TokenPay",
+        "AI订阅",
+        "OPC",
+        "连续扣款"
+      ],
+      "sources": [
+        {
+          "title": "Token Pay｜AI 连续订阅与自动续费 - 支付宝 AI 付",
+          "url": "https://aipay.alipay.com/products/token-pay",
+          "publisher": "支付宝 AI 付",
+          "published": "2026-12-19",
+          "kind": "official",
+          "checked": "2026-12-21"
+        },
+        {
+          "title": "产品介绍 - 支付宝 AI 付开发者文档（Token Pay）",
+          "url": "https://aipay.alipay.com/docs/subscribe/introduce.html",
+          "publisher": "支付宝 AI 付",
+          "published": "2026-12-17",
+          "kind": "docs",
+          "checked": "2026-12-21"
+        }
+      ],
+      "source_url": "https://aipay.alipay.com/products/token-pay",
+      "agent_howto": "在开发环境中安装 @alipay/alipay-aipay Skill，让 Cursor/Claude Code 读取官方接入文档并自动生成订阅套餐配置、回调验签与用户门户嵌入代码；企业签约与资金结算由你本人操作。",
+      "agent_stack": [
+        "支付宝 Token Pay",
+        "@alipay/alipay-aipay Skill",
+        "Cursor/Claude Code"
+      ]
+    },
+    {
+      "rank": 6,
+      "name": "支付宝 Machine Pay：为 API/MCP/Skill 按次收款（402 协议，单次 ≤50 元；12-17 文档更新）",
+      "type": "Agent工具/小产品",
+      "summary": "2026-12-21 复核支付宝 Machine Pay 官网与接入文档：文档页已更新至 2026-12-17 20:02:51，新增明确支持自研商家/服务商通过自研应用或第三方应用代调用（传入 app_auth_token）接入。核心机制不变：面向 API、MCP Tool、数字内容或算力，未支付时服务端返回 HTTP 402 Payment Required 与预下单号，用户授权付款后 Agent 携带 Payment-Proof 再次请求，商户验签通过后交付。币种仅支持 CNY，单次金额不超过 50 元。开通须准备企业支付宝账号、营业执照等主体资料、结算账户与可核验的收费/退款规则，沙箱通过不等于可收真实款项。",
+      "cost": "以官方商户签约费率为准；需企业主体与自有服务端运维成本",
+      "difficulty": 4,
+      "threshold": "企业支付宝账号与营业执照等主体资质；能开发 HTTP 402 预下单与 Payment-Proof 服务端验签",
+      "time": "沙箱联调约 1–3 天；商户签约审核视资料与排期约 3–10 天",
+      "fit": "已有企业主体的 OPC 或技术团队，想让外部 Agent 直接按次付费调用自家 API、MCP 或数据接口",
+      "why": "12-17 接入文档更新支持第三方代调用，仍是国内最清晰的官方 HTTP 402 机器按次收款协议，与 Token Pay（订阅）形成互补。",
+      "steps": [
+        "确认具备企业支付宝账号与合法经营主体，明确单次 ≤50 元 CNY 的定价与可核验退款规则",
+        "安装 @alipay/alipay-aipay Skill，按 12-17 更新的接入文档在沙箱完成 402 预下单与 Payment-Proof 验签联调",
+        "提交企业资质与收费说明完成正式签约，确认正式环境可收真实款项后再对外开放接口",
+        "配置接口限流、幂等与异常退款机制，防止重复扣费或未交付投诉"
+      ],
+      "risk": "风险等级：高。需企业主体与审核签约，官方不承诺固定审核时长与费率；涉及服务端 402 验签与资金安全，开发与运维门槛较高；沙箱测试不等于正式收款资格。不承诺收益。",
+      "risk_level": "高",
+      "reason": "官方协议清晰且 12-17 持续维护，但企业资质、签约审核与 402 服务端开发门槛均高，标高风险。",
+      "tags": [
+        "支付宝",
+        "MachinePay",
+        "HTTP402",
+        "MCP收款",
+        "API按次"
+      ],
+      "sources": [
+        {
+          "title": "Machine Pay｜AI 按量付费与 API 收款",
+          "url": "https://aipay.alipay.com/products/machine-pay",
+          "publisher": "支付宝 AI 付",
+          "published": "2026",
+          "kind": "official",
+          "checked": "2026-12-21"
+        },
+        {
+          "title": "产品接入指南（AI 按量付费）",
+          "url": "https://aipay.alipay.com/docs/ai-receive/MACHINE_PAY.html",
+          "publisher": "支付宝 AI 付",
+          "published": "2026-12-17",
+          "kind": "docs",
+          "checked": "2026-12-21"
+        }
+      ],
+      "source_url": "https://aipay.alipay.com/products/machine-pay",
+      "agent_howto": "加载 @alipay/alipay-aipay Skill，让 Agent 自动生成 402 响应头、预下单接口与 Payment-Proof 验签代码及单元测试；正式签约与商户密钥保管由你本人负责。",
+      "agent_stack": [
+        "支付宝 Machine Pay",
+        "@alipay/alipay-aipay Skill",
+        "Cursor/Claude Code"
+      ]
+    },
+    {
+      "rank": 7,
+      "name": "Agensi：上架付费 SKILL.md（创作者留净价 70%；中国等地区走 Zoneless USDC；条款 12-17 更新）",
+      "type": "Agent工具/小产品",
+      "summary": "2026-12-21 复核 Agensi 售卖页、结算文档与服务条款：条款页已更新至 Last updated: December 17, 2026，核心分成与结款口径相对 12-14 未变。创作者可将专业工作流打包为 SKILL.md 上传并调用平台内置图像、视频、语音、SEO 与线索工具（工具调用费由买家余额按次支付，创作者无需垫付 API Key），在商城及 Agensi MCP 中面向 Claude、Cursor、ChatGPT、Codex 等 Agent 分发。创作者保留不含增值税净售价的 70%，平台收 30%（含 Stripe 支付手续费，平台作为 merchant of record 代收代缴买方法定税）。Stripe Connect 仅覆盖欧洲经济区、英国、瑞士、直布罗陀、美国与加拿大；其余地区经合作方 Zoneless 以 Solana 链上 USDC 打款，销售 14 天后起算应付、满 3.50 美元释放。",
+      "cost": "0 前期上架费；平台抽成净售价 30%（已含支付手续费）；走 USDC 收款需自担链上与合规出金风险",
+      "difficulty": 3,
+      "threshold": "能用英文编写可复现的原创 SKILL.md；具备合规 Stripe Connect 或接受 Zoneless USDC 收款",
+      "time": "编写与测试单个 SKILL.md 约 2–5 天；审核通常 24–48 小时",
+      "fit": "面向海外 Agent 用户做英文垂直技能（如电商商品图转短视频广告、SEO/线索研究工作流）的创作者",
+      "why": "12-21 复核官网数据（51,500+ Skills、41,500+ Users、9,000+ Creators）与 12-17 更新条款，70% 分成且创作者免垫 API Key，仍是海外 SKILL.md 零成本试水货架。",
+      "steps": [
+        "阅读 agensi.io/docs/earnings-and-payouts 与 12-17 版 Terms of Service，先确认自己所在地区对应的收款与合规纳税方式",
+        "选定海外高频刚需场景，编写结构清晰、可稳定调用平台内置工具的英文原创 SKILL.md 与示例",
+        "通过 Agent 或后台上传测试并定价（最低 1 美元，5 美元以下仅限积分购买），等待安全扫描与审核上架",
+        "上架后跟踪真实复购与失败率，持续优化提示词与步骤拆解"
+      ],
+      "risk": "风险等级：高。中国大陆不支持 Stripe Connect，走 Zoneless Solana USDC 存在加密资产合规、汇率与出金限制，切勿通过非合规场外渠道兑换；售卖页测算仅作示意。不承诺收益。",
+      "risk_level": "高",
+      "reason": "分成透明且免垫 API 成本，但中国大陆需走链上 USDC 结款存在显著合规与出金门槛，故标高风险。",
+      "tags": [
+        "Agensi",
+        "SKILL.md",
+        "出海",
+        "70%分成",
+        "MCP分发"
+      ],
+      "sources": [
+        {
+          "title": "How to Make Money With AI: Sell Agent Skills",
+          "url": "https://www.agensi.io/sell",
+          "publisher": "Agensi",
+          "published": "2026",
+          "kind": "official",
+          "checked": "2026-12-21"
+        },
+        {
+          "title": "Earnings and payouts",
+          "url": "https://www.agensi.io/docs/earnings-and-payouts",
+          "publisher": "Agensi",
+          "published": "2026",
+          "kind": "docs",
+          "checked": "2026-12-21"
+        },
+        {
+          "title": "Terms of Service",
+          "url": "https://www.agensi.io/terms",
+          "publisher": "Agensi",
+          "published": "2026-12-17",
+          "kind": "official",
+          "checked": "2026-12-21"
+        }
+      ],
+      "source_url": "https://www.agensi.io/sell",
+      "agent_howto": "用 Claude/Cursor 将成熟业务流程改写成英文 SKILL.md、输入输出 Schema 与真实对比样例，并在 Agensi 沙箱内完成多轮验证；收款绑定与合规税务由你本人处理。",
+      "agent_stack": [
+        "Agensi",
+        "Claude/Cursor",
+        "MCP"
+      ]
+    },
+    {
+      "rank": 8,
+      "name": "闲鱼原创方案：《2026 年底 Agent/MCP 货架上架对照手册》（含 SkillPay/MCPize/Token Pay/SkillHub/TRAE/Agensi；文心停服与闲鱼 AI 治理红线）",
+      "type": "Agent闲鱼方案",
+      "summary": "基于 2026-12-21 最新复核的官方文档，原创编写一份《Agent/MCP 变现货架上架与收款对照手册》（PDF/飞书文档版）在闲鱼合规售卖，只卖你自己的信息整理、避坑清单与自检表，不卖任何账号、邀请码、API 密钥、Token 额度或代开店服务。本次对照表须同步纳入新核到的 MCPize（保留 80%、满 50 美元结款、须自核 PayPal 与条款差异）与支付宝 Token Pay（12-17 文档更新、限企业支付宝连续订阅），并完整对比支付宝 SkillPay（实时到支付宝）、SkillHub（微信/支付宝实时结算、暂免技术服务费）、TRAE 轻量版（原扣子，30 天提现）、Machine Pay（402 单次 ≤50 元）、Agensi（70% 分成，国内走 USDC 风险高）及 Skillry（须先购 124.50 美元不可退创始会员）。手册必须醒目标注两条硬提醒：1）文心智能体平台官方公告将于 2026-12-31 0 点停运，已有收益须尽快到百度交易平台提现，切勿再按旧教程开通；2）闲鱼 2026-12-11 发布 AI 商品治理公告，严禁境外大模型账号买卖/出租/共享/代充、API 密钥与中转、Token 额度、越狱破解、去 AI 标识、深度伪造与 AI 代写论文，商品描述与交付物均不得擦边。",
+      "cost": "0 进货成本（纯原创整理时间成本）；闲鱼基础交易手续费以平台最新规则为准",
+      "difficulty": 2,
+      "threshold": "能独立核对官方文档并写出清晰、准确、不夸大收益的原创对照手册；严格遵守闲鱼 12-11 AI 商品治理规则",
+      "time": "整理初版手册与上架约 1–2 天；每周花 30 分钟按官方变更同步修订即可反复售卖",
+      "fit": "暂时还没开发完整 Skill/MCP 产品、但擅长做信息整合与 SOP 拆解的个人或 OPC，作为低成本冷启动副业",
+      "why": "12 月底各平台变化密集（扣子更名、文心 12-31 停服、Token Pay 更新、MCPize/Skillry 等新货架冒出），新手极易踩旧教程坑，一份带官方出处和合规避坑的实时对照手册有明确信息差价值。",
+      "steps": [
+        "逐一打开本榜单标注的官方链接，核对最新准入、抽成、提现周期与地区限制，整理成一页总表 + 分平台避坑卡",
+        "在手册首页醒目写清「文心 2026-12-31 停服提醒」「Skillry 124.50 美元不可退门槛」「Agensi USDC 合规风险」与「不承诺任何收益」免责声明",
+        "对照闲鱼 2026-12-11 AI 商品治理公告自检标题、详情页与 PDF 内容，确保不含任何账号、API、Token、代开或代写字眼",
+        "上架为原创数字资料并按月/按平台变更迭代版本号，用真实更新记录建立复购与口碑"
+      ],
+      "risk": "风险等级：中。闲鱼平台对 AI 相关数字商品审核趋严，若标题或附带内容涉及账号/API/Token/代写或夸大赚钱承诺，极易被下架或处罚；且须严格原创，勿照搬他人付费文章。不承诺收益。",
+      "risk_level": "中",
+      "reason": "零研发门槛即可合法启动且可反复售卖，但需严守闲鱼 12-11 AI 治理公告红线并保持内容时效，标中等风险。",
+      "tags": [
+        "闲鱼原创资料",
+        "Agent货架对照",
+        "SOP手册",
+        "合规避坑",
+        "OPC冷启动"
+      ],
+      "sources": [
+        {
+          "title": "SkillPay｜让你的有价值的 Skill 为你创造价值",
+          "url": "https://skillpay.alipay.com/",
+          "publisher": "支付宝 SkillPay",
+          "published": "2026",
+          "kind": "official",
+          "checked": "2026-12-21"
+        },
+        {
+          "title": "How to Monetize an MCP Server: Subscriptions, Usage and x402",
+          "url": "https://mcpize.com/developers/monetize-mcp-servers",
+          "publisher": "MCPize",
+          "published": "2026",
+          "kind": "official",
+          "checked": "2026-12-21"
+        },
+        {
+          "title": "产品介绍 - 支付宝 AI 付开发者文档（Token Pay）",
+          "url": "https://aipay.alipay.com/docs/subscribe/introduce.html",
+          "publisher": "支付宝 AI 付",
+          "published": "2026-12-17",
+          "kind": "docs",
+          "checked": "2026-12-21"
+        },
+        {
+          "title": "SkillPay - AI2AI 支付 - SkillHub",
+          "url": "https://skillhub.cn/skillpay",
+          "publisher": "SkillHub",
+          "published": "2026",
+          "kind": "official",
+          "checked": "2026-12-21"
+        },
+        {
+          "title": "技能收入结算",
+          "url": "https://docs.coze.cn/cozespace_skill_revenue_settlement",
+          "publisher": "TRAE 轻量版（原扣子）",
+          "published": "2026-12-10",
+          "kind": "docs",
+          "checked": "2026-12-21"
+        },
+        {
+          "title": "官方公告（含文心智能体平台停服公告）",
+          "url": "https://agents.baidu.com/community/list.html?categoryId=3",
+          "publisher": "文心智能体平台",
+          "published": "2026-11-17",
+          "kind": "official",
+          "checked": "2026-12-21"
+        },
+        {
+          "title": "闲鱼社区规范 AI 商品及服务：禁止境外大模型账号、Token 与 API 中转交易",
+          "url": "https://www.ithome.com/1/040/761.htm",
+          "publisher": "IT之家",
+          "published": "2026-12-11",
+          "kind": "news",
+          "checked": "2026-12-21"
+        }
+      ],
+      "source_url": "https://skillpay.alipay.com/",
+      "agent_howto": "用 Cursor/Claude 按你核验后的官方页面原文生成结构化对比表、避坑自检清单与 PDF 排版草稿，再用 Agent 做闲鱼违禁词与合规红线初审；最终审核、上架与客服答疑由你本人完成。",
+      "agent_stack": [
+        "Cursor/Claude",
+        "闲鱼"
+      ],
+      "resell": "原创 PDF/文档对照手册，闲鱼数字资料；严禁附带账号、API、Token、邀请码或代开店服务"
+    }
+  ]
+}
