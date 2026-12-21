@@ -1,0 +1,427 @@
+{
+  "date": "2026-12-21",
+  "updated": "2026-12-21T09:45:14+08:00",
+  "items": [
+    {
+      "rank": 1,
+      "name": "Google AI Studio / Gemini API：Gemini Helium（gemini-helium）免费档上线，1M 上下文输入/输出/缓存均为 Free",
+      "type": "免费额度",
+      "provider": "Google（Google DeepMind / Gemini API）",
+      "region": "海外",
+      "origin": "官方",
+      "summary": "2026年12月21日核验，Google 官方博客于 2026-12-18 发布新模型 Gemini Helium（模型 ID gemini-helium），定位高吞吐、低延迟与多步工作流，支持 1M 统一上下文窗口、5 档可调思考深度与默认视频处理。Gemini API 官方定价页确认 gemini-helium 已开放 Free Tier：Input、Output（含 thinking tokens）与 Context caching 均标为 Free of charge（付费档为输入 $1.50/M、输出 $7.50/M）；在 Google AI Studio 创建 API Key 即可免绑卡调用。注意官方定价表明确标注 Free Tier 的「Used to improve our products」为 Yes，且 Google Search / Maps Grounding 在免费档不可用。",
+      "value": "免绑卡在 Google AI Studio / Gemini API 免费调用 1M 上下文的 gemini-helium 模型（输入、输出含思考 token 及缓存均为 Free）",
+      "deadline": "官方未公布截止（常设免费档，限速与规则可能随时调整）",
+      "cost": "Free Tier 输入、输出、上下文缓存均为 $0；若升级付费档按输入 $1.50/M、输出 $7.50/M 计费。",
+      "difficulty": 2,
+      "threshold": "需海外可用网络环境与 Google 账号登录 Google AI Studio；中国大陆不可直连。Free Tier 数据用于改进产品，不适合放隐私或商业机密数据。",
+      "time": "登录 Google AI Studio 生成 API Key 并测试约 5 分钟。",
+      "fit": "需要长上下文（1M）免费 API 做日常总结、文档/视频分析、轻量 Agent 开发的个人与小团队；适合包装成「Google 免费 1M 上下文 AI 接入指南」素材。",
+      "why": "Google 官方博客 12-18 刚发布 Gemini Helium，12-16 基线及历史各期均未收录；官方定价页已直接确认 gemini-helium 免费档生效。",
+      "steps": [
+        "打开 Google 官方发布博客 https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/ 了解 Gemini Helium 能力",
+        "打开 Gemini API 官方定价页 https://ai.google.dev/gemini-api/docs/pricing ，核对 gemini-helium 的 Free Tier 与 Paid Tier 差异及数据使用条款",
+        "登录 Google AI Studio，在 API Keys 页面创建免费档 Key（无需绑定结算卡）",
+        "在 AI Studio 网页或通过官方 SDK / OpenAI 兼容方式选择模型 ID gemini-helium 进行小样本测试",
+        "测试通过后再接入工作流，避免传入敏感商业或个人隐私数据"
+      ],
+      "risk": "Free Tier 数据会用于改进 Google 产品（官方定价页标为 Yes）；免费档存在速率与配额上限，且不可用 Search/Maps Grounding；大陆不可直连；官方可能随时调整免费政策。不要批量注册账号刷量。不承诺能领到或省多少。",
+      "risk_level": "低",
+      "reason": "Google 官方 12-18 发布、Gemini API 官方定价页直接列出 gemini-helium Free Tier 全部 Free of charge，X 博主 @Su6689 12/21 日报同步提及。历史各期未收录。",
+      "tags": [
+        "Google",
+        "Gemini Helium",
+        "AI Studio",
+        "免费API",
+        "1M上下文",
+        "免绑卡"
+      ],
+      "sources": [
+        {
+          "title": "Gemini Developer API Pricing（gemini-helium Free Tier：Input / Output / Context caching 均为 Free of charge）",
+          "url": "https://ai.google.dev/gemini-api/docs/pricing",
+          "publisher": "Google AI for Developers 官方文档",
+          "published": "文档未标发布日期",
+          "kind": "official",
+          "checked": "2026-12-21"
+        },
+        {
+          "title": "Introducing Gemini Helium: fast AI for high-volume workloads",
+          "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/",
+          "publisher": "Google 官方博客",
+          "published": "2026-12-18",
+          "kind": "official",
+          "checked": "2026-12-21"
+        },
+        {
+          "title": "12月21日 AI 羊毛日报（提及 Gemini Helium 进入 AI Studio 免费档，免绑卡使用）",
+          "url": "https://x.com/Su6689/status/2134822932446904531",
+          "publisher": "X 博主 @Su6689",
+          "published": "2026-12-21 09:27（北京时间）",
+          "kind": "community",
+          "checked": "2026-12-21"
+        }
+      ],
+      "source_url": "https://ai.google.dev/gemini-api/docs/pricing",
+      "claim_howto": "登录 Google AI Studio → 创建 Free Tier API Key（免绑卡）→ 调用模型 ID gemini-helium。"
+    },
+    {
+      "rank": 2,
+      "name": "Vercel Holiday Bundle：首月 $10 打包 Vercel Pro + Token Pass（含最高 $100 AI Token 额度 + $20 Pro 额度 + 首年免费域名）",
+      "type": "订阅折扣",
+      "provider": "Vercel（Pro / AI Gateway Token Pass）",
+      "region": "全球",
+      "origin": "官方",
+      "summary": "2026年12月21日核验，Vercel 于 2026-12-18 推出 Holiday Bundle 限时订阅优惠：符合条件的新团队（同时为 Vercel Pro 与 Token Pass 新用户）首月仅需 $10（含税前，$5 Pro + $5 Token Pass，原价 Pro $20/月 + Token Pass $5/月）。权益包括：通过 AI Gateway Token Pass 获取最高 $100 标价的 AI Token 额度（仅限 Token Pass 支持的模型，含 GLM 5.3 Flash、DeepSeek V4.1 Flash 1214、Ergo 1.0 等）、$20 Pro 月度基础设施用量额度，以及 1 个符合条件的域名首年免费。活动时间为 2026-12-18 13:30 PST 至 2027-01-03 23:59 PST（北京时间 2026-12-19 05:30 至 2027-01-04 15:59）。",
+      "value": "首月 $10 获最高 $100 AI Gateway Token 额度 + $20 Vercel Pro 基础设施额度 + 1 个首年免费域名",
+      "deadline": "2027-01-04 15:59（北京时间；即 2027-01-03 23:59 PST）",
+      "cost": "首月 $10（另加适用税费）；次月起两项订阅分别自动续费共 $25/月（Pro $20 + Token Pass $5），超额用量与额外席位另计。",
+      "difficulty": 2,
+      "threshold": "需绑定海外可用支付方式；仅限同时未订过 Vercel Pro 与 Token Pass 的合格团队；需在续费日前决定是否取消两项自动续费。",
+      "time": "核验团队资格并开通约 5–10 分钟。",
+      "fit": "本来就需要部署独立站/小工具且同时调用 AI Gateway API 的独立开发者与 OPC；适合做「年末 $10 打包建站+AI Token 避坑攻略」素材。",
+      "why": "Vercel 12-18 13:30 PST 新上线假期促销，12-16 基线及历史各期未收录，性价比与可核验度极高。",
+      "steps": [
+        "打开 Vercel 官方 Changelog https://vercel.com/changelog/holiday-bundle-10-for-pro-and-token-pass 核对权益与时间窗口",
+        "阅读官方文档 https://vercel.com/docs/plans/pro-plan/holiday-bundle ，确认团队资格、支持的 Token Pass 模型与取消规则",
+        "登录 Vercel 控制台，选择符合条件的团队（未订阅过 Pro 与 Token Pass），在活动入口核验并支付首月 $10",
+        "在 AI Gateway 面板创建 Key，优先在 Token Pass 支持的模型范围内使用 $100 标价额度，并留意免费域名兑换条件",
+        "在手机日历设置首月到期前 3 天提醒，若不再继续使用务必同时取消 Pro 与 Token Pass 两项自动续费"
+      ],
+      "risk": "本活动会同时开启 Vercel Pro（$20/月）与 Token Pass（$5/月）两个自动续费订阅，次月起合计 $25/月自动扣款；AI Token 额度仅限 AI Gateway 支持的 Token Pass 模型，超额用量与附加项另计；免费域名仅限首年且受合格后缀限制。不承诺能领到或省多少。",
+      "risk_level": "中",
+      "reason": "Vercel 官方 Changelog、官方文档与官方 X 账号 @vercel_dev 三重确认，12-18 新发布且持续至 2027-01-03 PST。历史各期未收录。",
+      "tags": [
+        "Vercel",
+        "Token Pass",
+        "AI Gateway",
+        "订阅折扣",
+        "假期优惠",
+        "建站"
+      ],
+      "sources": [
+        {
+          "title": "Holiday bundle: $10 for Pro and Token Pass",
+          "url": "https://vercel.com/changelog/holiday-bundle-10-for-pro-and-token-pass",
+          "publisher": "Vercel 官方 Changelog",
+          "published": "2026-12-18",
+          "kind": "official",
+          "checked": "2026-12-21"
+        },
+        {
+          "title": "Holiday Bundle（官方条款与 FAQ：首月 $10、次月自动续费 $25/月、截止 2027-01-03 23:59 PST）",
+          "url": "https://vercel.com/docs/plans/pro-plan/holiday-bundle",
+          "publisher": "Vercel 官方文档",
+          "published": "文档未标发布日期",
+          "kind": "official",
+          "checked": "2026-12-21"
+        },
+        {
+          "title": "Vercel 官方 X 公告：Get a month of Vercel Pro and Token Pass for just $10",
+          "url": "https://x.com/vercel_dev/status/2134373744030146685",
+          "publisher": "Vercel 官方 X 账号 @vercel_dev",
+          "published": "2026-12-18",
+          "kind": "official",
+          "checked": "2026-12-21"
+        }
+      ],
+      "source_url": "https://vercel.com/changelog/holiday-bundle-10-for-pro-and-token-pass",
+      "claim_howto": "登录 Vercel → 确认团队未订过 Pro 和 Token Pass → 走 Holiday Bundle 入口支付 $10 → 首月内设好取消续费提醒。"
+    },
+    {
+      "rank": 3,
+      "name": "OpenRouter：Prime Intellect INTELLECT-4（prime-intellect/intellect-4:free）免费 API 上线（284B MoE、1M 上下文）",
+      "type": "免费额度",
+      "provider": "OpenRouter / Prime Intellect",
+      "region": "全球",
+      "origin": "官方",
+      "summary": "2026年12月21日核验，OpenRouter 于 2026-12-19 上线 Prime Intellect 推出的开源智能体模型 INTELLECT-4 免费端点（模型 ID prime-intellect/intellect-4:free）。该模型为 284B 总参数（13B 激活）MoE 架构，基于 DeepSeek-V4-Flash-Base 面向长程智能体任务后训练，支持 1M 上下文窗口及 low/high/max 三档推理深度。OpenRouter 官方模型页显示由 Prime Intellect 直供，Input 与 Output 价格均为 $0.00 Free，注册 OpenRouter 生成 API Key 即可按 OpenAI 兼容协议调用。",
+      "value": "在 OpenRouter 免费调用 284B MoE、1M 上下文的长程 Agent 推理模型 INTELLECT-4，输入输出均为 $0.00",
+      "deadline": "官方未公布截止（OpenRouter :free 端点可能随时限流或下线）",
+      "cost": "Input $0.00/M、Output $0.00/M；无强制充值（OpenRouter 免费档受平台速率与日调用次数限制）。",
+      "difficulty": 2,
+      "threshold": "注册 OpenRouter 账号并创建 API Key；遵循 OpenRouter 免费模型速率限制，勿多开账号刷量。",
+      "time": "注册并完成首次 API 调用约 5 分钟。",
+      "fit": "用 OpenAI 兼容客户端、编程工具或自建 Agent 跑长上下文推理与代码任务的开发者；适合作为「免费高上下文推理 API 配置教程」素材。",
+      "why": "2026-12-19 新上线 OpenRouter，晚于 12-16 基线，历史各期未收录。",
+      "steps": [
+        "打开 OpenRouter 官方模型页 https://openrouter.ai/prime-intellect/intellect-4:free ，确认 Input/Output 均为 $0.00 Free 及 1.0M 上下文",
+        "注册或登录 OpenRouter 账号，进入 Keys 页面创建一个新的 API Key",
+        "在支持 OpenAI 兼容接口的客户端中，将 Base URL 设为 OpenRouter API 地址，模型 ID 填入 prime-intellect/intellect-4:free",
+        "先用短提示词测试连通性与响应速度，再按需调节 reasoning effort（low/high/max）"
+      ],
+      "risk": "OpenRouter 的 :free 端点受平台日调用次数与 RPM 限制，高峰期可能限流或排队，且免费政策可能随时结束或切换为付费端点；使用前需留意 OpenRouter 隐私设置（Data Policy）。不承诺能领到或省多少。",
+      "risk_level": "低",
+      "reason": "OpenRouter 官方模型页 12-19 上线并实测 200，价格表确认 Input/Output 均 Free，aihr 日报53 同步收录。历史各期未收录。",
+      "tags": [
+        "OpenRouter",
+        "Prime Intellect",
+        "INTELLECT-4",
+        "免费API",
+        "1M上下文",
+        "Agent"
+      ],
+      "sources": [
+        {
+          "title": "Prime Intellect: INTELLECT-4 (free) - API Pricing & Providers | OpenRouter",
+          "url": "https://openrouter.ai/prime-intellect/intellect-4:free",
+          "publisher": "OpenRouter 官方模型页",
+          "published": "2026-12-19",
+          "kind": "official",
+          "checked": "2026-12-21"
+        },
+        {
+          "title": "AI薅羊毛日报53（提及 OpenRouter 免费开放 INTELLECT-4 API）",
+          "url": "https://www.aihr.wang/21949.html",
+          "publisher": "AI工具网 aihr.wang",
+          "published": "2026-12-20",
+          "kind": "community",
+          "checked": "2026-12-21"
+        }
+      ],
+      "source_url": "https://openrouter.ai/prime-intellect/intellect-4:free",
+      "claim_howto": "登录 OpenRouter → 创建 API Key → 调用模型 ID prime-intellect/intellect-4:free（$0.00/M）。"
+    },
+    {
+      "rank": 4,
+      "name": "蚂蚁数科 DTMaaS（支付宝冬促）：新客免费领 2,000 Credits「Token Plan for Agent」体验包（1 个月有效，通调 GLM/Kimi/MiniMax 等）",
+      "type": "Token福利",
+      "provider": "蚂蚁数科（DTMaaS 大模型服务平台）",
+      "region": "国内",
+      "origin": "官方",
+      "summary": "2026年12月21日核验，蚂蚁数科大模型服务平台（DTMaaS）官方活动页推出「冬促专属试用 token 包」：符合活动条件的新客可通过支付宝冬促入口免费领取 1 份 2,000 Credits 的 Token Plan for Agent 体验包，开通后 1 个月有效，一份额度通用文本与推理、代码生成、图像与视频、语音与向量等主流模型（含 GLM、Kimi、MiniMax、DeepSeek-V4.1-Flash-1214 等）。官方按单一场景估算 2,000 Credits 约合 4,000 次对话或 96 张高清图或 20 秒视频；另平台官网首页标有「新用户免费领 1000 Credit」。体验包不支持自动续费，到期未用完积分失效不顺延。",
+      "value": "国内直连免绑卡领 2,000 Credits 多模态/多模型通用 API 额度（官方估算约 4,000 次对话或 96 张高清图），无自动续费",
+      "deadline": "官方冬促页面未写固定截止日（受活动资格核验与库存影响，领取后 1 个月有效）",
+      "cost": "免费试用包 ¥0（新客限领 1 份）；同页另有 ¥29.9/月 10,000 Credits 冬促付费特惠包（非必需）。",
+      "difficulty": 2,
+      "threshold": "面向中国大陆符合活动条件的新客，需通过支付宝冬促页面核验领取，并在 DTMaaS 官网控制台创建 Token Plan for Agent 类型 API Key。",
+      "time": "支付宝领取并登录控制台建 Key 约 5–10 分钟。",
+      "fit": "国内需要免翻墙调用多款主流大模型（文本/代码/生图/视频）的个人与轻量 Agent 用户；非常适合做「国内直连一站式免费大模型 API 实操」素材。",
+      "why": "蚂蚁数科 DTMaaS 冬促 2,000 Credits 免费包于 12-19 前后放量，12-16 基线及历史各期未收录，国内直连且官方 H5 页面条款清晰。",
+      "steps": [
+        "打开蚂蚁数科官方冬促活动页 https://maas.antdigital.com/h5/token-plan-for-agent ，阅读活动规则与支持模型清单",
+        "按页面指引在支付宝内打开活动页完成新客资格核验，领取「冬促专属试用 token 包」（2,000 Credits，限 1 份）",
+        "用领取时对应的平台账号在电脑端登录蚂蚁数科大模型服务平台官网 https://maas.antdigital.com/",
+        "在控制台查看已到账额度及到期时间，创建 Token Plan for Agent 类型的 API Key",
+        "按官方接入指引将 API Key 配置到支持 OpenAI 兼容协议的应用或 Agent 工具中调用"
+      ],
+      "risk": "仅限符合活动条件的新客每人限领 1 份，具体资格以支付宝冬促页面核验为准；额度领取当日生效、1 个月有效，到期未用完自动失效不顺延；各模型积分消耗倍率不同，以控制台实际扣减为准。请勿购买或共享他人账号。不承诺能领到或省多少。",
+      "risk_level": "低",
+      "reason": "蚂蚁数科官方活动页与官网首页均实测 200，条款明确标注免费 2,000 Credits 且无自动续费；赛博鸡蛋 586 号与 aihr 日报53 交叉列出。历史各期未收录。",
+      "tags": [
+        "蚂蚁数科",
+        "DTMaaS",
+        "国内渠道",
+        "Token福利",
+        "多模型API",
+        "免自动续费"
+      ],
+      "sources": [
+        {
+          "title": "Token Plan for Agent 冬促专属试用 token 包（免费 2000 Credits，新客限领 1 份）",
+          "url": "https://maas.antdigital.com/h5/token-plan-for-agent",
+          "publisher": "蚂蚁数科 DTMaaS 官方活动页",
+          "published": "页面未标发布日期",
+          "kind": "official",
+          "checked": "2026-12-21"
+        },
+        {
+          "title": "蚂蚁数科大模型服务平台官网（含新用户免费领 1000 Credit 与模型矩阵）",
+          "url": "https://maas.antdigital.com/",
+          "publisher": "蚂蚁数科官方",
+          "published": "页面未标发布日期",
+          "kind": "official",
+          "checked": "2026-12-21"
+        },
+        {
+          "title": "蚂蚁数科 DTMaaS 冬促免费包：2000 Credits 通调 GLM、Kimi、MiniMax",
+          "url": "https://jidan.si/free/586-antdigital-dtmaas-winter-free-2000-credits",
+          "publisher": "赛博鸡蛋",
+          "published": "2026-12-19",
+          "kind": "community",
+          "checked": "2026-12-21"
+        }
+      ],
+      "source_url": "https://maas.antdigital.com/h5/token-plan-for-agent",
+      "claim_howto": "在支付宝内打开官方冬促页核验新客资格领取 2,000 Credits → 电脑端登录 maas.antdigital.com 建 Token Plan for Agent API Key。"
+    },
+    {
+      "rank": 5,
+      "name": "UCloud Global 圣诞限定：$1 开 AI Tokens 盲盒，必得 10 亿 Tokens（DeepSeek-V4.1-Flash-1017 / GLM-5.3 / Kimi K3.1 Pro，有效期随机 30 分钟–6 个月）",
+      "type": "限时促销",
+      "provider": "UCloud Global（优刻得国际站）",
+      "region": "海外",
+      "origin": "官方",
+      "summary": "2026年12月21日核验，UCloud Global 官方圣诞活动页推出「$1 开盲盒最长可用 6 个月」促销：注册/登录 UCloud Global 账号后支付 $1（每账号限购 1 次），100% 必得 10 亿（1B）AI Tokens 专属套餐，支持调用 DeepSeek-V4.1-Flash-1017、GLM-5.3 与 Kimi K3.1 Pro 三款模型。注意该活动为随机有效期盲盒，开箱后随机获得四档有效期之一：30 分钟、1 天、3 个月或 6 个月，建议准备好批处理任务后再开箱。",
+      "value": "花 $1 必得 10 亿（1B）AI Tokens（适用 DeepSeek-V4.1-Flash-1017 / GLM-5.3 / Kimi K3.1 Pro），若抽中 3 个月或 6 个月档性价比极高",
+      "deadline": "圣诞限定活动，官方页未标具体下线时间（可能随时结束）",
+      "cost": "$1（每账号限购 1 次，支付后不可退换有效期档位）。",
+      "difficulty": 2,
+      "threshold": "需注册 UCloud Global 国际站账号并具备 $1 支付方式；每号限 1 次；开箱前需有现成调用脚本以防抽中 30 分钟短效档。",
+      "time": "注册、支付与开箱约 5–10 分钟。",
+      "fit": "有明确批量文本/代码处理需求、能接受 $1 试错成本的开发者与内容创作者；适合作为「$1 圣诞 Token 盲盒实测与防踩坑」素材。",
+      "why": "UCloud Global 圣诞限定新活动，aihr 12-21 日报54 新发现，官方中文活动页实测 200，历史各期未收录。",
+      "steps": [
+        "打开 UCloud Global 官方圣诞活动页 https://www.ucloud-global.com/zh/promotion/token-offer 确认三款支持模型与四档随机有效期规则",
+        "提前在本地准备好待跑的批处理脚本或调用环境（防止抽中 30 分钟或 1 天档措手不及）",
+        "注册或登录 UCloud Global 账号，在活动页支付 $1 锁定开盒资格（每账号限 1 次）",
+        "完成支付自动开箱，查看随机抽中的有效期与 10 亿 Tokens 套餐并立即配置 API 调用"
+      ],
+      "risk": "需付费 $1 且有效期为四档随机（30 分钟 / 1 天 / 3 个月 / 6 个月），官方未公示各档中奖概率；若抽中 30 分钟或 1 天档且未及时消耗，额度将很快过期。请按需理性参与，不要多号刷盲盒。不承诺能领到长有效期或省多少。",
+      "risk_level": "中",
+      "reason": "UCloud Global 官方活动页实测 200，规则明确写明 $1 必得 10 亿 Tokens 与四档有效期，aihr 日报54（12-21）同步列出。历史各期未收录。",
+      "tags": [
+        "UCloud Global",
+        "圣诞促销",
+        "10亿Token",
+        "DeepSeek",
+        "Kimi",
+        "GLM"
+      ],
+      "sources": [
+        {
+          "title": "圣诞限定 · $1 抽 1B AI Tokens 盲盒｜UCloud Global",
+          "url": "https://www.ucloud-global.com/zh/promotion/token-offer",
+          "publisher": "UCloud Global 官方活动页",
+          "published": "页面未标发布日期",
+          "kind": "official",
+          "checked": "2026-12-21"
+        },
+        {
+          "title": "AI薅羊毛日报54（提及 UCloud Global 圣诞盲盒 $1 必得 10 亿 Token）",
+          "url": "https://www.aihr.wang/21968.html",
+          "publisher": "AI工具网 aihr.wang",
+          "published": "2026-12-21",
+          "kind": "community",
+          "checked": "2026-12-21"
+        }
+      ],
+      "source_url": "https://www.ucloud-global.com/zh/promotion/token-offer",
+      "claim_howto": "准备好调用任务 → 登录 UCloud Global 活动页支付 $1 开箱（每号限 1 次）→ 按抽中有效期尽快调用。"
+    },
+    {
+      "rank": 6,
+      "name": "Nebius AI Builder Program：免费加入领 AI Cloud $25 GPU 额度（免绑卡）及生态伙伴 Credits",
+      "type": "免费额度",
+      "provider": "Nebius（AI Builder Program / AI Cloud）",
+      "region": "海外",
+      "origin": "官方",
+      "summary": "2026年12月21日核验，Nebius 官方 AI Builder Program 现已新增免绑卡的 $25 AI Cloud GPU 额度，官方说明在 Spot 竞价模式下约可覆盖一个下午的 B300 或最长一天的 H100 算力，用于开源模型微调、评测与批处理任务；此外计划会员还可申请 Nebius 及生态伙伴的推理、搜索与评测额度（如 Token Factory 等合作权益，具体以会员后台可申领清单为准）。",
+      "value": "免费加入即领 $25 AI Cloud GPU 额度（免绑卡，可跑 Spot H100/B300）及生态合作方开发额度",
+      "deadline": "官方未公布截止（常设开发者计划，合作方额度按池子与条款发放）",
+      "cost": "加入计划与 $25 AI Cloud 额度均为 $0，无需绑卡；超出额度后按需计费。",
+      "difficulty": 3,
+      "threshold": "需注册 Nebius 账号并加入 Builder Program，适合具备基础 Linux / GPU 云主机或 API 调试能力的开发者。",
+      "time": "注册加入并领取额度约 10 分钟。",
+      "fit": "需要零成本体验开源大模型微调、评测或批处理推理的独立开发者与 AI 工程团队；适合做「免费领 $25 GPU 算力跑开源模型」教程素材。",
+      "why": "Nebius Builder Program 新增 $25 免绑卡 AI Cloud 额度后在 12-19 社区（aihr 日报52）再度出圈，12-16 基线及历史各期均未收录。",
+      "steps": [
+        "打开 Nebius Builder Program 官方页 https://dev.nebius.com/builders ，核对 $25 AI Cloud 免绑卡说明与伙伴权益",
+        "阅读官方公告 https://nebius.com/blog/posts/introducing-the-nebius-ai-builder-program 了解完整生态与条款",
+        "点击 Join free 注册/登录账号并加入 AI Builder Program",
+        "在会员后台领取 $25 AI Cloud 额度（免绑卡），优先使用 Spot 实例并设置价格上限，避免空跑浪费额度"
+      ],
+      "risk": "Spot GPU 实例可能被平台随时回收中断，需自行做好 checkpoint；合作方额度需按各自平台规则与审核单独申领，部分生态额度可能随时下架或调整。不要用多账号重复申领。不承诺能领到或省多少。",
+      "risk_level": "低",
+      "reason": "Nebius 官方 Builder 页面实测 200 并明确标注 $25 AI Cloud credits（No credit card required），aihr 日报52 同步收录。历史各期未收录。",
+      "tags": [
+        "Nebius",
+        "免费额度",
+        "GPU算力",
+        "免绑卡",
+        "开源模型",
+        "AI Cloud"
+      ],
+      "sources": [
+        {
+          "title": "Nebius Builder Program（Join free / Get $25 to run GPUs on AI Cloud, No credit card required）",
+          "url": "https://dev.nebius.com/builders",
+          "publisher": "Nebius 官方",
+          "published": "页面未标发布日期",
+          "kind": "official",
+          "checked": "2026-12-21"
+        },
+        {
+          "title": "Introducing the Nebius AI Builder Program: build AI systems you own on an open, independent stack",
+          "url": "https://nebius.com/blog/posts/introducing-the-nebius-ai-builder-program",
+          "publisher": "Nebius 官方博客",
+          "published": "2026-09-10",
+          "kind": "official",
+          "checked": "2026-12-21"
+        },
+        {
+          "title": "AI薅羊毛日报52（提及 Nebius Builder 免费加入送 AI Cloud / 伙伴额度）",
+          "url": "https://www.aihr.wang/21914.html",
+          "publisher": "AI工具网 aihr.wang",
+          "published": "2026-12-19",
+          "kind": "community",
+          "checked": "2026-12-21"
+        }
+      ],
+      "source_url": "https://dev.nebius.com/builders",
+      "claim_howto": "打开 dev.nebius.com/builders → 免费注册加入 Builder Program → 后台领取 $25 AI Cloud 额度（免绑卡）。"
+    },
+    {
+      "rank": 7,
+      "name": "Freebuff（CodebuffAI 开源编程 Agent）：X 博主 @Su6689 实测 CLI 免绑卡、免 API Key 跑 100 万上下文 DeepSeek V4.1 Flash（广告资助免费不限量）",
+      "type": "免费额度",
+      "provider": "Freebuff（CodebuffAI）",
+      "region": "全球",
+      "origin": "非官方",
+      "summary": "2026年12月21日核验，X 博主 @Su6689 于 2026-12-21 09:26（北京时间）发帖实测开源编程 Agent「Freebuff」的 CLI：一行命令安装启动，免绑卡、免自备 API Key，可免费不限量使用 100 万上下文的 DeepSeek V4.1 Flash 写小工具与跑多子代理任务。已对照 Freebuff 官方博客（2026-12-07 更新）及 GitHub 官方仓库 CodebuffAI/freebuff 交叉核验：官方确认产品采用广告资助模式（funded by ads），覆盖桌面端、CLI、浏览器与移动端，默认免费模型为 1M 上下文 DeepSeek V4.1 Flash，付费订阅为可选项。博主与官方均提醒：完整使用需注册账号，且部分数据可能用于广告或模型训练，敏感代码慎用。",
+      "value": "免绑卡、免 API Key 在官方 CLI / 桌面端无限量使用 1M 上下文 DeepSeek V4.1 Flash 编程 Agent（广告资助）",
+      "deadline": "官方未公布截止（广告资助免费模式，条款可能随时调整）",
+      "cost": "免费档 $0（靠广告资助，付费档可选）。",
+      "difficulty": 2,
+      "threshold": "需安装 Freebuff 官方客户端/CLI 并注册账号；仅适合开源项目、练手小工具或非敏感代码，禁止用于含密钥或商业机密的仓库。",
+      "time": "安装 CLI 并登录试跑约 5 分钟。",
+      "fit": "写个人公开小工具、做原型验证、预算有限的编程入门者与独立开发者；适合做「免 API Key 免费编程 Agent 实测与隐私避坑」素材。",
+      "why": "X 博主 @Su6689 于 12-21 09:26（北京时间）刚发布 CLI 实测反馈，且已对照官方博客与 GitHub 仓库完成交叉核验，历史各期未收录。",
+      "steps": [
+        "查看 X 博主 @Su6689 实测帖 https://x.com/Su6689/status/2134822854332207444 了解 CLI 安装体验与两条避坑提醒",
+        "打开 Freebuff 官方博客 https://freebuff.com/blog/freebuff-launch 与官方 GitHub 仓库 https://github.com/CodebuffAI/freebuff 交叉核验安装方式与数据条款",
+        "仅从官方仓库/官网安装 Freebuff CLI 或桌面端，注册并登录个人账号（切勿使用第三方逆向反代工具）",
+        "在非敏感的测试目录或公开小工具项目中启动试跑，确认默认模型为 DeepSeek V4.1 Flash"
+      ],
+      "risk": "由广告资助，官方明示部分使用数据可能用于广告或训练，严禁在含商业机密、客户数据、私有密钥的代码库中使用；切勿使用社区流传的第三方逆向反代或多账号刷量脚本（违反条款且有安全风险）；免费模式与默认模型可能随时变更。不承诺能领到或省多少。",
+      "risk_level": "中",
+      "reason": "主发现来自 X 博主 @Su6689 12-21 实测帖，并已通过 Freebuff 官方博客与 GitHub 官方仓库双重交叉核验，符合已验证非官方条目标准。历史各期未收录。",
+      "tags": [
+        "Freebuff",
+        "DeepSeek V4.1 Flash",
+        "AI编程",
+        "免APIKey",
+        "开源Agent",
+        "X博主实测"
+      ],
+      "sources": [
+        {
+          "title": "@Su6689 实测 Freebuff CLI：免绑卡免 API Key 跑 100 万上下文 DeepSeek V4.1 Flash（含数据隐私提醒）",
+          "url": "https://x.com/Su6689/status/2134822854332207444",
+          "publisher": "X 博主 @Su6689",
+          "published": "2026-12-21 09:26（北京时间）",
+          "kind": "community",
+          "checked": "2026-12-21"
+        },
+        {
+          "title": "Introducing Freebuff: the free coding agent（Updated Dec 7, 2026：确认广告资助免费不限量及 DeepSeek V4.1 Flash 1M 上下文）",
+          "url": "https://freebuff.com/blog/freebuff-launch",
+          "publisher": "Freebuff 官方博客",
+          "published": "2026-12-07（更新）",
+          "kind": "official",
+          "checked": "2026-12-21"
+        },
+        {
+          "title": "CodebuffAI/freebuff 官方开源仓库",
+          "url": "https://github.com/CodebuffAI/freebuff",
+          "publisher": "GitHub（CodebuffAI 官方）",
+          "published": "仓库持续更新",
+          "kind": "official",
+          "checked": "2026-12-21"
+        }
+      ],
+      "source_url": "https://x.com/Su6689/status/2134822854332207444",
+      "claim_howto": "从 CodebuffAI/freebuff 官方渠道安装 CLI/客户端 → 注册登录 → 在非敏感项目中直接使用默认免费模型 DeepSeek V4.1 Flash。"
+    }
+  ]
+}
