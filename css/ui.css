@@ -4427,3 +4427,84 @@ body.is-home .home-band .sec-head h2,
 @media (max-width: 860px) {
   .geo-seo-grid { grid-template-columns: minmax(0, 1fr); }
 }
+
+/* —— 闲鱼可售方案说明卡 —— */
+.xy-offer-card-slot { min-width: 0; max-width: 100%; margin-top: 10px; }
+.xy-offer-card { min-width: 0; max-width: 100%; }
+.xy-offer-card > summary {
+  flex-wrap: wrap; min-width: 0; max-width: 100%;
+}
+.xy-offer-card > summary .ico,
+.xy-offer-card > summary svg.ico { width: 18px; height: 18px; flex: none; }
+.xy-offer-sum {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 8px;
+  min-width: 0; flex: 1 1 12rem;
+}
+.xy-offer-sum-note { min-width: 0; overflow-wrap: anywhere; }
+.xy-offer-toggle {
+  flex: none; white-space: nowrap; margin-left: auto;
+}
+.xy-offer-card > summary::after { margin-left: 8px; flex: none; }
+.xy-offer-body {
+  min-width: 0; max-width: 100%;
+  color: var(--ink);
+}
+.xy-offer-card:not([open]) > .xy-offer-body,
+.xy-offer-body[hidden] { display: none; }
+.xy-offer-card[open] > .xy-offer-body:not([hidden]) {
+  display: grid; gap: 10px; min-width: 0; max-width: 100%;
+}
+.xy-offer-fld {
+  display: flex; flex-direction: column; gap: 4px;
+  min-width: 0; max-width: 100%;
+}
+.xy-offer-fld-head {
+  font-size: .85rem; font-weight: 600; color: var(--muted);
+}
+.xy-offer-card input[type="text"],
+.xy-offer-card textarea {
+  width: 100%; box-sizing: border-box; min-width: 0; max-width: 100%;
+  padding: 8px 10px; border-radius: 8px;
+  border: 1px solid var(--line); background: var(--bg); color: var(--ink);
+  font: inherit; line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+.xy-offer-card textarea {
+  resize: vertical; min-height: 4.2em;
+}
+.xy-offer-card input[type="text"]:focus,
+.xy-offer-card textarea:focus { outline: 2px solid var(--focus); outline-offset: 1px; }
+.xy-offer-redline {
+  margin: 4px 0 0; padding: 6px 8px;
+  border-left: 3px solid var(--danger);
+  color: var(--danger);
+  font-size: .82rem; line-height: 1.45; font-weight: 600;
+}
+.xy-offer-steps { gap: 8px; }
+.xy-offer-step {
+  display: flex; flex-direction: column; gap: 4px;
+  min-width: 0; max-width: 100%;
+}
+.xy-offer-step-lab {
+  font-size: .82rem; font-weight: 700; color: var(--ink);
+}
+.xy-offer-step textarea { min-height: 3.2em; }
+.xy-offer-actions {
+  display: flex; flex-wrap: wrap; gap: 6px; min-width: 0;
+  margin-top: 2px;
+}
+.xy-offer-foot {
+  margin: 0; color: var(--muted); font-size: .82rem; line-height: 1.45;
+}
+@media (max-width: 640px) {
+  .xy-offer-card-slot, .xy-offer-card, .xy-offer-body, .xy-offer-fld,
+  .xy-offer-steps, .xy-offer-step, .xy-offer-sum, .xy-offer-actions {
+    min-width: 0; max-width: 100%;
+  }
+  .xy-offer-card > summary { flex-wrap: wrap; }
+  .xy-offer-toggle { margin-left: 0; }
+  .xy-offer-card input[type="text"],
+  .xy-offer-card textarea {
+    width: 100%; box-sizing: border-box; min-width: 0; max-width: 100%;
+  }
+}
