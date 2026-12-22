@@ -2,8 +2,8 @@
   "site": "出海小站练站营",
   "url": "https://yuanqingsong2024.github.io/gefei-quest/",
   "schema": 1,
-  "generatedAt": "2026-12-22T00:32:40.659Z",
-  "latestId": 146,
+  "generatedAt": "2026-12-22T01:43:39.255Z",
+  "latestId": 147,
   "latestDate": "2026-12-22",
   "links": {
     "stats": "https://yuanqingsong2024.github.io/gefei-quest/#me-stats",
@@ -13,6 +13,17 @@
     "rank": "https://yuanqingsong2024.github.io/gefei-quest/#war-rank"
   },
   "entries": [
+    {
+      "id": 147,
+      "date": "2026-12-22",
+      "tag": "新功能",
+      "title": "首页新增「闲鱼可售方案说明卡」：一页写清方案名、交付物、适合谁、不包含什么和 3 步交付",
+      "items": [
+        "首页今日任务带新增可折叠「闲鱼可售方案说明卡」：一页写清方案名、交付物、适合谁、明确不包含什么和 3 步交付；「明确不包含什么」写明不含账号、激活码、代领",
+        "可折叠，折叠状态与内容只存本机。免费、无需登录。不调用付费接口或外部 AI。SW 缓存 104"
+      ],
+      "url": "https://yuanqingsong2024.github.io/gefei-quest/#home-today"
+    },
     {
       "id": 146,
       "date": "2026-12-22",
@@ -117,17 +128,6 @@
         "No.3 Bunny Storage 静态站点托管：按官方文档把英文工具或指南静态小站上传到 Bunny Storage，再经 Bunny CDN 对外提供访问；官方定价写明按用量计费、每月最低约1美元，Storage 到 CDN 的流量免费，只对最终用户的 CDN 分发计费；定价页提供约14天免费试用、无须绑卡（以官方文档与定价页为准）"
       ],
       "url": "https://yuanqingsong2024.github.io/gefei-quest/#war-rank"
-    },
-    {
-      "id": 137,
-      "date": "2026-12-12",
-      "tag": "内容",
-      "title": "AI生活合集新增「年度照片回顾整理员」场景文选题",
-      "items": [
-        "「AI生活起号选题方案」合集置顶新增：让AI当年度照片回顾整理员——先自己按月留候选，再让它先淘汰、后配短句；证件、他人正脸、门牌别上传，挑哪张本人拍板；含跟做闭环、提示词两则、小红书与闲鱼跟做包角度",
-        "此为自己的生活照片整理成年底回顾的方法稿，先自己按月留候选，再让AI先淘汰失焦、重复和不适合公开的内容，后配短句；证件票据、他人清晰正脸、门牌不要上传到云端AI；不是小工具开发教程或产品测评；方法稿非实测。与搬家打包清单员、10-31周末断舍离区分。SW 缓存 100"
-      ],
-      "url": "https://yuanqingsong2024.github.io/gefei-quest/#war-rank-ai-life"
     }
   ],
   "rank": {

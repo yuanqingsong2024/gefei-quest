@@ -652,6 +652,7 @@
       '<div class="dig15-card-slot home-dig15-slot"></div>' +
       '<div class="gap-card-slot home-gap-slot"></div>' +
       '<div class="intent-card-slot home-intent-slot"></div>' +
+      '<div class="xy-offer-card-slot home-xy-offer-slot"></div>' +
       '</div></section>' +
       '<section class="home-band band-b" id="home-split" data-reveal><div class="home-inner">' +
       '<details class="home-more">' +
@@ -679,6 +680,10 @@
     var intent = root.querySelector('.home-intent-slot');
     if (intent && global.QuestIntentCard && typeof QuestIntentCard.mount === 'function') {
       QuestIntentCard.mount(intent);
+    }
+    var xyo = root.querySelector('.home-xy-offer-slot');
+    if (xyo && global.QuestXianyuOfferCard && typeof QuestXianyuOfferCard.mount === 'function') {
+      QuestXianyuOfferCard.mount(xyo);
     }
     if (global.QuestShell && QuestShell.mountReveal) QuestShell.mountReveal(root);
   }
