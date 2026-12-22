@@ -1,0 +1,390 @@
+{
+  "date": "2026-12-22",
+  "updated": "2026-12-22T09:47:25+08:00",
+  "items": [
+    {
+      "rank": 1,
+      "name": "Anthropic Claude 2026 假日双倍用量促销：付费订阅 2× 额度 + 1 次免费额度重置（含 Claude Code）",
+      "type": "限时促销",
+      "provider": "Anthropic（Claude）",
+      "region": "海外",
+      "origin": "官方",
+      "summary": "2026年12月22日核验，Anthropic 官方帮助中心上线「Holiday 2026 usage promotion」：北京时间 2026-12-22 03:00（12-21 11:00 PT）至 2027-01-04 08:00（1-3 16:00 PT），凡个人账号或组织在 12-21 10:00 PT 前创建的 Pro、Max、Ultra、Team 及按席位计费 Enterprise 用户（含活动期间新开通订阅者、App Store / Google Play 订阅者），在 Claude 网页/桌面/移动端及 Claude Code 中的 5 小时与每周用量抵扣全部减半（等同 2× 额度）；Max/Ultra 及 Team/Enterprise 高级席位调用 Fable 亦享减半。此外，12-21 10:00 PT 前已开通的付费计划/席位额外获赠 1 次手动额度重置券，须在 12-25 15:59（12-24 23:59 PT）前于 Settings > Usage 使用。不含免费版、API、Usage Credits 及 Bedrock/Vertex/Foundry。",
+      "value": "两周内 Claude 订阅与 Claude Code 用量上限翻倍（消耗减半）+ 老付费用户额外 1 次清零重置（折合大幅延长重度编码/写作时长）",
+      "deadline": "双倍用量至 2027-01-04 08:00（北京时间；1-3 16:00 PT）；额外额度重置券至 2026-12-25 15:59（北京时间；12-24 23:59 PT）",
+      "cost": "既有付费订阅 $0 额外费用（Pro 起步 $20/月；免费版不参与）",
+      "difficulty": 1,
+      "threshold": "须已有符合时间条件的 Claude 个人账号或组织（创建于 12-21 10:00 PT 前）并处于 Pro/Max/Ultra/Team/席位制 Enterprise 有效订阅",
+      "time": "约 1–3 分钟核对并触发重置（2× 用量自动生效）",
+      "fit": "已有 Claude Pro/Max/Ultra 订阅的开发者、Claude Code 重度用户、自媒体与知识工作者",
+      "why": "年末最实在的头部大模型官方扩容，2× 用量直接覆盖 Claude Code 与刚发布的 Opus 5.6 / Sonnet 5.6，且老订阅用户多一次即时重置。",
+      "steps": [
+        "登录 claude.ai、Claude 桌面端/移动端或 Claude Code（确认账号创建早于 12-21 10:00 PT）",
+        "进入 Settings > Usage 查看当前 5 小时与每周用量条，双倍用量在活动窗口内自动按 0.5× 计费",
+        "若你在 12-21 10:00 PT 前已开通付费计划，在用量接近上限时（务必在 12-25 15:59 北京时间前）于 Settings > Usage 点击使用 1 次免费重置券",
+        "注意若开启了 Usage Credits，达上限时可能不自动弹出重置提示，需手动到 Settings > Usage 触发"
+      ],
+      "claim_howto": "2× 用量自动生效；老付费用户的 1 次重置券在 Settings > Usage 手动点击使用（或在 Claude Code 输入 /letter 查看节日卡片说明）",
+      "stack": "可叠加刚发布的 Claude Opus 5.6 与 Sonnet 5.6 使用；不与 API 账单或 Usage Credits 叠加",
+      "risk": "不承诺所有账号均获资格，官方保留提前关闭新订阅参与资格或排除风控标记账号的权利；重置券逾期作废且更换/取消套餐可能失效；须具备合规海外网络与支付环境。",
+      "risk_level": "低",
+      "reason": "官方帮助中心刚更新的一手规则，实打实把年末两周的重度编码与内容生产成本砍半，老用户还能白拿一次满血重置。",
+      "tags": [
+        "Claude",
+        "Anthropic",
+        "双倍额度",
+        "ClaudeCode",
+        "圣诞促销"
+      ],
+      "sources": [
+        {
+          "title": "Holiday 2026 usage promotion | Claude Help Center",
+          "url": "https://support.claude.com/en/articles/19096155-holiday-2026-usage-promotion",
+          "publisher": "Anthropic",
+          "published": "2026-12-21",
+          "kind": "official",
+          "checked": "2026-12-22"
+        }
+      ],
+      "source_url": "https://support.claude.com/en/articles/19096155-holiday-2026-usage-promotion"
+    },
+    {
+      "rank": 2,
+      "name": "Anthropic Claude 免费版升级：Claude Sonnet 5.6 免费开放（网页/iOS/Android 默认可用）",
+      "type": "免费额度",
+      "provider": "Anthropic（Claude）",
+      "region": "海外",
+      "origin": "官方",
+      "summary": "2026年12月22日核验，Anthropic 于 2026-12-21 正式发布 Claude Opus 5.6 与 Claude Sonnet 5.6。官方更新日志与产品页明确确认：Claude Sonnet 5.6 面向 Free 免费计划用户在 Claude 网页端、iOS 与 Android 应用中开放使用（思考模式默认常开，专注日常编码、修 Bug、起草报告与表单填写等高并发任务）。对未付费用户而言，零成本即可升级到新一代主力模型。",
+      "value": "$0 免费在 Claude 网页及移动端体验新一代 Claude Sonnet 5.6（原 API 定价 $2/$10 每百万 Token）",
+      "deadline": "官方未公布截止（常设免费档升级，限速与免费可用模型可能随时调整）",
+      "cost": "$0（Free 免费计划，无需绑卡）",
+      "difficulty": 1,
+      "threshold": "需合规注册并登录 Claude 免费账号（海外可用区）",
+      "time": "约 2 分钟登录即用",
+      "fit": "零预算个人用户、轻度写稿与日常问答/代码调试人群、准备做对比测评的内容创作者",
+      "why": "主力中杯模型直接下放免费档，适合零成本日常主力使用或做「免费 AI 提效」生活/办公实操内容。",
+      "steps": [
+        "打开 claude.ai 或更新至最新版 Claude iOS/Android App",
+        "使用个人 Claude 免费账号登录（无需绑定银行卡）",
+        "新建对话，确认模型为 Claude Sonnet 5.6 即可直接提问、写稿或调试代码",
+        "合理合并单轮提示词以节省免费档的时段消息额度"
+      ],
+      "claim_howto": "登录 claude.ai 或移动端免费账号直接使用，无需领券",
+      "stack": "可搭配其他免绑卡免费模型（如 Google AI Studio Gemini Helium）分流长上下文任务",
+      "risk": "不承诺免费额度固定不变，高峰期可能触发动态限频或降级；仅限合规地区个人使用，切勿购买或合租来路不明的共享账号。",
+      "risk_level": "低",
+      "reason": "头部大厂最新一代主力模型直接进入免费档，零成本、高实用度，非常适合做成免费工具替代方案素材。",
+      "tags": [
+        "Claude",
+        "Sonnet5.6",
+        "免费版",
+        "免绑卡",
+        "官方升级"
+      ],
+      "sources": [
+        {
+          "title": "Claude Opus 5.6 and Claude Sonnet 5.6 | Claude by Anthropic",
+          "url": "https://claude.com/changelog/claude-opus-5-6-and-sonnet-5-6",
+          "publisher": "Anthropic",
+          "published": "2026-12-21",
+          "kind": "official",
+          "checked": "2026-12-22"
+        }
+      ],
+      "source_url": "https://claude.com/changelog/claude-opus-5-6-and-sonnet-5-6"
+    },
+    {
+      "rank": 3,
+      "name": "Keenable AI（AI Agent 搜索与网页抓取 API / MCP）：X 博主 @SiHyperMind 实测每月免费 10 万次请求（折合 $400，免绑卡）",
+      "type": "免费额度",
+      "provider": "Keenable AI",
+      "region": "全球",
+      "origin": "非官方",
+      "summary": "2026年12月22日核验，X 博主 @SiHyperMind 发帖分享 AI Agent 专用搜索引擎 Keenable AI 的大额免费额度，并已对照 Keenable 官方文档（docs.keenable.ai/credits 与 Quickstart）交叉核实：使用 API Key 后，每个组织每月获赠 100,000 次免费搜索/抓取请求（按标准价 $4/千次折合 $400/月），每月自动重置；且支持免账号/免 API Key 快速试用，提供 Python SDK、REST API 及 MCP 工具接入（含 `get_billing` 查余额）。超额后方需预付充值（$5 起）。",
+      "value": "每月 100,000 次免费搜索与网页抓取请求（官方标价折合 $400/月），支持 REST API 与 MCP 接入",
+      "deadline": "官方未公布截止（常设月度免费额度，具体限速与条款可能随时调整）",
+      "cost": "$0（免费月度额度内无需付费；超额后按 $4/千次预付）",
+      "difficulty": 2,
+      "threshold": "需注册 Keenable 账号获取 API Key（或免 Key 直接跑 Quickstart 试用），具备基础 API / MCP 配置能力",
+      "time": "约 3–5 分钟接入 Agent 或脚本",
+      "fit": "搭建 AI Agent / RAG / 自动情报搜集脚本的开发者、一人公司自动化工作流用户",
+      "why": "目前少见的 10 万次/月级免费 Agent 搜索与抓取配额，且直接支持 MCP，极大降低个人 Agent 联网检索成本。",
+      "steps": [
+        "先查阅 Keenable 官方 Quickstart 文档，可直接用 Python SDK 免 Key 体验搜索与抓取",
+        "注册并登录 Keenable 控制台创建组织与 API Key，以解锁每月 100,000 次免费月度配额",
+        "在调用时按文档传入简短 `query` 与 2–3 句 `objective`（注意勿在 objective 中写入个人隐私或机密信息）",
+        "通过控制台或调用 `GET /v1/billing` / MCP `get_billing` 监控剩余免费次数，避免无意超额"
+      ],
+      "claim_howto": "在 Keenable 官方控制台创建 API Key 即自动获得组织级每月 10 万次免费额度",
+      "stack": "可作为 Claude Code、OpenCode、Cursor 或自建 Agent 的免费联网搜索/抓取 MCP 工具层",
+      "risk": "不承诺免费配额永久保持 10 万次/月或接口长期稳定；官方明确提示 `objective` 与 `query` 会发送至 Keenable，严禁传入敏感隐私或商业机密；第三方新兴服务存在限流与策略变动风险。",
+      "risk_level": "中",
+      "reason": "X 社区一手挖掘且已通过官方文档逐字核验，每月 10 万次搜索额度折合 $400，对做 Agent 自动化与内容搜集性价比极高。",
+      "tags": [
+        "KeenableAI",
+        "Agent搜索",
+        "MCP",
+        "免费API",
+        "非官方核验"
+      ],
+      "sources": [
+        {
+          "title": "@SiHyperMind 关于 Keenable AI 每月 10 万次免费搜索请求实测帖",
+          "url": "https://x.com/SiHyperMind/status/2135188949706666336",
+          "publisher": "X (@SiHyperMind)",
+          "published": "2026-12-22",
+          "kind": "community",
+          "checked": "2026-12-22"
+        },
+        {
+          "title": "Balance and usage - Keenable",
+          "url": "https://docs.keenable.ai/credits",
+          "publisher": "Keenable",
+          "published": "2026-12-22",
+          "kind": "official",
+          "checked": "2026-12-22"
+        },
+        {
+          "title": "Quickstart: give your agent web search - Keenable",
+          "url": "https://docs.keenable.ai/",
+          "publisher": "Keenable",
+          "published": "2026-12-22",
+          "kind": "official",
+          "checked": "2026-12-22"
+        }
+      ],
+      "source_url": "https://x.com/SiHyperMind/status/2135188949706666336"
+    },
+    {
+      "rank": 4,
+      "name": "Google Vids 假日扩容：个人与 Workspace 账号免费生成最高 25 条 AI 视频（Omni 2.1 Flash + Lyria 3.5）",
+      "type": "限时促销",
+      "provider": "Google（Google Workspace / Google Vids）",
+      "region": "海外",
+      "origin": "官方",
+      "summary": "2026年12月22日核验，Google 官方博客于 2026-12-16 宣布：即日起至 2027-01-31，所有个人 Google 账号及 Google Workspace 账号在 Google Vids（vids.new）中免费 AI 视频生成额度从每月 4 条大幅提升至最多 25 条，支持调用 Omni 2.1 Flash 与 Lyria 3.5 模型生成画面与配乐，适合制作年终回顾、产品演示或社媒短视频素材。",
+      "value": "免费生成最高 25 条 AI 视频（原免费上限仅 4 条/月），含 Omni 2.1 Flash 视频与 Lyria 3.5 配乐能力",
+      "deadline": "2027-01-31（官方博客标注 Through January 31, 2027）",
+      "cost": "$0（个人 Google 账号与 Workspace 账号均免费）",
+      "difficulty": 1,
+      "threshold": "需个人 Google 或 Google Workspace 账号及合规海外访问环境",
+      "time": "约 3 分钟打开 vids.new 即可开始生成",
+      "fit": "短视频/小红书/抖音素材创作者、独立产品演示制作者、准备做 2026 年度回顾视频的普通用户",
+      "why": "免费额度暴涨 6 倍以上且无需任何订阅，对做「AI 生活/短视频零成本出片」教程和实操素材极具价值。",
+      "steps": [
+        "在合规网络环境下打开 https://vids.new 并登录个人 Google 或 Google Workspace 账号",
+        "选择模板或新建空白项目，输入脚本/提示词或上传个人照片与片段",
+        "调用内置 Omni 2.1 Flash 生成视频片段并搭配 Lyria 3.5 生成配乐与字幕",
+        "在 2027-01-31 前将所需素材导出保存，避免活动结束后额度回调至 4 条/月"
+      ],
+      "claim_howto": "登录 vids.new 直接使用，25 条免费额度活动期内自动生效",
+      "stack": "可搭配 Google AI Studio 免费档先生成分镜脚本，再导入 Google Vids 批量出片",
+      "risk": "不承诺所有地区账号均即时开放全部模型功能；导出内容商用前请核对 Google Workspace / Vids 当期服务条款与版权说明；活动结束后将恢复常规月度限额。",
+      "risk_level": "低",
+      "reason": "Google 官方零门槛假日福利，免费 25 条高质量 AI 视频且窗口长达一个多月，个人账号直接可用。",
+      "tags": [
+        "GoogleVids",
+        "AI视频",
+        "限时免费",
+        "Omni2.1",
+        "Lyria3.5"
+      ],
+      "sources": [
+        {
+          "title": "Generate up to 25 free AI videos in Google Vids",
+          "url": "https://blog.google/products-and-platforms/products/workspace/vids-25-videos-offer/",
+          "publisher": "Google The Keyword",
+          "published": "2026-12-16",
+          "kind": "official",
+          "checked": "2026-12-22"
+        }
+      ],
+      "source_url": "https://blog.google/products-and-platforms/products/workspace/vids-25-videos-offer/"
+    },
+    {
+      "rank": 5,
+      "name": "Vercel AI Gateway：LangChain raven-1（5M 上下文 Agent 轨迹评估模型）限免至 12 月 31 日",
+      "type": "Token福利",
+      "provider": "Vercel（AI Gateway / LangChain）",
+      "region": "全球",
+      "origin": "官方",
+      "summary": "2026年12月22日核验，Vercel 官方更新日志（2026-12-18 发布）确认：LangChain 推出的 Agent 轨迹评估决策模型 raven-1 已上线 Vercel AI Gateway，即日起至 2026-12-31 限时免费调用。该模型具备 500 万 Token 超长上下文窗口，单次请求可读取完整 Agent 运行轨迹（消息、工具调用与结果）并回答最多 10 个是非/多选/打分问题，返回结构化概率与带引用的证据片段，支持 OpenAI Chat Completions 等标准接口格式。",
+      "value": "免费通过 Vercel AI Gateway 调用 5M 上下文专业 Agent 轨迹质检/评估模型 raven-1",
+      "deadline": "2026-12-31（官方日志标注 free through December 31, 2026）",
+      "cost": "$0（2026-12-31 前限免）",
+      "difficulty": 2,
+      "threshold": "需注册 Vercel 账号并配置 AI Gateway API Key，面向有 Agent 评测/日志质检需求的开发者",
+      "time": "约 5 分钟完成接口配置",
+      "fit": "AI Agent 开发者、自动化工作流维护者、需要低成本批量做 Agent 评测（Eval）的个人/小团队",
+      "why": "5M 上下文专用评测模型限免，年底给自家 Agent 跑一轮全量质量回归测试几乎零成本。",
+      "steps": [
+        "登录 Vercel 控制台并启用 AI Gateway，获取网关 API Key",
+        "按官方日志将 Agent 运行轨迹整理为结构化 JSON，通过 OpenAI Chat Completions / Responses 等兼容接口发送",
+        "在请求中附带最多 10 个评估问题（如是否完成任务、是否死循环、是否从工具报错中恢复），获取带证据片段的结构化评分",
+        "务必在 2026-12-31 前停止或切换定时评测脚本，避免元旦后恢复计费产生费用"
+      ],
+      "claim_howto": "在 Vercel AI Gateway 中直接选择 raven-1 模型调用，2026-12-31 前自动计为 $0",
+      "stack": "可与 12-21 上榜的 Vercel Holiday Bundle 或免费档 AI Gateway 组合使用",
+      "risk": "不承诺限免期后价格维持低位或免限流；请勿向第三方推理网关上传含真实用户隐私/密钥的原始轨迹日志；务必设好 12-31 闹钟防止自动转付费。",
+      "risk_level": "低",
+      "reason": "Vercel 官方最新限免上新，5M 超长上下文专门解决 Agent 轨迹评测痛点，开发者年底实测价值高。",
+      "tags": [
+        "Vercel",
+        "AIGateway",
+        "LangChain",
+        "raven-1",
+        "限免Token"
+      ],
+      "sources": [
+        {
+          "title": "raven-1 now available on AI Gateway for free - Vercel",
+          "url": "https://vercel.com/changelog/raven-1-now-available-on-ai-gateway-for-free",
+          "publisher": "Vercel",
+          "published": "2026-12-18",
+          "kind": "official",
+          "checked": "2026-12-22"
+        }
+      ],
+      "source_url": "https://vercel.com/changelog/raven-1-now-available-on-ai-gateway-for-free"
+    },
+    {
+      "rank": 6,
+      "name": "Google Gemini for Students：美国 18+ 在校大学生免费领 1 年 Google AI Pro（含 5TB 存储，12/31 截止）",
+      "type": "学生教育",
+      "provider": "Google（Google One / Gemini）",
+      "region": "教育区域",
+      "origin": "官方",
+      "summary": "2026年12月22日核验，Google 官方学生页（gemini.google/students/）显示：面向年满 18 岁的合资格美国高校在校大学生，12 月 31 日前完成学生资格验证可免费领取 12 个月 Google AI Pro 学生方案（原价 $19.99/月），内含 Gemini 4× 更高用量、5 TB 云端存储（已由原 2TB 扩容）、Gemini Spark 与 Gemini Omni 访问权限。官方 FAQ 明确注明：新用户及 2025 年 AI Pro 试用已过期的合资格学生均可申请，每年需重新核验学生身份。",
+      "value": "免费使用 12 个月 Google AI Pro + 5 TB Google One 存储（按 $19.99/月折合价值约 $240）",
+      "deadline": "2026-12-31（官方页明确标注 Redeem until December 31, 2026）",
+      "cost": "首年 $0（须绑有效付款方式；到期前未取消将按 $19.99/月自动续费）",
+      "difficulty": 2,
+      "threshold": "仅限年满 18 岁、符合条件的美国高校真实在校大学生（须通过官方学生身份核验并绑定有效付款方式）",
+      "time": "约 5–10 分钟完成身份验证与开通",
+      "fit": "在美国高校就读的真实在校大学生及留学生（含去年试用已到期但仍在读的学生）",
+      "why": "距离 12-31 截止仅剩最后 9 天，今年存储升至 5TB 且明确允许 2025 试用过期旧生再次申请，符合条件的留学生务必把握末班车。",
+      "steps": [
+        "使用个人 Google 账号打开 https://gemini.google/students/ 查看资格说明",
+        "按页面指引提交真实在读美国高校身份信息完成学生资格核验",
+        "绑定有效付款方式并确认订单显示首年 12 个月 $0 后完成开通",
+        "开通后立即在日历设置 11 个月提醒，若无续费需求务必在试用结束前取消自动续费"
+      ],
+      "claim_howto": "访问 gemini.google/students/ 完成合资格学生验证并绑定付款方式即可领取",
+      "stack": "含 5TB 存储与 Gemini 4× 用量，可覆盖学业资料上传、Study Notebooks 与多端协同",
+      "risk": "不承诺所有院校或账号均能通过验证；严禁任何形式的虚假学生认证、伪造学籍材料或买卖教育邮箱，违规将导致封号；必须绑定付款方式，到期忘记取消会被自动扣款 $19.99/月。",
+      "risk_level": "中",
+      "reason": "官方年底倒计时最后窗口，5TB 存储 + 一年 AI Pro 价值极高，但严格限定真实合资格在校生本人使用。",
+      "tags": [
+        "GoogleAIPro",
+        "学生优惠",
+        "5TB存储",
+        "Gemini",
+        "12月31日截止"
+      ],
+      "sources": [
+        {
+          "title": "Gemini for Students — your AI study buddy from Google",
+          "url": "https://gemini.google/students/",
+          "publisher": "Google",
+          "published": "2026-12-22",
+          "kind": "official",
+          "checked": "2026-12-22"
+        }
+      ],
+      "source_url": "https://gemini.google/students/"
+    },
+    {
+      "rank": 7,
+      "name": "OpenArt Holiday Sale：年付首年最高 37% OFF + Seedance 2.6 7 折 + Pro/Wonder 赠免费生图/视频",
+      "type": "订阅折扣",
+      "provider": "OpenArt",
+      "region": "海外",
+      "origin": "官方",
+      "summary": "2026年12月22日核验，OpenArt 官方定价页（openart.ai/pricing）正在进行「Holiday Sale」假日促销：年付套餐首年最高享 37% 折扣（Starter 年付 $13/月省 $17、Plus 年付 $26/月享 25% OFF 省 $102，Pro/Wonder 档折扣更高），同时叠加 Seedance 2.6 生成 30% OFF，且 Pro 与 Wonder 档额外赠送 Holiday Gift（含 Seedance 2.0 免费 1 次、HappyWan 免费 1 次、Nano Banana 2 免费 20 次），聚合 100+ 图像/视频/音频模型且支持 OpenArt MCP。",
+      "value": "年付首年最高直降 37%（Plus 首年省 $102）+ Seedance 2.6 生成 7 折 + 赠送免费生图/视频次数",
+      "deadline": "官方定价页未写具体截止日（Holiday Sale 限时促销，可能随时恢复原价）",
+      "cost": "Starter 年付折合 $13/月起、Plus 年付折合 $26/月起（按年一次性扣款，次年按标准续费价）",
+      "difficulty": 2,
+      "threshold": "需海外支付方式且须按年预付（适合已有明确出图/视频刚需的用户）",
+      "time": "约 3 分钟在官网定价页核对档位并订阅",
+      "fit": "高频使用多模型 AI 生图与短视频的视觉创作者、电商素材制作者",
+      "why": "聚合百余款图像/视频模型且支持 MCP，若有明确全年视觉产出刚需，假日年付折扣比平时月付省幅可观。",
+      "steps": [
+        "打开 https://openart.ai/pricing 切换至「Bill annually」核对各档位首年折后价与包含积分",
+        "点开「About annual renewal pricing / How this plan renews」确认次年续费标准价",
+        "按实际月均生图/视频量选档（仅测水建议先看 Starter/Plus，无需盲目追高档）",
+        "订阅后若不打算次年原价续费，在账户账单页关闭自动续费并记录到期日"
+      ],
+      "claim_howto": "访问 openart.ai/pricing 切换年付即可直接看到 Holiday Sale 折后价",
+      "stack": "Pro 与 Wonder 档自动叠加 Holiday Gift 免费生成次数及 Seedance 2.6 7 折",
+      "risk": "不承诺折扣持续时间或模型池不变；年付为一次性预付且次年恢复标准续费价，请务必按刚需评估切勿为折扣囤年卡；须合规海外支付。",
+      "risk_level": "中",
+      "reason": "官方定价页直出实打实的假日年付折扣，适合真正需要多模型视频/生图一站式工作台的创作者按需捡漏。",
+      "tags": [
+        "OpenArt",
+        "订阅折扣",
+        "AI生图",
+        "AI视频",
+        "HolidaySale"
+      ],
+      "sources": [
+        {
+          "title": "OpenArt Pricing - AI Creator Studio for Video & Images",
+          "url": "https://openart.ai/pricing",
+          "publisher": "OpenArt",
+          "published": "2026-12-22",
+          "kind": "official",
+          "checked": "2026-12-22"
+        }
+      ],
+      "source_url": "https://openart.ai/pricing"
+    },
+    {
+      "rank": 8,
+      "name": "华为云码道（CodeArts 代码智能体）：个人版套餐每日签到领 50–150 积分（至 12 月 31 日）",
+      "type": "国内渠道",
+      "provider": "华为云（码道 CodeArts 代码智能体）",
+      "region": "国内",
+      "origin": "官方",
+      "summary": "2026年12月22日核验，华为云官方文档「每日签到得积分」确认：截至 2026-12-31 23:59:59（北京时间），已升级至积分计费模式个人版套餐的用户（个人体验版/轻享版每日 50 积分、畅享版/优享版每日 100 积分、尊享版每日 150 积分），可在码道 IDE、CodeArts 插件、桌面端、网页端或小程序每日签到领取对应积分，用于日常 AI 编程调用。注意签到积分当日领取当日有效，逾期自动失效。",
+      "value": "个人体验版即可每天免费签到领 50 积分（高档套餐 100–150 积分/天），大陆直连免翻墙",
+      "deadline": "2026-12-31 23:59:59（北京时间）",
+      "cost": "个人体验版 $0 / ¥0 签到领取（高档位需对应个人订阅套餐）",
+      "difficulty": 1,
+      "threshold": "需华为云实名账号并升级至码道 CodeArts 积分计费模式个人版套餐",
+      "time": "每天约 30 秒完成签到",
+      "fit": "国内网络环境下的开发者、学生与个人程序员（不方便用海外编程工具时的国内备选）",
+      "why": "国内大厂直连免代理，12 月 31 日前最后 9 天每天 30 秒顺手签一笔，适合做国内免费 AI 编程工具清单素材。",
+      "steps": [
+        "登录华为云码道 IDE、CodeArts 插件、桌面端、网页端或微信小程序",
+        "确认账号已切换至新版积分计费模式个人版套餐（如个人体验版）",
+        "在 IDE 右上角点「限时福利」或网页/桌面/小程序左下角头像进入「活动福利」，点击「每日领取」",
+        "因积分当日有效逾期清零，建议在当天需要写代码前再签到并及时消耗"
+      ],
+      "claim_howto": "在码道 IDE「限时福利」或控制台/桌面/网页/小程序「活动福利」中每日手动点击领取",
+      "stack": "可搭配国内其他免费编程工具日额度轮换使用",
+      "risk": "不承诺活动在 12 月 31 日后延期；当日积分不可跨天累积，逾期自动清零；需华为云实名认证且请遵守平台个人使用条款。",
+      "risk_level": "低",
+      "reason": "华为云官方明文活动，大陆直连零网络门槛，年底最后窗口顺手可领。",
+      "tags": [
+        "华为云",
+        "码道CodeArts",
+        "国内渠道",
+        "AI编程",
+        "每日积分"
+      ],
+      "sources": [
+        {
+          "title": "每日签到得积分_活动_华为云码道CodeArts代码智能体-华为云",
+          "url": "https://support.huaweicloud.com/offers-codeartsagent/codeartsagent_offers_0004.html",
+          "publisher": "华为云",
+          "published": "2026-11-27",
+          "kind": "official",
+          "checked": "2026-12-22"
+        }
+      ],
+      "source_url": "https://support.huaweicloud.com/offers-codeartsagent/codeartsagent_offers_0004.html"
+    }
+  ]
+}
