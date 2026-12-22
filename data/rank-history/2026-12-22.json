@@ -1,0 +1,394 @@
+{
+  "date": "2026-12-22",
+  "publishedAt": "2026-12-22T00:32:40.610Z",
+  "items": [
+    {
+      "rank": 1,
+      "name": "Framer Partner Program：在 Framer Marketplace 售卖原创建站模板/插件（官方写明保留100%收入、平台0抽成），叠加联盟推荐升级付费订阅可享50%佣金（12个月循环，以官方伙伴页条款为准）",
+      "type": "联盟营销",
+      "summary": "Framer 官方伙伴页《Get paid to create with Framer》写明两条可叠加变现路径：一是在 Framer Marketplace 上架原创模板、插件或组件，创作者保留100%销售收入（Framer 抽成0%）；二是通过联盟链接推广 Framer 或向客户交付网站后由对方升级付费方案，可获得其订阅金额50%的佣金（持续12个月）。官方页显示2026年11月已向创作者累计结算75.3万美元。适合做英文落地页设计、SaaS 官网模板与无代码建站教程的创作者，在内容中放追踪链接并做好联盟披露。不承诺成交。",
+      "cost": "0（使用免费版即可开始制作模板与申请伙伴计划）",
+      "difficulty": 2,
+      "threshold": "熟悉 Framer 建站/组件设计，遵守官方模板审核标准与联盟披露规范",
+      "time": "制作首个可上架模板通常3–7天；出单取决于 Marketplace 搜索曝光或外链流量",
+      "fit": "会做网页设计、英文 SaaS 落地页模板或建站评测的独立创作者与工作室；预估投入：每周4–8小时",
+      "why": "同时具备「官方市场0%抽成卖数字模板」与「50% 12个月循环联盟佣金」双引擎，条款在官方伙伴页清晰公开。相对上期 Kinsta 主机联盟，本期切入无代码建站与模板生态。",
+      "reason": "0%市场抽成叠加50% 12个月循环推荐佣金，规则透明且与出海建站场景高度契合。",
+      "risk": "风险等级：中。Marketplace 模板审核看重视觉与响应式质量，同质化落地页竞争激烈；客户取消订阅则循环佣金停止，需做好联盟披露并避免违规竞价品牌词。",
+      "risk_level": "中",
+      "steps": [
+        "访问 Framer Partners 官方页阅读 Marketplace 与 Affiliate 规则并注册伙伴账号",
+        "选一个高频垂直场景（如 AI SaaS 官网、作品集、Waitlist 落地页）制作原创响应式模板",
+        "提交至 Framer Marketplace，并配套写英文建站教程或对比评测挂载联盟追踪链接与披露说明"
+      ],
+      "tags": [
+        "联盟营销",
+        "Framer",
+        "模板变现",
+        "循环佣金",
+        "出海建站"
+      ],
+      "source_url": "https://www.framer.com/partners/",
+      "sources": [
+        {
+          "title": "Framer: Get paid to create with Framer",
+          "url": "https://www.framer.com/partners/",
+          "publisher": "framer.com",
+          "published": "",
+          "kind": "official",
+          "checked": "2026-12-22"
+        }
+      ]
+    },
+    {
+      "rank": 2,
+      "name": "Lemon Squeezy 全球数字商品与 SaaS 收款：无月费，官方定价页写明按笔收取5%+$0.50，作为 Merchant of Record 自动代缴全球多国销售税/VAT，适合卖英文电子书、模板与微工具订阅",
+      "type": "数字产品/接单",
+      "summary": "Lemon Squeezy 官方定价页写明电商核心功能无月费、无合同，每笔成交收取5% + 0.50美元（部分支付方式或跨境场景可能有附加费，以官方页为准），并内置全球多币种收款、AI 反欺诈风控与 Merchant of Record（记录商户）税务合规，自动处理各国销售税与欧盟/英国 VAT。适合把原创电子书、Notion/Figma 模板、Prompt 手册、软件许可证密钥或轻量 SaaS 订阅直接卖给海外用户的个人开发者与作者。不承诺销量。",
+      "cost": "0（无固定月费，成交后按笔扣费）",
+      "difficulty": 2,
+      "threshold": "拥有原创数字商品或软件版权，完成商户身份审核与收款账户绑定",
+      "time": "开店与商品上架1–2天；销量取决于站外流量（SEO、X、Reddit、Newsletter）",
+      "fit": "面向海外售卖数字商品、微工具订阅或软件授权的独立开发者与创作者；预估投入：每周2–6小时",
+      "why": "无需先注册海外公司即可解决全球销售税/VAT 合规痛点，无固定月费降低冷启动试错成本。相对上期 itch.io（偏独立游戏与素材），本期切入通用数字商品与 SaaS 订阅收款。",
+      "reason": "官方定价透明（5%+$0.50）且提供 Merchant of Record 全球税务代缴，大幅降低个人出海收款门槛。",
+      "risk": "风险等级：中。需通过商户与商品合规审核，仅限售卖自有版权的原创数字商品与合法软件工具；平台本身不带大量自然流量，需自建站外获客渠道，且跨境提现存在汇率与银行手续费。",
+      "risk_level": "中",
+      "steps": [
+        "在 Lemon Squeezy 官方页注册商户并核对费率与支持提现方式",
+        "准备一款解决明确痛点的原创数字商品（英文手册、自动化模板、桌面/浏览器微工具）",
+        "配置结算页、交付文件或 License Key，并通过英文博客、X 或 Reddit 价值帖导流"
+      ],
+      "tags": [
+        "数字产品",
+        "Lemon Squeezy",
+        "MoR",
+        "海外收款",
+        "SaaS"
+      ],
+      "source_url": "https://www.lemonsqueezy.com/pricing",
+      "sources": [
+        {
+          "title": "Pricing • Lemon Squeezy",
+          "url": "https://www.lemonsqueezy.com/pricing",
+          "publisher": "lemonsqueezy.com",
+          "published": "",
+          "kind": "official",
+          "checked": "2026-12-22"
+        }
+      ]
+    },
+    {
+      "rank": 3,
+      "name": "Cloudflare Pages（Free 档）部署英文微工具与交互型 pSEO 小站：官方文档写明免费版含每月500次构建与每项目100个自定义域名，零服务器月费跑 AdSense/联盟与工具变现",
+      "type": "出海小站",
+      "summary": "Cloudflare Pages 官方限制文档写明：Free 档支持连接 Git 仓库自动构建部署，每月提供500次构建、单次构建限时20分钟、每个项目可绑定最多100个自定义域名，适合托管纯静态或边缘轻量交互的英文小站。结合近期 X 公开讨论中站长对「垂直交互型计算器、真交互 pSEO 与 GEO 引用优化」的复盘线索（仅作方向参考，非收益保证），开发者可零服务器月费快速验证多个垂直长尾词工具站，跑出自然搜索流量后接入 AdSense、SaaS 联盟或付费版功能变现。不承诺收录与收益。",
+      "cost": "约10美元/年（域名费，Cloudflare Pages Free 档0元）",
+      "difficulty": 2,
+      "threshold": "会基础前端静态页开发与 Git 推送，懂基本英文关键词调研与 Google Search Console 监测",
+      "time": "单站搭建1–3天；新站自然搜索起量通常需数周至数月持续迭代",
+      "fit": "想低成本批量验证英文垂直计算器、格式转换器或数据查询小站的独立开发者与站长；预估投入：每周4–10小时",
+      "why": "Free 档额度宽裕（月500次构建、单项目100自定义域名）且全球边缘节点访问快，官方文档透明可核验。相对上期 Render Static Sites，本期给出多域名矩阵与边缘部署路线。",
+      "reason": "零服务器月费即可上线高可用英文工具站，配合独立域名与真实交互功能适合小步试错。",
+      "risk": "风险等级：中。纯 AI 堆砌无价值的批量 pSEO 页面易触发搜索引擎降权或不收录；需确保工具交互真实有用、遵守 AdSense 内容政策，并留意 Free 档构建频率与并发限制。",
+      "risk_level": "中",
+      "steps": [
+        "核对 Cloudflare Pages 官方 Limits 文档并绑定 GitHub 仓库",
+        "挑选有明确长尾搜索需求的细分计算器或数据工具，做出真实可用的前端交互页与结构化说明",
+        "绑定独立域名并接入 Google Search Console 观察点击与收录，有稳定流量后再接 AdSense 或相关 SaaS 联盟"
+      ],
+      "tags": [
+        "出海小站",
+        "Cloudflare Pages",
+        "英文工具站",
+        "pSEO",
+        "GEO"
+      ],
+      "source_url": "https://developers.cloudflare.com/pages/platform/limits/",
+      "sources": [
+        {
+          "title": "Limits · Cloudflare Pages docs",
+          "url": "https://developers.cloudflare.com/pages/platform/limits/",
+          "publisher": "developers.cloudflare.com",
+          "published": "",
+          "kind": "official",
+          "checked": "2026-12-22"
+        }
+      ]
+    },
+    {
+      "rank": 4,
+      "name": "YouTube Partner Program（YPP）：长视频与 Shorts 均可申请加入官方创作者变现，开启广告分成与多元粉丝变现（官方提示2027年2月1日启用更新条款，需提前在 Studio 确认）",
+      "type": "平台激励",
+      "summary": "YouTube 官方创作者变现页写明，创作者可通过长视频或 Shorts 申请加入 YouTube 合作伙伴计划（YPP），获批后可开通广告收入分成、频道会员与超级留言等多元变现功能；同时官方帮助文档提示2027年2月1日起将实施新版 YPP 条款，符合条件或已加入的创作者需在2027年1月31日前于 YouTube Studio 查阅并接受。加入前需严格遵守频道变现政策、无有效社区准则警告、开启 Google 两步验证并关联 AdSense for YouTube。适合做英文/双语教程、AI 生活实操演示与软件评测的作者。不承诺分成金额。",
+      "cost": "0（基础录屏与剪辑可用免费工具起步）",
+      "difficulty": 3,
+      "threshold": "需原创内容达标（满足官方订阅数与观看时长/Shorts 播放门槛）并通过频道变现审核",
+      "time": "冷启动通常需数周至数月持续更新，达到门槛并审核通过后开始计费",
+      "fit": "愿意做英文或双语软件评测、AI 生活实操演示、出海工具教学的视频创作者；预估投入：每周5–10小时",
+      "why": "全球最成熟的官方视频广告分成体系，英文科技/工具类 RPM 长期具备优势，且可与 SaaS 联盟链接叠加变现。相对上期微信公众号流量主，本期切入海外全球视频生态。",
+      "reason": "官方规则长期稳定且可叠加联盟推广，适合用实操教程沉淀长期搜索播放流量。",
+      "risk": "风险等级：中。搬运、重复性低质 AI 批量生成视频或未授权素材极易触发「重复使用内容」拒审或取消变现；需关注2027年2月条款更新与收款税务信息申报。",
+      "risk_level": "中",
+      "steps": [
+        "查阅 YouTube Creators 官方变现指南与频道变现政策，确认合规红线",
+        "选定高搜索意图细分主题（如具体软件实操、AI 生活场景闭环），持续输出原创长视频或 Shorts",
+        "达标后在 YouTube Studio 提交 YPP 申请、绑定 AdSense 并按要求确认最新条款"
+      ],
+      "tags": [
+        "平台激励",
+        "YouTube",
+        "YPP",
+        "视频变现",
+        "出海内容"
+      ],
+      "source_url": "https://www.youtube.com/creators/how-things-work/video-monetization/",
+      "sources": [
+        {
+          "title": "Video Monetization Guide | YouTube for Creators",
+          "url": "https://www.youtube.com/creators/how-things-work/video-monetization/",
+          "publisher": "youtube.com",
+          "published": "",
+          "kind": "official",
+          "checked": "2026-12-22"
+        }
+      ]
+    },
+    {
+      "rank": 5,
+      "name": "Respondent 远程用户研究与 B2B 专家访谈：官方参与者页写明免费注册并完成一次身份核验即可匹配调研，单场报酬通常约$50–$250（资深 B2B 角色可达$400+），通过 Tremendous 发放",
+      "type": "副业",
+      "summary": "Respondent 官方参与者页写明：面向全球500万+参与者开放免费注册（约90秒建档、无需绑卡，一次身份核验通用于后续项目），研究形式包括30–60分钟产品反馈视频访谈、15分钟在线任务及异步图文日记调研（如「职场日常如何使用 AI 工具」的10天异步截图文字记录）。官方页标注单场报酬通常约50–250美元，资深 B2B/管理岗访谈常达400美元以上，审核通过后经 Tremendous 结算。适合有互联网、产品、研发、金融或垂直行业背景且具备英文沟通能力的人按项目接单。不承诺匹配频率。",
+      "cost": "0（免费注册，无需绑卡）",
+      "difficulty": 2,
+      "threshold": "真实行业背景与一次身份验证，具备基础英文读写或口语沟通能力（部分项目限美/英/澳等地区）",
+      "time": "每次筛选约2–5分钟，入选单场访谈通常15–60分钟，按项目结算",
+      "fit": "有 B2B 软件使用经验、产品/研发/运营/专业岗位背景、英语能流畅交流的上班族或自由职业者；预估投入：每周1–3小时",
+      "why": "单次时薪远高于普通问卷与众包任务，且有异步文字+截图类调研选项，规则与结算方式在官方页公开可核验。相对上期 UserTesting，本期聚焦高客单价 B2B 专业访谈。",
+      "reason": "官方页明确展示任务类型、报酬区间与 Tremendous 结算路径，适合专业背景人士利用碎片时间变现。",
+      "risk": "风险等级：中。筛选淘汰率较高，且大量项目有国家/地区与岗位限制；严禁虚构职业履历或伪造所在地，一经核验不实会被封号并拒发报酬。",
+      "risk_level": "中",
+      "steps": [
+        "访问 Respondent 官方参与者页完成注册，如实填写行业、岗位与常用软件栈并完成身份核验",
+        "每日筛选匹配自身真实背景且支持所在地区的访谈或异步 AI 日记调研项目",
+        "受邀后准时完成访谈或提交高质量反馈，待研究方验收通过后通过 Tremendous 领取报酬"
+      ],
+      "tags": [
+        "副业",
+        "Respondent",
+        "用户研究",
+        "B2B访谈",
+        "美元结算"
+      ],
+      "source_url": "https://www.respondent.io/respondents",
+      "sources": [
+        {
+          "title": "Get Paid for Research Studies & Paid Surveys | Respondent",
+          "url": "https://www.respondent.io/respondents",
+          "publisher": "respondent.io",
+          "published": "",
+          "kind": "official",
+          "checked": "2026-12-22"
+        }
+      ]
+    },
+    {
+      "rank": 6,
+      "name": "beehiiv 英文/双语通讯订阅与内置广告变现：Free 档免费支持最多2,500订阅者冷启动，升级 Lite（年付$49/月起）可开付费订阅（平台0%抽成）并接入官方广告网络",
+      "type": "数字产品/接单",
+      "summary": "beehiiv 官方定价页写明：Free 档永久免费，支持最多2,500名订阅者、无限邮件发送、落地页与推荐网络，适合垂直通讯零成本冷启动；升级至 Lite（年付49美元/月起）或 Pro（年付95美元/月起）后，可开通付费订阅且官方写明平台抽成0%（仅支付渠道标准费率），同时开放内置广告变现与推荐互推工具。适合深耕英文细分赛道（如 AI 工具评测、出海 SEO/GEO 观察、垂直行业简报）的创作者先积累免费读者，验证打开率后再切付费会员与赞助广告。不承诺订阅转化与广告收入。",
+      "cost": "0起步（Free 档≤2,500订阅者免费；开通付费订阅/广告需升级付费档，年付$49/月起）",
+      "difficulty": 2,
+      "threshold": "能持续产出垂直领域高质量英文/双语简报，并具备基础站外获客能力（X、Reddit、SEO）",
+      "time": "每周固定更新1–2期，前期3–6个月重点积累首批核心订阅者",
+      "fit": "擅长信息整理、行业观察与英文写作的独立作者、出海博主与一人公司；预估投入：每周3–6小时",
+      "why": "付费档对订阅收入收取0%平台抽成，且自带广告网络与推荐增长工具，适合中长期沉淀私域资产。相对上期 Substack（固定10%抽成），本期给出0抽成+内置广告替代方案。",
+      "reason": "免费档可支持到2,500人零成本验证选题，规模化后0%订阅抽成显著降低平台分成成本。",
+      "risk": "风险等级：中。Free 档不含付费订阅与广告网络，切入变现需承担固定月费；若缺乏稳定站外导流，容易出现订阅增长停滞，且需遵守反垃圾邮件合规规范（CAN-SPAM/GDPR）。",
+      "risk_level": "中",
+      "steps": [
+        "在 beehiiv 官方定价页确认 Free 与 Lite 档边界，先用 Free 档搭建垂直主题通讯与落地页",
+        "每周稳定输出高信息密度的垂直简报，并通过 X 长帖、Reddit 社区分享与网站弹窗导流",
+        "当活跃订阅者与打开率稳定后再评估升级 Lite 档，开启付费专栏与官方广告网络变现"
+      ],
+      "tags": [
+        "数字产品",
+        "beehiiv",
+        "Newsletter",
+        "0抽成",
+        "出海写作"
+      ],
+      "source_url": "https://www.beehiiv.com/pricing",
+      "sources": [
+        {
+          "title": "Pricing - beehiiv — The newsletter platform built for growth",
+          "url": "https://www.beehiiv.com/pricing",
+          "publisher": "beehiiv.com",
+          "published": "",
+          "kind": "official",
+          "checked": "2026-12-22"
+        }
+      ]
+    },
+    {
+      "rank": 7,
+      "name": "闲鱼技能服务：AI 辅助简历精修、商务 PPT 排版美化与 Excel 自动化公式定制（一对一原创交付，严守平台服务规范与知识产权边界）",
+      "type": "闲鱼非实物",
+      "summary": "结合近期 X 公开讨论中提到的闲鱼低交付成本技能需求线索（如简历优化、PPT 美化、Excel 模板等，仅作选题线索），在严格遵守《闲鱼平台服务协议》的前提下，面向求职与职场人群提供一对一原创技能服务：利用 AI 辅助提炼经历亮点后人工精修简历排版、按客户真实内容做商务 PPT 视觉重排，或定制可复用的 Excel 自动化公式/财务排班看板。按单计费、清晰写明交付格式与修改次数，通过平台担保交易结算，仅交付本人原创设计作品且不承诺求职结果。不承诺出单量。",
+      "cost": "0（使用自有电脑与常用办公软件即可起步）",
+      "difficulty": 2,
+      "threshold": "具备扎实的简历结构化表达、PPT 排版或 Excel 公式能力，熟悉闲鱼虚拟/技能服务交易与纠纷规则",
+      "time": "首套原创样稿与商品页制作约1–2天；接单后单笔交付通常30分钟–2小时",
+      "fit": "熟悉职场办公软件、能用 AI 提效并愿意做精细化一对一交付的上班族与自由职业者；预估投入：每周4–8小时",
+      "why": "职场简历与 PPT/Excel 定制属全年高频刚需，客单价与复购率高于廉价低质资料，且完全以原创技能交付避开版权红线。相对上期家庭生活清单模板，本期切入职场刚需定制服务。",
+      "reason": "需求明确、启动零成本、交付标准化程度高，配合 AI 提效可在合规前提下显著压缩单笔工时。",
+      "risk": "风险等级：中。非实物定制易因审美或预期偏差引发售后纠纷，务必在下单前确认需求清单、页数/模块边界与修改次数，所有沟通与收款留在闲鱼站内；严守平台类目规则与原创知识产权边界。",
+      "risk_level": "中",
+      "steps": [
+        "精读《闲鱼平台服务协议》及平台商品发布规范，确认服务类目与沟通边界",
+        "准备3–5套完全原创的脱敏前后对比样稿（简历精修前后、PPT 改版前后、Excel 看板截图）",
+        "发布明码标价的技能服务链接，写清交付周期与修改上限，站内接单交付并沉淀好评"
+      ],
+      "tags": [
+        "闲鱼非实物",
+        "技能服务",
+        "简历优化",
+        "PPT美化",
+        "Excel定制"
+      ],
+      "source_url": "https://terms.alicdn.com/legal-agreement/terms/platform_service/20220929192826912/20220929192826912.html",
+      "sources": [
+        {
+          "title": "闲鱼平台服务协议",
+          "url": "https://terms.alicdn.com/legal-agreement/terms/platform_service/20220929192826912/20220929192826912.html",
+          "publisher": "terms.alicdn.com",
+          "published": "",
+          "kind": "official",
+          "checked": "2026-12-22"
+        }
+      ]
+    },
+    {
+      "rank": 8,
+      "name": "出海新词：每日盯 GitHub Trending 爆发开源 AI 项目，第一时间做英文部署排错指南、对比评测站与合法增值模板（接 AdSense、云主机/API 联盟变现）",
+      "type": "出海新词",
+      "summary": "GitHub Trending 公开榜单每日呈现全球开发者关注度骤升的新开源项目（如今日榜上单日新增超千星的开源语音工具 VoiceStudio、代码驱动视频工具 cinetic 等）。这类刚出圈的新项目在上线初期英文搜索竞争极低，大量海外用户会搜安装报错、Docker/云端一键部署步骤、与商业闭源产品的对比及配套工作流。站长可第一时间发布高质量原创英文教程页、对比页或在线配置生成器，通过自然搜索流量接入 AdSense、云主机/GPU 算力联盟或自制增值模板变现。须严守项目开源许可证，不直接打包倒卖他人源码。不承诺收录与收益。",
+      "cost": "约10美元/年（域名费，静态站可托管在免费平台）",
+      "difficulty": 2,
+      "threshold": "能读懂开源项目 README 与基础部署流程，具备快速产出准确英文排错/对比文档的能力",
+      "time": "每日扫榜20分钟，发现潜力新词后2–4小时内完成实测与英文页面上线",
+      "fit": "懂一点开发/部署、想抓英文早期低竞争新词流量的独立站长与技术博主；预估投入：每周4–8小时",
+      "why": "GitHub Trending 是开发者与 AI 工具最一手的新词源头，搜索意图强（安装/部署/替代方案），商业化衔接云主机与 API 联盟顺畅。相对上期 Hugging Face Spaces，本期切入开源工程与部署词源。",
+      "reason": "新词窗口期竞争小、技术排查与替代方案类关键词商业价值高，且完全免费公开可追踪。",
+      "risk": "风险等级：中。部分爆款仓库热度衰减快，需筛选具备持续使用场景的项目而非一次性玩具；严禁抄袭官方文档或违反开源协议商用，实测步骤须真实可复现。",
+      "risk_level": "中",
+      "steps": [
+        "每日定时查看 GitHub Trending，筛出单日涨星快、面向具体生产力/AI 痛点的新项目",
+        "本地或测试环境实际跑通安装流程，整理海外用户最易踩坑的报错、替代对比与云部署指南",
+        "抢先发布英文专题页并在文中合规嵌入云主机/API 联盟链接、AdSense 或原创配套配置模板"
+      ],
+      "tags": [
+        "出海新词",
+        "GitHub Trending",
+        "英文SEO",
+        "开源工具",
+        "联盟变现"
+      ],
+      "source_url": "https://github.com/trending",
+      "sources": [
+        {
+          "title": "Trending repositories on GitHub today · GitHub",
+          "url": "https://github.com/trending",
+          "publisher": "github.com",
+          "published": "",
+          "kind": "official",
+          "checked": "2026-12-22"
+        }
+      ]
+    },
+    {
+      "rank": 9,
+      "name": "案例拆解：Postiz——开源底座 + AI Agent 多平台社媒排程 SaaS，2026年12月 Indie Hackers 报道作者自称周增约$25K MRR，拆解开源引流、云托管订阅与假日试用下滑应对",
+      "type": "案例拆解",
+      "summary": "2026年12月17日 Indie Hackers 报道了开源社媒排程工具 Postiz（官网定位为支持30+平台、可由 AI Agent 规划生成并排程的 Agentic Social Media Scheduler）：创始人 Nevo David 公开复盘近况，作者自称过去一周新增约25,445美元 MRR、月经常性收入达约57.1万美元（以上收入数字均为作者自称，非第三方审计收益，仅作案例拆解参考）。更值得借鉴的是其同步披露的真实压力：圣诞季免费试用数从11月峰值2,400降至1,323且预计跌破700、营销排期延误以及遭遇 DDoS 攻击。可学路径：用开源仓库获取开发者信任与自然外链，再用免运维云托管 + AI Agent 工作流收取 SaaS 订阅，并提前准备假日获客缓冲与安全防护。",
+      "cost": "学习拆解0元（若仿照做垂直开源+云托管微 SaaS，需域名与基础服务器成本）",
+      "difficulty": 3,
+      "threshold": "需具备全栈开发、开源社区运营与云托管运维能力（本条侧重拆解商业模式与抗波动方法）",
+      "time": "阅读官网与开源仓库拆解约1–2小时；若落地同类开源+托管小产品通常需数周开发",
+      "fit": "在做或计划做开源商业化（Open Core）、AI Agent 工具与出海订阅 SaaS 的独立开发者；预估投入：按需研读",
+      "why": "同时呈现了「开源底座+AI Agent 工作流+托管云订阅」的增长飞轮与假日试用腰斩、DDoS 攻击等真实风险，不回避经营波动。相对上期 NaviBoss 个人垂直小工具，本期拆解开源商业化与抗季节波动打法。",
+      "reason": "官网与 GitHub 开源仓库均可直接核验，能清晰对照开源获客与云端付费转化设计。",
+      "risk": "风险等级：高（若直接切入社媒排程红海）。该赛道高度拥挤且依赖各社媒开放平台 API 政策，案例中 MRR 为作者自称不可直接套用；小团队应只借鉴「开源建立信任+托管收月费」架构，切入更细分的垂直工作流。",
+      "risk_level": "高",
+      "steps": [
+        "研究 Postiz 官网定价与产品定位，拆解其如何把「开源自部署」与「云端 AI Agent 自动化」做价值分层",
+        "浏览其 GitHub 仓库结构与文档，学习如何通过清晰 README 与开源社区获取持续自然搜索流量",
+        "结合自身熟悉的垂直场景设计轻量开源工具+托管付费版，并提前规划节假日流量波动与基础安全防护"
+      ],
+      "tags": [
+        "案例拆解",
+        "Postiz",
+        "开源商业化",
+        "AIAgent",
+        "SaaS"
+      ],
+      "source_url": "https://postiz.com/",
+      "sources": [
+        {
+          "title": "Postiz: The Agentic Social Media Scheduling Platform",
+          "url": "https://postiz.com/",
+          "publisher": "postiz.com",
+          "published": "",
+          "kind": "official",
+          "checked": "2026-12-22"
+        },
+        {
+          "title": "gitroomhq/postiz-app",
+          "url": "https://github.com/gitroomhq/postiz-app",
+          "publisher": "github.com",
+          "published": "",
+          "kind": "official",
+          "checked": "2026-12-22"
+        }
+      ]
+    },
+    {
+      "rank": 10,
+      "name": "ElevenLabs Affiliate Program：推广 AI 配音、语音本地化与语音 Agent 工具，官方联盟页写明每拉新付费订阅享前12个月22%循环佣金且无收益上限（经 PartnerStack 结算）",
+      "type": "工具活动",
+      "summary": "ElevenLabs 官方联盟页写明，创作者、博主、YouTuber 与出版方可通过 PartnerStack 免费申请加入联盟计划，推广 ElevenCreative、ElevenAgents 与 ElevenAPI 等产品。每带来一位新付费订阅用户，可在前12个月获得其全部付款金额最高22%的循环佣金，且官方写明无收益上限，并提供现成横幅、视频与转化素材及个人数据看板。适合写英文/双语 AI 配音教程、播客与有声书工作流、视频90+语种本地化指南或语音 Agent 开发教程的作者在内容中做合规推广与联盟披露。不承诺转化收益。",
+      "cost": "0（免费通过 PartnerStack 申请，无押金）",
+      "difficulty": 2,
+      "threshold": "拥有内容渠道（独立博客、YouTube、Newsletter 或社媒教程账号），遵守 PartnerStack 与 ElevenLabs 推广规范",
+      "time": "申请与素材配置约1天；持续产出具体场景教程并优化搜索/视频流量",
+      "fit": "做 AI 音频/配音评测、出海视频本地化教学、播客工具推荐或 AI 开发教程的创作者；预估投入：每周2–5小时",
+      "why": "AI 语音与视频配音需求覆盖内容创作与开发两大高付费意愿人群，22% 12个月循环佣金且无上限，条款在官方页清晰可核验。相对上期 OpusClip 短视频切片联盟，本期切入语音合成与语音 Agent 生态。",
+      "reason": "官方页明确公开22% 12个月循环佣金、无收益上限与 PartnerStack 结算体系，适合教程型内容长期变现。",
+      "risk": "风险等级：中。需注意客户退订或退款会扣减对应佣金，且禁止虚假宣传或违规竞价品牌词；推广页须清晰标注联盟关系，内容本身需有真实演示价值。",
+      "risk_level": "中",
+      "steps": [
+        "访问 ElevenLabs 官方 Affiliate 页阅读佣金与推广规则，通过 PartnerStack 提交申请",
+        "围绕高意图场景（如 YouTube 视频多语种配音、有声书制作、ElevenAgents 语音客服搭建）产出实操对比教程",
+        "在教程页与视频简介中放置合规追踪链接与联盟披露，定期复盘点击与付费转化率"
+      ],
+      "tags": [
+        "工具活动",
+        "ElevenLabs",
+        "联盟营销",
+        "AI语音",
+        "循环佣金"
+      ],
+      "source_url": "https://elevenlabs.io/affiliates",
+      "sources": [
+        {
+          "title": "Affiliate Program | ElevenLabs",
+          "url": "https://elevenlabs.io/affiliates",
+          "publisher": "elevenlabs.io",
+          "published": "",
+          "kind": "official",
+          "checked": "2026-12-22"
+        }
+      ]
+    }
+  ]
+}
