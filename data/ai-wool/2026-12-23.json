@@ -1,0 +1,360 @@
+{
+  "date": "2026-12-23",
+  "updated": "2026-12-23T09:43:09+08:00",
+  "items": [
+    {
+      "rank": 1,
+      "name": "JetBrains Junie Lite：常设免费编程 Agent 档位上线（底层当前为 OpenAI GPT-6 Luna，免绑卡）",
+      "type": "免费额度",
+      "provider": "JetBrains（Junie）",
+      "region": "全球",
+      "origin": "官方",
+      "summary": "2026年12月23日核验，JetBrains 官方文档（12月21日更新）上线 Junie Lite 免费基础模型档位：并非限时试用、无倒计时过期，所有 JetBrains 免费账号及 AI Pro/Ultimate 订阅用户均自动包含。当前底层模型为 OpenAI GPT-6 Luna（官方声明后续可能在不提前通知的情况下调整底层模型），在 IDE 内的 JetBrains Air 或 Junie CLI 登录 JetBrains 账号后首次请求即自动开通，无需绑卡。不支持 API Key 认证、JetBrains AI Assistant、Central CLI 或 AI Seats。",
+      "value": "$0 长期免费使用 JetBrains 编程 Agent（当前底层 GPT-6 Luna，官方称正常使用接近不限量）",
+      "deadline": "官方标注常设免费档（无截止日，但底层模型与容量上限可能随时调整）",
+      "cost": "$0（任意免费 JetBrains 账号即可，无需绑卡）",
+      "difficulty": 1,
+      "threshold": "需注册并登录 JetBrains 账号，通过 IDE 内 JetBrains Air 或 Junie CLI 使用（不能用 API Key 登录）",
+      "time": "约 3 分钟登录开通",
+      "fit": "独立开发者、学生、想零成本体验 IDE/CLI 编程 Agent 的程序员，以及可整理「免绑卡免费编程 Agent 配置教程」的方案素材创作者",
+      "why": "明确写明不是试用期、不倒计时、免绑卡，直接给到 GPT-6 Luna 级编程 Agent 体验，门槛极低且适合整理成新手编程工具包素材。",
+      "steps": [
+        "注册或登录免费 JetBrains 账号",
+        "在 JetBrains IDE 中打开 JetBrains Air，或本地安装并启动 Junie CLI",
+        "使用 JetBrains 账号登录（注意不要用 API Key 方式认证），发起首次请求即自动获得 Junie Lite 资格",
+        "在模型选择器中或在 Junie CLI 输入 /model 手动选择 Junie Lite"
+      ],
+      "claim_howto": "在 JetBrains Air 或 Junie CLI 登录 JetBrains 账号后自动开通，CLI 可通过 /model 手动切换",
+      "stack": "可与现有 JetBrains 免费版 IDE 搭配使用；不与 API Key 模式或 AI Assistant 共享",
+      "risk": "不承诺永久固定底层为 GPT-6 Luna 或无限量可用；官方未公开具体额度数字，达到底层模型容量上限时会直接停止响应且无降级回退模型。",
+      "risk_level": "低",
+      "reason": "大厂官方刚更新的常设免费编程 Agent 档位，零成本免绑卡即可用上 GPT-6 Luna，实用性与教程素材价值都很高。",
+      "tags": [
+        "JetBrains",
+        "JunieLite",
+        "GPT6Luna",
+        "免费编程Agent",
+        "免绑卡"
+      ],
+      "sources": [
+        {
+          "title": "Junie Lite | Junie Documentation",
+          "url": "https://junie.jetbrains.com/docs/junie-lite.html",
+          "publisher": "JetBrains",
+          "published": "2026-12-21",
+          "kind": "official",
+          "checked": "2026-12-23"
+        },
+        {
+          "title": "X 博主 @hmt6866 实测与要点整理",
+          "url": "https://x.com/hmt6866/status/2135550375696420864",
+          "publisher": "X (@hmt6866)",
+          "published": "2026-12-23",
+          "kind": "community",
+          "checked": "2026-12-23"
+        }
+      ],
+      "source_url": "https://junie.jetbrains.com/docs/junie-lite.html"
+    },
+    {
+      "rank": 2,
+      "name": "七牛云 AI 大模型广场 Conatus 限时免费模型：实名认证每日 1 亿 Token 免费（至 12 月 31 日）",
+      "type": "Token福利",
+      "provider": "七牛云（AI 大模型广场）",
+      "region": "国内",
+      "origin": "官方",
+      "summary": "2026年12月23日核验，七牛云 AI 大模型广场页面明确标注「Conatus 限时免费模型」活动延期至 2026 年 12 月 31 日：已实名认证用户每日可免费调用 1 亿 Token（单笔充值达标后最高可提至每日 10 亿 Token）。该模型为多模型融合统一 API，且仅消耗活动每日免费额度，额度用尽后调用直接报错，不扣减账户余额、资源包、订阅额度或积分，防反薅机制较友好。",
+      "value": "每日 1 亿免费 Token（至 12/31 约剩余 9 天，免绑外卡、国内直连）",
+      "deadline": "2026-12-31 23:59（北京时间，官方页标注活动期 10.24 - 12.31）",
+      "cost": "￥0（完成国内实名认证即可领基础档每日 1 亿 Token；不建议为升档盲目充值）",
+      "difficulty": 2,
+      "threshold": "需七牛云账号并完成国内个人/企业实名认证",
+      "time": "约 5 分钟完成实名与创建 API Key",
+      "fit": "国内开发者、长文本/批量 Agent 测试用户、AI 生活工作流与闲鱼「国内免翻墙 API 配置教程」素材整理者",
+      "why": "国内直连、每日 1 亿 Token 量级大，且官方明确用尽报错不扣余额，极适合年末集中跑批量文本与 Agent 实验。",
+      "steps": [
+        "访问七牛云 AI 大模型广场并登录七牛云账号",
+        "按页面引导完成个人或企业实名认证",
+        "在控制台创建 API Key，并在模型列表中选择 Conatus 限时免费模型",
+        "使用 OpenAI 兼容协议接入调用，注意每日额度用尽即报错、次日重置"
+      ],
+      "claim_howto": "登录七牛云 AI 大模型广场完成实名后创建 Key 直接调用 Conatus 免费模型",
+      "stack": "不消耗账户原有余额、资源包或积分；仅限免费活动池内使用",
+      "risk": "不承诺活动不提前结束或并发稳定；Conatus 为聚合融合模型，官方未公布底层路由明细，不适合要求输出严格可复现的生产环境；同一账号所有 Key 共享每日额度。",
+      "risk_level": "低",
+      "reason": "国内官方页面核验在期的超大额度免费 Token 池，且用完直接停服不扣费，零反薅心理负担。",
+      "tags": [
+        "七牛云",
+        "Conatus",
+        "每日1亿Token",
+        "国内API",
+        "限免"
+      ],
+      "sources": [
+        {
+          "title": "AI 大模型广场 - 七牛云（Conatus 限时免费模型）",
+          "url": "https://www.qiniu.com/ai/models",
+          "publisher": "七牛云",
+          "published": "2026-12-22",
+          "kind": "official",
+          "checked": "2026-12-23"
+        },
+        {
+          "title": "X 博主 @jonny20221208 实测拆解七牛云 Conatus 规则",
+          "url": "https://x.com/jonny20221208/status/2135164497757188239",
+          "publisher": "X (@jonny20221208)",
+          "published": "2026-12-22",
+          "kind": "community",
+          "checked": "2026-12-23"
+        }
+      ],
+      "source_url": "https://www.qiniu.com/ai/models"
+    },
+    {
+      "rank": 3,
+      "name": "OpenRouter 独家 5 折：Mistral 5 Flash 与 Mistral 5 Nano（1M 上下文多模态推理/编程 API）",
+      "type": "限时促销",
+      "provider": "OpenRouter × Mistral AI",
+      "region": "海外",
+      "origin": "官方",
+      "summary": "2026年12月23日核验，OpenRouter 官方模型页对 12 月 17 日发布的 Mistral 5 Flash（mistralai/mistral-5-flash）与 Mistral 5 Nano（mistralai/mistral-5-nano）均标注「50% off」限时半价：两款模型均支持文本与图像多模态输入、1M 上下文窗口、最高 256K 输出、工具调用与结构化输出。折后标价分别为 Flash $0.084/$0.24 每百万 Token、Nano $0.042/$0.12 每百万 Token。",
+      "value": "1M 上下文前沿多模态推理/编程模型 API 限时 5 折（Nano 低至 $0.042/$0.12 每百万 Token）",
+      "deadline": "第三方变更记录标注至 2026-12-31（OpenRouter 模型详情页未写具体截止日，请以调用时页面实时标价为准）",
+      "cost": "按量付费（折后 Flash $0.084/$0.24 per 1M；Nano $0.042/$0.12 per 1M，非零成本）",
+      "difficulty": 2,
+      "threshold": "需 OpenRouter 账号与可用余额（海外支付环境）",
+      "time": "约 2 分钟切换模型 ID 即可调用",
+      "fit": "需要超长上下文低成本跑批、代码代理、多模态文档解析的开发者与独立产品站长",
+      "why": "1M 上下文 + 工具调用 + 视觉输入叠 5 折后单价极低，OpenAI SDK 改个 model slug 就能直接切过去降本。",
+      "steps": [
+        "登录 OpenRouter 并确认账户有可用余额与 API Key",
+        "打开 mistralai/mistral-5-flash 或 mistralai/mistral-5-nano 页面确认当前 50% off 标价生效",
+        "在兼容 OpenAI SDK 的客户端或 Agent 工具中将 model 设为对应 slug 即可享受折后计费",
+        "建议在控制台设置用量限额，避免促销结束后按原价超额扣费"
+      ],
+      "claim_howto": "直接在 OpenRouter 通过对应模型 ID 调用，系统自动按折后单价结算",
+      "stack": "支持 OpenRouter 路由模式（Balanced / Nitro / Floor），请留意不同供应商实时费率",
+      "risk": "不承诺 5 折持续到特定日期（模型详情页未显示截止时间戳），活动结束可能随时恢复原价；属按量付费折扣而非免费额度，需自行控制预算。",
+      "risk_level": "低",
+      "reason": "官方页面实标 50% off 的新发布 1M 上下文主力轻模型，对开发者降本立竿见影。",
+      "tags": [
+        "OpenRouter",
+        "Mistral5",
+        "API五折",
+        "1M上下文",
+        "开发者降本"
+      ],
+      "sources": [
+        {
+          "title": "Mistral 5 Flash - API Pricing & Benchmarks | OpenRouter",
+          "url": "https://openrouter.ai/mistralai/mistral-5-flash",
+          "publisher": "OpenRouter",
+          "published": "2026-12-17",
+          "kind": "official",
+          "checked": "2026-12-23"
+        },
+        {
+          "title": "Mistral 5 Nano - API Pricing & Benchmarks | OpenRouter",
+          "url": "https://openrouter.ai/mistralai/mistral-5-nano",
+          "publisher": "OpenRouter",
+          "published": "2026-12-17",
+          "kind": "official",
+          "checked": "2026-12-23"
+        }
+      ],
+      "source_url": "https://openrouter.ai/mistralai/mistral-5-flash"
+    },
+    {
+      "rank": 4,
+      "name": "ElevenLabs 订阅首月促销：Starter 首月 $1（原 $6）与 Creator 首月 $11（原 $22，含商用授权与声音克隆）",
+      "type": "订阅折扣",
+      "provider": "ElevenLabs",
+      "region": "海外",
+      "origin": "官方",
+      "summary": "2026年12月23日核验，ElevenLabs 官方定价页当前对月付档推出首月低价促销：Starter 档首月仅 $1（次月恢复 $6/月），含每月 30,000 Credits、商用授权、即时声音克隆、Dubbing Studio 与图生视频能力；Creator 档首月 $11（5 折，次月恢复 $22/月），含每月 121,000 Credits 与专业声音克隆。另有免费档每月 10,000 Credits 可零成本试用。",
+      "value": "Starter 首月立省 $5（83% OFF，3 万 Credits + 商用授权）；Creator 首月立省 $11（50% OFF，12.1 万 Credits）",
+      "deadline": "官方定价页未标注统一截止日（促销可能随时下线，下单前以结算页价格为准）",
+      "cost": "首月 $1（Starter）或 $11（Creator），次月起恢复原价（需绑海外支付卡）",
+      "difficulty": 2,
+      "threshold": "需海外可用支付方式，且需注意首月到期前如不续费须手动取消自动续订",
+      "time": "约 3 分钟完成订阅",
+      "fit": "短视频配音、有声书/播客创作者、AI 生活视频自媒体，以及可制作「低成本 AI 配音与多语种配音工作流」素材者",
+      "why": "$1 即可合法拿下 ElevenLabs 商用配音授权与 3 万 Credits，是年底做音频/短视频内容门槛最低的正版付费入口之一。",
+      "steps": [
+        "访问 ElevenLabs 官方定价页并切换到 Monthly（按月付费）视图",
+        "核对 Starter（$1 first month）或 Creator（$11 first month）首月折后价与 Credits 额度",
+        "使用合规海外支付方式完成首月订阅",
+        "若仅需体验首月，请在订阅后立即设置日历提醒并在扣费日前取消自动续订"
+      ],
+      "claim_howto": "在 ElevenLabs 定价页选择月付 Starter 或 Creator 直接结账生效",
+      "stack": "年付另享 2 个月免费，但与首月特惠不可叠加，短期试水优先选月付首月特惠",
+      "risk": "不承诺所有账号或地区均享首月特惠（通常限新付费订阅）；次月将自动按原价（$6 或 $22）续费，忘记取消会产生额外扣款。",
+      "risk_level": "低",
+      "reason": "官方定价页直接可见的 $1 商用配音首月特惠，成本极低且内容变现场景直接。",
+      "tags": [
+        "ElevenLabs",
+        "AI配音",
+        "首月1美元",
+        "订阅折扣",
+        "商用授权"
+      ],
+      "sources": [
+        {
+          "title": "Pricing | ElevenLabs",
+          "url": "https://elevenlabs.io/pricing",
+          "publisher": "ElevenLabs",
+          "published": "2026-12-22",
+          "kind": "official",
+          "checked": "2026-12-23"
+        }
+      ],
+      "source_url": "https://elevenlabs.io/pricing"
+    },
+    {
+      "rank": 5,
+      "name": "Synthesia 新年限时促销（New Year Offer）：Starter 首月 $9（原 $19）、Pro 首月 $49（原 $89），含 Seedance 2.6",
+      "type": "订阅折扣",
+      "provider": "Synthesia",
+      "region": "海外",
+      "origin": "官方",
+      "summary": "2026年12月23日核验，Synthesia 官方定价页正在进行「NEW YEAR OFFER」限时促销（页面倒计时约剩 4 天余）：Starter 档月付首月 $9（原 $19/月，含 1,250 Credits/月、去水印下载、125+ 数字人、内置 Seedance 2.6 与无 3 分钟限制的 AI 视频 Agent Syren）；Pro 档月付首月 $49（原 $89/月，含 6,000 Credits/月）。此外 Basic 免费档每月仍提供 500 Credits 及 1 条 Syren 视频体验。",
+      "value": "Starter 首月立省 $10（53% OFF）；Pro 首月立省 $40（45% OFF），可一次性低成本用上 Seedance 2.6 与数字人视频",
+      "deadline": "官方定价页倒计时约 4 天后结束（预计 2026-12-27 至 12-28 左右，以结算页实时倒计时为准）",
+      "cost": "首月 $9（Starter）或 $49（Pro），次月恢复原价（需绑海外支付卡）",
+      "difficulty": 2,
+      "threshold": "需海外支付方式，且主要面向新客或免费档升级用户",
+      "time": "约 3 分钟核对下单",
+      "fit": "企业培训/产品演示制作者、出海带货与口播视频创作者、需要测试 Seedance 2.6 与数字人工作流的自媒体",
+      "why": "首月 $9 即可去水印导出并体验 Seedance 2.6 与 Syren 视频 Agent，适合短期集中产出演示视频或测评素材。",
+      "steps": [
+        "打开 Synthesia 官方定价页，先免费试用 Basic 档（500 Credits/月）确认效果符合预期",
+        "切换至 Monthly 月付并确认 Starter（$9 first month）或 Pro（$49 first month）促销价与倒计时仍在有效期",
+        "完成首月支付后集中生成并下载所需视频素材",
+        "若无长期需求，务必在下月自动续费前取消订阅"
+      ],
+      "claim_howto": "在 Synthesia 官方定价页直接选择月付 Starter 或 Pro 结账",
+      "stack": "不与年付 3 个月免费叠加；Basic 免费档可先单独体验后再决定是否升级",
+      "risk": "不承诺所有人结账价与页面展示完全一致（部分地区货币或账号状态可能显示不同方案）；次月自动恢复原价续费，须及时管理订阅。",
+      "risk_level": "低",
+      "reason": "官方新年倒计时直降，首月 $9 门槛低且包含 Seedance 2.6 与去水印商用演示能力。",
+      "tags": [
+        "Synthesia",
+        "AI视频",
+        "Seedance",
+        "新年促销",
+        "订阅折扣"
+      ],
+      "sources": [
+        {
+          "title": "Pricing | Synthesia",
+          "url": "https://www.synthesia.io/pricing",
+          "publisher": "Synthesia",
+          "published": "2026-12-22",
+          "kind": "official",
+          "checked": "2026-12-23"
+        }
+      ],
+      "source_url": "https://www.synthesia.io/pricing"
+    },
+    {
+      "rank": 6,
+      "name": "天翼云星辰 TokenHub 免费体验量包：控制台多模型可领 14 天免费量包（未开按量用尽自动停服）",
+      "type": "国内渠道",
+      "provider": "天翼云（星辰 TokenHub）",
+      "region": "国内",
+      "origin": "官方",
+      "summary": "2026年12月23日核验，天翼云官方文档（2026-12-14 更新）明确星辰 TokenHub 运营服务平台为多款在线推理模型提供免费体验量包：主账号在「控制台 -> 在线推理」中看到「领取免费量包」按钮的模型即可免费领取（每模型限领一次，主/子用户共享额度）。量包自领取激活起 14 天有效，且未开通按量计费的用户在耗尽或到期后会自动关闭服务，不会意外产生后付费账单。",
+      "value": "国内合规云厂商多模型 14 天免费推理量包，默认防超额扣费",
+      "deadline": "官方未设统一截止日（各模型可领额度以控制台实时列表为准；激活后 14 天有效）",
+      "cost": "￥0（不开通按量计费则用尽自动停服）",
+      "difficulty": 2,
+      "threshold": "需天翼云国内实名主账号，且仅限控制台在线推理标注支持免费量包的模型（不支持编程 TokenPlan）",
+      "time": "约 5 分钟完成控制台领取与测试",
+      "fit": "国内开发者、需要多云备用免费推理通道的小团队，以及整理「国内零反薅免费 API 清单」的教程创作者",
+      "why": "文档刚在 12 月中旬更新，规则清晰透明，未开按量用完即停，适合作为国内合规云的零成本测试补充通道。",
+      "steps": [
+        "登录已完成实名认证的天翼云主账号，进入星辰 TokenHub 控制台",
+        "前往「在线推理」列表，筛选操作列带有「领取免费量包」的模型",
+        "点击领取并激活（注意激活后即开始 14 天倒计时，不暂停）",
+        "若此前已开通按量计费，务必勾选「免费/付费量包耗尽或到期后即停」防止转按量扣费"
+      ],
+      "claim_howto": "在天翼云星辰 TokenHub「控制台 -> 在线推理」按模型逐个点击「领取免费量包」",
+      "stack": "不同模型免费量包相互独立，可分别领取；不与编程 TokenPlan 互通",
+      "risk": "不承诺所有模型长期开放免费量包；若账号已开通按量计费且未开启「用尽即停」，超额后会自动转按量付费；14 天到期剩余额度作废且不补发。",
+      "risk_level": "低",
+      "reason": "国内主流云厂商最新更新的免费量包规则，开箱安全、适合做国内免费 API 梯队备选。",
+      "tags": [
+        "天翼云",
+        "TokenHub",
+        "免费量包",
+        "国内API",
+        "防反薅"
+      ],
+      "sources": [
+        {
+          "title": "免费量包 - 星辰 TokenHub 运营服务平台计费说明 | 天翼云",
+          "url": "https://www.ctyun.cn/document/11061839/11100599",
+          "publisher": "天翼云",
+          "published": "2026-12-14",
+          "kind": "official",
+          "checked": "2026-12-23"
+        }
+      ],
+      "source_url": "https://www.ctyun.cn/document/11061839/11100599"
+    },
+    {
+      "rank": 7,
+      "name": "腾讯云轻量云 OpenClaw 云服务器免费领 1 个月 + 迁移续 3 个月（含 1,000 AI 积分，明日 12/24 截止）",
+      "type": "限时促销",
+      "provider": "腾讯云（轻量应用服务器 Lighthouse）",
+      "region": "国内",
+      "origin": "非官方",
+      "summary": "2026年12月23日核验，X 博主 @Gavin118118 实测提醒并经腾讯云轻量云官方开发者社区指南交叉验证：腾讯云针对 QClaw 搬家上云推出 Lighthouse AI 型套餐免费领活动——国内站实名用户（个人/企业均可，不限新老）可先免费领 1 个月 2 核 4G/3M OpenClaw 云服务器（含 1,000 AI 积分，可选北上广地域）；若将本机 QClaw 专家/技能/定时任务成功迁移上云并手动点击领取奖励，可再免费续期 3 个月（最长合计 4 个月）。博主提示每日限量 100 个、活动将于明日 12 月 24 日截止。",
+      "value": "免费 1 个月 2C4G 轻量云服务器 + 1,000 AI 积分（完成 QClaw 迁移可再免费续 3 个月，合计最长 4 个月）",
+      "deadline": "2026-12-24（博主核实活动页截止日，且每日限量 100 个先到先得）",
+      "cost": "￥0（仅限活动期内免费领用，到期后如需继续使用须按正常价格续费）",
+      "difficulty": 3,
+      "threshold": "需腾讯云国内站实名账号；每日限量 100 个需抢名额；额外 3 个月续期仅限本机已有 QClaw 数据并完成迁移者",
+      "time": "约 10–15 分钟领机与完成迁移",
+      "fit": "正在本地跑 QClaw/OpenClaw 需要 7×24 云端托管的个人开发者与一人公司（OPC）用户",
+      "why": "明日关窗的紧迫型国内官方羊毛，既有 2C4G 云服务器又有 1,000 AI 积分，对本地 Agent 搬家上云非常实用。",
+      "steps": [
+        "确认腾讯云国内站账号已完成个人或企业实名认证",
+        "参考腾讯云轻量云官方《QClaw 搬家上云指南》进入专属活动页，在每日 100 个限量释放时段领取 1 个月 OpenClaw 云服务器",
+        "若本地运行着 QClaw，按指南打包并迁移配置/技能/定时任务至云端实例",
+        "迁移完成后务必回到活动页手动点击「领取奖励」解锁额外 3 个月续期，并关闭自动续费避免到期扣款"
+      ],
+      "claim_howto": "须通过腾讯云轻量云 QClaw 搬家上云活动页领取；迁移后需手动点「领取奖励」",
+      "stack": "自带 1,000 AI 积分开箱可用；其他非活动渠道下单不享受免费资格",
+      "risk": "不承诺一定能抢到每日 100 个限量名额或人人符合额外 3 个月续期条件；活动截止时间与每日库存以腾讯云实时活动页为准；务必检查并关闭自动续费。",
+      "risk_level": "中",
+      "reason": "X 实测线索与腾讯云官方迁移指南交叉验证通过，明日 12/24 关窗且含服务器+AI 积分，时效性极强。",
+      "tags": [
+        "腾讯云",
+        "OpenClaw",
+        "QClaw迁移",
+        "免费云服务器",
+        "明日截止"
+      ],
+      "sources": [
+        {
+          "title": "X 博主 @Gavin118118 实测提醒腾讯云 OpenClaw 云服务器免费领",
+          "url": "https://x.com/Gavin118118/status/2135549128872448080",
+          "publisher": "X (@Gavin118118)",
+          "published": "2026-12-23",
+          "kind": "community",
+          "checked": "2026-12-23"
+        },
+        {
+          "title": "QClaw 搬家上云指南｜免费领 OpenClaw 云服务器，迁移成功再续 3 个月 | 腾讯云开发者社区",
+          "url": "https://cloud.tencent.com/developer/article/2798748",
+          "publisher": "腾讯云轻量云",
+          "published": "2026-12-01",
+          "kind": "official",
+          "checked": "2026-12-23"
+        }
+      ],
+      "source_url": "https://cloud.tencent.com/developer/article/2798748"
+    }
+  ]
+}
