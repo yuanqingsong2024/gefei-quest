@@ -2,9 +2,9 @@
   "site": "出海小站练站营",
   "url": "https://yuanqingsong2024.github.io/gefei-quest/",
   "schema": 1,
-  "generatedAt": "2026-12-22T01:43:39.255Z",
-  "latestId": 147,
-  "latestDate": "2026-12-22",
+  "generatedAt": "2026-12-23T00:35:46.731Z",
+  "latestId": 149,
+  "latestDate": "2026-12-23",
   "links": {
     "stats": "https://yuanqingsong2024.github.io/gefei-quest/#me-stats",
     "changelog": "https://yuanqingsong2024.github.io/gefei-quest/#changelog",
@@ -13,6 +13,29 @@
     "rank": "https://yuanqingsong2024.github.io/gefei-quest/#war-rank"
   },
   "entries": [
+    {
+      "id": 149,
+      "date": "2026-12-23",
+      "tag": "赚钱榜",
+      "title": "每日赚钱榜 · 2026-12-23",
+      "items": [
+        "No.1 Shopify Affiliate Program：推广全球独立站建站平台，官方联盟页写明每成功推荐一位符合条件的 Basic/Grow/Advanced 付费商家最高可获 $150 美元佣金且无收益上限（具体金额按商家所在地区而定，以官方条款为准）",
+        "No.2 Gumroad 原创数字商品销售（含 Merchant of Record 全球税费代缴）：无月费，官方定价页写明直链成交按笔收 10%+$0.50、通过 Discover 平台流量成交收 30%，适合售卖英文电子书、模板与原创教程",
+        "No.3 Netlify Free 免费档部署英文微工具与静态 SEO/GEO 小站：官方定价页写明 $0 永久免费，含全球 CDN、自定义域名、无限预览部署与内置基础存储能力，零服务器月费跑广告与联盟变现"
+      ],
+      "url": "https://yuanqingsong2024.github.io/gefei-quest/#war-rank"
+    },
+    {
+      "id": 148,
+      "date": "2026-12-22",
+      "tag": "内容",
+      "title": "AI生活合集新增「年底挑礼参谋」场景文选题",
+      "items": [
+        "「AI生活起号选题方案」合集置顶新增：让AI当年底挑礼参谋——先报齐五样信息，再追问三句，下单前核对推荐来源、陌生品牌和礼盒溢价（别把聊天记录整段丢进去，买哪件本人定）；含跟做闭环、提示词三则、小红书与闲鱼跟做包角度",
+        "这是年底挑礼的生活方法稿：先报齐五样信息（送谁、场合和预算、对方真实生活习惯、反向清单、输出要求），再追问三句收窄，下单前核对带商品卡或跳转的推荐、陌生品牌真实评价、礼盒与同款单品价格；聊天记录和朋友圈截图不整段上传，买哪件本人定；不是导购测评或产品测评；方法稿非实测；不代挑不代买。与 10-24 购物军师、11-10 购物参谋区分。SW 缓存 105"
+      ],
+      "url": "https://yuanqingsong2024.github.io/gefei-quest/#war-rank-ai-life"
+    },
     {
       "id": 147,
       "date": "2026-12-22",
@@ -104,54 +127,30 @@
         "此为把自己的手机备忘录整理成去留表的方法稿，先备份、再打码，一次15到25条分批排出四列表；标了「可删」的逐条点开再决定；证件号、密码、病历别贴上去；不是知识库教程或产品测评；方法稿非实测。与年度照片回顾整理员、10-31周末断舍离区分。SW 缓存 101"
       ],
       "url": "https://yuanqingsong2024.github.io/gefei-quest/#war-rank-ai-life"
-    },
-    {
-      "id": 139,
-      "date": "2026-12-15",
-      "tag": "赚钱榜",
-      "title": "每日赚钱榜 · 2026-12-15",
-      "items": [
-        "No.1 SE Ranking Affiliate：写 SEO 工具教程、关键词研究或网站排名检查评测，官方联盟页写明每笔订阅销售约30%佣金、被推荐用户后续付款也计入；被推荐用户的 Cookie 保存约120天，注册后即长期记为该联盟成员推荐；每月两次通过 PayPal 打款，余额满约50美元起付；页面写明除付费广告外可在任意位置分享推荐链接（以官方联盟页为准）",
-        "No.2 123RF 投稿：上传自己拥有版权的照片、矢量图、视频、音频或字体，供买家授权使用；官方投稿页写明每笔授权销售佣金约30%–60%，每月15日或之后自动付款，最低付款门槛约50美元；支持 PayPal、Skrill、Payoneer，页面注明 Alipay 仅限中国（以官方投稿页为准）",
-        "No.3 Zeabur Free Plan：按官方文档用无须绑卡的 Free 档部署英文工具或指南小站做验证；官方写明 Free 档面向个人探索与学习，服务闲置一段时间后会自动休眠，下次请求时唤醒，可能有几秒冷启动；不含 SLA，不提供 Zeabur Email，自动数据库备份/导入和日志转发从 Dev 档（约5美元/月）起提供；有稳定访问后再申请 AdSense 或相关联盟（以官方文档为准）"
-      ],
-      "url": "https://yuanqingsong2024.github.io/gefei-quest/#war-rank"
-    },
-    {
-      "id": 138,
-      "date": "2026-12-14",
-      "tag": "赚钱榜",
-      "title": "每日赚钱榜 · 2026-12-14",
-      "items": [
-        "No.1 Namecheap Affiliate：写域名注册、域名转移或建站入门教程，官方佣金说明（2025-02-12更新）写明新客户首单中：域名注册/转移约20%、主机套餐（Stellar、Reseller、VPS、独立服务器）约35%、SSL 证书约35%、Private Email 与 PremiumDNS 约20%；官方联盟 FAQ 写明跟踪 Cookie 有效期约30天，自己购买不计佣，只为推荐来的新客户付佣（以官方页面为准）",
-        "No.2 Alamy 投稿：上传自己拍摄或创作的照片、插画、矢量图或视频，供品牌、媒体、出版机构等授权使用；官方投稿页写明每笔销售最高约50%佣金（学生约100%，为期两年），并写明平台不接受任何 AI 生成图片（以官方页面为准）",
-        "No.3 Bunny Storage 静态站点托管：按官方文档把英文工具或指南静态小站上传到 Bunny Storage，再经 Bunny CDN 对外提供访问；官方定价写明按用量计费、每月最低约1美元，Storage 到 CDN 的流量免费，只对最终用户的 CDN 分发计费；定价页提供约14天免费试用、无须绑卡（以官方文档与定价页为准）"
-      ],
-      "url": "https://yuanqingsong2024.github.io/gefei-quest/#war-rank"
     }
   ],
   "rank": {
-    "date": "2026-12-22",
+    "date": "2026-12-23",
     "url": "https://yuanqingsong2024.github.io/gefei-quest/#war-rank",
     "json": "https://yuanqingsong2024.github.io/gefei-quest/data/rank.json",
     "top3": [
       {
         "rank": 1,
-        "name": "Framer Partner Program：在 Framer Marketplace 售卖原创建站模板/插件（官方写明保留100%收入、平台0抽成），叠加联盟推荐升级付费订阅可享50%佣金（12个月循环，以官方伙伴页条款为准）",
+        "name": "Shopify Affiliate Program：推广全球独立站建站平台，官方联盟页写明每成功推荐一位符合条件的 Basic/Grow/Advanced 付费商家最高可获 $150 美元佣金且无收益上限（具体金额按商家所在地区而定，以官方条款为准）",
         "type": "联盟营销",
-        "source_url": "https://www.framer.com/partners/"
+        "source_url": "https://www.shopify.com/affiliates"
       },
       {
         "rank": 2,
-        "name": "Lemon Squeezy 全球数字商品与 SaaS 收款：无月费，官方定价页写明按笔收取5%+$0.50，作为 Merchant of Record 自动代缴全球多国销售税/VAT，适合卖英文电子书、模板与微工具订阅",
+        "name": "Gumroad 原创数字商品销售（含 Merchant of Record 全球税费代缴）：无月费，官方定价页写明直链成交按笔收 10%+$0.50、通过 Discover 平台流量成交收 30%，适合售卖英文电子书、模板与原创教程",
         "type": "数字产品/接单",
-        "source_url": "https://www.lemonsqueezy.com/pricing"
+        "source_url": "https://gumroad.com/pricing"
       },
       {
         "rank": 3,
-        "name": "Cloudflare Pages（Free 档）部署英文微工具与交互型 pSEO 小站：官方文档写明免费版含每月500次构建与每项目100个自定义域名，零服务器月费跑 AdSense/联盟与工具变现",
+        "name": "Netlify Free 免费档部署英文微工具与静态 SEO/GEO 小站：官方定价页写明 $0 永久免费，含全球 CDN、自定义域名、无限预览部署与内置基础存储能力，零服务器月费跑广告与联盟变现",
         "type": "出海小站",
-        "source_url": "https://developers.cloudflare.com/pages/platform/limits/"
+        "source_url": "https://www.netlify.com/pricing/"
       }
     ]
   }
