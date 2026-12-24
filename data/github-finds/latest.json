@@ -1,169 +1,165 @@
 {
-  "date": "2026-12-23",
-  "updated": "2026-12-23T09:36:54+08:00",
+  "date": "2026-12-24",
+  "updated": "2026-12-24T09:41:32+08:00",
   "weekday": "weekday",
   "items": [
     {
-      "id": "ansvisor-geo-platform",
+      "id": "bluewhale-geosystem-vue3",
       "rank": 1,
-      "name": "Ansvisor（MIT 开源全栈 GEO/AEO 平台：13 平台 AI 可见度追踪 + 公开算分公式 + 行动中心 + MCP）",
+      "name": "蓝鲸GEO 开源版（Vue 3 前端的企业级 GEO 平台：AI 可见度诊断 + 内容生产 + AI 建站 + 多租户 SaaS）",
       "category": "项目",
-      "summary": "TypeScript 全栈开源（MIT）的 AEO/GEO 增长平台，追踪品牌在 ChatGPT、Google AI Overviews、Gemini、Claude、Perplexity 等 13 个 AI 平台的提及、引用、排名与情感倾向；内置 Prompt 需求挖掘（整合 GSC/GA4/竞品回答）、Agent 起草的排名优化行动中心（人工确认后上线）、行动前后 AI 流量与对照组归因，以及内置 MCP Server 与 Skills 目录，并支持单命令带示例品牌本地零 Key 启动。",
-      "why": "面向 autograph-ai（Vue3 + FastAPI SEO/GEO AI 内容 SaaS）：1）直接对照其「公开可审计的 12 项 GEO 算分公式 + 每条分数反查原始 AI 回答」设计，补强 autograph-ai 现有 Citability/GEO 评分模块的可解释性与说服力；2）复用其「GSC/GA4 + 竞品 AI 回答反推高需求 Prompt → 按优先级输出可执行改稿/站点修复任务 → 对照组验证行动前后流量」闭环，把 autograph-ai 从写作工具升级为增长归因 SaaS；3）参考仓库内 skills/ 与 MCP Server 集成方式，让 autograph-ai 的 GEO 审计与内容改写直接暴露给外部 Agent 调用。",
-      "url": "https://github.com/ansvisor/ansvisor",
-      "repo": "ansvisor/ansvisor",
-      "stars": 284,
+      "summary": "蓝鲸GEO 开源版用 Vue 3.5 + TypeScript + Vite + Element Plus + Pinia 做前端，后端为 Golang 微服务（MySQL/PostgreSQL/Redis/RabbitMQ）。覆盖 AI 可见度诊断（DeepSeek、豆包、智谱清言等平台的提及率、推荐位、引用）、诊断报告中心与竞品差距分析、引用来源溯源、关键词与选题库、专项诊断、百度/Bing SEO 检测，以及关键词→选题→成文的 AI 创作任务、企业知识库、AI 建站（含城市分站、JSON-LD/sitemap）和多租户定价、模型计费。",
+      "why": "面向 autograph-ai（Vue3 + FastAPI SEO/GEO AI 内容 SaaS）：1）同为 Vue 3 前端，可直接对照它的诊断报告中心信息架构（报告概览、平台表现、问题场景、竞品分析、引用资料、问答明细），给 autograph-ai 的 GEO 评分结果页补一层「竞品差距 + 引用来源」视图；2）参考「专项诊断」流程：选关键词 + 勾选 AI 平台，提交前显示预计采集量与算力消耗，再按任务追踪进度，可借鉴到 autograph-ai 的批量 GEO 检测与用量提示；3）参考其多租户套餐、模型倍率与算力用量审计设计，为 autograph-ai 后续的套餐与计费页面提供对照。",
+      "url": "https://github.com/source-build/geosystem",
+      "repo": "source-build/geosystem",
+      "stars": 19,
       "tags": [
         "autograph-ai",
         "GEO",
-        "AEO",
-        "TypeScript",
-        "MCP",
-        "MIT"
-      ],
-      "steps": [
-        "先在本地按 README 单命令以示例品牌无 Key 跑起 Ansvisor，重点通读 server/ 下的 GEO 指标算分公式与 Action Center 数据模型，挑出 2 个字段对齐到 autograph-ai 的 GEO 评分卡（接入成本：中）。"
-      ],
-      "risk": "后端采用 TypeScript + Supabase 架构，与 autograph-ai 的 FastAPI 栈不同，需抽离算法与数据模型而非整套搬运；真实规模化监测 13 个 AI 平台会产生较高的上游抓取/模型调用成本。",
-      "sources": [
-        {
-          "title": "GitHub 仓库",
-          "url": "https://github.com/ansvisor/ansvisor"
-        },
-        {
-          "title": "官方文档",
-          "url": "https://docs.ansvisor.com"
-        }
-      ]
-    },
-    {
-      "id": "ai-video-production-editor",
-      "rank": 2,
-      "name": "AI Video Production Editor（开源本地优先 AI 影视/漫剧桌面工作台：全流程制作 + 按镜头自动路由模型 + 达芬奇式后期）",
-      "category": "项目",
-      "summary": "基于 Electron + React 的开源本地优先 AI 影视/漫剧桌面工作台，把「剧本 → 导演阐述 → 概念与选角 → 分镜 → 拍摄 → 审片 → 剪辑 → 调色 → 导出」放进单一本地项目目录，支持 BYOK 接入 fal.ai、Replicate、Gemini、xAI、ElevenLabs、Runway；亮点包括按镜头类型自动路由最佳模型（人物/环境/文字/对话/动作长镜头）、可代跑阶段的 Studio Agent，以及达芬奇风格多页签后期（3D LUT 调色、波形示波器、GPU 特效、离静音/废词自动粗剪）。",
-      "why": "面向 soloforge-storyfactory（React + FastAPI AI 漫剧故事工厂）：1）前端同为 React + TypeScript，可直接对照其「左阶段导航 + 中剧本 + 右故事圣经（Story Bible）」与 conductor/ 编排目录，优化 StoryFactory 的长剧集资产一致性界面；2）借鉴其「Auto 镜头级模型路由策略」（人物、场景、对白、动作分别路由最合适模型），降低漫剧单集废片率并控制多供应商成本；3）参考其「本地单目录工程文件 + 离线静音/场景自动粗剪」思路，为 StoryFactory 补齐后期粗剪与工程可迁移导出能力。",
-      "url": "https://github.com/LudwigKienle/ai-video-production-editor",
-      "repo": "LudwigKienle/ai-video-production-editor",
-      "stars": 224,
-      "tags": [
-        "soloforge-storyfactory",
-        "React",
-        "Electron",
-        "AI漫剧",
-        "模型路由",
-        "GPL-3.0"
-      ],
-      "steps": [
-        "下载最新 macOS Release 或阅读仓库 conductor/ 与 DESIGN.md，梳理其「镜头类型 → 模型自动路由表」与 Story Bible 数据结构，整理成 StoryFactory 的路由配置草案（接入成本：中）。"
-      ],
-      "risk": "采用 GPL-3.0 强传染性开源协议，闭源商业项目切勿直接复制源码，仅限架构对照与交互借鉴；全流程多模型生成需用户自备多家海外 API Key（fal.ai/Runway/ElevenLabs 等）。",
-      "sources": [
-        {
-          "title": "GitHub 仓库",
-          "url": "https://github.com/LudwigKienle/ai-video-production-editor"
-        },
-        {
-          "title": "Release 下载页",
-          "url": "https://github.com/LudwigKienle/ai-video-production-editor/releases/latest"
-        }
-      ]
-    },
-    {
-      "id": "amux-agent-control-plane",
-      "rank": 3,
-      "name": "amux（Rust 多 CLI Agent 研发团队控制面：Claude Code/Codex/Gemini 并行看板 + 额度冷却自动续跑 + 手机控盘）",
-      "category": "项目",
-      "summary": "Rust 编写的多 Agent 研发控制面，通过 tmux 与 Web/原生 Mac/iOS 端并行运行 Claude Code、Codex 与 Gemini CLI 代理；内置共享任务看板、Agent 间互发消息协作、触达订阅额度上限时自动等待冷却并续跑、以及 Tailscale/Cloudflare Access 手机远程操控；配套 amux-plugins 让当前 CLI 直接委派后台 worker 并查询哪位 Agent 正在等你决策。",
-      "why": "面向 clawkit / star-river-dev-team / SoloForge（AI 研发编排与一人公司 AI Team OS）：1）直接提供「多厂商 CLI 并行调度 + 共享看板 + 额度限流自动等待续跑」的实战架构对照，正好解决一人公司挂机跑多角色开发时半夜断流和人工盯盘痛点；2）支持官方 Claude Code / Codex / Gemini 插件化 delegate 与 status 查询，可作为用户本地 Mac 上轻量级多 Agent 研发调度层直接试跑；3）其原生 WebKit Mac 客户端（多工作区快照、菜单栏/Dock 提醒哪位 Agent 等待审批）可为 SoloForge 桌面端交互提供高质量参考。",
-      "url": "https://github.com/mixpeek/amux",
-      "repo": "mixpeek/amux",
-      "stars": 597,
-      "tags": [
-        "clawkit",
-        "star-river-dev-team",
-        "SoloForge",
-        "Rust",
-        "多Agent编排",
-        "tmux"
-      ],
-      "steps": [
-        "在 Mac 终端对照 README 检查 tmux 3.2+ 环境并试跑本地 amux（https://localhost:8824），实际挂 1 个 Claude Code + 1 个 Codex worker 跑通共享看板与委派流程（接入成本：轻）。"
-      ],
-      "risk": "许可证为 MIT + Commons Clause（禁止直接将其打包成商业托管服务转售，个人自用与内部研发不受限）；Mac 桌面端尚未公证，首次打开需在系统隐私设置中手动放行。",
-      "sources": [
-        {
-          "title": "GitHub 仓库",
-          "url": "https://github.com/mixpeek/amux"
-        },
-        {
-          "title": "官方网站",
-          "url": "https://amux.io"
-        }
-      ]
-    },
-    {
-      "id": "peek-delivery-tracker",
-      "rank": 4,
-      "name": "Peek（开源全端快递包裹聚合追踪器：贴单号/转发发货邮件即追 5,500+ 承运商 + 到货时间预测 + 礼物隐藏分享）",
-      "category": "生活",
-      "summary": "开源（AGPL-3.0）跨平台快递包裹追踪工具，支持 Web（peektracker.com）、iPhone、Android、Mac 与 Windows；粘贴运单号、物流链接或整封发货邮件即可自动识别全球 5,500+ 承运商，地图展示运输轨迹、提供带置信度门槛的 AI 到货时间预测、支持免打扰时段与邮件到货提醒，还能一键把包裹包装成「礼物卡片」分享给家人（隐藏内容直到签收）并接入 Claude/ChatGPT/Gemini 助手。",
-      "why": "家务与家庭琐事自动化场景：1）网购分散在多平台、海淘或家人代收时，不再来回翻十几个 App 查单号，转发发货邮件或直接贴单号就能统一归档并推送到货提醒；2）给家人买惊喜礼物或帮爸妈网购时，直接发「礼物分享页」既能让他们看物流进度又不剧透商品。非常适合做成「AI生活 · 网购/海淘包裹零漏收极简工作流」图文跟做方案，搭配邮箱自动转发规则与 AI 助手查询提示词可打包成轻模板。",
-      "url": "https://github.com/plhery/peek-delivery-tracker",
-      "repo": "plhery/peek-delivery-tracker",
-      "stars": 105,
-      "tags": [
-        "家务琐事",
-        "快递追踪",
-        "多端App",
-        "全平台",
+        "Vue3",
+        "多租户",
         "AGPL-3.0"
       ],
       "steps": [
-        "直接打开 https://peektracker.com 或在手机商店安装 Peek，粘贴 1 条在途快递单号或发货邮件测试自动识别与通知（上手成本：轻）。"
+        "只读对照：先看 webui/ 里诊断报告与专项诊断相关页面的组件和字段，列出 3 个可借鉴到 autograph-ai GEO 报告页的字段，不部署整套系统（接入成本：中）。"
       ],
-      "risk": "基础查单免账号即可在网页/App 使用，但跨设备同步、邮箱转发自动入库和绑定电商店铺需注册账号；国内部分小众落地配物流的细粒度节点以承运商公开接口为准；开源协议为 AGPL-3.0，仅建议普通人直接用官方端。",
+      "risk": "许可证为 AGPL-3.0，闭源修改或作为闭源 SaaS 提供需另购商业授权，autograph-ai 只能借鉴设计与交互，不能直接拷代码；后端是 Go 微服务且依赖 etcd、Redis、RabbitMQ，部署偏重；README 写明「意境 AI」生图/生视频在开源版只是演示，完整能力属于商业版；媒体资源投稿发布模块带投放付费属性，不建议照搬。星数较少（19）。",
       "sources": [
         {
           "title": "GitHub 仓库",
-          "url": "https://github.com/plhery/peek-delivery-tracker"
+          "url": "https://github.com/source-build/geosystem"
         },
         {
-          "title": "在线网页版",
-          "url": "https://peektracker.com"
+          "title": "商业授权说明",
+          "url": "https://github.com/source-build/geosystem/blob/main/COMMERCIAL_LICENSE.md"
         }
       ]
     },
     {
-      "id": "mcfit-meal-planner",
-      "rank": 5,
-      "name": "麦麦健身餐规划师（中文开源麦当劳控卡省钱点餐 Skill：配料级热量计算 + 去酱/分顿拆吃 + 随心配最省钱组合）",
-      "category": "生活",
-      "summary": "MIT 开源中文项目，专为减脂/增肌和打工省钱人群打造的麦当劳点餐规划 Skill 与开放配料营养库（data/ingredient_library.json）。输入本顿热量上限、蛋白质下限与餐型偏好，它按每层配料（面包/肉饼/吉士/酱料）精确计算去酱、去吉士、只吃馅把面包留明早等拆法，自动套用随心配、三件套等优惠按价格排序，并输出带具体下单指引的「训练计划卡」。",
-      "why": "饮食与消费决策场景：1）打工人在外面吃快餐也能精准控卡、补足蛋白质且花最少的钱（如 21.9 元凑齐 461 大卡 + 27g 蛋白），告别盲点高热量或花冤枉钱；2）仓库自带开放配料营养 JSON 与结构化下单卡片格式，即使不接 MCP，普通人也能直接把配料表喂给任意 AI 聊天工具复刻「快餐控卡省钱算账法」。极适合做成小红书/公众号爆款图文与闲鱼「打工人外卖/快餐控卡省钱 AI 提示词 + 配料营养表模板包」。",
-      "url": "https://github.com/linzhiqin2003/mcfit-meal-planner",
-      "repo": "linzhiqin2003/mcfit-meal-planner",
-      "stars": 116,
+      "id": "manju-storyboard-workbench",
+      "rank": 2,
+      "name": "漫剧分镜工作台（本地网页分镜工具：小说改分镜 + 查漏补镜 + 双方案搭配 + 逐镜锁定，导出 Markdown 分镜单）",
+      "category": "项目",
+      "summary": "面向中文漫剧制作的本地网页分镜工作台（Python 标准库 + 本地 SQLite，MIT），按「项目 → 集 → 段 → 镜头」组织。可导入小说或现有 Markdown 分镜，给出带原文依据的补镜建议；三栏界面常驻前后镜衔接、原文与逐字台词；支持生成两套有剪辑差异的候选拍法、整镜或逐字段锁定、对照原文查漏（环境、声音、道具、小动作、沉默反应），最后按镜头顺序导出含景别、机位、运镜、声画跨镜与估算时长的 Markdown 分镜单。",
+      "why": "面向 soloforge-storyfactory（React + FastAPI AI 漫剧故事工厂）：1）借鉴「项目 → 集 → 段 → 镜头」层级与三栏编辑布局，作为 StoryFactory 分镜编辑页的结构参照；2）借鉴「整镜锁定 / 逐字段锁定，重新生成时保留锁定项与已确认台词」的机制，解决 AI 重生成覆盖人工修改的痛点；3）借鉴「查漏补镜」：对照原文找漏掉的环境、声音、道具与反应镜头，并标注原文依据，可作为 StoryFactory 分镜质检的一步；4）Markdown 分镜单导出格式可直接作为 StoryFactory 导出选项的参考。",
+      "url": "https://github.com/chenzheqiang862/manju-storyboard-workbench",
+      "repo": "chenzheqiang862/manju-storyboard-workbench",
+      "stars": 74,
       "tags": [
-        "饮食决策",
-        "控卡省钱",
-        "中文开源",
-        "AI生活模板",
-        "Skill",
+        "soloforge-storyfactory",
+        "漫剧",
+        "分镜",
+        "本地",
         "MIT"
       ],
       "steps": [
-        "先浏览项目主页 https://linzhiqin2003.github.io/mcfit-meal-planner/ 与仓库 data/ingredient_library.json，直接复制配料数据测试一顿「500 大卡以内、25g 蛋白以上、30 元内」的 AI 提示词点餐方案（上手成本：轻/中）。"
+        "本机运行 python server.py --port 8765 --open，用内置《雨夜茶馆》演示项目走一遍「锁定整镜 → 导出 Markdown 分镜单」，记录锁定与导出的字段设计（接入成本：轻）。"
       ],
-      "risk": "若要实时拉取附近门店菜单与核价，需手机号登录麦当劳开放平台（open.mcd.cn/mcp）申请免费 MCP Token 并配置环境变量（对纯小白偏中度）；仅参考开放配料表配合 AI 聊天使用则零配置。营养数值基于官方整份数据拆解估算，新品存在误差，不做医疗/临床营养处方。",
+      "risk": "只做分镜文本与拍摄单，不生成图片或视频；「小说改分镜」等 AI 功能需自配 OpenAI 兼容模型接口，稿件文本会发送到所配置的服务；README 要求仅本机使用、不要暴露到公网，本地配置可能含明文密钥。",
       "sources": [
         {
           "title": "GitHub 仓库",
-          "url": "https://github.com/linzhiqin2003/mcfit-meal-planner"
+          "url": "https://github.com/chenzheqiang862/manju-storyboard-workbench"
         },
         {
-          "title": "项目主页",
-          "url": "https://linzhiqin2003.github.io/mcfit-meal-planner/"
+          "title": "演示导出样例",
+          "url": "https://github.com/chenzheqiang862/manju-storyboard-workbench/blob/main/rainy-teahouse-example.md"
+        }
+      ]
+    },
+    {
+      "id": "agent-board-waiting-on-you",
+      "rank": 3,
+      "name": "Agent Board（本地看板：把 Claude Code、Codex、Hermes Agent 等正在等你回答的问题置顶）",
+      "category": "项目",
+      "summary": "MIT 开源的本地 Agent 看板（Node.js 22+，npx 一条命令安装）。Claude Code、Codex、Antigravity、OpenCode、Grok Build、Hermes Agent 等通过各自的 hook 上报进度，哪个 Agent 停下来等你回答，它的问题几秒内置顶，并按选项给出按钮，也可以自己写答案。Agent 仍在各自终端或桌面应用里运行，看板只读 hook 上报的内容；数据是一份可读的 Markdown，页面只在 127.0.0.1，看板本身不调用模型，无需账号。",
+      "why": "面向 clawkit 与 star-river-dev-team（AI 研发编排 / Hermes 多角色团队）：1）多角色并行时最耗时的是逐个窗口找「谁在等我」，可直接用它把待回答问题集中置顶，先观察团队里的阻塞点；2）参考它「hook 上报步骤 + 一份 Markdown 状态文件 + 本地页面」的轻量做法，为 star-river-dev-team 的角色状态面板设计数据格式；3）参考它对每个 Agent 的回答回传差异（有的能直接送回，有的只能复制粘贴）做一张支持矩阵，评估 clawkit 该接哪些 Agent。",
+      "url": "https://github.com/WenyuChiou/agent-board",
+      "repo": "WenyuChiou/agent-board",
+      "stars": 67,
+      "tags": [
+        "star-river-dev-team",
+        "clawkit",
+        "Hermes Agent",
+        "多Agent",
+        "MIT"
+      ],
+      "steps": [
+        "在测试目录先运行 npx @wenyuchiou/agent-board@next setup（它会先展示要改动的配置再询问），接入一个 Claude Code 或 Codex 会话，看问题是否置顶（接入成本：轻）。"
+      ],
+      "risk": "setup 会写入各 Agent 的 hook 或配置，先看它列出的改动再确认；对 Hermes Agent 与 Cursor，README 写明回答需要自己复制粘贴；部分桌面应用的回答回传在 0.26.0 实测未通过；版本仍在快速迭代。",
+      "sources": [
+        {
+          "title": "GitHub 仓库",
+          "url": "https://github.com/WenyuChiou/agent-board"
+        },
+        {
+          "title": "简体中文说明",
+          "url": "https://github.com/WenyuChiou/agent-board/blob/main/README.zh-CN.md"
+        }
+      ]
+    },
+    {
+      "id": "checkup-brief-family-archive",
+      "rank": 4,
+      "name": "checkup-brief（体检单翻译成人话：浏览器本地解析体检报告 PDF/照片，生成一页简报 + 家庭档案，不做诊断）",
+      "category": "生活",
+      "summary": "MIT 开源、零依赖的浏览器工具。把医院体检报告（PDF、照片、截图或文字）变成一页简报：总分、红黄绿灯、每项异常一句人话；PDF 解析和中文 OCR 都在本机浏览器完成，不上传、不注册、断网可用。支持 30 个常见指标、120+ 种写法归一，优先使用报告单上印的参考范围；可按家庭成员（爸爸、妈妈、我）分开保存报告，整个家庭档案可导出为一个 JSON 文件。README 明确写「只做健康科普，不做诊断，不能替代医生」。",
+      "why": "生活场景：家庭健康资料整理（不做诊断）。1）年底体检季，把父母的体检报告 PDF 或照片拖进页面，得到一页看得懂的简报，打印或存 PDF 带去复诊时对照；2）给爸妈和自己分别建档，历次报告放在一起，导出 JSON 备份或发给家人导入，方便下次体检前翻看上次结果。",
+      "url": "https://github.com/TTNAN/checkup-brief",
+      "repo": "TTNAN/checkup-brief",
+      "stars": 4,
+      "tags": [
+        "AI生活",
+        "家庭健康资料",
+        "体检报告",
+        "本地",
+        "不做诊断"
+      ],
+      "steps": [
+        "打开在线体验页 https://checkupbrief.ggff.net/ ，用一份体检报告 PDF 试生成简报，并核对 OCR 标黄的项目（上手成本：轻）。"
+      ],
+      "risk": "不做诊断：红黄绿灯、总分和「下次查什么、挂哪个科」只是整理与科普参考，以报告单参考范围和医生解释为准。照片 OCR 可能认错数字，需人工核对标黄项。星数很少（4），项目较新。在线页面由作者托管，介意时可自行本地打开。",
+      "sources": [
+        {
+          "title": "GitHub 仓库",
+          "url": "https://github.com/TTNAN/checkup-brief"
+        },
+        {
+          "title": "在线体验",
+          "url": "https://checkupbrief.ggff.net/"
+        }
+      ]
+    },
+    {
+      "id": "shiwuji-home-storage",
+      "rank": 5,
+      "name": "拾物记 ShiWuJi（中文家庭物品收纳 App：房间→柜子→格子定位 + 保修到期提醒 + 拍照识别）",
+      "category": "生活",
+      "summary": "MIT 开源的 Flutter 家庭物品收纳管理 App，支持 Android / iOS / Windows / Linux / Web。按「房间 → 柜子 → 格子 → 物品」四级记录存放位置；记录名称、价格、购买日期、保修天数与照片，自动计算保修到期并本地通知；12 个内置分类可自定义；支持拍照 AI 识别填充名称品牌分类（需自配 AI 服务商）、电商订单批量导入、WebDAV 备份（坚果云、Nextcloud 等），数据库加密。",
+      "why": "生活场景：家务与家庭琐事整理。1）换季或年终整理时，把柜子里的东西按「房间→柜子→格子」录入，之后找证件、工具、充电器直接搜名字看位置；2）给家电、数码产品填购买日期和保修天数，到期前收到本地提醒，顺便在首页看到家里物品总数与资产总值。",
+      "url": "https://github.com/huangxing520/shiwuji",
+      "repo": "huangxing520/shiwuji",
+      "stars": 16,
+      "tags": [
+        "AI生活",
+        "家务收纳",
+        "保修提醒",
+        "Flutter",
+        "MIT"
+      ],
+      "steps": [
+        "从 GitHub Releases 下载对应平台安装包，先只录一个柜子的 5 件物品并填一件的保修期，确认能按位置找回（上手成本：轻）。"
+      ],
+      "risk": "AI 拍照识别需要自己配置 AI 服务商的 Key，可能产生调用费用；订单导入涉及电商订单数据，注意隐私；最近一次推送在 2026-10，更新不算频繁；从 Releases 安装前核对来源为该仓库。",
+      "sources": [
+        {
+          "title": "GitHub 仓库",
+          "url": "https://github.com/huangxing520/shiwuji"
+        },
+        {
+          "title": "Releases",
+          "url": "https://github.com/huangxing520/shiwuji/releases"
         }
       ]
     }
