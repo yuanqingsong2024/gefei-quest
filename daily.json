@@ -2,9 +2,9 @@
   "site": "出海小站练站营",
   "url": "https://yuanqingsong2024.github.io/gefei-quest/",
   "schema": 1,
-  "generatedAt": "2026-12-23T00:35:46.731Z",
-  "latestId": 149,
-  "latestDate": "2026-12-23",
+  "generatedAt": "2026-12-24T00:36:17.425Z",
+  "latestId": 150,
+  "latestDate": "2026-12-24",
   "links": {
     "stats": "https://yuanqingsong2024.github.io/gefei-quest/#me-stats",
     "changelog": "https://yuanqingsong2024.github.io/gefei-quest/#changelog",
@@ -13,6 +13,18 @@
     "rank": "https://yuanqingsong2024.github.io/gefei-quest/#war-rank"
   },
   "entries": [
+    {
+      "id": 150,
+      "date": "2026-12-24",
+      "tag": "赚钱榜",
+      "title": "每日赚钱榜 · 2026-12-24",
+      "items": [
+        "No.1 Leadpages Affiliate Program：推广落地页与转化页工具，官方联盟页标题写明 30% 循环佣金、每位推荐最高约 $400，按月通过 PayPal 或直接存款结算",
+        "No.2 Hotmart 原创数字商品销售：售卖自己制作的电子书、模板、线上课程与会员内容，官方定价页写明无月费或年费，只在每笔成交时收取交易费",
+        "No.3 statichost.eu Hobby 免费档部署英文微工具与静态 SEO/GEO 小站：官方定价页写明 Hobby 档免费、无需信用卡，含1个站点、10 GB 流量、100 构建分钟，并支持自定义域名与自动 HTTPS"
+      ],
+      "url": "https://yuanqingsong2024.github.io/gefei-quest/#war-rank"
+    },
     {
       "id": 149,
       "date": "2026-12-23",
@@ -116,41 +128,30 @@
         "No.3 tiiny.host 静态托管：按官方定价页用免费档上传英文工具或指南静态小站做验证；官方写明免费档约0美元/月，可放1个项目、单个项目上传上限约3 MB、每月约5000次访问、约5 GB 流量，自定义域名从 Solo 档（按年付费约13美元/月）起提供；免费链接只要每约3个月登录一次账户就会一直保留（以官方定价页为准）"
       ],
       "url": "https://yuanqingsong2024.github.io/gefei-quest/#war-rank"
-    },
-    {
-      "id": 140,
-      "date": "2026-12-15",
-      "tag": "内容",
-      "title": "AI生活合集新增「手机备忘录去留表员」场景文选题",
-      "items": [
-        "「AI生活起号选题方案」合集置顶新增：让AI当手机备忘录去留表员——先备份、再打码，分批排出「编号、新标题、类别、去留」四列表；标了「可删」的逐条点开再决定；证件号、密码、病历别贴上去；含跟做闭环、提示词两则、小红书与闲鱼跟做包角度",
-        "此为把自己的手机备忘录整理成去留表的方法稿，先备份、再打码，一次15到25条分批排出四列表；标了「可删」的逐条点开再决定；证件号、密码、病历别贴上去；不是知识库教程或产品测评；方法稿非实测。与年度照片回顾整理员、10-31周末断舍离区分。SW 缓存 101"
-      ],
-      "url": "https://yuanqingsong2024.github.io/gefei-quest/#war-rank-ai-life"
     }
   ],
   "rank": {
-    "date": "2026-12-23",
+    "date": "2026-12-24",
     "url": "https://yuanqingsong2024.github.io/gefei-quest/#war-rank",
     "json": "https://yuanqingsong2024.github.io/gefei-quest/data/rank.json",
     "top3": [
       {
         "rank": 1,
-        "name": "Shopify Affiliate Program：推广全球独立站建站平台，官方联盟页写明每成功推荐一位符合条件的 Basic/Grow/Advanced 付费商家最高可获 $150 美元佣金且无收益上限（具体金额按商家所在地区而定，以官方条款为准）",
+        "name": "Leadpages Affiliate Program：推广落地页与转化页工具，官方联盟页标题写明 30% 循环佣金、每位推荐最高约 $400，按月通过 PayPal 或直接存款结算",
         "type": "联盟营销",
-        "source_url": "https://www.shopify.com/affiliates"
+        "source_url": "https://leadpages.com/affiliates"
       },
       {
         "rank": 2,
-        "name": "Gumroad 原创数字商品销售（含 Merchant of Record 全球税费代缴）：无月费，官方定价页写明直链成交按笔收 10%+$0.50、通过 Discover 平台流量成交收 30%，适合售卖英文电子书、模板与原创教程",
+        "name": "Hotmart 原创数字商品销售：售卖自己制作的电子书、模板、线上课程与会员内容，官方定价页写明无月费或年费，只在每笔成交时收取交易费",
         "type": "数字产品/接单",
-        "source_url": "https://gumroad.com/pricing"
+        "source_url": "https://hotmart.com/en/pricing"
       },
       {
         "rank": 3,
-        "name": "Netlify Free 免费档部署英文微工具与静态 SEO/GEO 小站：官方定价页写明 $0 永久免费，含全球 CDN、自定义域名、无限预览部署与内置基础存储能力，零服务器月费跑广告与联盟变现",
+        "name": "statichost.eu Hobby 免费档部署英文微工具与静态 SEO/GEO 小站：官方定价页写明 Hobby 档免费、无需信用卡，含1个站点、10 GB 流量、100 构建分钟，并支持自定义域名与自动 HTTPS",
         "type": "出海小站",
-        "source_url": "https://www.netlify.com/pricing/"
+        "source_url": "https://www.statichost.eu/pricing/"
       }
     ]
   }
