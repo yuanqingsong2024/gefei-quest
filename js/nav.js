@@ -504,7 +504,7 @@
   }
   function themeSwitcherHtml() {
     return '<div id="theme-switcher" class="nav-drop nav-theme" data-group="theme">' +
-      '<button type="button" class="nav-caret nav-theme-btn" aria-expanded="false" aria-haspopup="true" aria-controls="nav-menu-theme" aria-label="换风格" title="换风格">🎨 换风格</button>' +
+      '<button type="button" class="nav-caret nav-theme-btn" aria-expanded="false" aria-haspopup="true" aria-controls="nav-menu-theme" aria-label="换风格" title="换风格">主题</button>' +
       '<div class="nav-menu theme-popover" id="nav-menu-theme" role="menu" hidden>' +
       THEME_CHOICES.map(function (t) { return themeChipHtml(t, true); }).join('') +
       '</div></div>';
@@ -588,7 +588,12 @@
       { href: '#home', label: '首页' },
       { href: START_PAGE.hash, label: START_PAGE.label },
       { href: 'overview.html', label: '练站教程' },
+      { href: 'toolbox/index.html', label: '建站工具中心' },
       { href: 'toolbox/launch-checklist/index.html', label: '上线清单' },
+      { href: 'cases/index.html', label: '自查案例集' },
+      { href: 'cases/discount-seo/index.html', label: 'SEO 标题与描述改写案例' },
+      { href: 'cases/stacked-discount-launch/index.html', label: '折扣计算器自查案例' },
+      { href: 'services/site-launch-review/index.html', label: '人工上线诊断与报告样例' },
     ]) });
     SITE_NAV.forEach(function (g) {
       if (!g.children) return;
@@ -617,7 +622,7 @@
     var V = version();
     el.innerHTML = '<div class="foot-inner">' +
       '<div class="foot-about"><div class="foot-brand"><img src="assets/icon-192.png" alt="" width="44" height="44" /><div><b>' + SITE_NAME + '</b><span>出海建站 · SEO · 练习营</span></div></div>' +
-      '<p class="foot-desc"><b>关于本站</b>：跟着公开的方法做英文出海小站，并把靠谱渠道收成每天更新的赚钱榜。非官方，不含付费社群内容。不承诺收益。进度只保存在你的浏览器里。</p></div>' +
+      '<p class="foot-desc"><b>关于本站</b>：用免费清单、建站教程和实测案例，发布你的第一个英文工具站。非官方学习项目。不承诺收益。进度只保存在你的浏览器里。</p></div>' +
       '<div class="foot-cols">' +
       '<div><h4>使用帮助</h4>' + footA('#start', '新手引导') + footA('#sitemap', SITEMAP.label) +
       '<button type="button" id="foot-tour" data-tour="replay">重播新手导览</button></div>' +

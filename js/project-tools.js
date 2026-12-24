@@ -88,8 +88,10 @@
         inputs = field('发布渠道','<input name="channel" required maxlength="80">') + field('已发布的帖子网址','<input name="url" type="url" required maxlength="2000">');
         button = '保存分发记录';
       } else if (view === 'analytics') {
-        hint = stats + '。填写同一个月会更新本站台账中的点击和曝光，保留收入与备注。';
-        inputs = field('月份','<input type="month" name="month" required>') + ['点击','曝光'].map((label,i) => field(label,'<input type="number" required min="0" step="1" max="9007199254740991" name="' + (i ? 'imp' : 'clicks') + '">')).join('');
+        hint = stats + '。只需填一项，空白保留原值。要记录零收入，请填 0。';
+        inputs = field('月份','<input type="month" name="month" required>') +
+          [['clicks','点击'],['imp','曝光'],['usd','收入 USD'],['cny','收入 CNY']].map(([key,label],i) =>
+            field(label,'<input type="number" min="0" step="' + (i < 2 ? '1' : '0.01') + '" max="90071992547409" name="' + key + '">')).join('');
         button = '保存本站数据';
       } else {
         const prior = report();
@@ -100,7 +102,7 @@
       body.innerHTML = '<h3>' + titles[view] + '</h3><p class="hint">' + hint + '</p><form class="form-grid">' + inputs + '<div><button class="' + primary + '">' + button + '</button></div></form><p role="status"></p><ul class="project-words"></ul>';
       function history() {
         const lines = view === 'share' ? (site.distributions || []).slice().reverse().map(r => r.channel + ' · ' + r.url)
-          : view === 'analytics' ? (site.logs || []).slice().sort((a,b) => b.month.localeCompare(a.month)).map(r => r.month + ' · 点击 ' + (r.clicks ?? "未提供") + ' / 曝光 ' + (r.imp ?? "未提供"))
+          : view === 'analytics' ? (site.logs || []).slice().sort((a,b) => b.month.localeCompare(a.month)).map(r => r.month + ' · 点击 ' + (r.clicks ?? "未提供") + ' / 曝光 ' + (r.imp ?? "未提供") + ' / USD ' + (r.usd ?? "未提供") + ' / CNY ' + (r.cny ?? "未提供"))
           : (site.weeklyNotes || []).slice().sort((a,b) => b.week.localeCompare(a.week)).map(r => r.week + ' · ' + r.did + ' → ' + r.next);
         $('ul').innerHTML = lines.map(t => '<li>' + esc(t) + '</li>').join('');
       }
@@ -130,7 +132,7 @@
       $('form').onsubmit = event => {
         event.preventDefault();
         const form = event.currentTarget, v = Object.fromEntries(new FormData(form));
-        if (Object.values(v).some(t => !t.trim())) { $('[role=status]').textContent = '请填完必填项。'; return; }
+        if (view !== 'analytics' && Object.values(v).some(t => !t.trim())) { $('[role=status]').textContent = '请填完必填项。'; return; }
         if (view === 'share') {
           let url;
           try { url = new URL(v.url); } catch {}
@@ -141,13 +143,17 @@
           })) return;
           form.reset();
         } else if (view === 'analytics') {
+          const fields = ['clicks','imp','usd','cny'].filter(k => v[k].trim());
+          if (!fields.length) { $('[role=status]').textContent = '请至少填写一项流量或收入。'; return; }
           if (!change(s => {
             const rows = s.logs ||= [];
             const row = rows.find(r => r.month === v.month);
-            const data = {month:v.month,clicks:Number(v.clicks),imp:Number(v.imp)};
+            const data = {month:v.month};
+            for (const k of fields) data[k] = Number(v[k]);
             if (row) Object.assign(row,data); else rows.push(data);
           })) return;
-          $('p.hint').textContent = '已更新本站月度台账，收入与备注未改动。';
+          for (const k of fields) form.elements[k].value = '';
+          $('p.hint').textContent = v.month + ' 台账已更新，留空的指标和备注未改动。';
         } else {
           if (!change(s => {
             const rows = s.weeklyNotes ||= [], row = rows.find(r => r.week === week);

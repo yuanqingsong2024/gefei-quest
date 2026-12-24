@@ -9,8 +9,10 @@ from tempfile import TemporaryDirectory
 from playwright.sync_api import expect, sync_playwright
 
 ROOT = Path(__file__).resolve().parents[1]
+WEB_ROOT = Path(os.environ.get('GEFEI_WEB_ROOT', ROOT)).resolve()
 SAVE = 'gefei-quest-save-v1'
 CHECKLIST = 'toolbox/launch-checklist/'
+CASE = 'cases/stacked-discount-launch/'
 
 
 class StaticHandler(SimpleHTTPRequestHandler):
@@ -38,16 +40,16 @@ def check(browser, base, offline, server):
     context = browser.new_context(viewport={'width': 390, 'height': 844}, java_script_enabled=False)
     page = context.new_page()
     for path in ('overview.html', 'guides/', 'guides/choose-keyword/', 'guides/first-preview/', 'guides/publish-static/',
-                 'guides/check-launch/', CHECKLIST,
-                 'services/site-launch-review/'):
+                 'guides/check-launch/', 'cases/', 'cases/discount-seo/', CHECKLIST,
+                 CASE, 'services/site-launch-review/', 'toolbox/', 'toolbox/keyword-score/', 'toolbox/seo-preview/'):
         assert page.goto(base + path).status == 200, path
-        expect(page.locator('a[href*=discount-calculator]')).to_have_count(0)
+        expect(page.locator('a[href*="cases/discount-calculator/"]')).to_have_count(0)
         expect(page.locator('h1')).to_be_visible()
         assert page.evaluate('document.documentElement.scrollWidth') <= 390, path
         expect(page.locator('.camp-sections')).to_be_hidden()
         expect(page.locator('.camp-mobile')).to_be_visible()
     context.close()
-    print('通过：8 个公开页面在 390px 无 JS 下可读且无横向溢出', flush=True)
+    print('通过：14 个公开页面在 390px 无 JS 下可读且无横向溢出', flush=True)
 
     for path, ready in [('index.html', '#home-cta'), ('app.html#work', '.wk')]:
         samples = []
@@ -63,6 +65,9 @@ def check(browser, base, offline, server):
             })''',ready))
             cold.close()
         print(f'本地无缓存，首次可操作 UI（ms），{path}: {samples}',flush=True)
+    check_pilot(browser, base)
+    check_dashboard_tools(browser, base)
+    check_launch_path(browser, base)
     check_personal(browser, base)
     check_rank_finder(browser, base)
     check_info_finders(browser, base)
@@ -212,8 +217,18 @@ def check(browser, base, offline, server):
     server.drop_art = False
     offline.set()
     context.set_offline(True)
+    page.goto(base + 'cases/', wait_until='domcontentloaded')
+    page.locator('.field-row').last.click()
+    page.locator('.proof-version a').last.click()
+    expect(page.locator('#seo-draft')).to_have_value('revision')
+    page.goto(base + 'toolbox/', wait_until='domcontentloaded')
+    expect(page.locator('.hub-rows a')).to_have_count(3)
+    page.goto(base + 'toolbox/keyword-score/', wait_until='domcontentloaded')
+    expect(page.locator('#kw-example')).to_be_visible()
+    page.goto(base + 'toolbox/seo-preview/', wait_until='domcontentloaded')
+    expect(page.locator('#seo-example')).to_be_visible()
     page.goto(base + '?utm_source=test', wait_until='domcontentloaded')
-    expect(page.locator('h1.hero-title')).to_have_text('做英文出海小站')
+    expect(page.locator('h1.hero-title')).to_have_text('你的英文工具站，可以发布了吗？')
     page.locator('#theme-switcher .nav-theme-btn').click()
     page.locator('#theme-switcher [data-theme-set=pixel]').click()
     check_art(page, 'hero-voyage', 'pixel')
@@ -221,6 +236,9 @@ def check(browser, base, offline, server):
     check_art(page, 'hero-voyage', 'pixel')
     page.goto(base + CHECKLIST, wait_until='domcontentloaded')
     expect(page.locator('#tasks input').first).to_be_enabled()
+    page.goto(base + CASE, wait_until='domcontentloaded')
+    expect(page.locator('.receipt-proof img')).to_be_visible()
+    page.wait_for_function("document.querySelector('.receipt-proof img').naturalWidth > 0")
     page.goto(base + 'guides/choose-keyword/?utm_source=test', wait_until='domcontentloaded')
     expect(page.locator('article h1')).to_be_visible()
     page.goto(base + 'index.html?old=1#work', wait_until='domcontentloaded')
@@ -465,8 +483,9 @@ def check_release_safety(browser, base):
     page.on('pageerror', lambda error: errors.append(str(error)))
     for entry in ('index.html','app.html'):
         page.goto(base + entry + '#home')
-        expect(page.locator('.gap-card-slot details.gap-card')).to_have_count(1)
-    expect(page.locator('#home-cta')).to_have_text('做第一个站')
+        for name in ('gap', 'intent', 'xy-offer'):
+            expect(page.locator(f'.launch-practice .{name}-card-slot details.{name}-card')).to_have_count(1)
+    expect(page.locator('#home-cta')).to_have_text('免费开始自查')
     page.evaluate("""() => QuestApp.update(s => { s.sites.items=[
       {id:'a',name:'甲站',kw:'planner',candidates:[{word:'planner'}],status:'筹备',logs:[],pageDraft:{intro:'Plan a week'}},
       {id:'b',name:'乙站',logs:[],status:'筹备'}]; return s; })""")
@@ -573,14 +592,233 @@ def check_release_safety(browser, base):
     print('通过 A4：正式包与练习草稿分开，解压验证根域及子目录的三个文件',flush=True)
 
 
+def check_pilot(browser, base):
+    errors = []
+    with browser.new_context(viewport={'width': 390, 'height': 844}, service_workers='block') as context:
+        page = context.new_page()
+        page.on('pageerror', lambda e: errors.append(str(e)))
+        page.goto(base + 'index.html?utm_source=community')
+        page.locator('[data-cases]').click()
+        page.locator('.field-row').last.click()
+        expect(page.locator('.proof-count').first).to_contain_text('106 字符 · 描述 298')
+        page.locator('.proof-version a').first.click()
+        expect(page.locator('#seo-draft')).to_have_value('original')
+        expect(page.locator('#seo-count')).to_contain_text('106 / 60')
+        page.locator('#seo-draft').select_option('revision')
+        expect(page.locator('#seo-count')).to_contain_text('54 / 60')
+        expect(page.locator('#seo-feedback')).to_contain_text('文案已就绪')
+        page.locator('.bench-foot a').last.click()
+        page.locator('#tasks [value=tags]').check()
+        page.locator('.support a').click()
+        expect(page.locator('#inquiry-outline')).to_have_value('公开网址：\n遇到的问题（设备、操作、预期与实际结果）：\n最想先解决的一件事：\n可回复的邮箱：\n来源（选填）：社群')
+        page.evaluate("Object.defineProperty(navigator,'clipboard',{value:undefined})")
+        page.locator('#copy-outline').click()
+        expect(page.locator('#outline-status')).to_contain_text('手动复制')
+        events = page.evaluate("JSON.parse(localStorage.getItem('public-preview-events'))")
+        assert [e['event'] for e in events] == ['home_view','case_index_view','article_view','tool_view','checklist_start','first_item_done','review_view']
+        assert all(e['source']['channel'] == 'community' for e in events)
+        page.goto(base + 'cases/discount-seo/?site=private-id&utm_source=article')
+        page.locator('.proof-version a').last.click()
+        expect(page.locator('#seo-draft')).to_have_value('revision')
+        assert 'site=private-id' in page.url
+        page.locator('.bench-foot a').last.click()
+        expect(page.locator('#tasks input:disabled')).to_have_count(6)
+        events = page.evaluate("localStorage.getItem('public-preview-events')")
+        assert 'private-id' not in events and '"channel":"article"' in events
+        response = page.goto(base + 'tools/pilot-ledger.html')
+        if WEB_ROOT == ROOT and (ROOT / 'tools/pilot-ledger.html').is_file():
+            expect(page.locator('#desk')).to_be_hidden()
+        else:
+            assert response.status == 404, '部署目录不应包含首单台账'
+    if not (ROOT / 'tools/pilot-ledger.html').is_file():
+        assert not errors, errors
+        print('通过：SEO 文案、来源与项目隔离、咨询复制；部署版本不含私有台账', flush=True)
+        return
+    with browser.new_context(service_workers='block') as context:
+        page = context.new_page()
+        page.on('pageerror', lambda e: errors.append(str(e)))
+        page.goto((ROOT / 'tools/pilot-ledger.html').as_uri())
+        page.set_default_timeout(5000)
+        page.locator('#desk details summary').click()
+        page.locator('#base').fill('https://example.com/project')
+        assert 'project/cases/?utm_source=community' in page.locator('#invite').input_value()
+        field = lambda k: page.locator(f'[name={k}]')
+        field('code').fill('P01')
+        field('lead').select_option('有效咨询')
+        field('trial').select_option('独立核验')
+        field('relation').select_option('非熟人')
+        field('paid').fill('199')
+        field('minutes').fill('60')
+        page.locator('#submit').click()
+        expect(page.locator('#totals dd').nth(3)).to_have_text('0 / 1')
+        page.locator('#people button').first.click()
+        field('delivery').select_option('已交付')
+        field('refund').fill('200')
+        page.locator('#submit').click()
+        expect(page.locator('#error')).to_contain_text('退款不能高于')
+        field('refund').fill('0')
+        page.locator('#submit').click()
+        field('fees').fill('1')
+        field('outreach').fill('60')
+        expect(page.locator('#totals dd').nth(3)).to_have_text('1 / 1')
+        expect(page.locator('#totals dd').last).to_have_text('¥99.00')
+        with page.expect_download() as download:
+            page.locator('#save').click()
+        page.locator('#people button').first.click()
+        field('refund').fill('199')
+        page.locator('#submit').click()
+        expect(page.locator('#totals dd').nth(3)).to_have_text('0 / 1')
+        page.once('dialog', lambda d: d.accept())
+        page.locator('#file').set_input_files(download.value.path())
+        expect(page.locator('#notice')).to_contain_text('已载入 1 条记录')
+        expect(page.locator('#totals dd').last).to_have_text('¥99.00')
+        page.locator('#file').set_input_files({'name':'bad.json','mimeType':'application/json','buffer':b'{}'})
+        expect(page.locator('#notice')).to_contain_text('未替换')
+        expect(page.locator('#people tr')).to_have_count(1)
+    assert not errors, errors
+    print('通过：两版 SEO 文案、来源与项目隔离、咨询复制、私有台账交付退款与导入导出', flush=True)
+
+
+
+def check_dashboard_tools(browser, base):
+    context = browser.new_context(viewport={'width':390, 'height':844}, service_workers='block')
+    page = context.new_page()
+    errors = []
+    page.on('pageerror', lambda e: errors.append(str(e)))
+    page.goto(base + 'toolbox/')
+    page.locator('.hub-rows a').first.click()
+    submit = page.locator('#compare-keywords [type=submit]')
+    page.locator('#kw-example').click()
+    submit.click()
+    rows = page.locator('#kw-list li')
+    expect(rows.first).to_contain_text('70 · 适合练手')
+    page.locator('#kw-example').click()
+    page.locator('[name=big]').fill('9')
+    submit.click()
+    expect(page.locator('#compare-keywords [role=status]')).to_contain_text('不能超过 10')
+    page.locator('[name=big]').fill('3')
+    submit.click()
+    expect(rows).to_have_count(1)
+    expect(rows.first).to_contain_text('66 ·')
+    page.locator('#kw-example').click()
+    page.locator('[name=kw]').fill('espresso timer')
+    submit.click()
+    expect(rows.first).to_contain_text('espresso timer')
+    rows.first.locator('button').click()
+    expect(rows).to_have_count(1)
+    page.locator('.bench-foot a').last.click()
+    page.locator('#seo-example').click()
+    expect(page.locator('#seo-copy')).to_be_enabled()
+    page.locator('[name=headline]').fill('A & B <Test>')
+    expect(page.locator('#seo-feedback')).to_contain_text('标题未包含主词')
+    assert '<title>A &amp; B &lt;Test&gt;</title>' in page.locator('#seo-source').input_value()
+    page.locator('#seo-editor [type=reset]').click()
+    expect(page.locator('#seo-copy')).to_be_disabled()
+    assert not page.evaluate("localStorage.getItem('gefei-quest-save-v1')")
+    page.goto(base + 'app.html#work')
+    expect(page.locator('.wk-empty')).to_be_visible()
+    page.evaluate("""() => QuestApp.update(s => { s.sites.items = [
+        {id:'b',name:'暂停站',status:'暂停',logs:[{month:'2026-10',imp:25,cny:18.12}]},
+        {id:'a',name:'咖啡计时器',status:'已上线',logs:[
+            {month:'2026-09',clicks:2},{month:'2026-10',clicks:0,usd:0,note:'保留'}]}
+        ]; return s; })""")
+    page.reload()
+    expect(page.locator('.wk-focus h3')).to_contain_text('咖啡计时器')
+    metric = lambda k: page.locator(f'[data-metric={k}] dd').first
+    expect(metric('imp')).to_have_text('25')
+    expect(metric('clicks')).to_have_text('0')
+    expect(metric('usd')).to_have_text('$0.00')
+    expect(metric('cny')).to_have_text('¥18.12')
+    page.locator('#wk-month').select_option('2026-09')
+    expect(metric('clicks')).to_have_text('2')
+    expect(metric('imp')).to_have_text('未记录')
+    page.locator('#wk-project').select_option('a')
+    expect(page.locator('.wk-current')).to_be_visible()
+    expect(metric('cny')).to_have_text('未记录')
+    page.locator('.wk-tools a').first.click()
+    page.locator('.hub-rows a').nth(1).click()
+    page.locator('.bench-foot a').last.click()
+    expect(page.locator('#check-scope')).to_contain_text('咖啡计时器')
+    page.goto(base + 'app.html?site=a#work')
+    page.locator('.wk-report a').click()
+    form = page.locator('#project-step form')
+    form.locator('[name=month]').fill('2026-10')
+    form.locator('button').click()
+    expect(page.locator('#project-step [role=status]')).to_contain_text('至少填写')
+    form.locator('[name=cny]').fill('0.09')
+    form.locator('button').click()
+    page.reload()
+    assert page.evaluate('QuestApp.get().sites.items[1].logs[1]') == {
+        'month':'2026-10', 'clicks':0, 'usd':0, 'cny':0.09, 'note':'保留'}
+    page.goto(base + 'app.html#work')
+    expect(metric('cny')).to_have_text('¥18.21')
+    page.goto(base + 'app.html#me-sites')
+    paused = page.locator('.site-card[data-site=b]')
+    expect(paused.locator('circle.c-click, circle.c-inc')).to_have_count(0)
+    expect(paused.locator('circle.c-cny')).to_have_count(1)
+    expect(page.locator('.site-sum')).to_contain_text('$0.00 / ¥18.21')
+    assert page.evaluate("QuestTools.sumLogs([{imp:0,clicks:'',usd:null}]).totals") == {
+        'imp':0, 'clicks':None, 'usd':None, 'cny':None}
+    assert not errors, errors
+    context.close()
+    print('通过：公开工具、项目跳转、月度统计、留空与真实零值、补录不覆盖', flush=True)
+
+
+
+def check_launch_path(browser, base):
+    for width in (320, 390, 1366):
+        context = browser.new_context(viewport={'width':width, 'height':844})
+        page = context.new_page()
+        page.goto(base)
+        expect(page.locator('#home-cta')).to_have_attribute('href', CHECKLIST + 'index.html')
+        page.locator('.launch-receipt').click()
+        expect(page).to_have_url(base + CASE + 'index.html')
+        assert page.evaluate('document.documentElement.scrollWidth') <= width
+        expect(page.locator('tbody tr td:last-child')).to_have_text(['$68', '$70', '$72'])
+        page.get_by_text('打开英文计算器').click()
+        for a,x,c,y,result in [(20,'pct',15,'pct','68'), (20,'pct',10,'amt','70'), (10,'amt',20,'pct','72')]:
+            for i,(v,t) in enumerate([(a,x),(c,y)]):
+                page.locator('#discounts input').nth(i).fill(str(v))
+                page.locator('#discounts select').nth(i).select_option(t)
+            page.locator('#calculator button').last.click()
+            expect(page.locator('#out .big')).to_have_text('$'+result+'.00')
+        page.go_back()
+        page.get_by_text('打开免费上线清单').click()
+        page.get_by_text('手机打不开？').click()
+        expect(page.locator('.check-help[open] p')).to_be_visible()
+        expect(page.locator('#tasks [value=https]')).not_to_be_checked()
+        page.locator('#tasks [value=https]').check()
+        page.get_by_text('查看人工诊断样例与价格').click()
+        if WEB_ROOT != ROOT:
+            expect(page.locator('#lead, .local-only')).to_have_count(0)
+        else:
+            expect(page.locator('#lead')).to_be_hidden()
+        expect(page.locator('.price')).to_have_text('¥199')
+        email = (ROOT / 'content/review-email.txt').read_text().strip()
+        if email:
+            expect(page.locator('.contact-address')).to_have_attribute('href', 'mailto:' + email)
+        else:
+            expect(page.locator('.contact-address')).to_have_count(0)
+            expect(page.get_by_text('目前尚未开放接单。', exact=True)).to_be_visible()
+        page.get_by_text('先做免费自查').click()
+        expect(page.locator('#tasks [value=https]')).to_be_checked()
+        page.goto(base + CHECKLIST + '?site=missing')
+        page.get_by_text('看计算器实测').click()
+        page.get_by_text('查看这次检查的诊断报告').click()
+        page.get_by_text('先做免费自查').click()
+        expect(page.locator('#tasks input:disabled')).to_have_count(6)
+        context.close()
+    print('通过：自查入口、三组折扣实测、诊断往返与项目隔离', flush=True)
+
+
 def check_fallback(browser, base):
     context = browser.new_context(viewport={'width': 390, 'height': 844}, java_script_enabled=False)
     page = context.new_page()
     for path in ('', 'app.html#work'):
         page.goto(base + path)
-        expect(page.locator('#app-fallback h1')).to_have_text('做英文出海小站')
+        expect(page.locator('#app-fallback h1')).to_have_text('你的英文工具站，可以发布了吗？')
         assert page.evaluate('document.documentElement.scrollWidth') <= 390
-    page.get_by_role('link', name='打开公开教程与清单').click()
+    page.get_by_role('link', name='还没做出页面？看教程').click()
     expect(page).to_have_url(base + 'overview.html')
     context.close()
 
@@ -589,7 +827,7 @@ def check_fallback(browser, base):
     page.route('**/js/app.js', lambda route: route.abort())
     page.goto(base + 'app.html#work', wait_until='domcontentloaded')
     expect(page.locator('#app-fallback h1')).to_be_visible()
-    page.get_by_role('link', name='查看上线清单').click()
+    page.get_by_role('link', name='免费开始自查').click()
     expect(page).to_have_url(base + 'toolbox/launch-checklist/index.html')
     context.close()
 
@@ -638,7 +876,7 @@ def check_themes(browser, base):
         page.set_viewport_size({'width': width, 'height': 900})
         for theme in ('ink', 'ocean', 'pixel'):
             page.goto(base, wait_until='domcontentloaded')
-            expect(page.locator('h1.hero-title')).to_have_text('做英文出海小站')
+            expect(page.locator('h1.hero-title')).to_have_text('你的英文工具站，可以发布了吗？')
             page.locator('#theme-switcher .nav-theme-btn').click()
             button = page.locator(f'#theme-switcher [data-theme-set={theme}]')
             button.click()
@@ -690,7 +928,13 @@ def check_themes(browser, base):
                 }""")
                 if shell_metrics is None:
                     shell_metrics = metrics
-                assert metrics == shell_metrics, (width, theme, section, metrics, shell_metrics)
+                assert metrics[0] == shell_metrics[0], (width, theme, section, metrics, shell_metrics)
+                if section == 'home':
+                    assert int(float(metrics[1].rstrip('px'))) >= 32
+                elif section == 'learn':
+                    section_title = metrics[1]
+                else:
+                    assert metrics[1] == section_title
                 if section in ('learn', 'check'):
                     expect(page.locator('#site-nav .nav-search')).to_be_visible()
                     if width == 1440:
@@ -953,14 +1197,14 @@ def check_workspace(browser, base):
 
 if __name__ == '__main__':
     with TemporaryDirectory(prefix='gefei-public-test-') as tmp:
-        (Path(tmp) / 'gefei-quest').symlink_to(ROOT, target_is_directory=True)
+        (Path(tmp) / 'gefei-quest').symlink_to(WEB_ROOT, target_is_directory=True)
         with ThreadingHTTPServer(('127.0.0.1', 0), partial(StaticHandler, directory=tmp)) as server:
             server.offline = threading.Event()
             thread = threading.Thread(target=server.serve_forever, daemon=True)
             thread.start()
             try:
                 with sync_playwright() as playwright:
-                    browser = playwright.chromium.launch()
+                    browser = playwright.chromium.launch(channel=os.environ.get('GEFEI_BROWSER_CHANNEL'))
                     try:
                         check(browser, f'http://127.0.0.1:{server.server_port}/gefei-quest/', server.offline, server)
                     finally:

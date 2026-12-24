@@ -3,8 +3,8 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-    <title>出海小站练站营</title>
-    <meta name="description" content="本地关卡式出海 SEO 练站打卡：学习路线 · 7 天作战日程 · 资源库 · 手册与模板。" />
+    <title>英文工具站上线清单、SEO 工具与建站教程 · 出海小站练站营</title>
+    <meta name="description" content="用六项免费检查核验英文工具站的访问、搜索和统计设置。查看折扣计算器实测，跟着教程发布你的第一个站。" />
     <meta name="theme-color" content="#fafaf8" />
     <meta name="color-scheme" content="light" />
     <script>
@@ -33,16 +33,24 @@
     <link rel="apple-touch-icon" href="assets/apple-touch-icon.png" />
     <link rel="manifest" href="manifest.webmanifest" />
     <meta property="og:title" content="出海小站练站营" />
-    <meta property="og:description" content="挖词 → 上站 → SEO → 变现 → 放大：游戏化出海建站练习营。" />
-    <meta property="og:image" content="https://yuanqingsong2024.github.io/gefei-quest/assets/hero-bg.webp" />
+    <meta property="og:description" content="你的英文工具站可以发布了吗？从六项免费检查和一次真实的计算器测试开始。" />
     <meta property="og:type" content="website" />
-    <meta name="twitter:card" content="summary_large_image" />
     <link rel="stylesheet" href="css/tokens.css" />
     <link rel="stylesheet" href="css/ui.css" />
     <link rel="stylesheet" href="css/themes.css" />
     <link rel="stylesheet" href="css/workspace.css" />
     <link rel="stylesheet" href="css/sections.css?v=b6da386cb431" />
-  </head>
+    <link rel="stylesheet" href="css/launch.css" />
+  <!-- release-meta -->
+<link rel="canonical" href="https://yuanqingsong2024.github.io/gefei-quest/">
+<meta property="og:url" content="https://yuanqingsong2024.github.io/gefei-quest/">
+<meta property="og:site_name" content="出海小站练站营">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://yuanqingsong2024.github.io/gefei-quest/assets/art/hero-voyage.webp">
+<meta property="og:image:alt" content="载着电脑的帆船驶向海上日出">
+<meta name="twitter:card" content="summary_large_image">
+<!-- /release-meta -->
+</head>
   <body class="is-home">
     <a class="skip-link" href="#main">跳到正文</a>
     <div class="page-bg" aria-hidden="true"></div>
@@ -56,22 +64,31 @@
       <header class="section-head" id="section-head" hidden></header>
       <main id="main" class="view">
         <!-- 静态首屏独立于应用：未启用 JS、脚本被拦截或网速慢时仍可阅读和打开教程。 -->
-        <section id="app-fallback" class="home-hero-stage" aria-label="练站营首页">
-          <section class="hero hero-home">
-            <div class="hero-inner home-inner hero-has-art">
-              <div class="hero-copy">
-                <p class="hero-steps" aria-label="主线五步：挖词、上站、SEO、变现、放大"><span>挖词</span><i aria-hidden="true">→</i><span>上站</span><i aria-hidden="true">→</i><span>SEO</span><i aria-hidden="true">→</i><span>变现</span><i aria-hidden="true">→</i><span>放大</span></p>
-                <h1 class="hero-title">做英文出海小站</h1>
-                <p class="hero-sub">从选词、部署到上线验收，做出第一个能在网上访问的工具站。</p>
-                <p class="hero-playbook"><a class="btn btn-primary" href="overview.html">打开公开教程与清单</a> <a class="btn" href="toolbox/launch-checklist/index.html">查看上线清单</a></p>
-                <p class="hint">工作台需要加载脚本。若一直停在这里，可刷新一次，或先使用上面的静态页面。</p>
+        <div id="app-fallback">
+          <section class="launch-hero launch-width" aria-label="工具站上线自查">
+            <div class="launch-copy">
+              <p class="launch-mark">工具站上线自查</p>
+              <h1 class="hero-title">你的英文工具站，<br>可以发布了吗？</h1>
+              <p class="launch-sub">用 6 项检查确认网站能否打开、搜索引擎能否找到它，以及你能否看到第一位访客。</p>
+              <div class="hero-cta" data-tour="cta">
+                <a class="btn btn-primary" href="toolbox/launch-checklist/index.html">免费开始自查</a>
+                <a class="launch-secondary" href="overview.html">还没做出页面？看教程</a>
               </div>
-              <figure class="hero-art">
-                <img data-art="hero-voyage" src="assets/art/hero-voyage.webp" alt="水墨插画：载着电脑的帆船驶向海上日出" width="1280" height="720" decoding="async" fetchpriority="high" />
-              </figure>
             </div>
+            <img class="launch-ship" data-art="hero-voyage" src="assets/art/hero-voyage.webp" width="1280" height="720" alt="水墨插画：载着电脑的帆船驶向海上日出" fetchpriority="high">
           </section>
-        </section>
+          <section class="launch-example launch-width" data-tour="example">
+            <div>
+              <p class="launch-mark">自查示例 · 折扣计算器</p>
+              <h2>网页打开了，算出的价格对吗？</h2>
+              <p>用手机打开计算器，输入下面这组数据，核对结果。</p>
+            </div>
+            <a class="launch-receipt" href="cases/stacked-discount-launch/index.html">
+              <span class="launch-flow"><span>$100</span><small>减 20%</small><span>$80</span><small>再减 15%</small><strong>$68</strong></span>
+              <span class="launch-caption">预期价格 · 不含税 <b>查看完整自查过程 →</b></span>
+            </a>
+          </section>
+        </div>
         <section id="panel-home" class="tab-panel" hidden></section>
         <section id="panel-path" class="tab-panel" hidden></section>
         <section id="panel-war" class="tab-panel" hidden></section>
@@ -87,9 +104,10 @@
       <footer class="site-footer" id="site-footer"></footer>
     </div>
     <!-- camp-mobile --><nav id="bottom-bar" class="camp-mobile" aria-label="手机栏目"><a href="#home" data-section="home" aria-current="location"><i class="section-icon" aria-hidden="true"></i><span>首页</span></a><a href="overview.html" data-section="learn"><i class="section-icon" aria-hidden="true"></i><span>练站教程</span></a><a href="#work" data-section="work"><i class="section-icon" aria-hidden="true"></i><span>工作台</span></a><a href="toolbox/launch-checklist/index.html" data-section="check"><i class="section-icon" aria-hidden="true"></i><span>上线清单</span></a><a href="#sitemap" data-section="discover"><i class="section-icon" aria-hidden="true"></i><span>资源目录</span></a></nav><!-- /camp-mobile -->
+    <script defer src="js/pilot.js"></script>
     <script defer src="js/icons.js"></script>
     <script defer src="js/theme.js"></script>
-    <script defer src="js/nav.js?v=f9068681b0ef"></script>
+    <script defer src="js/nav.js?v=fa425774d984"></script>
     <script defer src="js/workspace-ui.js"></script>
     <script defer src="js/save.js"></script>
     <script defer src="js/data.js"></script>

@@ -1,13 +1,13 @@
-/** 首次访问导览。自动只在 #home、且 onboarding.tourDone 不为 true 时出现。
+/** 手动导览。首次访问不打断自查，保留重播、深链及自动化测试入口。
  *  navigator.webdriver 时不自动弹出，除非 localStorage gefei-quest-tour-test=1。
  *  QuestTour.start() / open() 可从 #start 与页脚重播：非首页时先 location.hash='#home' 再开，
  *  避免在 #war-kit 等工具页把聚光灯叠在生成页预览上。tour-root 为全屏 fixed。 */
 (function (global) {
   var STEPS = [
-    { sel: '[data-tour="nav"]', title: '顶栏四个入口', body: '首页、学习、实施、赚钱。手机上同样的入口在底部栏。「我的」在右侧头像菜单。' },
-    { sel: '[data-tour="cta"]', title: '今天这一关', body: '根据你的进度，这里只推荐今天要做的一件事。点「开始」进入。' },
-    { sel: '#home-path', title: '主线路径', body: '从新手引导到试渠道，五步竖着排。已完成打勾，当前关高亮，未解锁灰色。' },
-    { sel: '#hero-top3', title: '今日 Top3', body: '今天赚钱榜的前三条。看完整榜去每日赚钱榜。不保证收入。' },
+    { sel: '[data-tour="nav"]', title: '主要入口', body: '从导航打开清单、教程、工作台或资源目录。手机上可用底部导航。' },
+    { sel: '[data-tour="cta"]', title: '从这里开始', body: '有网址先做自查，还没建站可以看教程。登记站点后，这里显示下一步。' },
+    { sel: '[data-tour="example"]', title: '看一次实测', body: '打开折扣计算器示例，核对不同叠加顺序的结果。' },
+    { sel: '#home-path', title: '练站路线', body: '从新手引导到试渠道，按需查看每个阶段的任务。' },
     { sel: '#foot-tour', title: '每页提示，可以再看一遍', body: '工具页顶部有一行说明，告诉你这个页面是干什么的，可以点 × 关掉。想再看导览，点页脚「重播新手导览」。' },
   ];
   var DAY_KEYS = ['d1', 'd2', 'd3', 'd4', 'd5', 'd6', 'd7'];
@@ -41,7 +41,7 @@
   function autoOk() {
     var test = false;
     try { test = localStorage.getItem('gefei-quest-tour-test') === '1'; } catch (_) { test = false; }
-    if (navigator.webdriver && !test) return false;
+    if (!test) return false;
     return readOb().tourDone !== true;
   }
   function isHome() {

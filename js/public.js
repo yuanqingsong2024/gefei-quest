@@ -14,23 +14,7 @@
     try { return JSON.parse(localStorage.getItem(key)) ?? fallback; }
     catch { return fallback; }
   }
-  let source = {};
-  try {
-    source = JSON.parse(sessionStorage.getItem('public-source')) || {};
-    if (!source.page) {
-      const query = new URLSearchParams(location.search);
-      source = { page, channel: (query.get('utm_source') || 'direct').slice(0, 80) };
-      sessionStorage.setItem('public-source', JSON.stringify(source));
-    }
-  } catch { source = { page, channel: 'direct' }; }
-  function record(event) {
-    try {
-      const events = read('public-preview-events', []);
-      events.push({ event, page, source, at: new Date().toISOString() });
-      localStorage.setItem('public-preview-events', JSON.stringify(events.slice(-500)));
-    } catch { /* 隐私模式下仍可阅读正文 */ }
-  }
-  if (/^(guides|cases)\/.+\/index/.test(page)) record('article_view');
+  const {source, record} = window.QuestPilot || {source:{page, channel:'direct'}, record:() => {}};
   // 项目身份来自链接，不用“最近打开的站”猜测归属；普通书签保持旧行为。
   const siteId = new URLSearchParams(location.search).get('site');
   function projectLink(path) {
@@ -38,12 +22,13 @@
     url.searchParams.set('site', siteId);
     return url.href;
   }
-  if (siteId !== null && (page === 'overview.html' || page.startsWith('guides/') || document.querySelector('#tasks'))) {
-    for (const link of document.querySelectorAll('.lesson-nav a, .reading a.row, body[data-page="overview.html"] main a, [data-section="learn"]')) {
+  if (siteId !== null) {
+    for (const link of document.querySelectorAll('.lesson-nav a, .reading a.row, body[data-page="overview.html"] main a, [data-section="learn"], [data-scope], footer a[href*="toolbox/"], footer a[href*="cases/"], footer a[href*="services/"]')) {
       const url = new URL(link.href);
       url.searchParams.set('site', siteId);
       link.href = url.href;
     }
+    for (const a of document.querySelectorAll('[data-section="home"]')) a.href = projectLink('app.html#home');
     for (const a of document.querySelectorAll('[data-section="work"]')) a.href = projectLink('app.html#work');
     for (const a of document.querySelectorAll('[data-section="check"]')) a.href = projectLink('toolbox/launch-checklist/index.html');
   }
@@ -109,7 +94,7 @@
       const missing = scoped && !site;
       const checked = (scoped ? site?.launchChecks : state.kit?.checks) || {};
       document.querySelector('#check-scope').textContent = missing ? '本机找不到这个项目。请回工作台选择站点；这里不会写入其他项目。'
-        : scoped ? '当前项目：' + site.name + '。勾选只记入这个站点。' : state.kit?.checkArchive ? '原始检查 · 与站一实操助手同步。归档后的项目清单独立保存。' : '未归档检查 · 与站一实操助手同步，不计入任何项目。';
+        : scoped ? '当前项目：' + site.name + '。勾选只记入这个站点。' : state.kit?.checkArchive ? '原始检查 · 与站一实操助手同步。归档后的项目清单独立保存。' : '进度保存在本机 · 未归档，不计入任何项目。';
       const back = document.querySelector('#check-back');
       back.textContent = site ? '返回项目 · ' + site.name : missing ? '返回工作台' : '返回站一实操助手';
       back.href = site ? projectLink('app.html#work') : document.body.dataset.root + (missing ? 'app.html#work' : 'app.html#war-kit');
@@ -151,6 +136,7 @@
   if (!form) return;
   // GitHub Pages 没有写入接口：不向线上访客展示或收集测试表单。
   if (location.protocol !== 'file:' && !['localhost', '127.0.0.1', '[::1]'].includes(location.hostname)) return;
+  form.closest('.local-only').hidden = false;
   form.hidden = false;
   document.querySelector('#lead-preview-note').hidden = false;
   const receipt = document.querySelector('#receipt');
@@ -193,7 +179,7 @@
         const { reference } = await response.json();
         if (typeof reference !== 'string' || !reference.trim()) throw Error();
         receipt.textContent = '本地预约已保存，回执 ' + reference + '。';
-        record('lead_created');
+        record('test_lead_saved');
         pending = null;
         try { sessionStorage.removeItem(pendingKey); } catch { /* 当前页已完成 */ }
       }

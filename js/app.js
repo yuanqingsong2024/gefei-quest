@@ -207,7 +207,7 @@
     const group = N.locate(route.hash).group?.id;
     const current = scopedTool || ['work-review', 'me-analytics'].includes(route.hash) ? 'work' : route.hash === 'sitemap' ? 'discover' :
       ({ home: 'home', learn: 'learn', do: 'work', earn: 'discover' }[group] || '');
-    const project = scopedTool || route.hash === 'work' ? siteId : null;
+    const project = scopedTool || route.hash === 'work' || sec === 'home' ? siteId : null;
     document.querySelectorAll('.camp-sections [data-section], .camp-mobile [data-section]').forEach(link => {
       if (link.dataset.section === 'learn') link.href = 'overview.html' + (project !== null ? '?site=' + encodeURIComponent(project) : '');
       if (link.dataset.section === 'check') {

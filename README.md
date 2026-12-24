@@ -1,5 +1,10 @@
 # 出海小站练站营
 
+## 免费版发布
+
+默认运行 `python3 tools/build-public.py` 会更新 Pages 根目录页面和 sitemap.xml，不包含预约表单。部署前保留 main 上的最新日更数据。核对页面清单与生产地址，更新 sw.js 的数字版号，再运行 `GEFEI_BROWSER_CHANNEL=chrome python3 tools/check-public.py`。若要打包纯静态目录，使用 `python3 tools/build-release.py --out /private/tmp/gefei-new-release`（指定不存在的输出目录）。
+本机预约测试前可执行 `python3 tools/build-public.py --local-preview`，测试后务必重新运行默认构建。业务邮箱未配置时只开放免费自查，不提供收款。本站事件仅保存在浏览器本机。
+
 ## 新版网站本地预览
 
 双击根目录的 `index.html` 进入原版练站营首页，保留水墨纸、海岸青和像素暖沙；公开教程和上线清单总入口位于 `overview.html`。文件模式中的预约仅生成模拟回执；浏览器可能把不同文件的存档隔离。要验证清单和工作台共用进度，或体验预约入库，macOS 可双击 `本地预览.command`，也可在项目目录运行 `python3 tools/preview-local.py --open`。默认地址为 `http://127.0.0.1:8765/`；退出服务按 Ctrl+C。本地 SQLite 数据文件位于启动时打印的临时目录，只用示例资料测试。

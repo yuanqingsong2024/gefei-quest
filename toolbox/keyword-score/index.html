@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="ink"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#fafaf8">
+<title>关键词对比 · 出海小站练站营</title><meta name="description" content="按搜索结果竞争情况、搜索量和意图为候选词打分，比较选题顺序。"><meta property="og:title" content="关键词对比"><meta property="og:description" content="按搜索结果竞争情况、搜索量和意图为候选词打分，比较选题顺序。">
+<script>try{const t=localStorage.getItem('gefei-theme');if(['ink','ocean','pixel'].includes(t))document.documentElement.dataset.theme=t}catch{}</script><link rel="icon" href="../../assets/logo.svg"><link rel="stylesheet" href="../../css/public.css"><link rel="stylesheet" href="../../css/sections.css?v=b6da386cb431"><link rel="stylesheet" href="../../css/launch.css"><script defer src="../../js/theme.js"></script><script defer src="../../js/icons.js"></script><script defer src="../../js/nav.js?v=fa425774d984"></script><script defer src="../../js/pilot.js"></script><script defer src="../../js/tools.js"></script><script defer src="../../js/bench.js"></script><script defer src="../../js/public.js"></script><!-- release-meta -->
+<link rel="canonical" href="https://yuanqingsong2024.github.io/gefei-quest/toolbox/keyword-score/">
+<meta property="og:url" content="https://yuanqingsong2024.github.io/gefei-quest/toolbox/keyword-score/">
+<meta property="og:site_name" content="出海小站练站营">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://yuanqingsong2024.github.io/gefei-quest/assets/art/hero-voyage.webp">
+<meta property="og:image:alt" content="载着电脑的帆船驶向海上日出">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:type" content="website">
+<!-- /release-meta -->
+</head>
+<body data-page="toolbox/keyword-score/index.html" data-root="../../"><a class="skip" href="#main">跳到正文</a><div class="page-bg" aria-hidden="true"></div>
+<header id="site-nav"><div class="site-nav-inner"><a class="brand" aria-label="出海小站练站营 首页" href="../../index.html"><img src="../../assets/icon-192.png" width="34" height="34" alt=""><span>出海小站练站营</span></a><nav class="camp-sections site-links" aria-label="主导航"><a href="../../app.html#home" data-section="home"><i class="section-icon" aria-hidden="true"></i><span>首页</span></a><a href="../../overview.html" data-section="learn"><i class="section-icon" aria-hidden="true"></i><span>练站教程</span></a><a href="../../app.html#work" data-section="work"><i class="section-icon" aria-hidden="true"></i><span>工作台</span></a><a href="../../toolbox/launch-checklist/index.html" data-section="check"><i class="section-icon" aria-hidden="true"></i><span>上线清单</span></a><a href="../../app.html#sitemap" data-section="discover"><i class="section-icon" aria-hidden="true"></i><span>资源目录</span></a></nav><details class="public-theme"><summary>主题</summary><div role="group" aria-label="站点风格"><button type="button" data-theme-set="ink" aria-pressed="false">水墨纸</button><button type="button" data-theme-set="ocean" aria-pressed="false">海岸青</button><button type="button" data-theme-set="pixel" aria-pressed="false">像素暖沙</button></div></details></div></header>
+<main id="main" class="wrap"><section class="bench">
+  <a data-scope class="launch-mark" href="../../toolbox/index.html">工具中心 / 01　选题</a>
+  <h1>关键词对比</h1>
+  <p>先查同一地区的前 10 条自然搜索结果。按你观察到的情况打分，比较候选词。</p>
+  <div class="bench-layout">
+    <form id="compare-keywords" hidden>
+      <label>候选词<input name="kw" maxlength="100" required placeholder="例如 coffee timer"></label>
+      <div class="bench-pair">
+        <label>大站数<input type="number" name="big" min="0" max="10" step="1" required placeholder="0 – 10"></label>
+        <label>论坛或新站数<input type="number" name="weak" min="0" max="10" step="1" required placeholder="0 – 10"></label>
+        <label>月搜索量<select name="vol"><option value="">未知</option><option value="0">几乎没有</option><option value="lt100">少于 100</option><option value="100-1k">100 – 1,000</option><option value="1k-10k">1,000 – 10,000</option><option value="10k+">10,000 以上</option></select></label>
+        <label>搜索意图<select name="intent"><option value="tool">使用工具</option><option value="compare">比较选择</option><option value="info">获取信息</option><option value="trans">购买交易</option></select></label>
+      </div>
+      <div class="actions"><button type="submit">加入对比</button><button class="quiet" type="button" id="kw-example">填入示例</button></div>
+      <p class="bench-small" role="status"></p>
+    </form>
+    <div class="bench-result">
+      <h2>选词顺序</h2><p id="kw-empty">添加两个或更多候选词，按分数从高到低比较。</p>
+      <ol id="kw-list"></ol>
+      <p class="bench-small">每条结果只归一类。重复提交同一词会更新分数。刷新后清空，不写入项目。</p>
+    </div>
+  </div>
+  <noscript>开启 JavaScript 后可计算分数；下方是手动比较方法。</noscript>
+  <details class="bench-note"><summary>分数是怎么算的？</summary>
+    <p>例如前十条里有 2 个大站、4 个论坛或新站，月搜索量 100–1,000，意图为使用工具。得分为 (10 − 2) × 4 + 4 × 4 + 10 + 12 = 70。</p>
+    <p id="formula">分数只帮你决定先研究哪个词，不代表排名概率。</p>
+  </details>
+  <div class="bench-foot"><a data-scope href="../../app.html#war-keywords">打开选词练习板</a><a data-scope href="../../toolbox/seo-preview/index.html">下一步：写标题和描述 →</a></div>
+</section>
+</main>
+<footer><div class="wrap bar"><span>出海小站练站营</span><div><a href="../../toolbox/index.html">工具中心</a><a href="../../app.html#lib">资源库</a><a href="../../app.html#war-rank">每日榜单</a><a href="../../cases/index.html">自查案例集</a><a href="../../services/site-launch-review/index.html">上线诊断</a></div></div></footer><nav id="bottom-bar" class="camp-mobile" aria-label="手机栏目"><a href="../../app.html#home" data-section="home"><i class="section-icon" aria-hidden="true"></i><span>首页</span></a><a href="../../overview.html" data-section="learn"><i class="section-icon" aria-hidden="true"></i><span>练站教程</span></a><a href="../../app.html#work" data-section="work"><i class="section-icon" aria-hidden="true"></i><span>工作台</span></a><a href="../../toolbox/launch-checklist/index.html" data-section="check"><i class="section-icon" aria-hidden="true"></i><span>上线清单</span></a><a href="../../app.html#sitemap" data-section="discover"><i class="section-icon" aria-hidden="true"></i><span>资源目录</span></a></nav></body></html>

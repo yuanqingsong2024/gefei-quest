@@ -10,6 +10,8 @@
   function ensure(state) { global.QuestWorkbench.ensure(state); if (!Array.isArray(state.reviews)) state.reviews = []; if (!Array.isArray(state.shares)) state.shares = []; if (!state.sites) state.sites = { items: [] }; if (!Array.isArray(state.sites.items)) state.sites.items = []; return state; }
   function fmt(n) { if (n == null) return "未提供"; return (Math.round(n * 100) / 100).toLocaleString('zh-CN'); }
 
+  const {metric, sumLogs, incomeText} = global.QuestTools;
+
   /** 某站 GSC 按日期数据：最近 28 天 vs 前 28 天 */
   function stats28(state, s) {
     var ds = state.imports.filter(function (x) { return x.kind === 'gsc-dates' && x.siteId === s.id; }).sort(function (a, b) { return a.at < b.at ? 1 : -1; })[0];
@@ -20,8 +22,7 @@
       return { src: (ds.via === 'api' ? 'Google API' : 'CSV 导入') + ' · 截至 ' + L[L.length - 1].d, clicks: cur.clicks, imp: cur.imp, pct: pct, label: '近 28 天' };
     }
     var lg = (s.logs || []).slice().sort(function (a, b) { return a.month < b.month ? 1 : -1; })[0];
-    const metric = v => (typeof v === 'number' || (typeof v === 'string' && v.trim())) && Number.isFinite(Number(v)) ? Number(v) : null;
-    if (lg) return { src: '台账 ' + lg.month, clicks: metric(lg.clicks), imp: metric(lg.imp), usd: metric(lg.usd), pct: null, label: lg.month };
+    if (lg) return { src: '台账 ' + lg.month, clicks: metric(lg.clicks), imp: metric(lg.imp), usd: metric(lg.usd), cny: metric(lg.cny), pct: null, label: '最近月' };
     return null;
   }
   function weekOf(state) { var ws = ymd(weekStart()); return state.reviews.filter(function (r) { return r.week === ws; })[0]; }
@@ -49,6 +50,49 @@
     ];
   }
 
+  const measures = [
+    ['imp', '搜索曝光', ''], ['clicks', '搜索点击', ''],
+    ['usd', '收入 · USD', '$'], ['cny', '收入 · CNY', '¥']
+  ];
+
+  // 台账按自然月汇总。不同币种分列，绝不把缺报或 28 天导入当作月度数据。
+  function monthPanel(sites, month) {
+    const rows = sites.map(s => (s.logs || []).find(row => row.month === month));
+    const {counts, totals} = sumLogs(rows);
+    return measures.map(([key, label, unit]) => {
+      const display = !counts[key] ? '未记录' : unit
+        ? unit + totals[key].toLocaleString('zh-CN', {minimumFractionDigits:2, maximumFractionDigits:2})
+        : fmt(totals[key]);
+      return '<div data-metric="' + key + '"><dt>' + label + '</dt><dd>' + display + '</dd>' +
+        '<dd class="wk-coverage">' + counts[key] + ' / ' + sites.length + ' 站已填</dd></div>';
+    }).join('');
+  }
+
+  function overview(sites) {
+    const current = ymd(new Date()).slice(0, 7);
+    const months = Array.from(new Set(sites.flatMap(s => (s.logs || []).map(r => r.month))
+      .filter(m => /^\d{4}-(0[1-9]|1[0-2])$/.test(m)))).sort().reverse();
+    const initial = months[0] || current;
+    if (!months.includes(current)) months.unshift(current);
+    const link = sites.length === 1 ? QuestProjectTools.href(sites[0].id, 'analytics') : '#me-sites';
+    return '<section class="wk-report" aria-label="月度台账"><header><h3>月度台账</h3>' +
+      '<select id="wk-month" aria-label="统计月份">' + months.map(m => '<option' +
+        (m === initial ? ' selected' : '') + '>' + m + '</option>').join('') + '</select>' +
+      '<a href="' + link + '">记录数据 ↗</a></header>' +
+      '<dl class="wk-measures" aria-live="polite">' + monthPanel(sites, initial) + '</dl>' +
+      '<small>只统计当月已填数据，不含未入账的导入记录。美元和人民币分开计算。</small></section>';
+  }
+
+  function toolShelf(selected) {
+    const scope = selected ? '?site=' + encodeURIComponent(selected.id) : '';
+    return '<nav class="wk-tools" aria-label="建站工具">' +
+      '<a href="toolbox/index.html' + scope + '">工具中心 ↗</a>' +
+      '<a href="toolbox/keyword-score/index.html' + scope + '">关键词对比</a>' +
+      '<a href="toolbox/seo-preview/index.html' + scope + '">搜索预览</a>' +
+      '<a href="toolbox/launch-checklist/index.html' + scope + '">上线清单</a></nav>';
+  }
+
+
   function renderWork(state, root, ctx) {
     ensure(state);
     var sites = state.sites.items, G = global.QuestGoogle;
@@ -60,25 +104,49 @@
     var reviewHref = activeSite ? global.QuestProjectTools.href(activeSite.id,'review') : 'app.html#work-review';
     var projectWeek = activeSite && (activeSite.weeklyNotes || []).find(n => n.week === wk);
     var shownShares = activeSite ? (activeSite.distributions || []).filter(x => Date.parse(x.at) >= weekStart().getTime()).length : weekShares;
-    var picker = sites.length ? '<label class="fld"><span>当前项目</span><select id="wk-project"><option value="">全部项目</option>' +
-      sites.map(s => '<option value="' + esc(s.id) + '"' + (s.id === selected ? ' selected' : '') + '>' + esc(s.name) + '</option>').join('') + '</select></label>' : '';
     var missing = selected !== null && !activeSite;
-    var ordered = sites.filter(s => selected === s.id).concat(sites.filter(s => selected !== s.id));
+    var picker = sites.length ? '<label class="fld"><span>当前项目</span><select id="wk-project">' + (missing ? '<option disabled selected>请选择项目</option>' : '') + '<option value="">全部项目</option>' +
+      sites.map(s => '<option value="' + esc(s.id) + '"' + (s.id === selected ? ' selected' : '') + '>' + esc(s.name) + '</option>').join('') + '</select></label>' : '';
+    // 选择项目只限定概览和今日任务。保留其他站点卡片，方便直接跨站切换。
+    const scope = activeSite ? [activeSite] : missing ? [] : sites;
+    const steps = new Map(sites.map(site => [site, siteSteps(state, site)]));
+    const todo = scope.filter(site => site.status !== '暂停' && steps.get(site).some(step => !step.done));
+    const focus = todo[0];
+    const next = focus && steps.get(focus).find(step => !step.done);
+    const focusHTML = '<section class="wk-focus"><span class="wk-eyebrow">今日待办 · ' + todo.length + ' 个站点</span>' +
+      (focus ? '<h3>' + esc(focus.name) + ' · ' + esc(next.label) + '</h3><p>' + esc(next.todo) +
+        '</p><a class="btn btn-primary" href="' + next.href + '">' + esc(next.action) + ' →</a>'
+        : '<h3>今天没有待推进的站点</h3><p>本周步骤已完成或项目已暂停。可查看台账，安排下周的验证任务。</p>') +
+      '</section>';
+    const ordered = activeSite ? [activeSite, ...sites.filter(site => site !== activeSite)] : sites;
     var cards = ordered.map(function (s) {
-      var st = siteSteps(state, s), nx = st.find(function (x) { return !x.done; }), k = stats28(state, s);
+      var st = steps.get(s), nx = st.find(function (x) { return !x.done; }), k = stats28(state, s);
       var paused = s.status === '暂停';
       return '<article class="wk-card glass" data-site="' + esc(s.id) + '">' + (selected === s.id ? '<strong class="wk-current">当前项目</strong>' : '') + '<header><h3>' + esc(s.name) + '</h3>' + (s.domain ? '<small>' + esc(s.domain) + '</small>' : '') + '<span class="pill">' + esc(s.status || '筹备') + '</span></header>' +
-        (paused ? '<p class="hint">已暂停，不安排下一步。</p>' : nx ? '<div class="wk-next"><b>下一步 · ' + esc(nx.label) + '</b><p>' + esc(nx.todo) + '</p><a class="btn btn-sm btn-primary" href="' + nx.href + '">' + esc(nx.action) + '</a></div>' : '<p class="wk-next ok"><b>本周 6 步都完成了</b>继续按复盘里的「下周 3 件事」推进。</p>') +
+        (paused ? '<p class="hint">已暂停，不安排下一步。</p>' : nx ? '<div class="wk-next"><b>下一步 · ' + esc(nx.label) + '</b><p>' + esc(nx.todo) + '</p><a class="btn btn-sm btn-primary" href="' + nx.href + '">' + esc(nx.action) + '</a></div>' : '<p class="wk-next ok"><b>本周 6 步都完成了</b>下周可继续验证复盘中记录的计划。</p>') +
+        '<div class="wk-track" aria-hidden="true">' + st.map(x => '<i class="' + (x.done ? 'done' : '') + '"></i>').join('') + '</div>' +
         '<details class="wk-progress"><summary>查看进度 · 已完成 ' + st.filter(function (x) { return x.done; }).length + ' / 6 步</summary><ol class="wk-steps">' + st.map(function (x) { return '<li class="' + (x.done ? 'done' : !paused && x === nx ? 'next' : '') + '" data-step="' + x.id + '"><a href="' + x.href + '">' + (x.done ? '✓ ' : '') + esc(x.label) + '</a></li>'; }).join('') + '</ol></details>' +
         (nx && nx.href === checkHref(s) && !paused ? '<small>已验收 ' + checkCount(s) + ' / ' + global.QuestLaunchChecks.length + ' 项</small>' : '<a class="wk-check-link" href="' + checkHref(s) + '">上线清单 · ' + checkCount(s) + ' / ' + global.QuestLaunchChecks.length + ' 项</a>') +
-        (k ? '<div class="wk-kpi"><span><b>' + fmt(k.clicks) + '</b>点击</span><span><b>' + fmt(k.imp) + '</b>曝光</span>' + (k.usd != null ? '<span><b>$' + fmt(k.usd) + '</b>收入</span>' : '') + (k.pct != null ? '<span class="' + (k.pct > 0 ? 'up' : k.pct < 0 ? 'down' : '') + '"><b>' + (k.pct > 0 ? '+' : '') + k.pct + '%</b>点击环比</span>' : '') + '<small>' + esc(k.label) + ' · ' + esc(k.src) + '</small></div>' : '') + '</article>';
+        (k ? '<div class="wk-kpi"><span><b>' + fmt(k.clicks) + '</b>点击</span><span><b>' + fmt(k.imp) + '</b>曝光</span>' + (k.usd != null || k.cny != null ? '<span><b>' + incomeText(k) + '</b>收入</span>' : '') + (k.pct != null ? '<span class="' + (k.pct > 0 ? 'up' : k.pct < 0 ? 'down' : '') + '"><b>' + (k.pct > 0 ? '+' : '') + k.pct + '%</b>点击环比</span>' : '') + '<small>' + esc(k.label) + ' · ' + esc(k.src) + '</small></div>' : '') +
+        '<div class="wk-card-links"><a href="' + QuestProjectTools.href(s.id,'analytics') + '">记录流量与收入</a>' +
+        (s === activeSite ? '' : '<a href="app.html?site=' + encodeURIComponent(s.id) + '#work">查看本站概览 →</a>') + '</div></article>';
     }).join('');
-    root.innerHTML = '<div class="tool-wrap wb wk"><section class="block glass tool-card wk-heading"><h2 class="block-title">' + navI('#work') + '我的站点</h2>' +
-      picker + (missing ? '<p role="status">本机没有这个项目，请重新选择。未更改任何项目记录。</p>' : '') +
-      (sites.length ? '<p class="hint">共 ' + sites.length + ' 个站点 · <a href="#me-sites">管理站点台账</a></p></section><div class="wk-grid">' + cards + '</div>' :
-        '<div class="tool-empty wk-empty">' + global.QuestIcons.illo('star') + '<div><h3>从一个站点开始</h3><p>先登记第一个站点。填一个名称就能开始，域名和主词可以稍后补上。</p><a class="btn btn-primary" href="#me-sites">登记第一个站点</a></div></div></section>') +
+    root.innerHTML = '<div class="tool-wrap wb wk"><div class="wk-heading">' +
+      (sites.length ? picker + '<a href="#me-sites">管理站点台账 ↗</a>' : '') +
+      (missing ? '<p role="status">本机没有这个项目，请重新选择。未更改任何项目记录。</p>' : '') + '</div>' +
+      (scope.length ? '<div class="wk-overview">' + focusHTML + overview(scope) + '</div>' : '') +
+      (!sites.length ? '<section class="wk-empty"><div><span class="wk-eyebrow">我的第一个项目</span>' +
+        '<h2>从一个站点开始</h2><p>先取个名字，域名和主词可以稍后再填。工作台会根据进度告诉你下一步，并按月记录流量和收入。</p>' +
+        '<a class="btn btn-primary" href="#me-sites">登记第一个站点</a>' +
+        '<p class="wk-local">进度保存在当前浏览器。换设备前请先导出存档。</p></div>' +
+        '<img src="' + QuestTheme.art('home-mid') + '" data-art="home-mid" alt="" width="480" height="480"></section>' : '') +
+      toolShelf(activeSite) +
+      (sites.length ? '<h2 class="wk-list-title">我的站点 <small>共 ' + sites.length + ' 个</small></h2><div class="wk-grid">' + cards + '</div>' : '') +
       (!missing && (sites.length || rv || weekShares) ? '<div class="wk-week"><span>' + (activeSite ? esc(activeSite.name) : '全部项目') + ' · 本周（' + wk + ' 起）</span>' + (shownShares ? '<span>已分发 <b>' + shownShares + '</b> 次</span>' : '') + '<a href="' + reviewHref + '">' + ((activeSite ? projectWeek : rv) ? '查看已写的复盘' : '写本周复盘') + '</a></div>' : '') +
       (connected ? G.bar() : '') + '</div>';
+    root.querySelector('#wk-month')?.addEventListener('change', event => {
+      root.querySelector('.wk-measures').innerHTML = monthPanel(scope, event.target.value);
+    });
     root.querySelector('#wk-project')?.addEventListener('change', event => {
       const url = new URL(location.href), id = event.target.value;
       if (id) url.searchParams.set('site', id); else url.searchParams.delete('site');

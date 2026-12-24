@@ -568,42 +568,75 @@
   /* ---------- 我的站点台账 ---------- */
   var STATIONS = ['站一', '站二', '站三', '其他'];
   var STATUS = ['筹备', '已上线', '已收录', '有点击', '有收入', '暂停'];
-  function cny(l) { return (Number(l.usd) || 0) + (Number(l.cny) || 0) / 7.1; }
-  function latestMonth(items) { var m = ''; items.forEach(function (s) { (s.logs || []).forEach(function (l) { if (l.month > m) m = l.month; }); }); return m; }
-  function monthTotals(items, m) {
-    var t = { imp: 0, clicks: 0, usd: 0, cny: 0 };
-    items.forEach(function (s) { (s.logs || []).forEach(function (l) { if (l.month === m) { t.imp += +l.imp || 0; t.clicks += +l.clicks || 0; t.usd += +l.usd || 0; t.cny += +l.cny || 0; } }); });
-    return t;
+  // 月报、站点台账与个人统计共用一个口径：缺报不算零，金额按分累计。
+  function metric(value) {
+    if (typeof value !== 'number' && !(typeof value === 'string' && value.trim())) return null;
+    return Number.isFinite(Number(value)) ? Number(value) : null;
   }
-  function summary(state) { ensure(state); var it = state.sites.items, m = latestMonth(it); return { count: it.length, month: m, t: m ? monthTotals(it, m) : null }; }
+  function sumLogs(rows) {
+    const counts = {}, totals = {};
+    for (const key of ['clicks', 'imp', 'usd', 'cny']) {
+      const values = rows.map(row => metric(row?.[key])).filter(value => value !== null);
+      const scale = key === 'usd' || key === 'cny' ? 100 : 1;
+      counts[key] = values.length;
+      totals[key] = values.length ? values.reduce((sum, value) => sum + Math.round(value * scale), 0) / scale : null;
+    }
+    return {counts, totals};
+  }
+  function incomeText(t) {
+    return [t.usd == null ? '' : '$' + t.usd.toFixed(2), t.cny == null ? '' : '¥' + t.cny.toFixed(2)]
+      .filter(Boolean).join(' / ') || '未记录';
+  }
+  function summary(state) {
+    ensure(state);
+    const items = state.sites.items;
+    const rows = items.flatMap(site => site.logs || []);
+    const month = rows.reduce((latest, row) => row.month > latest ? row.month : latest, '');
+    return {
+      count:items.length, month, records:rows.length, all:sumLogs(rows).totals,
+      t:month ? sumLogs(rows.filter(row => row.month === month)).totals : null
+    };
+  }
 
   function chart(logs) {
-    var L = logs.slice().sort(function (a, b) { return a.month < b.month ? -1 : 1; });
-    if (L.length < 1) return '';
-    var W = 560, H = 170, P = 30, n = L.length;
-    var mc = Math.max.apply(null, L.map(function (l) { return +l.clicks || 0; }).concat([1])), mi = Math.max.apply(null, L.map(cny).concat([1]));
-    function x(i) { return n === 1 ? W / 2 : P + i * (W - 2 * P) / (n - 1); }
-    function line(vals, max, cls) {
-      var pts = vals.map(function (v, i) { return x(i).toFixed(1) + ',' + (H - P - v / max * (H - 2 * P)).toFixed(1); });
-      return '<polyline class="' + cls + '" points="' + pts.join(' ') + '"/>' + pts.map(function (p) { var a = p.split(','); return '<circle class="' + cls + '" cx="' + a[0] + '" cy="' + a[1] + '" r="3.5"/>'; }).join('');
+    const rows = logs.slice().sort((a, b) => a.month.localeCompare(b.month));
+    const W = 560, H = 170, P = 30;
+    const x = i => rows.length === 1 ? W / 2 : P + i * (W - 2 * P) / (rows.length - 1);
+    const plots = [], legend = [];
+    for (const [key, cls, title] of [['clicks','click','点击'], ['usd','inc','收入 USD'], ['cny','cny','收入 CNY']]) {
+      const values = rows.map(row => metric(row[key]));
+      const filled = values.filter(value => value !== null);
+      if (!filled.length) continue;
+      const peak = Math.max(...filled);
+      legend.push('<span class="lg lg-' + cls + '"></span>' + title + '（峰值 ' +
+        (key === 'clicks' ? peak : peak.toFixed(2)) + '）');
+      let prev = null;
+      values.forEach((value, i) => {
+        if (value === null) { prev = null; return; }
+        const cx = x(i).toFixed(1), cy = (H - P - value / (peak || 1) * (H - 2 * P)).toFixed(1);
+        const point = cx + ',' + cy;
+        if (prev) plots.push('<polyline class="c-' + cls + '" points="' + prev + ' ' + point + '"/>');
+        plots.push('<circle class="c-' + cls + '" cx="' + cx + '" cy="' + cy + '" r="3.5"/>');
+        prev = point;
+      });
     }
-    return '<figure class="site-chart"><svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="每月点击与收入折线"><line class="ax" x1="' + P + '" y1="' + (H - P) + '" x2="' + (W - P) + '" y2="' + (H - P) + '"/>' +
-      line(L.map(function (l) { return +l.clicks || 0; }), mc, 'c-click') + line(L.map(cny), mi, 'c-inc') +
-      L.map(function (l, i) { return '<text x="' + x(i) + '" y="' + (H - 8) + '" text-anchor="middle">' + esc(l.month.slice(2)) + '</text>'; }).join('') +
-      '</svg><figcaption><span class="lg lg-click"></span>点击（峰值 ' + mc + '）<span class="lg lg-inc"></span>收入（折合 USD，峰值 ' + mi.toFixed(2) + '，CNY 按 7.1 换算）</figcaption></figure>';
+    if (!plots.length) return '';
+    return '<figure class="site-chart"><svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="每月点击与收入趋势，各线独立缩放"><line class="ax" x1="' + P + '" y1="' + (H - P) + '" x2="' + (W - P) + '" y2="' + (H - P) + '"/>' +
+      plots.join('') + rows.map((row, i) => '<text x="' + x(i) + '" y="' + (H - 8) + '" text-anchor="middle">' + esc(row.month.slice(2)) + '</text>').join('') +
+      '</svg><figcaption>' + legend.join('') + ' · 按各自峰值缩放，缺报不连线</figcaption></figure>';
   }
+
 
   function renderSites(state, root, ctx, opts) {
     ensure(state); opts = opts || {};
     var items = state.sites.items, S = summary(state);
     var editing = opts.edit ? items.filter(function (x) { return x.id === opts.edit; })[0] : null;
     var e = editing || { name: '', domain: '', kw: '', station: '站一', launch: '', status: '筹备', host: '', money: '' };
-    var totalClicks = 0, totalUsd = 0; items.forEach(function (s) { (s.logs || []).forEach(function (l) { totalClicks += +l.clicks || 0; totalUsd += cny(l); }); });
     root.innerHTML = '<div class="tool-wrap">' +
       '<div class="stat-grid site-sum"><div class="stat"><span class="card-ico">' + navI('#me-sites', 'ledger') + '</span><b id="sites-count">' + items.length + '</b><small>站点数</small></div>' +
       '<div class="stat"><span class="card-ico">' + I('flag') + '</span><b>' + items.filter(function (s) { return s.status !== '筹备' && s.status !== '暂停'; }).length + '</b><small>已上线及以上</small></div>' +
-      '<div class="stat"><span class="card-ico">' + I('chart') + '</span><b>' + (S.t ? S.t.clicks : 0) + '</b><small>' + (S.month || '最近月') + ' 点击</small></div>' +
-      '<div class="stat"><span class="card-ico">' + I('coin') + '</span><b>$' + totalUsd.toFixed(2) + '</b><small>累计收入（折合 USD）· 累计点击 ' + totalClicks + '</small></div></div>' +
+      '<div class="stat"><span class="card-ico">' + I('chart') + '</span><b>' + (S.t?.clicks ?? '未记录') + '</b><small>' + (S.month || '最近月') + ' 点击</small></div>' +
+      '<div class="stat"><span class="card-ico">' + I('coin') + '</span><b>' + incomeText(S.all) + '</b><small>累计收入 · 累计点击 ' + (S.all.clicks ?? '未记录') + '</small></div></div>' +
       '<section class="block glass tool-card"><h2 class="block-title">' + navI('#me-sites', 'ledger') + (editing ? '编辑站点' : '登记一个站点') + '</h2><form id="site-form" class="form-grid" autocomplete="off">' +
       sf('name', '名称', '我的 PDF 小站', e.name, 'required') + sf('domain', '域名', 'pdfmergetool.com', e.domain) + sf('kw', '主词', 'pdf merge tool', e.kw) +
       '<label class="fld"><span>对应站</span><select id="site-station">' + optList(STATIONS, e.station) + '</select></label>' +
@@ -652,7 +685,11 @@
         var s = items.filter(function (x) { return x.id === fm.getAttribute('data-log'); })[0];
         var v = function (n) { return fm.querySelector('[name=' + n + ']').value.trim(); };
         if (!v('month')) return;
-        var row = { month: v('month'), imp: +v('imp') || 0, clicks: +v('clicks') || 0, usd: +v('usd') || 0, cny: +v('cny') || 0, note: v('note') };
+        const fields = ['imp','clicks','usd','cny'].filter(k => v(k) !== '');
+        if (!fields.length && !v('note')) { fm.querySelector('[name=imp]').focus(); return; }
+        const row = {...(s.logs || []).find(l => l.month === v('month')), month:v('month')};
+        for (const k of fields) row[k] = Number(v(k));
+        if (v('note')) row.note = v('note');
         s.logs = (s.logs || []).filter(function (l) { return l.month !== row.month; }).concat([row]).sort(function (a, b) { return a.month < b.month ? -1 : 1; });
         ctx.save(); renderSites(state, root, ctx);
       });
@@ -660,7 +697,8 @@
   }
   function sf(k, label, ph, v, req) { return '<label class="fld"><span>' + label + '</span><input id="site-' + k + '" placeholder="例：' + esc(ph) + '" value="' + esc(v) + '" ' + (req || '') + ' /></label>'; }
   function siteCard(s, open) {
-    var logs = s.logs || [], ym = new Date().toISOString().slice(0, 7);
+    const logs = s.logs || [], now = new Date();
+    const ym = now.getFullYear() + '-' + String(now.getMonth() + 1).padStart(2, '0');
     return '<section class="block glass tool-card site-card" data-site="' + s.id + '"><div class="site-head"><div><h3>' + esc(s.name) + ' <span class="pill">' + esc(s.station) + '</span> <span class="pill pill-st">' + esc(s.status) + '</span></h3>' +
       '<p class="hint">' + [s.domain && esc(s.domain), s.kw && '主词 ' + esc(s.kw), s.launch && '上线 ' + esc(s.launch), s.host && esc(s.host), s.money && '变现 ' + esc(s.money)].filter(Boolean).join(' · ') + '</p></div>' +
       '<div class="tool-actions"><a class="btn btn-sm" href="app.html?site=' + encodeURIComponent(s.id) + '#work">继续这个项目 →</a>' + (s.domain ? '<a class="btn btn-sm" href="https://' + esc(s.domain) + '" target="_blank" rel="noopener noreferrer">打开 ↗</a>' : '') + '<button type="button" class="btn btn-sm" data-site-act="edit" data-id="' + s.id + '">编辑</button><button type="button" class="btn btn-sm btn-danger" data-site-act="del" data-id="' + s.id + '">删除</button></div></div>' +
@@ -670,8 +708,8 @@
       '<form class="log-form" data-log="' + s.id + '"><label class="fld"><span>月份</span><input type="month" name="month" value="' + ym + '" required /></label>' +
       '<label class="fld"><span>曝光</span><input type="number" min="0" name="imp" inputmode="numeric" /></label><label class="fld"><span>点击</span><input type="number" min="0" name="clicks" inputmode="numeric" /></label>' +
       '<label class="fld"><span>收入 USD</span><input type="number" min="0" step="0.01" name="usd" /></label><label class="fld"><span>收入 CNY</span><input type="number" min="0" step="0.01" name="cny" /></label>' +
-      '<label class="fld"><span>备注</span><input name="note" placeholder="例：收录 3 页" /></label><button type="submit" class="btn btn-sm btn-primary">记一笔</button></form></section>';
+      '<label class="fld"><span>备注</span><input name="note" placeholder="同月留空保留原值" /></label><button type="submit" class="btn btn-sm btn-primary">记一笔</button></form></section>';
   }
 
-  global.QuestTools = { deployBase, ensure: ensure, renderKit: renderKit, renderKeywords: renderKeywords, renderSites: renderSites, score: score, label: label, gen: gen, files: files, makeZip: makeZip, download: download, summary: summary, FORMULA: FORMULA, TEMPLATES: TEMPLATES, newKeyword: newKeyword };
+  global.QuestTools = { metric, sumLogs, incomeText, deployBase, ensure: ensure, renderKit: renderKit, renderKeywords: renderKeywords, renderSites: renderSites, score: score, label: label, gen: gen, files: files, makeZip: makeZip, download: download, summary: summary, FORMULA: FORMULA, TEMPLATES: TEMPLATES, newKeyword: newKeyword };
 })(typeof window !== 'undefined' ? window : globalThis);

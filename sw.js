@@ -6,7 +6,7 @@
  * 图片和字体走缓存优先。只缓存同源 GET 且 status === 200 的响应。
  * 新版本 install 后自动 skipWaiting；页面在 controllerchange 时刷新一次。
  * 仍接受页面 postMessage {type:'SKIP_WAITING'}。 */
-const CACHE_VERSION = 106;
+const CACHE_VERSION = 107;
 const CACHE_NAME = 'gefei-quest-v' + CACHE_VERSION;
 
 const PRECACHE = [
@@ -19,10 +19,21 @@ const PRECACHE = [
   './guides/first-preview/index.html',
   './guides/publish-static/index.html',
   './guides/check-launch/index.html',
+  './toolbox/index.html',
+  './toolbox/keyword-score/index.html',
+  './toolbox/seo-preview/index.html',
+  './js/bench.js',
   './toolbox/launch-checklist/index.html',
   './services/site-launch-review/index.html',
   './data/public/v1/launch-checklist.json',
   './css/public.css',
+  './css/launch.css',
+  './js/pilot.js',
+  './cases/index.html',
+  './cases/discount-seo/index.html',
+  './cases/stacked-discount-launch/index.html',
+  './assets/discount-result.png',
+  './data/daily-packs/2026-12-12/stacked-discount-calculator/index.html',
   './css/sections.css?v=b6da386cb431',
   './js/public.js',
   './js/launch-checks.js',
@@ -36,7 +47,7 @@ const PRECACHE = [
   './css/workspace.css',
   './js/icons.js',
   './js/theme.js',
-  './js/nav.js?v=f9068681b0ef',
+  './js/nav.js?v=fa425774d984',
   './js/workspace-ui.js',
   './js/save.js',
   './js/data.js',

@@ -111,8 +111,6 @@
     var kw = (state.keywords && state.keywords.items) || [], good = 0, mid = 0, star = 0;
     kw.forEach(function (k) { var sc = T.score(k); if (sc >= 65) good++; else if (sc >= 40) mid++; if (k.star) star++; });
     var S = T.summary(JSON.parse(JSON.stringify({ sites: state.sites })));
-    var allLogs = 0, totUsd = 0, totClicks = 0;
-    ((state.sites && state.sites.items) || []).forEach(function (x) { (x.logs || []).forEach(function (l) { allLogs++; totUsd += +l.usd || 0; totClicks += +l.clicks || 0; }); });
     root.innerHTML =
       '<section class="block"><h2 class="block-title">' + I('fire') + '连续学习</h2><div class="stat-grid" id="stats-streak">' +
       '<div class="stat"><span class="card-ico">' + I('fire') + '</span><b id="st-cur">' + s.current + ' 天</b><small>当前连续</small></div>' +
@@ -126,8 +124,8 @@
       '<section class="block glass cx-fold"><h2 class="block-title">' + navI('#path', 'map') + '各章节进度</h2><ul class="mod-list">' + chapters + '</ul></section>' +
       '<section class="block"><h2 class="block-title">' + I('toolbox') + '本机站点与工具记录</h2><p class="hint">下方数据来自台账或导入文件，不是学习 XP，也不代表网站已上线。</p><div class="stat-grid">' +
       '<a class="stat stat-link" href="#war-keywords"><span class="card-ico">' + navI('#war-keywords', 'tag') + '</span><b id="st-kw">' + kw.length + '</b><small>候选词 · 适合练手 ' + good + ' · 可以试 ' + mid + ' · 星标 ' + star + '</small></a>' +
-      '<a class="stat stat-link" href="#me-sites"><span class="card-ico">' + navI('#me-sites', 'ledger') + '</span><b id="st-sites">' + S.count + '</b><small>站点 · ' + (S.t ? esc(S.month) + ' 点击 ' + S.t.clicks : '暂无月度记录') + '</small></a>' +
-      '<a class="stat stat-link" href="#me-sites"><span class="card-ico">' + I('coin') + '</span><b>' + (allLogs ? '$' + totUsd.toFixed(2) : '暂无记录') + '</b><small>累计记录收入 · ' + allLogs + ' 条月记录 · 点击 ' + totClicks + '</small></a>' +
+      '<a class="stat stat-link" href="#me-sites"><span class="card-ico">' + navI('#me-sites', 'ledger') + '</span><b id="st-sites">' + S.count + '</b><small>站点 · ' + (S.t ? esc(S.month) + ' 点击 ' + (S.t.clicks ?? '未记录') : '暂无月度记录') + '</small></a>' +
+      '<a class="stat stat-link" href="#me-sites"><span class="card-ico">' + I('coin') + '</span><b>' + (S.records ? T.incomeText(S.all) : '暂无记录') + '</b><small>累计记录收入 · ' + S.records + ' 条月记录 · 点击 ' + (S.all.clicks ?? '未记录') + '</small></a>' +
       '<a class="stat stat-link" href="#war-kit"><span class="card-ico">' + navI('#war-kit', 'wand') + '</span><b>' + Object.keys((state.kit && state.kit.checks) || {}).filter(function (k) { return state.kit.checks[k]; }).length + '</b><small>站一自查表已勾项</small></a>' +
       '</div></section>' +
       '<p class="tool-privacy">' + I('lock') + '统计全部由本机浏览器里的存档计算，不上传。</p>';

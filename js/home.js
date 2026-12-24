@@ -1,4 +1,4 @@
-/** 首页 · 白话说明：这是什么、怎么用、今日赚钱榜、为什么做、常见问题 */
+/** 首页 · 访客自查、项目续做与练站路线 */
 (function (global) {
   function pageSvg(hash, fallback) {
     var Nv = global.QuestNav;
@@ -341,22 +341,10 @@
       changelog: (global.QUEST_CHANGELOG || []).length,
     };
   }
-  function latestRankItems() {
-    var list = [];
-    try {
-      if (global.QuestRank && typeof QuestRank.latestItems === 'function') list = QuestRank.latestItems() || [];
-    } catch (_) {}
-    if (!list.length) {
-      var rank = global.QUEST_RANK || {};
-      if (rank.latest && rank.days && rank.days[rank.latest]) list = rank.days[rank.latest].items || [];
-    }
-    return list.slice(0, Math.min(10, list.length));
-  }
-
   var HOME_FAQ = [
-    ['怎么开始？', '看首页中间的主线路径，点「今天这一关」的开始按钮。也可以先看今日赚钱榜 Top 3，挑一条试一周。'],
+    ['怎么开始？', '已有网址就从免费清单开始。还没有页面，可以先看练站教程，或在工作台登记第一个站。'],
     ['数据存在哪？', '进度只存在你自己的浏览器里，不上传。换电脑或换浏览器之前，到「我的进度」导出 JSON，再到新浏览器导入。'],
-    ['要不要付费？', '不用付费。这个网站免费使用，不卖课，也不含付费社群里的内容。'],
+    ['要不要付费？', '教程、清单和工作台免费。人工上线诊断单独计费，开放情况以诊断页为准。'],
     ['能保证赚钱吗？', '不承诺收益。赚钱榜和平台页只整理公开、合法的渠道，规则和额度会变，以各平台官网为准。'],
     ['和哥飞是什么关系？', '非官方。这里按公开分享的方法做学习整理，方便新手按步骤做英文出海小站。'],
   ];
@@ -401,7 +389,7 @@
     var S = T.summary(JSON.parse(JSON.stringify(raw)));
     if (!S.count) return '<p class="snap-sites" id="home-sites-snap"><a href="#me-sites">' + pageSvg('#me-sites', 'ledger') + '站点台账</a>：还没有登记站点，站一上线后记一笔。</p>';
     return '<p class="snap-sites" id="home-sites-snap"><a href="#me-sites">' + pageSvg('#me-sites', 'ledger') + '站点台账</a>：<b>' + S.count + '</b> 个站' +
-      (S.t ? ' · ' + esc(S.month) + ' 合计 曝光 <b>' + S.t.imp + '</b> · 点击 <b>' + S.t.clicks + '</b> · 收入 <b>$' + S.t.usd.toFixed(2) + '</b>' + (S.t.cny ? ' + <b>¥' + S.t.cny.toFixed(2) + '</b>' : '') : ' · 还没有月度记录') + '</p>';
+      (S.t ? ' · ' + esc(S.month) + ' 合计 曝光 <b>' + (S.t.imp ?? '未记录') + '</b> · 点击 <b>' + (S.t.clicks ?? '未记录') + '</b> · 收入 <b>' + T.incomeText(S.t) + '</b>' : ' · 还没有月度记录') + '</p>';
   }
   function snapshot() {
     var raw = null;
@@ -509,7 +497,10 @@
       const model = { ...save, publish: asArr(save.publish), imports: asArr(save.imports),
         shares: asArr(save.shares), reviews: asArr(save.reviews) };
       const selected = sites.find(site => site.id === preferredSite);
-      const ordered = selected ? [selected, ...sites.filter(site => site !== selected)] : sites;
+      if (preferredSite != null && !selected) {
+        return oneStep('我的项目', '本机找不到这个项目', '请从工作台重新选择，不会改动其他站点。', 'app.html#work', '选择项目');
+      }
+      const ordered = selected ? [selected] : sites;
       for (const site of ordered) {
         if (site.status === '暂停') continue;
         const next = QuestWork.siteSteps(model, site).find(step => !step.done);
@@ -517,13 +508,13 @@
       }
       return oneStep('我的项目', '查看项目记录', '当前没有待办步骤，可在工作台查看站点与复盘。', '#work', '打开工作台');
     }
-    return oneStep('我的项目', '做第一个站', '先给项目起个名字，再选主词、预览第一页。不需要域名或账号。', '#me-sites', '做第一个站');
+    return oneStep('上线自查', '检查网站是否可以发布', '用自己的网址逐项检查。', 'toolbox/launch-checklist/index.html', '免费开始自查');
   }
 
   var PATH_DEFS = [
     { id: 'start', label: '新手引导', hash: '#start', icon: 'flag' },
     { id: 'path', label: '学习路线', hash: '#path', icon: 'map' },
-    { id: 'war', label: '做站 Day', hash: '#war', icon: 'calendar-check' },
+    { id: 'war', label: '建站日程', hash: '#war', icon: 'calendar-check' },
     { id: 'war-publish', label: '发布上线', hash: '#war-publish', icon: 'rocket' },
     { id: 'war-rank', label: '试渠道', hash: '#war-rank', icon: 'trophy' },
   ];
@@ -582,15 +573,16 @@
       '</aside>';
   }
 
+  // 与无脚本入口共用同一份首屏；app 初始化完成后会移除原始节点。
+  const landing = document.getElementById('app-fallback');
+
   function renderHome(root, state) {
     if (!root) return;
     var I = global.QuestNav.icon;
     var T = global.QuestTheme;
-    var rank = global.QUEST_RANK || {};
-    var items = latestRankItems();
-    var date = rank.latest || '';
     var resume = sitesOf(state).length ? null : continueNext(state);
-    var step = nextStep(state, new URLSearchParams(location.search).get('site'));
+    const project = new URLSearchParams(location.search).get('site');
+    const step = nextStep(state, project);
     var nodes = pathNodes(state);
     var nodesHtml = nodes.map(function (n) {
       var cls = 'home-path-node is-' + n.status + (n.done && n.status !== 'done' ? ' is-done' : '');
@@ -602,31 +594,34 @@
         '<span class="home-path-label">' + pageSvg(n.hash, n.icon) + esc(n.label) + '</span>' +
         '</a></li>';
     }).join('');
-    var top3 = items.slice(0, 3);
-    var top3Body = top3.length
-      ? '<ol class="hero-top3-list">' + top3.map(function (it) {
-        var src = (global.QuestSources ? QuestSources.render(QuestSources.of(it, date), { compact: true, date: date }) : '');
-        return '<li><a class="hero-top3-row" href="#war-rank" data-name="' + esc(it.name) + '" data-rank="' + esc(it.rank) + '">' +
-          '<span class="hero-top3-no">' + esc(it.rank) + '</span>' +
-          '<span class="hero-top3-name">' + esc(it.name) + '</span>' +
-          '<span class="pill" data-type="' + esc(it.type) + '">' + esc(it.type) + '</span></a>' +
-          (src ? '<div class="hero-top3-src">' + src + '</div>' : '') + '</li>';
-      }).join('') + '</ol>'
-      : '<p class="hero-top3-empty">今天的赚钱榜还没有发布。稍后再来，或先打开<a href="#war-rank">每日赚钱榜</a>看说明。</p>';
-    root.innerHTML =
-      '<div class="home-hero-stage">' +
-      '<section class="hero hero-home" aria-label="首页" data-reveal>' +
-      '<div class="hero-inner home-inner hero-has-art"><div class="hero-copy">' +
-      '<p class="hero-steps" aria-label="主线五步：挖词、上站、SEO、变现、放大"><span>挖词</span><i aria-hidden="true">→</i><span>上站</span><i aria-hidden="true">→</i><span>SEO</span><i aria-hidden="true">→</i><span>变现</span><i aria-hidden="true">→</i><span>放大</span></p>' +
-      '<h1 class="hero-title">做英文出海小站</h1>' +
-      '<p class="hero-sub">从选词、建页到上线验收，每次推进一个步骤。</p>' +
-      '<div class="home-departure"' + (sitesOf(state).length ? ' id="home-continue"' : '') + ' data-tour="cta">' +
-      (sitesOf(state).length ? '<p class="departure-site">继续上次：<strong>' + esc(step.title) + '</strong></p>' : '') +
-      '<div class="hero-cta"><a class="btn btn-primary" id="home-cta" href="' + esc(step.href) + '">' + esc(step.btn) + '</a>' +
-      '<a class="home-text-link" href="overview.html">浏览练站教程 →</a></div></div>' +
-      '</div>' +
-      '<figure class="hero-art">' + '<img data-art="hero-voyage" src="' + T.art('hero-voyage') + '" alt="' + T.artAlt('hero-voyage') + '" width="1280" height="720" decoding="async" fetchpriority="high" />' + '</figure>' +
-      '</div></section>' +
+    const front = landing.cloneNode(true);
+    front.removeAttribute('id');
+    T.refreshArt(front);
+    const cta = front.querySelector('.btn-primary');
+    cta.id = 'home-cta';
+    if (project !== null) {
+      const scope = '?site=' + encodeURIComponent(project);
+      for (const link of front.querySelectorAll('a')) link.href += scope;
+    }
+    if (sitesOf(state).length) {
+      const copy = front.querySelector('.launch-copy');
+      copy.id = 'home-continue';
+      copy.querySelector('.launch-mark').textContent = '继续上次的项目';
+      copy.querySelector('h1').textContent = step.title;
+      copy.querySelector('.launch-sub').textContent = step.why;
+      cta.setAttribute('href', step.href);
+      cta.textContent = step.btn;
+      const secondary = copy.querySelector('.launch-secondary');
+      secondary.href = step.href.endsWith('#work') ? 'overview.html' : 'app.html#work';
+      secondary.textContent = step.href.endsWith('#work') ? '浏览练站教程' : '查看所有站点';
+    }
+    root.replaceChildren(front);
+    root.insertAdjacentHTML('beforeend',
+      '<div class="launch-width launch-tools-heading"><h2>建站工具</h2><div><a data-cases href="cases/index.html">自查案例集</a>　<a data-tools href="toolbox/index.html">全部工具 →</a></div></div>' +
+      '<section class="launch-links launch-width" aria-label="实用工具">' +
+      '<a href="#war-keywords"><small>01 / 选词</small>对比候选关键词 ↗</a>' +
+      '<a href="#war-kit"><small>02 / 建页</small>生成第一页预览 ↗</a>' +
+      '<a href="services/site-launch-review/index.html" data-review><small>03 / 验收</small>查看人工诊断样例 ↗</a></section>' +
       '<section class="home-band band-a home-path-band" id="home-path" data-tour="path" data-reveal>' +
       '<div class="home-inner home-path-layout">' +
       '<section class="home-map"><h2>练站路线</h2><ol class="home-path">' + nodesHtml + '</ol></section>' +
@@ -638,14 +633,8 @@
       '<a class="home-text-link" href="#guide-full-method-playbook">打开完整手册 →</a>' +
       (resume && resume.href !== step.href ? '<p class="home-resume"><a href="' + esc(resume.href) + '">上次记录：' + esc(resume.text) + '</a></p>' : '') +
       '</aside>' +
-      '<aside class="hero-top3" id="hero-top3" aria-label="今日赚钱榜 Top 3">' +
-      '<div class="hero-top3-head"><h2>今日赚钱榜 Top 3</h2>' +
-      (date ? '<time class="hero-top3-date" datetime="' + esc(date) + '">' + esc(date) + '</time>' : '') +
-      '<a class="hero-top3-more" href="#war-rank">打开今日完整榜</a></div>' +
-      top3Body + '</aside>' +
       '</div></div></section>' +
-      '</div>' +
-      '<section class="home-band home-today-band" data-reveal>' +
+      '<details class="launch-practice launch-width"><summary>今日练习与选题工具</summary>' +
       '<div class="home-inner">' +
       (global.QuestStats && typeof QuestStats.todayCard === 'function' ? QuestStats.todayCard(state) : '') +
       '<div class="kw-card-slot home-kw-slot"></div>' +
@@ -653,18 +642,26 @@
       '<div class="gap-card-slot home-gap-slot"></div>' +
       '<div class="intent-card-slot home-intent-slot"></div>' +
       '<div class="xy-offer-card-slot home-xy-offer-slot"></div>' +
-      '</div></section>' +
+      '</div></details>' +
       '<section class="home-band band-b" id="home-split" data-reveal><div class="home-inner">' +
       '<details class="home-more">' +
       '<summary>为什么做 · 常见问题</summary>' +
       '<div class="home-pair">' +
       '<section id="home-why"><div class="sec-head"><h2>' + I('bulb') + '为什么做这个网站</h2></div><div class="home-why">' +
-      '<p>想做副业或英文出海小站时，新手常常不知道先做什么。这个站把公开的方法收成一条能跟着走的路线，并把靠谱渠道整理成每天更新的赚钱榜。</p>' +
+      '<p>这里把做站拆成可验证的步骤。想找新题目或渠道，可以去<a href="#sitemap">资源目录</a>或查看<a href="#war-rank">赚钱榜</a>。</p>' +
       '<ul><li>不承诺收益。</li><li>榜单每条附来源链接，以官方为准。</li><li>进度只存在你自己的浏览器。</li></ul></div></section>' +
       '<section id="home-faq"><div class="sec-head"><h2>' + I('list') + '常见问题</h2></div><div class="faq">' +
       HOME_FAQ.map(function (qa) {
         return '<details><summary>' + esc(qa[0]) + '</summary><p>' + esc(qa[1]) + '</p></details>';
-      }).join('') + '</div></section></div></details></div></section>';
+      }).join('') + '</div></section></div></details></div></section>');
+    if (project !== null) {
+      root.querySelector('[data-cases]').href += '?site=' + encodeURIComponent(project);
+      root.querySelector('[data-tools]').href += '?site=' + encodeURIComponent(project);
+      root.querySelector('[data-review]').href += '?site=' + encodeURIComponent(project);
+      for (const link of root.querySelectorAll('.launch-links a[href^="#war-"]')) {
+        link.href = QuestProjectTools.href(project, link.hash === '#war-kit' ? 'kit' : 'keywords');
+      }
+    }
     var slot = root.querySelector('.home-kw-slot');
     if (slot && global.QuestKeywordCard && typeof QuestKeywordCard.mount === 'function') {
       QuestKeywordCard.mount(slot);
