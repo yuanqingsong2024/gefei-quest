@@ -1,0 +1,345 @@
+{
+  "date": "2026-12-24",
+  "updated": "2026-12-24T09:43:09+08:00",
+  "items": [
+    {
+      "rank": 1,
+      "name": "Devin 假日福利：Devin 免费档用户连接 ChatGPT 账号，获 $200 Devin 额度（兑换后 30 天有效，1 月 3 日前兑换）",
+      "type": "免费额度",
+      "provider": "Cognition（Devin）",
+      "region": "海外",
+      "origin": "官方",
+      "summary": "2026年12月24日核验，Cognition 官方 X 账号 @cognition 于北京时间 12月24日 03:58 发布假日活动：Devin 免费档用户连接自己的 ChatGPT 账号，即可获得最高相当于 Devin Max 套餐用量的免费使用，由 GPT 模型驱动；官方在同帖回复中说明，模型部分走 ChatGPT 套餐额度，其余部分由 Devin 承担 $200 Devin 额度。兑换后 30 天有效，须在 1 月 3 日前兑换。官方回复写明面向 Devin 免费档用户，新用户可在注册流程中用 ChatGPT 登录并领取；帖内动图显示需要已连接 GitHub 账号。",
+      "value": "$200 Devin 额度，兑换后 30 天内使用（模型部分使用 ChatGPT 套餐额度）",
+      "deadline": "2027-01-03 前兑换（官方未注明时区）；兑换后 30 天有效",
+      "cost": "$0（需有 ChatGPT 账号；官方未写明限定哪些 ChatGPT 套餐）",
+      "difficulty": 2,
+      "threshold": "Devin 免费档用户或新用户；需连接 ChatGPT 账号与 GitHub 账号；付费 Devin 用户是否可领官方未说明",
+      "time": "约 5–10 分钟登录与授权",
+      "fit": "已有 ChatGPT 账号、想低成本体验云端编程 Agent 的开发者和一人公司（OPC）用户，以及可整理「ChatGPT 用户免费领 Devin」教程的方案素材创作者",
+      "why": "官方直接给出 $200 额度与 30 天窗口，兑换截止在 1 月 3 日，门槛只是连接已有的 ChatGPT 与 GitHub 账号。",
+      "steps": [
+        "打开 Cognition 官方给出的领取入口 app.devin.ai/chatgpt 并登录 Devin（新用户可用 ChatGPT 登录）",
+        "按页面引导连接自己的 ChatGPT 账号",
+        "确认 GitHub 账号已连接到 Devin",
+        "在 1 月 3 日前完成兑换，并在兑换后 30 天内使用额度",
+        "使用中留意 ChatGPT 套餐额度消耗，避免影响自己在 ChatGPT/Codex 的正常用量"
+      ],
+      "claim_howto": "在 app.devin.ai/chatgpt 连接 ChatGPT 账号领取；新用户在注册流程中用 ChatGPT 登录并领取",
+      "stack": "模型部分消耗 ChatGPT 套餐额度，其余部分由 $200 Devin 额度承担",
+      "risk": "不承诺人人都能领到或额度一定到账；领取页需登录，具体条款、适用地区与 ChatGPT 套餐要求以登录后的官方页面为准；额度会消耗 ChatGPT 套餐用量。",
+      "risk_level": "低",
+      "reason": "Cognition 官方账号发布并给出领取入口与金额说明，额度高、窗口到 1 月 3 日，是今天最值得动手的新信号。",
+      "tags": [
+        "Devin",
+        "Cognition",
+        "ChatGPT",
+        "200美元额度",
+        "假日福利"
+      ],
+      "sources": [
+        {
+          "title": "Happy holidays from Devin — free Devin for ChatGPT users（@cognition 官方帖）",
+          "url": "https://x.com/cognition/status/2135827449904861296",
+          "publisher": "Cognition（X 官方账号 @cognition）",
+          "published": "2026-12-24",
+          "kind": "official",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "@cognition 回复：领取入口与适用对象（Devin 免费档用户）",
+          "url": "https://x.com/cognition/status/2135827452404343230",
+          "publisher": "Cognition（X 官方账号 @cognition）",
+          "published": "2026-12-24",
+          "kind": "official",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "@cognition 回复：ChatGPT 额度承担模型部分，Devin 承担 $200 额度",
+          "url": "https://x.com/cognition/status/2135895697253884096",
+          "publisher": "Cognition（X 官方账号 @cognition）",
+          "published": "2026-12-24",
+          "kind": "official",
+          "checked": "2026-12-24"
+        }
+      ],
+      "source_url": "https://x.com/cognition/status/2135827449904861296"
+    },
+    {
+      "rank": 2,
+      "name": "WorkBuddy 国际版：Kimi-K3.2-Flash 三天限免，调用不扣积分（12/23–12/26）",
+      "type": "免费额度",
+      "provider": "腾讯（WorkBuddy 国际版 workbuddy.ai）",
+      "region": "海外",
+      "origin": "官方",
+      "summary": "2026年12月24日核验，WorkBuddy 官方 X 账号 @WorkBuddy_AI 于北京时间 12月23日宣布：Kimi-K3.2-Flash 在 WorkBuddy 上 12月23日至12月26日免费。第三方优惠汇总页写明适用 WorkBuddy 国际版，国内版暂不参与，活动期内调用不扣积分。该模型为 Kimi 首款 Flash 模型，支持 1M 上下文，原生支持图片和视频输入。",
+      "value": "3 天内在 WorkBuddy 国际版免费调用 Kimi-K3.2-Flash（不扣积分）",
+      "deadline": "2026-12-26（官方只写到日期，未注明具体时刻与时区）",
+      "cost": "$0（登录 WorkBuddy 国际版账号即可，免绑卡）",
+      "difficulty": 1,
+      "threshold": "需 WorkBuddy 国际版账号；国内版暂不参与；线报称需使用最新版客户端",
+      "time": "约 3–5 分钟",
+      "fit": "想免费试用 Kimi 新 Flash 模型做文档、表格、代码和 Agent 任务的用户，以及整理「免费 AI 办公 Agent」素材的创作者",
+      "why": "官方账号发布的短窗口限免，免费调用新模型且不扣积分，操作只是在模型列表里切换。",
+      "steps": [
+        "打开 WorkBuddy 国际版官网或桌面客户端并登录",
+        "新建任务，在模型列表中手动选择 Kimi-K3.2-Flash（不要停留在 Auto）",
+        "先发一个短任务，到账户的积分页面确认没有扣积分",
+        "在 12 月 26 日前使用；活动结束后该模型恢复按积分计费"
+      ],
+      "claim_howto": "无需单独领取，活动期内在 WorkBuddy 国际版模型列表选择 Kimi-K3.2-Flash 即生效",
+      "risk": "不承诺免费不限量或国内版可用；截止具体时刻官方未注明；是否扣积分以账户积分页面显示为准。",
+      "risk_level": "低",
+      "reason": "官方账号发布、门槛低、窗口只到 12 月 26 日，适合今天就去试用。",
+      "tags": [
+        "WorkBuddy",
+        "Kimi",
+        "K3.2Flash",
+        "限时免费",
+        "国际版"
+      ],
+      "sources": [
+        {
+          "title": "Kimi-K3.2-Flash is FREE on WorkBuddy from Dec 23 to Dec 26（@WorkBuddy_AI 官方帖）",
+          "url": "https://x.com/WorkBuddy_AI/status/2135767755278410003",
+          "publisher": "WorkBuddy（X 官方账号 @WorkBuddy_AI）",
+          "published": "2026-12-24",
+          "kind": "official",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "WorkBuddy 国际版 Kimi K3.2 Flash 限时免费，调用不扣积分",
+          "url": "https://www.aipromonow.com/ai-tools/workbuddy",
+          "publisher": "AI 优惠雷达",
+          "published": "2026-12-24",
+          "kind": "other",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "WorkBuddy Makes Kimi K3.2 Flash Free for 3 Days",
+          "url": "https://www.toolai.io/info/workbuddy-makes-kimi-k3-2-flash-free-for-3-days-set-model-and-scope-first",
+          "publisher": "ToolAI",
+          "published": "2026-12-23",
+          "kind": "news",
+          "checked": "2026-12-24"
+        }
+      ],
+      "source_url": "https://x.com/WorkBuddy_AI/status/2135767755278410003"
+    },
+    {
+      "rank": 3,
+      "name": "TRAE 中国版：新注册用户免费体验 Kimi-K3.2-Flash（至 12/26 00:00）",
+      "type": "免费额度",
+      "provider": "字节跳动（TRAE 中国版）",
+      "region": "国内",
+      "origin": "官方",
+      "summary": "2026年12月24日核验，TRAE 官方中文社区 12月22日公告：Kimi-K3.2-Flash 发布当日 TRAE 中国版同步接入；即日起至 2026.12.26 00:00，TRAE 中国版新注册用户可免费体验该模型，需将 TRAE 中国版升级至最新版本。官方未注明时区，也未说明老用户是否在免费范围内；免费仅限 TRAE 客户端内体验，不是独立 API 额度。",
+      "value": "新注册用户在 TRAE 中国版客户端内免费体验 Kimi-K3.2-Flash（1M 上下文，支持图片/视频输入）",
+      "deadline": "2026-12-26 00:00（官方未注明时区）",
+      "cost": "￥0",
+      "difficulty": 2,
+      "threshold": "仅 TRAE 中国版新注册用户；需升级到最新版本；仅客户端内使用",
+      "time": "约 5–10 分钟注册与升级",
+      "fit": "还没注册过 TRAE 中国版、想免费试 Kimi 新模型做前端生成、编码或 Agent 任务的国内用户",
+      "why": "国内官方社区公告的新用户限免，窗口到 12 月 26 日凌晨，适合尚未注册 TRAE 的用户。",
+      "steps": [
+        "下载或打开 TRAE 中国版，用新账号注册并登录",
+        "将 TRAE 中国版升级到最新版本",
+        "在模型列表中选择 Kimi-K3.2-Flash",
+        "发一个任务测试，确认能正常返回且未扣费",
+        "在 12 月 26 日 00:00 前完成体验"
+      ],
+      "claim_howto": "新注册 TRAE 中国版并升级最新版后，在模型列表选择 Kimi-K3.2-Flash",
+      "risk": "不承诺老用户也能免费或免费不限次数；官方未注明截止时区与免费次数上限；只限客户端内体验，不能当作 API 额度。",
+      "risk_level": "低",
+      "reason": "TRAE 官方社区公告可直接核验，国内用户门槛低，但只面向新注册用户且即将截止。",
+      "tags": [
+        "TRAE",
+        "Kimi",
+        "K3.2Flash",
+        "新用户限免",
+        "国内"
+      ],
+      "sources": [
+        {
+          "title": "TRAE已支持Kimi-K3.2-Flash｜新用户限免！ - TRAE 官方中文社区",
+          "url": "https://forum.trae.cn/t/topic/616490",
+          "publisher": "TRAE 官方中文社区",
+          "published": "2026-12-22",
+          "kind": "official",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "X 博主 @hmt6866 整理 TRAE 新用户免费 Kimi K3.2 Flash",
+          "url": "https://x.com/hmt6866/status/2135564760414666940",
+          "publisher": "X (@hmt6866)",
+          "published": "2026-12-23",
+          "kind": "community",
+          "checked": "2026-12-24"
+        }
+      ],
+      "source_url": "https://forum.trae.cn/t/topic/616490"
+    },
+    {
+      "rank": 4,
+      "name": "OpenRouter：Inworld 实时语音 TTS-2 / TTS-2 Flash / STT-1.5 免费至 12 月 31 日",
+      "type": "Token福利",
+      "provider": "OpenRouter / Inworld AI",
+      "region": "全球",
+      "origin": "官方",
+      "summary": "2026年12月24日核验，OpenRouter 官方 X 账号 @OpenRouter 于北京时间 12月24日 04:10 发布：Inworld 的实时语音模型 TTS-2、TTS-2 Flash 和 STT-1.5 在 OpenRouter 上免费至 12 月 31 日。免费模型 ID 分别为 inworld/inworld-tts-2-realtime:free、inworld/inworld-tts-2-flash-realtime:free、inworld/inworld-stt-1.5-realtime:free，模型页标价 $0。OpenRouter 说明其实时 API 处于公开 Alpha，接口与限制可能调整；免费模型适用免费档速率限制。",
+      "value": "实时语音合成与转写 API $0 调用至 12 月 31 日",
+      "deadline": "2026-12-31（官方未注明时区）",
+      "cost": "$0",
+      "difficulty": 3,
+      "threshold": "需 OpenRouter 账号与 API Key，并通过 Realtime WebSocket 接入；受免费模型速率限制",
+      "time": "约 15–30 分钟接入调试",
+      "fit": "做语音 Agent、配音或转写原型的开发者，以及整理「免费实时语音 API」教程的素材创作者",
+      "why": "官方发布的年底免费窗口，覆盖实时 TTS 与 STT，适合低成本做语音类原型。",
+      "steps": [
+        "注册或登录 OpenRouter，创建 API Key",
+        "打开 OpenRouter 的 Realtime 文档，确认 WebSocket 接入方式",
+        "选择免费模型 ID，例如 inworld/inworld-tts-2-flash-realtime:free 或 inworld/inworld-stt-1.5-realtime:free",
+        "先用短文本或短音频测试，留意免费档速率限制",
+        "在 12 月 31 日前使用，之后以模型页实时价格为准"
+      ],
+      "claim_howto": "无需单独领取，调用带 :free 后缀的模型 ID 即按 $0 计费",
+      "risk": "不承诺免费期后仍免费或不受限流；实时 API 为公开 Alpha，接口和限制可能变化；免费期结束后价格以模型页为准。",
+      "risk_level": "低",
+      "reason": "OpenRouter 官方账号与模型页均可核验，年底前免费的实时语音接口，适合开发者试用。",
+      "tags": [
+        "OpenRouter",
+        "Inworld",
+        "实时语音",
+        "TTS",
+        "STT",
+        "免费API"
+      ],
+      "sources": [
+        {
+          "title": "Realtime speech from @inworld is 100% free on OpenRouter until December 31（@OpenRouter 官方帖）",
+          "url": "https://x.com/OpenRouter/status/2135830319697899806",
+          "publisher": "OpenRouter（X 官方账号 @OpenRouter）",
+          "published": "2026-12-24",
+          "kind": "official",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "Realtime TTS-2 Flash (free) - OpenRouter",
+          "url": "https://openrouter.ai/inworld/inworld-tts-2-flash-realtime:free",
+          "publisher": "OpenRouter",
+          "published": "2026-12-17",
+          "kind": "official",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "Realtime TTS-2 (free) - OpenRouter",
+          "url": "https://openrouter.ai/inworld/inworld-tts-2-realtime:free",
+          "publisher": "OpenRouter",
+          "published": "2026-12-17",
+          "kind": "official",
+          "checked": "2026-12-24"
+        }
+      ],
+      "source_url": "https://openrouter.ai/inworld/inworld-tts-2-flash-realtime:free"
+    },
+    {
+      "rank": 5,
+      "name": "模思 MOSS：MOSS-MOVA-1.1 音视频同步生成 API 限时免费（12/22 上线，结束时间另行公告）",
+      "type": "国内渠道",
+      "provider": "模思智能（MOSS 开放平台）",
+      "region": "国内",
+      "origin": "官方",
+      "summary": "2026年12月24日核验，MOSS API 官方模型页显示：MOSS-MOVA-1.1 于 12 月 22 日 15:00 上线，支持文生视频与首帧/尾帧/首尾帧音视频同步生成，当前限时免费，收费安排另行公告；免费期间不冻结或扣除积分（0 积分）。可生成 4–15 秒、480p 或 768p 的带对白、音效与背景音乐的 MP4；每位用户同时处理 1 个任务，处理与排队合计最多 3 个。默认带「AI生成」水印，可关闭。",
+      "value": "限时免费调用音视频同步生成 API（0 积分）",
+      "deadline": "限时免费，结束时间官方称另行公告",
+      "cost": "￥0",
+      "difficulty": 3,
+      "threshold": "需注册 MOSS 开放平台并创建 API Key；异步任务接口，需轮询结果",
+      "time": "约 15–30 分钟接入",
+      "fit": "做短视频、带声音视频素材的国内创作者和开发者，以及整理「免费 AI 视频生成 API」教程的素材创作者",
+      "why": "国内官方平台新上线即限免的音视频同步生成模型，免费期间不扣积分。",
+      "steps": [
+        "注册并登录 MOSS 开放平台，创建 API Key",
+        "阅读 MOSS-MOVA-1.1 模型文档，确认输入格式与限制",
+        "调用 POST /v1/videos/generations 提交文本及可选首尾帧",
+        "轮询任务状态，完成后在下载链接 24 小时有效期内保存视频",
+        "关注官方公告，限免结束后再评估是否继续使用"
+      ],
+      "claim_howto": "无需单独领取，免费期间调用 moss-mova-1.1 不扣积分",
+      "risk": "不承诺限免持续到某一日期；结束时间官方未公布；并发有限，生成结果与水印规则以官方文档为准。",
+      "risk_level": "低",
+      "reason": "官方模型页明确标注限时免费且 0 积分，是近期上线、此前未收录的国内视频生成福利。",
+      "tags": [
+        "MOSS",
+        "模思智能",
+        "视频生成",
+        "限时免费",
+        "国内API"
+      ],
+      "sources": [
+        {
+          "title": "MOSS-MOVA-1.1 - MOSS API",
+          "url": "https://platform.moss.cn/docs/models/moss-mova-1.1",
+          "publisher": "模思智能 MOSS 开放平台",
+          "published": "2026-12-22",
+          "kind": "official",
+          "checked": "2026-12-24"
+        }
+      ],
+      "source_url": "https://platform.moss.cn/docs/models/moss-mova-1.1"
+    },
+    {
+      "rank": 6,
+      "name": "PixVerse API 积分包 85 折：配合 V7 上线，至 12/25 14:00 UTC（北京时间 22:00）",
+      "type": "限时促销",
+      "provider": "PixVerse",
+      "region": "全球",
+      "origin": "官方",
+      "summary": "2026年12月24日核验，PixVerse 官方 X 账号 @PixVerse 12月18日发布：配合 PixVerse V7 上线，API 积分包 85 折（15% off），活动时间 12月18日 14:00 至 12月25日 14:00 UTC（北京时间 12月25日 22:00）。PixVerse 平台页面横幅同样显示该折扣与时间。这是预充值积分包折扣，不是免费额度。",
+      "value": "API 积分包少付 15%",
+      "deadline": "2026-12-25 14:00 UTC（北京时间 2026-12-25 22:00）",
+      "cost": "需付费购买 API 积分包",
+      "difficulty": 2,
+      "threshold": "需 PixVerse 平台账号并购买 API 积分包；适合本来就打算用 PixVerse API 的用户",
+      "time": "约 5 分钟下单",
+      "fit": "已经在用或确定要用 PixVerse API 做视频生成的开发者和创作者",
+      "why": "官方发布、明天截止的 API 折扣，只对本来就要买积分的人有意义。",
+      "steps": [
+        "登录 PixVerse 开发者平台",
+        "进入积分或账单页面，确认 15% 折扣仍在显示",
+        "按实际用量选择 API 积分包并结算",
+        "在北京时间 12 月 25 日 22:00 前完成购买"
+      ],
+      "risk": "不承诺折扣力度或适用范围不变；这是付费折扣，不是免费；不要为了折扣购买超出需要的积分，价格以结算页为准。",
+      "risk_level": "低",
+      "reason": "官方账号与平台横幅一致，明天截止，但属于付费折扣，优先级低于免费额度。",
+      "tags": [
+        "PixVerse",
+        "API积分",
+        "85折",
+        "视频生成",
+        "明日截止"
+      ],
+      "sources": [
+        {
+          "title": "Celebrate PixVerse V7 with 15% off API Credit Packs!（@PixVerse 官方帖）",
+          "url": "https://x.com/PixVerse/status/2133916433575014547",
+          "publisher": "PixVerse（X 官方账号 @PixVerse）",
+          "published": "2026-12-18",
+          "kind": "official",
+          "checked": "2026-12-24"
+        },
+        {
+          "title": "PixVerse Platform（页面横幅：PixVerse V7 is live! Get 15% off!）",
+          "url": "https://platform.pixverse.ai/billing",
+          "publisher": "PixVerse",
+          "published": "",
+          "kind": "official",
+          "checked": "2026-12-24"
+        }
+      ],
+      "source_url": "https://platform.pixverse.ai/billing"
+    }
+  ]
+}
