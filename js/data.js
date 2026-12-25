@@ -986,6 +986,105 @@
       xp: 5,
       addedAt: '2026-11-30',
     },
+    {
+      id: 'w-2026-12-07-a',
+      week: '2026-W50',
+      title: 'GSC 生成式 AI 报告：查询组、展示份额、点击与 CTR',
+      summary:
+        'Search Central 于 12 月 1 日宣布，Search Console 的生成式 AI 效果再升级。Insights 会把语义相近的查询归成「查询组」，给出该组在 AI 概览 / AI Mode 中的展示次数，以及按五档区间显示的展示份额（该组展示需超过 100 次）；效果报告也补上了点击和平均 CTR。已验证的 YouTube、Instagram、TikTok、X 平台资源也能看生成式 AI 表现；账号里若同时有相关网站和平台资源，还可能自动出现「资源组」汇总。功能在逐步放量，小站暂时看不到是正常的，有数据后再对照查询组补内容缺口即可。',
+      url: 'https://developers.google.com/search/blog/2026/12/search-generative-ai-insights',
+      tags: ['GSC', '生成式AI', 'GEO'],
+      xp: 5,
+      addedAt: '2026-12-07',
+    },
+    {
+      id: 'w-2026-12-07-b',
+      week: '2026-W50',
+      title: '想被 AI 搜索提到：写独特经验，并配上图和视频',
+      summary:
+        '同一天的官方建议：AI 概览和 AI Mode 仍建立在原有排名与质量体系上，过去的 SEO 基本原则仍然有效。不同的是回答更像一场对话——AI Mode 的平均查询大约是传统搜索的三倍长，也更具体。与其写人人都会的常识清单，不如拿出自己的实测、体验或专业细节；页面搭配高质量图片和视频，有助于覆盖用镜头、圈选搜索或语音提出的问题（官方称全球约五分之一的 AI Mode 搜索会用到语音、图片或文档）。参与论坛、评论区也可以，但必须真实披露，不要找人悄悄说好话。',
+      url: 'https://developers.google.com/search/blog/2026/12/the-ai-search-conversation',
+      tags: ['生成式AI', 'GEO', '内容'],
+      xp: 5,
+      addedAt: '2026-12-07',
+    },
+    {
+      id: 'w-2026-12-07-c',
+      week: '2026-W50',
+      title: '收藏按钮和 Search 资料页，帮助老访客再看见你',
+      summary:
+        'Google 把 Preferred Sources 和 Discover 的关注合并成「收藏（Favorites）」。用户收藏你的网站后，在 AI Mode / AI 概览里你的内容更可能作为支持链接出现，并带上收藏标记；也可认领 Search 资料页，把网站、视频和社交账号集中展示。对小站来说，先把内容做好，再按官方文档在页面加入收藏按钮、认领资料页即可。12 月 4 日文档补充了按钮文案选项（data-label），旧的 Preferred Sources 按钮属性仍可用，不必急着重写。',
+      url: 'https://developers.google.com/search/docs/appearance/favorites',
+      tags: ['生成式AI', '收藏', '资料页'],
+      xp: 5,
+      addedAt: '2026-12-07',
+    },
+    {
+      id: 'w-2026-12-14-a',
+      week: '2026-W51',
+      title: '12 月垃圾内容更新已结束；12 月核心更新仍未开始',
+      summary:
+        'Google 搜索状态面板显示，12 月垃圾内容更新于美西 12 月 8 日开始推送，12 月 9 日完成（北京时间约 12 月 8 日下午到 12 月 9 日晚上），全球、所有语言适用。垃圾内容更新针对的是违反垃圾内容政策的做法，不是核心更新。11 月 24 日预告的 12 月核心更新，截至本周一在面板上仍只有预告，没有开始推送的记录。这几天如果排名有波动，先对照垃圾内容政策自查，正常的原创小站不必因此整站重写。',
+      url: 'https://status.search.google.com/products/rGHU1u87FJnkP6W2GwMi/history',
+      tags: ['排名更新', '垃圾内容', '核心更新'],
+      xp: 5,
+      addedAt: '2026-12-14',
+    },
+    {
+      id: 'w-2026-12-14-b',
+      week: '2026-W51',
+      title: '手写 XML 站点地图：避开弯引号，lastmod 写时间要带时区',
+      summary:
+        'Search Central 12 月 7 日把早年博客里仍有效的说明补进了站点地图文档。手写 XML 站点地图时，不要用会把直引号自动改成弯引号的文字处理软件，否则 XML 可能解析失败。lastmod 必须使用 W3C Datetime 格式：只写日期（如 2026-02-21）可以；如果写了具体时间，就必须带时区偏移（如 +00:00），否则该日期会被视为无效。lastmod 应反映正文、结构化数据或页面链接等实质性更新，改版权年份不算。',
+      url: 'https://developers.google.com/search/docs/crawling-indexing/sitemaps/build-sitemap',
+      tags: ['站点地图', '技术SEO'],
+      xp: 5,
+      addedAt: '2026-12-14',
+    },
+    {
+      id: 'w-2026-12-14-c',
+      week: '2026-W51',
+      title: 'Search Console API 也能拉取生成式 AI 效果数据了',
+      summary:
+        'Search Central 12 月 9 日宣布，Search Analytics API 新增可选参数 scope，设为 generativeAi 即可拉取 AI 概览、AI Mode 等生成式 AI 功能带来的点击、展示和 CTR，可按页面、国家、设备或日期拆分，历史数据可追溯到 2026 年 5 月 18 日。和 GSC 界面一样，API 不提供平均排名和查询词明细；原有 API 调用不受影响。已验证的 YouTube、Instagram、TikTok、X 平台资源也支持通过 API 查询，并可导出到 BigQuery。练站阶段继续看 GSC 网页界面就够了，需要自动报表时再接 API。',
+      url: 'https://developers.google.com/search/blog/2026/12/search-console-api-ai-platforms',
+      tags: ['GSC', 'API', '生成式AI'],
+      xp: 5,
+      addedAt: '2026-12-14',
+    },
+    {
+      id: 'w-2026-12-21-a',
+      week: '2026-W52',
+      title: '12 月核心更新已结束：补记 12 月 2 日开推、18 日完成',
+      summary:
+        'Google 搜索状态面板于 12 月 16 日补记确认，12 月核心更新其实早在 12 月 2 日就已开始推送，并于 UTC 12 月 18 日 10:10（北京时间 18 日 18:10）全部完成，覆盖全球所有语言。上周我们看面板时它还停留在预告状态，现在时间线已补齐。若站点 12 月以来有流量波动，按官方核心更新指南，建议等结束后至少再看满一周 GSC 数据再做判断，不必立刻大改站；如需向官方反馈，可带标签 #December2026CoreUpdate 提交。',
+      url: 'https://status.search.google.com/incidents/AXrqxXXdtSjj3672ux7X',
+      tags: ['排名更新', '核心更新', 'GSC'],
+      xp: 5,
+      addedAt: '2026-12-21',
+    },
+    {
+      id: 'w-2026-12-21-b',
+      week: '2026-W52',
+      title: '2027 年 1 月核心更新已预告：更看重时效性与复杂长问题',
+      summary:
+        '就在 12 月核心更新收尾前，Google 于 UTC 12 月 16 日 22:51（北京时间 17 日 06:51）在状态面板提前预告了 2027 年 1 月核心更新，计划 2027 年 1 月面向全球所有语言推送。官方明确指出，这次更新重点改进系统评估内容的方式，包括内容时效性（freshness），尤其是用户提出更长、更复杂问题时的表现。出海小站和工具站可以趁年底把主力页的数据、步骤和 2027 年适用信息做一次实质性更新，并把长尾复杂问题答透，避免只改日期不改正文。',
+      url: 'https://status.search.google.com/incidents/fU879N8NogSGvAqh2dqp',
+      tags: ['排名更新', '核心更新', '时效性'],
+      xp: 5,
+      addedAt: '2026-12-21',
+    },
+    {
+      id: 'w-2026-12-21-c',
+      week: '2026-W52',
+      title: 'Cloudflare Pages 历史部署只留 30 天：别把预览链接当永久地址',
+      summary:
+        'Cloudflare 官方更新日志明确，Workers 版本和 Pages 历史部署现在默认保留 30 天，到期会被自动清理，仅保留最近 100 次部署以及当前在线的生产版本。线上正式站不受影响，未删的生产版本也仍可回滚；但被清理的历史部署对应的预览 URL（*.pages.dev 预览地址）会直接失效。用 Cloudflare Pages 托管出海静态小站时，外链、站点地图和对外分享一律只发绑定的正式域名，不要把临时预览链接发出去或让搜索引擎收录。',
+      url: 'https://developers.cloudflare.com/changelog/product/pages/',
+      tags: ['Cloudflare Pages', '静态部署', '运维'],
+      xp: 5,
+      addedAt: '2026-12-21',
+    }
 ];
 
   const PEER_METHODS = [
