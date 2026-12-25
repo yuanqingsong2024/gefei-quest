@@ -1,0 +1,166 @@
+{
+  "date": "2026-12-25",
+  "updated": "2026-12-25T09:39:07+08:00",
+  "weekday": "weekday",
+  "items": [
+    {
+      "id": "claude-seo-audit-geo-skills",
+      "rank": 1,
+      "name": "Claude SEO（30 个子技能 + 20 个专职 Agent 的开源 SEO/GEO 审计框架，覆盖 E-E-A-T、Schema 与 AI 引用）",
+      "category": "项目",
+      "summary": "MIT 开源的 SEO/GEO 审计套件（Python + Skills/Agents 架构），内置 30 个子技能（seo-technical、seo-content、seo-schema、seo-geo、seo-drift、seo-content-brief、seo-cluster、seo-programmatic 等）和 20 个专职 Agent，可并行执行整站审计并在 10–15 分钟内输出按优先级排序的整改清单。覆盖抓取与索引、Core Web Vitals、E-E-A-T、Schema.org 校验与生成、AI 搜索可见度（Google AI Overviews、ChatGPT、Perplexity、Gemini）以及基于 SQLite 快照的 SEO Drift 漂移监控。",
+      "why": "面向 autograph-ai（Vue3 + FastAPI SEO/GEO AI 内容 SaaS）：1）直接参考 skills/ 下 30 个子技能的拆分粒度（如 seo-geo、seo-content-brief、seo-schema、seo-drift），完善 autograph-ai 的站点审计与内容 Brief 流水线；2）借鉴 /seo drift baseline | compare | history 基于 SQLite 快照做历史对比的思路，给 autograph-ai 补齐「改稿前后/周度 SEO 与 GEO 指标变化追踪」；3）仓库自带独立 Python 运行时、schema/ 与 4700+ 测试用例，可直接研究其技术 SEO 与结构化数据规则，迁移到 FastAPI 后端评估模块。",
+      "url": "https://github.com/AgriciDaniel/claude-seo",
+      "repo": "AgriciDaniel/claude-seo",
+      "stars": 36792,
+      "tags": [
+        "autograph-ai",
+        "SEO",
+        "GEO",
+        "E-E-A-T",
+        "Schema",
+        "MIT"
+      ],
+      "steps": [
+        "先只读浏览仓库 skills/seo-geo/ 与 skills/seo-drift/ 的规则和输出格式，提炼 3 条可直接落入 autograph-ai FastAPI 审计接口的检查项（接入成本：轻）。"
+      ],
+      "risk": "原生是 Claude Code 插件形态，直接跑整套并行 Agent（最多 18 个）会消耗较多模型额度，且部分扩展命令依赖 Google Search Console/PageSpeed 等外部 API Key；用于 autograph-ai 时更适合抽取规则与提示词结构，而非直接包装整个 CLI。",
+      "sources": [
+        {
+          "title": "GitHub 仓库",
+          "url": "https://github.com/AgriciDaniel/claude-seo"
+        },
+        {
+          "title": "命令参考",
+          "url": "https://github.com/AgriciDaniel/claude-seo/blob/main/docs/COMMANDS.md"
+        }
+      ]
+    },
+    {
+      "id": "cartoon-studio-node-canvas-3d",
+      "rank": 2,
+      "name": "镜场 Cartoon Studio（React 19 本地短片与 AI 漫剧工作台：节点画布 + 3D 导演台 + ComfyUI + MP4 导出）",
+      "category": "项目",
+      "summary": "Apache-2.0 开源的本地短片与 AI 漫剧工作台（React 19 + @xyflow/react + Three.js + Express 5 + WebSocket + Vite 6）。覆盖项目管理与归档、从梗概到章节大纲/剧本/资产/分镜的创作流、自由节点画布（支持在提示词中用 @ 指定参考图）、基于 Three.js 的 3D 导演台（摆演员、设机位与走位关键帧并将预演画面接回画布）、跨集复用角色/场景/道具与逐镜版本返工，以及对接本地 ComfyUI 生成图像/视频/旁白并导出带配乐 MP4；内置《潮汐电台》示例画布，ComfyUI 离线也可浏览编排。",
+      "why": "面向 soloforge-storyfactory（React + FastAPI AI 漫剧故事工厂）：1）前端同为 React 生态且采用 @xyflow/react 节点画布，可直接对照 src/ 里「@ 引用参考图 + 节点连线 + 逐镜多版本选用」的交互与状态设计；2）参考其「跨集复用角色/场景/道具资产库」与「逐镜独立返工」数据流，补齐 StoryFactory 多集连载时的人物一致性与局部重绘体验；3）参考其「3D 导演台输出取景图/预演视频回流画布」与本地 MP4 导出管线（h264-mp4-encoder + FFmpeg），评估 StoryFactory 后续成片导出架构。",
+      "url": "https://github.com/bilzeng/cartoon-studio",
+      "repo": "bilzeng/cartoon-studio",
+      "stars": 28,
+      "tags": [
+        "soloforge-storyfactory",
+        "AI漫剧",
+        "React",
+        "节点画布",
+        "ComfyUI",
+        "Apache-2.0"
+      ],
+      "steps": [
+        "本机用 Node 24 跑起内置《潮汐电台》示例画布（npm ci && npm run build && npm start，无需连 ComfyUI），走一遍剧本→画布→分镜台交互并记录可借鉴的组件结构（接入成本：中）。"
+      ],
+      "risk": "要求 Node.js 24+，MP4 导出与音视频预处理需本机安装 FFmpeg；真实出图/出视频强依赖本机 ComfyUI 工作流与算力；仓库较新（28 星，v0.1.0），后端为 Express 而非 FastAPI，更适合借鉴前端画布与资产模型而非直接合并后端。",
+      "sources": [
+        {
+          "title": "GitHub 仓库",
+          "url": "https://github.com/bilzeng/cartoon-studio"
+        }
+      ]
+    },
+    {
+      "id": "hermes-agent-team-web",
+      "rank": 3,
+      "name": "Hermes Agents Team（基于 Hermes Agent profile 的本地多 Agent 团队协作 Web 中枢）",
+      "category": "项目",
+      "summary": "MIT 开源的本地多 Agent 团队协作 Web 系统（Flask + Starlette/Uvicorn ASGI + SQLite）。基于 Hermes Agent profile 机制，每个 Agent 拥有独立人设（SOUL.md）、技能、记忆与工具；采用 Leader / Specialist 两层角色架构，通过 MCP（Agent → 中枢）+ ACP（中枢 → Agent）+ Hermes Kanban 完成任务拆解、自动派发、执行、审查与汇总。Web UI 实时展示多 Agent 对话、终端输出与子任务流转，支持按 Agent 独立配置模型、团队导入/导出、MCP Server 管理与 Skill frontmatter 解析。",
+      "why": "面向 clawkit 与 star-river-dev-team（AI 研发编排 / Hermes 多角色团队）：1）技术栈直接命中 Hermes Agent，可对照 app/mcp_server.py 与 doc/ARCHITECTURE.md，复用「MCP 上报 + ACP 下发 + Kanban 状态同步」的通信协议设计；2）参考其「Leader 审核 PRD → 派发开发 → 派发测试」的阶段门控与 SOUL.md 人设管理、Skill frontmatter 元信息解析，直接对标 star-river-dev-team 的多角色编排；3）参考其团队配置导入/导出与敏感字段脱敏机制，为 clawkit 补齐安全迁移能力。",
+      "url": "https://github.com/linke-ai/hermes-agent-team",
+      "repo": "linke-ai/hermes-agent-team",
+      "stars": 191,
+      "tags": [
+        "star-river-dev-team",
+        "clawkit",
+        "Hermes Agent",
+        "多Agent",
+        "MCP",
+        "MIT"
+      ],
+      "steps": [
+        "先阅读仓库 doc/ARCHITECTURE.md 与 app/mcp_server.py，对照 star-river-dev-team 现有编排流程画出一张「可复用协议/看板字段」清单（接入成本：中）。"
+      ],
+      "risk": "属社区实验项目，非 Nous Research 官方；强依赖 Hermes Agent v0.12.0+（含 profile/acp/kanban 子命令）且因依赖 pexpect 不支持原生 Windows（需 macOS/Linux 或 WSL2）；无内置公网鉴权，README 明确要求仅限本机或可信内网运行；最近一次推送在 2026-05，接入前需核对最新版 Hermes CLI 兼容性。",
+      "sources": [
+        {
+          "title": "GitHub 仓库",
+          "url": "https://github.com/linke-ai/hermes-agent-team"
+        },
+        {
+          "title": "架构文档",
+          "url": "https://github.com/linke-ai/hermes-agent-team/blob/main/doc/ARCHITECTURE.md"
+        }
+      ]
+    },
+    {
+      "id": "beecount-offline-ai-bookkeeping",
+      "rank": 4,
+      "name": "蜜蜂记账 BeeCount（开源本地优先记账 App：手机本机离线 AI 语音/小票识图记账 + 预算提醒）",
+      "category": "生活",
+      "summary": "面向普通人的本地优先记账应用，支持 iOS（App Store / TestFlight）、Android（APK / Google Play）与 Web。最大亮点是支持在手机本地运行多模态模型（Qwen3.5 2B + SenseVoice Small），无需 API Key、零额外费用、账单与小票不出设备，即可完成语音记账（如「今天买菜花了 50 块」）、支付宝/微信/云闪付截图与纸质小票识图、后台静默识别与待确认核对；同时具备多账本、月度总预算与分类预算超支提醒、支付宝/微信 CSV 账单导入，以及 iCloud / WebDAV / S3 / Supabase / 自建云 5 种同步方案。",
+      "why": "生活场景：消费决策与轻理财复盘。1）日常买菜、点外卖或逛超市后，对着手机说一句话或拍一张小票即可入账，后台识别完再统一核对，把「坚持记账」的动作压到 5 秒内；2）月底用分类预算超支提醒与月度趋势报表做一次消费复盘，快速揪出隐性高频开销；支持离线本地 AI，不用折腾 API Key 也不怕账单上传第三方。",
+      "url": "https://github.com/TNT-Likely/BeeCount",
+      "repo": "TNT-Likely/BeeCount",
+      "stars": 3134,
+      "tags": [
+        "AI生活",
+        "消费决策",
+        "轻理财",
+        "离线AI记账",
+        "iOS/Android"
+      ],
+      "steps": [
+        "从 App Store 或 GitHub Releases 安装客户端，开启本地离线 AI 试记 3 笔（1 笔语音 + 1 张支付截图 + 1 笔手动预算），跑通从入账到月度预算看板的闭环（上手成本：轻）。"
+      ],
+      "risk": "许可证为作者自定义非商业协议（个人记账与学习研究免费，商业二次分发需另行授权，勿打包软件本身售卖）；手机端运行本地多模态模型对旧机型内存和存储有一定要求，老手机可关闭离线模型仅用基础记账；README 含第三方 API 赞助商广告，用离线 AI 完全无需注册或充值。",
+      "sources": [
+        {
+          "title": "GitHub 仓库",
+          "url": "https://github.com/TNT-Likely/BeeCount"
+        },
+        {
+          "title": "官网与文档",
+          "url": "https://count.beejz.com/docs/intro"
+        }
+      ]
+    },
+    {
+      "id": "evershelf-pantry-expiry-ai",
+      "rank": 5,
+      "name": "EverShelf（开源智能厨房库存与临期管家：全中文界面 + 扫条码入库 + 日历临期提醒 + AI 清库存菜谱）",
+      "category": "生活",
+      "summary": "MIT 开源的家庭厨房库存与防浪费 PWA 应用（PHP 8 + SQLite + 原生 JS，含完整中文界面与官方在线 Demo）。支持手机扫商品条码（EAN-13/UPC 等）快速入库、按存放位置与开封状态记录保质期、导出 ICS/WebCal 订阅链接直接同步到苹果/谷歌日历做临期提醒；可接入 Gemini / OpenAI / 本地 Llama 模型识别商品与保质期、按现有库存推荐清库存菜谱，并将菜谱一键转成自动扣除已有食材的采购清单；附带分步烹饪模式与可选家庭药箱有效期登记。",
+      "why": "生活场景：饮食与厨房清库存。1）周末采购回来扫条码录入冰箱和橱柜，把临期日历订阅进手机自带日历，牛奶、酸奶、酱料快过期前自动提醒，减少食材发霉浪费；2）下班不知道吃什么时，让 AI 只看现有临期食材出 2 道快手菜，并自动生成只补缺口食材的采购清单；官方提供免安装在线 Demo，适合先体验再决定是否部署。",
+      "url": "https://github.com/dadaloop82/EverShelf",
+      "repo": "dadaloop82/EverShelf",
+      "stars": 166,
+      "tags": [
+        "AI生活",
+        "厨房清库存",
+        "临期提醒",
+        "AI菜谱",
+        "MIT"
+      ],
+      "steps": [
+        "先打开官方在线演示 https://evershelf.site/demo 切换为中文界面，试走一遍「录入 3 样临期食材 → 生成日历提醒/采购清单」，确认符合习惯后再按需 Docker 部署（上手成本：中）。"
+      ],
+      "risk": "完整长期自用需要本机或家用电脑跑 Docker Compose（单文件 SQLite，部署不重，但比纯手机 App 多一步）；AI 识图与推荐菜谱需自配模型 Key（或本地 Llama），云端调用会产生费用；附带的家庭药箱模块仅用于有效期登记，不做医疗诊断或用药建议。",
+      "sources": [
+        {
+          "title": "GitHub 仓库",
+          "url": "https://github.com/dadaloop82/EverShelf"
+        },
+        {
+          "title": "官方在线 Demo",
+          "url": "https://evershelf.site/demo"
+        }
+      ]
+    }
+  ]
+}
