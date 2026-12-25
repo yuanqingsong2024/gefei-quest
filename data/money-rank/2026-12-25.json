@@ -1,0 +1,383 @@
+{
+  "date": "2026-12-25",
+  "updated": "2026-12-25T08:30:00+08:00",
+  "items": [
+    {
+      "rank": 1,
+      "name": "beehiiv Affiliate Partner Program：推广海外 Newsletter 与出版平台，官方联盟页写明最高可获推荐客户 12 个月付款的 60% 分成，同时受邀用户前 3 个月享 8 折",
+      "type": "联盟营销",
+      "summary": "beehiiv 官方联盟页写明免费申请加入后可获得专属推广链接、优惠码、课程与社区可用素材及实时数据看板；推荐新用户付费订阅 beehiiv 后，最高可获得其 12 个月付款的 60% 佣金分成，且受邀用户前 3 个月享 20% 折扣。适合写英文 Newsletter 工具对比、邮件营销入门教程或独立出版指南的站长与创作者。页面上的年收入测算仅为按假设人数推算的示例，不代表实际可得收益，不承诺成交。",
+      "cost": "0（免费申请；若自建英文评测站仅需域名与免费静态托管）",
+      "difficulty": 2,
+      "threshold": "需有博客、Newsletter、YouTube、课程或社媒等自有流量渠道并通过审核，推广时须披露联盟关系",
+      "time": "首批3–5篇对比/教程约3–7天；出单取决于内容搜索排名与读者转化",
+      "fit": "会写英文或双语邮件营销、内容变现与工具对比内容的站长、博主和课程创作者；预估投入：每周4–8小时",
+      "why": "12个月持续分成且同时给受邀方首3个月折扣，降低转化阻力；相对上期 Leadpages 落地页联盟，本期切入海外 Newsletter 出版工具这一高粘性赛道。",
+      "reason": "官方公开高比例12个月持续分成与受邀方折扣，适合围绕海外邮件通讯工具做长期内容评测。",
+      "risk": "风险等级：中。实际分成比例与阶梯条件以官方审核及当期条款为准；客户退款或停续费会影响结算；禁止误导性承诺，须明示联盟关系。",
+      "risk_level": "中",
+      "steps": [
+        "在 beehiiv 官方联盟页提交申请，说明自有内容渠道与推广计划",
+        "围绕「beehiiv vs Substack / Kit」「如何从零搭建英文 Newsletter」撰写实测对比与上手教程",
+        "在教程关键步骤与工具对比表放置专属推广链接与首3个月8折说明，并标注联盟披露",
+        "结合 Search Console 与联盟后台数据持续优化高转化长尾词页面"
+      ],
+      "tags": [
+        "联盟营销",
+        "beehiiv",
+        "Newsletter",
+        "持续分成"
+      ],
+      "source_url": "https://www.beehiiv.com/partners/affiliate",
+      "sources": [
+        {
+          "title": "Partner Program | beehiiv",
+          "url": "https://www.beehiiv.com/partners/affiliate",
+          "publisher": "beehiiv.com",
+          "published": "",
+          "kind": "official"
+        }
+      ]
+    },
+    {
+      "rank": 2,
+      "name": "Lemon Squeezy 原创数字商品与软件售卖（MoR）：官方定价页写明零月费、按每笔成交收 5% + $0.50，由平台自动处理全球销售税/VAT 合规",
+      "type": "数字产品/接单",
+      "summary": "Lemon Squeezy 官方定价页写明电商核心功能无月费、无合同，按每笔成交收取 5% + 50 美分（部分支付方式可能有额外费用），并作为 Merchant of Record（商业记录主体）自动处理全球多国销售税/VAT 申报与 AI 防欺诈；内置邮件营销功能对 500 订阅者以内免费。适合独立开发者与创作者面向海外反复售卖原创电子书、模板包、设计素材或软件许可证。不承诺销量。",
+      "cost": "0 月费（官方写明按成交收 5% + $0.50，部分支付方式可能另计费）",
+      "difficulty": 2,
+      "threshold": "需有原创可交付数字商品或软件，完成店铺审核及收款账户配置，并遵守平台商品合规要求",
+      "time": "打磨首个数字商品与英文商品页约3–7天；后续持续引流迭代",
+      "fit": "有原创工具、代码模板、电子书或设计资源、想省去海外多国税务申报麻烦的独立开发者与一人公司；预估投入：每周4–8小时",
+      "why": "自带 MoR 税务合规且零月费，比自接支付网关大幅降低出海合规门槛；相对上期 Hotmart，本期聚焦开发者与英文数字产品常用的 MoR 平台。",
+      "reason": "零月费且由平台承担全球销售税合规，适合个人面向海外反复售卖原创数字商品与软件授权。",
+      "risk": "风险等级：中。新店铺需通过平台人工审核；部分跨境支付或提现可能产生额外手续费；只能销售拥有完整版权的原创商品，不承诺销量。",
+      "risk_level": "中",
+      "steps": [
+        "在 Lemon Squeezy 注册账号并如实填写店铺与原创数字商品信息等待审核",
+        "准备一份解决具体痛点的原创数字产品（如模板、电子书、工具许可证）与清晰的英文介绍页",
+        "配置定价、交付文件与免费500人以内的邮件订阅收集，走通测试流程",
+        "通过英文内容站、GitHub、X 或 YouTube 教程持续引流，根据买家反馈迭代版本"
+      ],
+      "tags": [
+        "数字产品",
+        "Lemon Squeezy",
+        "MoR",
+        "海外收款"
+      ],
+      "source_url": "https://www.lemonsqueezy.com/pricing",
+      "sources": [
+        {
+          "title": "Pricing • Lemon Squeezy",
+          "url": "https://www.lemonsqueezy.com/pricing",
+          "publisher": "lemonsqueezy.com",
+          "published": "",
+          "kind": "official"
+        }
+      ]
+    },
+    {
+      "rank": 3,
+      "name": "Cloudflare Pages 免费档部署英文微工具与静态 SEO/GEO 小站：官方文档写明 Free 档含每月 500 次构建、单项目支持最多 100 个自定义域名与自动 HTTPS",
+      "type": "出海小站",
+      "summary": "Cloudflare Pages 官方限制文档写明，Free 档支持单次 1 并发构建、每月 500 次构建、单项目最多绑定 100 个自定义域名，并依托全球边缘网络提供自动 HTTPS 与 Git 推送自动部署。适合用极低固定成本批量验证英文长尾词计算器、格式转换器、对比清单或垂直指南站，跑出自然搜索或 AI 引用流量后再接展示广告、SaaS 联盟或自有数字商品。不承诺收录与收益。",
+      "cost": "托管 0（Free 免费档）；域名费用另计",
+      "difficulty": 3,
+      "threshold": "需会使用 Git 与基础前端/静态站生成器，并能完成英文原创页面、Search Console 提交与基础 SEO/GEO 结构优化",
+      "time": "搭建首个微工具或内容小站约2–5天；自然搜索起量通常需数周至数月",
+      "fit": "能做轻量前端工具或静态内容站、愿意用低成本矩阵验证英文长尾词的出海站长；预估投入：每周5–8小时",
+      "why": "免费额度宽松且支持大量自定义域名与全球 CDN 加速；相对上期 statichost.eu 单站点免费档，Cloudflare Pages 更适合多站验证与高访问量承载。",
+      "reason": "官方免费档额度清晰、无需服务器运维，适合作为出海英文微工具与内容小站的长期托管底座。",
+      "risk": "风险等级：中。批量生成低质或雷同页面容易被搜索引擎降权或不收录；免费档有每月构建次数与单次构建时长上限；变现高度依赖真实有效流量。",
+      "risk_level": "中",
+      "steps": [
+        "围绕具体英文长尾需求选定 1 个微工具或垂直指南主题，确保页面提供独特实用价值而非纯拼凑内容",
+        "用静态站生成器或纯前端完成页面，补充清晰的 About、Privacy Policy 与结构化数据",
+        "推送到 Git 仓库并在 Cloudflare Pages 连接部署，绑定自定义域名与 HTTPS",
+        "提交 Google Search Console 与 Bing Webmaster Tools，观察收录与搜索词后再逐步接入广告或联盟"
+      ],
+      "tags": [
+        "出海小站",
+        "Cloudflare Pages",
+        "免费托管",
+        "SEO"
+      ],
+      "source_url": "https://developers.cloudflare.com/pages/platform/limits/",
+      "sources": [
+        {
+          "title": "Limits · Cloudflare Pages docs",
+          "url": "https://developers.cloudflare.com/pages/platform/limits/",
+          "publisher": "developers.cloudflare.com",
+          "published": "",
+          "kind": "official"
+        },
+        {
+          "title": "Cloudflare Pages",
+          "url": "https://pages.cloudflare.com/",
+          "publisher": "pages.cloudflare.com",
+          "published": "",
+          "kind": "official"
+        }
+      ]
+    },
+    {
+      "rank": 4,
+      "name": "Substack 付费通讯订阅：面向全球读者发布垂直研究、行业简报与实操专栏，官方说明页写明创作者保留 90% 订阅收入（扣除银行卡支付手续费）",
+      "type": "平台激励",
+      "summary": "Substack 官方定价与创作者说明页写明，创作者可免费起步发布图文与邮件通讯，自由设置免费内容与付费订阅墙，并保留 90% 的订阅收入（另扣支付通道手续费），同时拥有自己的内容与订阅者邮件列表。适合在细分领域具备持续研究或实操输出能力的作者，通过免费干货积累订阅者，再向深度需求读者提供付费专栏。页面所举头部作者案例属个案，不代表普通作者可达收益。",
+      "cost": "0 起步（免费建站发文；开通付费订阅后平台抽成 10% 另计支付手续费）",
+      "difficulty": 3,
+      "threshold": "需能持续输出有差异化价值的垂直原创内容（英文或双语受众更广），并具备支持 Stripe 的收款条件",
+      "time": "搭建专栏并发布首批 4–6 期免费内容约2–4周；付费转化依赖长期信任积累",
+      "fit": "擅长行业拆解、出海案例复盘、细分技术或专业研究且愿意长期写作的创作者；预估投入：每周4–8小时",
+      "why": "订阅者名单归创作者所有，抗单一平台算法波动能力强；相对上期中文图文平台一点号赞赏，本期提供面向海外读者的订阅制内容变现路径。",
+      "reason": "官方明确 90% 分成与订阅者名单所有权，适合垂直深度创作者建立可复利的订阅收入。",
+      "risk": "风险等级：中。冷启动获客慢，前期可能长期无付费订阅；开通付费收款需符合 Stripe 支持地区与税务合规要求；断更会导致退订率上升。",
+      "risk_level": "中",
+      "steps": [
+        "在 Substack 注册专栏并明确一个具体垂直定位（如独立站工具拆解、行业周报）",
+        "先稳定输出免费高价值文章并利用 Substack Notes 与外部社媒积累初始免费订阅者",
+        "结合读者反馈设计付费权益（如深度复盘、可下载清单或专属问答），完成收款配置后开启付费订阅",
+        "按周固定节奏更新并跟踪打开率与续订率，不夸大宣传"
+      ],
+      "tags": [
+        "平台激励",
+        "Substack",
+        "付费订阅",
+        "Newsletter"
+      ],
+      "source_url": "https://substack.com/going-paid",
+      "sources": [
+        {
+          "title": "Substack Fees & Earnings Calculator: What Writers Make",
+          "url": "https://substack.com/going-paid",
+          "publisher": "substack.com",
+          "published": "",
+          "kind": "official"
+        }
+      ]
+    },
+    {
+      "rank": 5,
+      "name": "Respondent 线上有偿用户调研访谈：凭真实职业背景与软件使用经验参与企业 1 对 1 访谈或体验测试，官方页写明常见场次报酬约 $50–$250，经 Tremendous 结算",
+      "type": "副业",
+      "summary": "Respondent 官方受访者页写明，注册免费且需完成一次身份核验，平台按你的真实岗位、行业与常用工具匹配企业产品访谈、问卷或线上操作测试；官方说明大多数受访者每月会收到 1–3 次匹配邀请，常见场次报酬约 $50–$250（资深 B2B 决策角色可达 $400+），场次核验通过后通过 Tremendous 发放报酬。适合英语听说读写过关、有研发/产品/运营/电商等一线经验的人利用业余时间接单。不保证匹配频次。",
+      "cost": "0（免费注册，需具备稳定网络与英文沟通能力）",
+      "difficulty": 3,
+      "threshold": "需完成真实身份与职业信息核验，多数高报酬场次要求英文视频访谈及特定行业/软件使用经历",
+      "time": "注册完善资料约15–30分钟；单次访谈通常30–60分钟，按匹配结果灵活安排",
+      "fit": "英语口语较好、有互联网/软件/出海/企业服务等真实从业经验的在职人士或自由职业者；预估投入：每周1–3小时",
+      "why": "单次小时报酬高于普通众包微任务，且无需先期投入；相对上期 Clickworker 标注微任务，本期转向专业背景驱动的高单价访谈副业。",
+      "reason": "官方规则与结算通道透明，适合具备真实行业经验与英文沟通能力的从业者按次变现。",
+      "risk": "风险等级：低。邀请频次高度依赖画像匹配度，可能数周无合适场次；须如实填写背景并通过筛选问卷，虚假信息会被封号拒付；收款方式以 Tremendous 当期支持为准。",
+      "risk_level": "低",
+      "steps": [
+        "在 Respondent 受访者页免费注册并如实填写职业、行业、常用 SaaS 工具与工作经验",
+        "完成平台要求的身份核验，并绑定常用邮箱以便及时收到匹配邀请",
+        "收到合适项目时认真填写筛选问题，入选后按约定时间参加线上访谈或任务",
+        "访谈完成并通过核验后，在 Tremendous 领取对应报酬"
+      ],
+      "tags": [
+        "副业",
+        "Respondent",
+        "用户访谈",
+        "远程兼职"
+      ],
+      "source_url": "https://www.respondent.io/respondents",
+      "sources": [
+        {
+          "title": "Get Paid for Research Studies & Paid Surveys | Respondent",
+          "url": "https://www.respondent.io/respondents",
+          "publisher": "respondent.io",
+          "published": "",
+          "kind": "official"
+        }
+      ]
+    },
+    {
+      "rank": 6,
+      "name": "Notion Marketplace 原创模板上架与售卖：将个人效率系统、项目管理或内容工作流做成原创 Notion 模板，官方帮助文档写明支持站内 Stripe 收款或外链第三方收款页",
+      "type": "数字产品/接单",
+      "summary": "Notion 官方帮助文档《Selling templates on Marketplace》写明，创作者可在 app.notion.com/profile 建立独立创作者主页上架原创模板；若需站内直接收款可申请加入审核并接入 Stripe（需在支持国家/地区名单内），未接入站内支付时也官方支持将付费模板链接到第三方收款平台（如 Lemon Squeezy 等）交付。适合把自己在用且结构清晰的 Notion 系统做成可反复售卖的数字资产。不承诺销量。",
+      "cost": "0 起步（制作模板与创建创作者主页免费；收款手续费按站内或第三方渠道规则计）",
+      "difficulty": 2,
+      "threshold": "需熟练使用 Notion 数据库/公式并能做出美观实用的原创模板，具备英文标题、截图与使用说明能力",
+      "time": "打磨 1 套细分场景模板与展示图约2–5天；可长期上架反复售卖",
+      "fit": "熟悉 Notion 且擅长整理项目管理、内容排期、个人财务或学习工作流的创作者；预估投入：每周3–6小时",
+      "why": "背靠 Notion 官方市场自带精准搜索流量，且同时兼容站内支付与第三方收款页；相对上期 WordPress 付费通讯，本期切入高频复购的效率模板赛道。",
+      "reason": "官方市场自带高意向用户，且允许外链第三方收款页，降低不同地区创作者的起步阻力。",
+      "risk": "风险等级：中。通用型模板竞争激烈，需切入细分岗位或具体场景；站内 Stripe 收款受地区资格与候补审核限制；只可上架原创模板，注意区分免费与付费副本链接。",
+      "risk_level": "中",
+      "steps": [
+        "选定一个高频细分需求（如独立站 SEO 选题库、自由职业报价与回款追踪）制作原创 Notion 模板",
+        "在 app.notion.com/profile 建立创作者主页，准备清晰预览图、演示动图与使用文档",
+        "根据所在地资格选择申请 Notion 站内 Stripe 收款，或将付费模板链接到合规第三方收款页",
+        "提交官方 Marketplace 审核上架，并配 1–2 个免费入门模板引流到付费完整版"
+      ],
+      "tags": [
+        "数字产品",
+        "Notion",
+        "模板变现",
+        "被动复售"
+      ],
+      "source_url": "https://www.notion.com/help/selling-on-marketplace",
+      "sources": [
+        {
+          "title": "Sell templates on Notion Marketplace | Notion Help",
+          "url": "https://www.notion.com/help/selling-on-marketplace",
+          "publisher": "notion.com",
+          "published": "",
+          "kind": "official"
+        }
+      ]
+    },
+    {
+      "rank": 7,
+      "name": "闲鱼原创技能与模板：年终述职 PPT 框架与 2027 个人年度 OKR/复盘原创表格（Excel/Notion/飞书多维表格）一对一定制（原创交付、严守平台规则）",
+      "type": "闲鱼非实物",
+      "summary": "紧贴年末述职与新年目标规划的阶段性刚需，在闲鱼上架自己原创设计的「述职 PPT 结构化框架」与「2027 个人年度 OKR/复盘/习惯追踪可编辑表格」，并提供按买家岗位或字段需求的一对一微调排版服务。纯卖原创设计与整理技能，同一套母版可反复售卖，微调按次收费。严守闲鱼平台服务协议，仅提供原创模板与合法技能交付，不涉及任何违规品类，不承诺单量。",
+      "cost": "0（使用自有办公软件或免费版飞书/Notion 制作原创母版与演示图）",
+      "difficulty": 2,
+      "threshold": "需具备清晰的逻辑梳理与表格/PPT 排版审美，能耐心沟通需求并按时交付",
+      "time": "打磨 2–3 套高质量原创母版与商品详情图约2–3天；成单后单次定制微调约20–40分钟",
+      "fit": "熟悉职场述职结构、擅长做 Excel/Notion/飞书表格或 PPT 排版的上班族与自由职业者；预估投入：每周4–8小时",
+      "why": "年底至次年1月是述职与年度规划的强需求窗口，母版可反复卖、定制提客单价；相对上期春节家庭采购清单，本期切入客单价与复购意愿更高的职场/个人效率场景。",
+      "reason": "时间窗口精准、纯原创技能可反复交付，且符合平台规则与低成本起步要求。",
+      "risk": "风险等级：低。需求具有明显季节波动（年底到1月高峰）；定制沟通需事先约定修改次数与交付边界以免扯皮；所有模板与素材须确保原创或可商用授权，严守平台协议。",
+      "risk_level": "低",
+      "steps": [
+        "梳理职场常见述职结构与年度 OKR 指标，原创制作 2–3 套可编辑母版并导出脱敏演示截图",
+        "在闲鱼发布商品，明确标出「纯原创模板」「含哪些模块」「基础版与一对一微调版差异及修改次数」",
+        "准备标准需求收集清单（行业、重点成果、需保留字段），提升沟通与交付效率",
+        "成交后按约定交付可编辑文件并附简短使用说明，根据买家常见问题持续优化母版"
+      ],
+      "tags": [
+        "闲鱼非实物",
+        "原创模板",
+        "年终述职",
+        "OKR表格"
+      ],
+      "source_url": "https://terms.alicdn.com/legal-agreement/terms/platform_service/20220929192826912/20220929192826912.html",
+      "sources": [
+        {
+          "title": "闲鱼平台服务协议",
+          "url": "https://terms.alicdn.com/legal-agreement/terms/platform_service/20220929192826912/20220929192826912.html",
+          "publisher": "terms.alicdn.com",
+          "published": "",
+          "kind": "official"
+        }
+      ]
+    },
+    {
+      "rank": 8,
+      "name": "出海新词：每日盯紧 GitHub Trending 热门开源项目与 AI Agent/Skill 新工具，抢先上线英文「是什么/部署踩坑/替代品对比」页承接早期搜索与 AI 引用流量",
+      "type": "出海新词",
+      "summary": "每日定时扫描 GitHub Trending 公开榜单，捕捉当日星标快速飙升的新开源项目、AI Skill 或开发者工具（如新发布的 Agent 框架、设计技能库等）。在官方文档尚未覆盖中文/英文新手痛点前，迅速上线结构清晰的英文「What is X / Setup Guide / X vs Alternatives / Pricing」实测文章或配套配置生成器，通过 Google 搜索与 AI 问答引用获客，再挂同类 SaaS 联盟、展示广告或付费模板变现。不承诺排名与收益。",
+      "cost": "0（公开页面免费查看；配合现有英文小站或免费静态托管即可发布）",
+      "difficulty": 3,
+      "threshold": "需能快速读懂英文 README 并亲自实测安装或跑通核心功能，避免只做无增量的搬运翻译",
+      "time": "每日扫描选词约15–30分钟；单篇高质量实测指南或对比页约2–4小时",
+      "fit": "懂基础开发/AI 工具、有英文内容站或准备做技术向出海小站的独立站长；预估投入：每周4–6小时",
+      "why": "开源爆款项目在登榜初期往往搜索量大、竞争页面少，实测踩坑与替代品对比极易承接精准转化词；相对上期 Product Hunt，本期切入开发者与 AI 工具刚需更强的开源新词池。",
+      "reason": "官方公开实时榜单、免费可得，且开源新词天然适合承接高客单价云服务与开发者 SaaS 联盟。",
+      "risk": "风险等级：中。开源项目热度衰减快，部分词可能只是短期昙花一现；纯机器改写 README 容易被搜索引擎判定低质；须严格遵守原项目开源协议并如实标注非官方站点。",
+      "risk_level": "中",
+      "steps": [
+        "每天固定查看 GitHub Trending（可按 Python/TypeScript 或总榜筛选），挑出当日增长快且有实际使用门槛的新工具",
+        "检索 Google 与 AI 回答中关于该工具的现有内容缺口（如部署报错、与付费竞品对比、适用场景）",
+        "亲自跑通基础用法，写出原创英文实测指南与对比表并发布到自己的独立站，提交 Search Console 加速收录",
+        "在替代品与托管部署段落自然挂载合规云服务或同类 SaaS 联盟链接，跟踪点击与转化"
+      ],
+      "tags": [
+        "出海新词",
+        "GitHub Trending",
+        "开源工具",
+        "SEO/GEO"
+      ],
+      "source_url": "https://github.com/trending",
+      "sources": [
+        {
+          "title": "Trending repositories on GitHub today · GitHub",
+          "url": "https://github.com/trending",
+          "publisher": "github.com",
+          "published": "",
+          "kind": "official"
+        }
+      ]
+    },
+    {
+      "rank": 9,
+      "name": "案例拆解：Rick Blyth 的亚马逊卖家小众 Chrome 插件（Merch Wizard & KDP Wizard）——从免费小工具切入细分生态、借老用户需求扩品并靠自然流量做到可退出；只拆方法，收入为受访者自述",
+      "type": "案例拆解",
+      "summary": "Starter Story 专访记录了英国独立开发者 Rick Blyth 的做法：仍在职期间先面向 Merch by Amazon 卖家做了几个免费小工具收集真实反馈，再推出解决商品列表管理痛点的付费订阅 Chrome 插件 Merch Wizard；随后顺着同一批卖家兼做 Kindle Direct Publishing 的交叉需求推出第二款插件 KDP Wizard，依靠自然流量起量后完成整体出售退出。受访者在文中自称两款插件曾做到月营收约 $10,000（年约 $120K），该数字为受访者自述，仅作背景参考、不作已核实收入或效果承诺，重点拆解其「依附成熟平台生态做效率插件+自然流量扩品」的方法。",
+      "cost": "低（Chrome 开发者注册费极低；主要投入为研发与用户社区维护时间）",
+      "difficulty": 4,
+      "threshold": "需具备浏览器插件/轻量 SaaS 开发能力，并深入理解某一成熟平台（如电商、创作者后台、B2B 工具）卖家的日常重复操作痛点",
+      "time": "调研社区痛点并做出 MVP 免费小工具约2–4周；打磨付费订阅版与口碑传播需数月",
+      "fit": "会写前端/插件、想避开泛流量红海、切入「有明确付费意愿的平台卖家/专业用户」生态的独立开发者；预估投入：每周6–12小时",
+      "why": "依附大平台生态自带精准付费人群与明确效率痛点，且免费小工具转付费订阅的验证路径极稳；相对上期 Mac 买断小工具组合，本期拆解的是浏览器插件订阅制与生态扩品打法。",
+      "reason": "方法论可复制性强（免费小工具验需求→主插件订阅→同人群扩品），适合技术背景的一人公司借鉴。",
+      "risk": "风险等级：中。强依赖单一宿主平台（如亚马逊、Shopify 等）规则与页面结构，平台改版或政策收紧可能影响插件可用性；须严格遵守宿主平台与浏览器商店政策，不承诺复刻收益。",
+      "risk_level": "中",
+      "steps": [
+        "选定一个有大量商业卖家或专业用户的平台，泡在对应社区/论坛收集高频重复的整理、导出或统计痛点",
+        "先上线 1 个解决单一痛点的免费浏览器插件或网页小工具，获取真实用户反馈与邮件列表",
+        "基于高频付费需求推出订阅制核心插件，把安装引导、使用教程与搜索词落地页做扎实",
+        "观察老用户的相邻工作流需求，推出第二款互补工具实现交叉转化与复利增长"
+      ],
+      "tags": [
+        "案例拆解",
+        "Chrome插件",
+        "Micro-SaaS",
+        "只拆方法"
+      ],
+      "source_url": "https://www.starterstory.com/stories/micro-saas-founder-rick-blyth",
+      "sources": [
+        {
+          "title": "I Developed A Niche Chrome Extension For Amazon Merch Sellers That",
+          "url": "https://www.starterstory.com/stories/micro-saas-founder-rick-blyth",
+          "publisher": "starterstory.com",
+          "published": "2022-04-19",
+          "kind": "media"
+        }
+      ]
+    },
+    {
+      "rank": 10,
+      "name": "Framer Creator Program 联盟与 Remix 推广链接：通过发布社区模板或申请加入官方创作者计划，获取主推广链接与项目 Remix 链接，经 Dub 追踪与 Stripe 结算订阅佣金",
+      "type": "工具活动",
+      "summary": "Framer 官方帮助文档《How affiliate links work》写明，凡通过人工审核、在 Framer Community 发布作品或成为 Framer Expert 的创作者均可加入 Creator Program，在后台获取永久主推广链接、自定义活动链接以及所分享项目的 Remix 推广链接；当新用户经推广链接注册并后续购买 Framer 订阅时，创作者可获得佣金，追踪与打款由 Dub 管理并通过 Stripe 结算。适合做英文建站教程、落地页模板分享或网站重构案例的设计师与内容创作者。不承诺佣金金额。",
+      "cost": "0（申请加入与分享免费项目模板零成本；需配置支持 Stripe 的收款信息）",
+      "difficulty": 2,
+      "threshold": "需通过创作者审核或在 Framer 社区发布原创作品/模板，且能完成 Dub 与 Stripe 收款信息绑定",
+      "time": "制作 1–2 个高质量免费 Remix 模板或建站教程约2–5天；持续通过作品页和教程引流",
+      "fit": "会做英文落地页设计、建站工具对比或愿意用免费模板带出工具订阅转化的设计师与站长；预估投入：每周3–6小时",
+      "why": "除了常规评测链接，还支持「分享免费 Remix 模板直接带推广追踪」，把作品本身变成长期获客入口；相对上期 Synthesia AI 视频联盟，本期切入建站与设计工具生态。",
+      "reason": "官方支持模板 Remix 链接直接追踪订阅佣金，路径清晰且适合与模板作品集联动变现。",
+      "risk": "风险等级：中。佣金比例、归因窗口与结算门槛以官方及 Dub 后台当期规则为准；需完成 Stripe 收款配置；须清晰披露联盟关系并遵守 Framer 社区规范。",
+      "risk_level": "中",
+      "steps": [
+        "在 Framer Community 制作并发布 1–2 个实用免费落地页模板，或提交 Creator Program 审核申请",
+        "审核通过后打开后台 Links 页面，绑定 Dub 账号并完善 Stripe 收款信息",
+        "为自己的免费模板生成 Remix 推广链接，并配套写出英文建站教程、对比文章或演示视频",
+        "在 Dub 后台定期查看点击、注册与付费转化数据，持续优化高转化模板与内容页"
+      ],
+      "tags": [
+        "工具活动",
+        "Framer",
+        "模板推广",
+        "联盟佣金"
+      ],
+      "source_url": "https://www.framer.com/help/articles/how-affiliate-links-work/",
+      "sources": [
+        {
+          "title": "Framer Help: How affiliate links work",
+          "url": "https://www.framer.com/help/articles/how-affiliate-links-work/",
+          "publisher": "framer.com",
+          "published": "2026-11-25",
+          "kind": "official"
+        }
+      ]
+    }
+  ]
+}

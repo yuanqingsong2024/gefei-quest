@@ -2,9 +2,9 @@
   "site": "出海小站练站营",
   "url": "https://yuanqingsong2024.github.io/gefei-quest/",
   "schema": 1,
-  "generatedAt": "2026-12-24T00:36:17.425Z",
-  "latestId": 150,
-  "latestDate": "2026-12-24",
+  "generatedAt": "2026-12-25T00:30:23.081Z",
+  "latestId": 152,
+  "latestDate": "2026-12-25",
   "links": {
     "stats": "https://yuanqingsong2024.github.io/gefei-quest/#me-stats",
     "changelog": "https://yuanqingsong2024.github.io/gefei-quest/#changelog",
@@ -13,6 +13,29 @@
     "rank": "https://yuanqingsong2024.github.io/gefei-quest/#war-rank"
   },
   "entries": [
+    {
+      "id": 152,
+      "date": "2026-12-25",
+      "tag": "赚钱榜",
+      "title": "每日赚钱榜 · 2026-12-25",
+      "items": [
+        "No.1 beehiiv Affiliate Partner Program：推广海外 Newsletter 与出版平台，官方联盟页写明最高可获推荐客户 12 个月付款的 60% 分成，同时受邀用户前 3 个月享 8 折",
+        "No.2 Lemon Squeezy 原创数字商品与软件售卖（MoR）：官方定价页写明零月费、按每笔成交收 5% + $0.50，由平台自动处理全球销售税/VAT 合规",
+        "No.3 Cloudflare Pages 免费档部署英文微工具与静态 SEO/GEO 小站：官方文档写明 Free 档含每月 500 次构建、单项目支持最多 100 个自定义域名与自动 HTTPS"
+      ],
+      "url": "https://yuanqingsong2024.github.io/gefei-quest/#war-rank"
+    },
+    {
+      "id": 151,
+      "date": "2026-12-24",
+      "tag": "内容",
+      "title": "AI生活合集新增「周末大扫除排程员」场景文选题",
+      "items": [
+        "「AI生活起号选题方案」合集置顶新增：让AI当周末大扫除排程员——先按房间拆清单，把晾晒、浸泡、晾干这些等待单独列出来，再排成两小时做得完的顺序（先清走再擦洗再归位，留哪些本人定）；含跟做闭环、提示词三则、小红书与闲鱼跟做包角度",
+        "这是周末大扫除的生活排程方法稿：先按房间拆清单，把晾晒、浸泡、晾干这些等待单独列出来，再排成两小时做得完的顺序，顺序是先清走再擦洗再归位，留哪些本人定。SW 缓存 106"
+      ],
+      "url": "https://yuanqingsong2024.github.io/gefei-quest/#war-rank-ai-life"
+    },
     {
       "id": 150,
       "date": "2026-12-24",
@@ -104,54 +127,30 @@
         "词、折叠和今日主推只存本机。不调用付费接口或外部 AI。SW 缓存 102"
       ],
       "url": "https://yuanqingsong2024.github.io/gefei-quest/#home-today"
-    },
-    {
-      "id": 142,
-      "date": "2026-12-17",
-      "tag": "赚钱榜",
-      "title": "每日赚钱榜 · 2026-12-17",
-      "items": [
-        "No.1 Moz Affiliate：写 SEO、关键词研究、站点审计或本地 SEO 工具教程，官方联盟页写明 Moz Pro 注册最高约350美元、Moz Local 推荐最高约250美元；申请经审核后通过 Impact 后台获取专属链接，佣金每月结算，约在产生合资格销售的月份结束后约30天支付；应避免竞价 Moz 商标词或发送未经请求的商业邮件（以官方联盟页与条款为准）",
-        "No.2 Storyblocks 投稿：申请成为 Storyblocks 投稿者，上传自己拥有版权的视频素材、动画或 After Effects 模板；官方投稿页写明 Storyblocks 是订阅制平台，会员支付月费或年费访问 Member Library，投稿者按自己内容在该库中的下载情况获得报酬；视频上传为非独家，可继续在其他渠道分发（以官方投稿页为准）",
-        "No.3 Neocities 静态托管：按官方支持者页的对比表，用免费档发布英文工具或指南静态小站做验证；官方写明免费档存储约1 GB、流量约200 GB，提供免费子域名和子域名 SSL，站点统计保留约90天；自定义域名、自定义域名 SSL 和更多站点需 Supporter 档（约5美元/月）（以官方页面为准）"
-      ],
-      "url": "https://yuanqingsong2024.github.io/gefei-quest/#war-rank"
-    },
-    {
-      "id": 141,
-      "date": "2026-12-16",
-      "tag": "赚钱榜",
-      "title": "每日赚钱榜 · 2026-12-16",
-      "items": [
-        "No.1 Mangools Affiliate：写关键词研究、SERP 分析或排名跟踪等 SEO 工具教程，官方联盟页写明被推荐用户每次全价付款可获最高约35%终身循环佣金（分约25%、30%、35%三档）；Cookie 约30天，用户需在点击后约30天内注册；每月通过 PayPal 结算，满约150美元可申请提现；注册免费账户即可参加，无须审核；优惠券站、直接链接到 Mangools 的 PPC 广告、自我推荐等属于禁止行为（以官方联盟页为准）",
-        "No.2 Depositphotos 投稿：上传自己拥有版权的照片、插画或视频，供买家授权下载；官方投稿页写明投稿者收入取决于投稿等级，约从每次下载0.25美元起，卖出的文件越多等级和收入越高，佣金还受授权类型和购买分辨率影响；须年满约18岁（以官方投稿页为准）",
-        "No.3 tiiny.host 静态托管：按官方定价页用免费档上传英文工具或指南静态小站做验证；官方写明免费档约0美元/月，可放1个项目、单个项目上传上限约3 MB、每月约5000次访问、约5 GB 流量，自定义域名从 Solo 档（按年付费约13美元/月）起提供；免费链接只要每约3个月登录一次账户就会一直保留（以官方定价页为准）"
-      ],
-      "url": "https://yuanqingsong2024.github.io/gefei-quest/#war-rank"
     }
   ],
   "rank": {
-    "date": "2026-12-24",
+    "date": "2026-12-25",
     "url": "https://yuanqingsong2024.github.io/gefei-quest/#war-rank",
     "json": "https://yuanqingsong2024.github.io/gefei-quest/data/rank.json",
     "top3": [
       {
         "rank": 1,
-        "name": "Leadpages Affiliate Program：推广落地页与转化页工具，官方联盟页标题写明 30% 循环佣金、每位推荐最高约 $400，按月通过 PayPal 或直接存款结算",
+        "name": "beehiiv Affiliate Partner Program：推广海外 Newsletter 与出版平台，官方联盟页写明最高可获推荐客户 12 个月付款的 60% 分成，同时受邀用户前 3 个月享 8 折",
         "type": "联盟营销",
-        "source_url": "https://leadpages.com/affiliates"
+        "source_url": "https://www.beehiiv.com/partners/affiliate"
       },
       {
         "rank": 2,
-        "name": "Hotmart 原创数字商品销售：售卖自己制作的电子书、模板、线上课程与会员内容，官方定价页写明无月费或年费，只在每笔成交时收取交易费",
+        "name": "Lemon Squeezy 原创数字商品与软件售卖（MoR）：官方定价页写明零月费、按每笔成交收 5% + $0.50，由平台自动处理全球销售税/VAT 合规",
         "type": "数字产品/接单",
-        "source_url": "https://hotmart.com/en/pricing"
+        "source_url": "https://www.lemonsqueezy.com/pricing"
       },
       {
         "rank": 3,
-        "name": "statichost.eu Hobby 免费档部署英文微工具与静态 SEO/GEO 小站：官方定价页写明 Hobby 档免费、无需信用卡，含1个站点、10 GB 流量、100 构建分钟，并支持自定义域名与自动 HTTPS",
+        "name": "Cloudflare Pages 免费档部署英文微工具与静态 SEO/GEO 小站：官方文档写明 Free 档含每月 500 次构建、单项目支持最多 100 个自定义域名与自动 HTTPS",
         "type": "出海小站",
-        "source_url": "https://www.statichost.eu/pricing/"
+        "source_url": "https://developers.cloudflare.com/pages/platform/limits/"
       }
     ]
   }
