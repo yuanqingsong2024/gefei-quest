@@ -1,0 +1,378 @@
+{
+  "date": "2026-12-25",
+  "updated": "2026-12-25T09:47:52+08:00",
+  "items": [
+    {
+      "rank": 1,
+      "name": "Google Antigravity 圣诞惊喜：Gemini 额度全量重置（「Holiday reset, on us」），原定每周刷新时间不变",
+      "type": "免费额度",
+      "provider": "Google（Antigravity）",
+      "region": "海外",
+      "origin": "官方",
+      "summary": "2026年12月25日核验，Google Antigravity 官方 X 账号 @antigravity 于北京时间 12月25日 06:54 转发团队负责人 @_mohansolo 公告并宣布客户端圣诞惊喜已上线：官方对 Antigravity 内的 Gemini 用量额度执行了一次全量重置，同时调整了重置机制，原本的每周自然刷新倒计时不会顺延，相当于额外白送一轮额度。多名 X 开发者于 12月25日晨间实测客户端已出现圣诞帽「A holiday reset, on us」提示并确认额度回满。",
+      "value": "额外白送 1 轮完整 Gemini 周期额度（原定每周刷新时间保持不变）",
+      "deadline": "圣诞节一次性额度重置，建议在原定下次周刷新前用完",
+      "cost": "$0（面向现有 Antigravity 账号）",
+      "difficulty": 1,
+      "threshold": "需已安装并登录 Google Antigravity 客户端（建议更新至最新版本）；大陆网络环境无法直连",
+      "time": "约 1–3 分钟打开客户端确认",
+      "fit": "已在用 Antigravity 跑 Gemini 编程/研究任务的开发者、一人公司（OPC）用户，以及可整理「圣诞 AI 额度重置实测」方案素材的内容创作者",
+      "why": "官方明确承诺原定每周刷新日不延后，等于在节日当天直接多拿一轮满额 Gemini 额度，零额外成本、打开即用。",
+      "steps": [
+        "将 Google Antigravity 客户端更新至最新版本并登录账号",
+        "打开应用主界面，查看输入框上方或通知区的圣诞帽「A holiday reset, on us」提示",
+        "在模型选择器或配额面板中点击刷新套餐与额度状态，确认 Gemini 额度已回满",
+        "查看账号原本的每周刷新倒计时，优先在该时间点前把这轮赠送额度用完"
+      ],
+      "claim_howto": "打开并登录 Google Antigravity 客户端自动触发重置，无需填写优惠码或绑卡",
+      "stack": "与账号原本的每周自动刷新周期叠加，不延后下次自然刷新时间",
+      "risk": "不承诺所有账号或所有套餐档位同时到账；官方未在公开推文中逐一列出具体适用档位与地区限制，实际以客户端内显示为准；大陆地区无法直接使用。",
+      "risk_level": "低",
+      "reason": "官方账号与团队负责人同步宣布、客户端已实际生效，且保留原定周刷新时间，是今天最直接可立刻动手的节日羊毛。",
+      "tags": [
+        "Antigravity",
+        "Google",
+        "Gemini",
+        "额度重置",
+        "圣诞福利"
+      ],
+      "sources": [
+        {
+          "title": "A holiday surprise is waiting in the Antigravity app（@antigravity 官方帖）",
+          "url": "https://x.com/antigravity/status/2136234006907883978",
+          "publisher": "Google Antigravity（X 官方账号 @antigravity）",
+          "published": "2026-12-25",
+          "kind": "official",
+          "checked": "2026-12-25"
+        },
+        {
+          "title": "Santa is in town with gifts, resetting Gemini quota on Antigravity（@_mohansolo 官方团队公告）",
+          "url": "https://x.com/_mohansolo/status/2136233307503525904",
+          "publisher": "Google Antigravity 团队（@_mohansolo）",
+          "published": "2026-12-25",
+          "kind": "official",
+          "checked": "2026-12-25"
+        },
+        {
+          "title": "Antigravity 圣诞重置实测反馈（@ShuaiMilo）",
+          "url": "https://x.com/ShuaiMilo/status/2136237418433085835",
+          "publisher": "X 社区用户 @ShuaiMilo",
+          "published": "2026-12-25",
+          "kind": "community",
+          "checked": "2026-12-25"
+        }
+      ],
+      "source_url": "https://x.com/antigravity/status/2136234006907883978"
+    },
+    {
+      "rank": 2,
+      "name": "WorkBuddy 国际版：腾讯混元 Hy4.1 Flash 上线并限时免费至 2027 年 1 月 31 日",
+      "type": "免费额度",
+      "provider": "腾讯（WorkBuddy 国际版 workbuddy.ai）",
+      "region": "海外",
+      "origin": "官方",
+      "summary": "2026年12月25日核验，WorkBuddy 国际版官方 X 账号 @WorkBuddy_AI 于北京时间 12月24日 15:51 公告：腾讯混元 Hy4.1 Flash 现已上线 WorkBuddy，官方称速度提升 25%、Token 消耗减少 30% 以上，并强化了 PPT、文档、表格与 Computer Use 能力，即日起免费使用至 2027 年 1 月 31 日。该活动与昨日收录的 Kimi-K3.2-Flash 三天限免为不同模型、不同周期的新福利。",
+      "value": "Hy4.1 Flash 模型限时免费使用超过 1 个月（至 2027-01-31）",
+      "deadline": "2027-01-31（官方仅注明日期，未注明具体时刻与时区）",
+      "cost": "$0（在 WorkBuddy 国际版内选用 Hy4.1 Flash）",
+      "difficulty": 1,
+      "threshold": "需注册并登录 WorkBuddy 国际版（workbuddy.ai）；仅限国际版，不代表国内版同步规则",
+      "time": "约 3–5 分钟注册并切换模型",
+      "fit": "需要高频处理 PPT/文档/表格与桌面自动化任务的一人公司（OPC）与办公用户，以及整理「免费 AI 办公 Agent 配置方案」的闲鱼原创素材创作者",
+      "why": "免费窗口长达 37 天（覆盖整个 1 月），直接主打办公文档、表格与 Computer Use 场景，落地价值高且门槛低。",
+      "steps": [
+        "访问 WorkBuddy 国际版官网 workbuddy.ai 并登录或注册账号",
+        "进入对话或任务工作区，打开模型选择列表",
+        "选择新上线的 Hy4.1 Flash 模型",
+        "在 2027 年 1 月 31 日前用于文档、PPT、表格或 Computer Use 任务，并留意界面扣费提示"
+      ],
+      "claim_howto": "登录 WorkBuddy 国际版后直接在模型列表选用 Hy4.1 Flash",
+      "risk": "不承诺所有人均可无限量免费调用；官方未说明并发/每日速率上限及具体截止时区，实际以 WorkBuddy 国际版客户端计费页为准；仅限国际版。",
+      "risk_level": "低",
+      "reason": "官方账号明确宣布 Hy4.1 Flash 免费至 2027-01-31，窗口长且切中办公与 Computer Use 刚需。",
+      "tags": [
+        "WorkBuddy",
+        "腾讯混元",
+        "Hy4.1 Flash",
+        "限时免费",
+        "办公Agent"
+      ],
+      "sources": [
+        {
+          "title": "Hy4.1 Flash is live in WorkBuddy — Free until Jan 31, 2027（@WorkBuddy_AI 官方帖）",
+          "url": "https://x.com/WorkBuddy_AI/status/2136006847828201710",
+          "publisher": "WorkBuddy（X 官方账号 @WorkBuddy_AI）",
+          "published": "2026-12-24",
+          "kind": "official",
+          "checked": "2026-12-25"
+        }
+      ],
+      "source_url": "https://x.com/WorkBuddy_AI/status/2136006847828201710"
+    },
+    {
+      "rank": 3,
+      "name": "ChatGPT Skydive 假日限时免费体验：Plus 与 Business 桌面端每周免费 1 小时（至 1 月 2 日 PT）",
+      "type": "限时促销",
+      "provider": "OpenAI（ChatGPT）",
+      "region": "海外",
+      "origin": "官方",
+      "summary": "2026年12月25日核验，OpenAI 官方帮助中心发布「Skydive holiday promo」说明：符合条件的 ChatGPT Plus（不含欧洲经济区 EEA、英国与瑞士）以及 ChatGPT Business Standard 席位用户，无需报名或额外付费，即可在 ChatGPT 桌面端自动获得每周最高 1 小时免费 Skydive（默认速度）桌面代理体验，活动持续至太平洋时间 2027 年 1 月 2 日上午 10:00（北京时间 2027 年 1 月 3 日 02:00）。Mac 端需 macOS 26 及以上版本。",
+      "value": "每周最高 1 小时免费 Skydive 桌面 Agent 使用权（原本面向更高档位）",
+      "deadline": "2027-01-02 10:00 PT（北京时间 2027-01-03 02:00）",
+      "cost": "$0 额外费用（需已有 ChatGPT Plus 或 Business Standard 订阅）",
+      "difficulty": 2,
+      "threshold": "需为 ChatGPT Plus（非 EEA/英国/瑞士地区）或 Business Standard 用户；使用 ChatGPT 桌面端，Mac 需 macOS 26+；官方称分批灰度开放",
+      "time": "约 5 分钟打开桌面端并完成系统权限授权",
+      "fit": "已有 ChatGPT Plus/Business 订阅、想低成本试水 OpenAI 官方电脑操控 Agent（Skydive）的用户，以及撰写「Skydive 实测与权限配置指南」的素材创作者",
+      "why": "无需升级昂贵的 Pro 档就能每周白用 1 小时官方桌面操控 Agent，自动发放无须抢码，趁跨年两周可体验两轮。",
+      "steps": [
+        "确认自己已订阅 ChatGPT Plus（非 EEA/英国/瑞士）或 Business Standard，且系统满足要求（Mac 需 macOS 26+）",
+        "打开并更新 ChatGPT 桌面客户端，登录对应账号或工作区",
+        "在左侧边栏查找并点击 Skydive 入口",
+        "按引导完成桌面控制权限授权，在 2027-01-02 10:00 PT 前按周使用免费 1 小时额度"
+      ],
+      "claim_howto": "符合条件的账号在 ChatGPT 桌面端自动解锁，无需单独申请或领券",
+      "risk": "不承诺所有 Plus 账号立刻可见，官方注明为分批逐步开放（rolling out gradually）；涉及电脑操控权限，使用前请确认操作范围，避免在含敏感财务或未备份数据的窗口中放任自动执行。",
+      "risk_level": "低",
+      "reason": "OpenAI 官方帮助中心明文给出资格、重置规则与精确截止时刻，对现有 Plus/Business 用户零增量成本。",
+      "tags": [
+        "OpenAI",
+        "ChatGPT",
+        "Skydive",
+        "桌面Agent",
+        "假日福利"
+      ],
+      "sources": [
+        {
+          "title": "Skydive holiday promo | OpenAI Help Center",
+          "url": "https://help.openai.com/en/articles/20001753-skydive-holiday-promo",
+          "publisher": "OpenAI Help Center",
+          "published": "2026-12-20",
+          "kind": "official",
+          "checked": "2026-12-25"
+        },
+        {
+          "title": "More ChatGPT users can try Skydive AI agent for free, with some caveats",
+          "url": "https://www.zdnet.com/innovation/chatgpt-plus-business-standard-users-skydive-ai-agent-access/",
+          "publisher": "ZDNET",
+          "published": "2026-12-21",
+          "kind": "news",
+          "checked": "2026-12-25"
+        }
+      ],
+      "source_url": "https://help.openai.com/en/articles/20001753-skydive-holiday-promo"
+    },
+    {
+      "rank": 4,
+      "name": "AWS Kiro 假日促销：12/31 前升级付费档额外送 10,000 bonus credits（至 1 月底有效，注意地区排除）",
+      "type": "Token福利",
+      "provider": "AWS（Kiro）",
+      "region": "海外",
+      "origin": "官方",
+      "summary": "2026年12月25日核验，Kiro 官方 2026 假日条款页（kiro.dev/2026/holiday-terms/）写明：2026 年 12 月 21 日 00:00 UTC 至 12 月 31 日 23:59:59 UTC（北京时间 2027-01-01 07:59:59）期间，新老 Kiro Free 用户升级任意付费套餐，即可在升级后 3 个工作日内获赠 10,000 bonus Kiro credits，赠送额度有效期至 2027 年 1 月 31 日 23:59:59 UTC。需特别注意：官方条款明确排除了中国大陆、香港、新加坡、法德等地区居民。",
+      "value": "升级付费档额外获赠 10,000 bonus Kiro credits（有效期至 2027-01-31 UTC）",
+      "deadline": "2026-12-31 23:59:59 UTC（北京时间 2027-01-01 07:59:59）前升级；赠送额度 2027-01-31 23:59:59 UTC 过期",
+      "cost": "需付费订阅任意 Kiro 付费套餐（非零成本）",
+      "difficulty": 3,
+      "threshold": "年满 18 周岁、当前为 Kiro Free 档的新老用户；居住地须在合格地区内（明确排除中国大陆、香港、新加坡、法国、德国、澳大利亚、巴西等）",
+      "time": "约 5–10 分钟升级，额度 3 个工作日内到账",
+      "fit": "身处合规海外地区（如美国、日本、加拿大等）且本来就计划付费使用 Kiro AI IDE 的开发者",
+      "why": "10,000 bonus credits 在 1 月内能大幅放大单月付费档的可用量，适合本来就有付费刚需且位于支持地区的开发者。",
+      "steps": [
+        "先完整阅读 Kiro 官方假日条款页，确认本人居住地不在排除名单内",
+        "登录 Kiro Free 账号，在 2026-12-31 23:59:59 UTC 前升级至付费套餐",
+        "等待最多 3 个工作日确认 10,000 bonus Kiro credits 到账",
+        "在 2027-01-31 23:59:59 UTC 过期前消耗完毕，并按需决定后续是否续订"
+      ],
+      "claim_howto": "在活动窗口内将 Kiro Free 账号升级为付费计划，无需填码，3 个工作日内自动发放",
+      "risk": "不承诺一定获批或到账；官方条款白纸黑字排除中国大陆、香港、新加坡等多地居民，请勿伪造居住地或使用违规支付方式规避地区限制；需先付费订阅，切记管理自动续费。",
+      "risk_level": "中",
+      "reason": "官方条款页完整透明，额度可观，但有明确地区排除与付费前提，适合按合规条件精准筛选。",
+      "tags": [
+        "Kiro",
+        "AWS",
+        "AI编程",
+        "10000积分",
+        "假日促销"
+      ],
+      "sources": [
+        {
+          "title": "Holiday promotional offer terms & conditions 2026 | Kiro",
+          "url": "https://kiro.dev/2026/holiday-terms/",
+          "publisher": "Kiro 官方文档",
+          "published": "2026-12-21",
+          "kind": "official",
+          "checked": "2026-12-25"
+        }
+      ],
+      "source_url": "https://kiro.dev/2026/holiday-terms/"
+    },
+    {
+      "rank": 5,
+      "name": "Sybil 开放模型 API：2027 年 1 月 1 日前全模型免费推理（OpenAI 兼容，免绑卡）",
+      "type": "Token福利",
+      "provider": "Sybil",
+      "region": "全球",
+      "origin": "非官方",
+      "summary": "2026年12月25日核验，由 X 博主 @Harry_Atomi 在 12月24日羊毛汇总中分享线索，并已对照 Sybil 官方文档（docs.sybil.com/guides/getting-started 与 guides/billing）交叉证实：2027 年 1 月 1 日前，Sybil 的聊天与 OpenAI 兼容 API（base URL：https://api.hub.sybil.com/v1）所有开源权重模型推理均免费，邮箱或 Google 注册生成 API Key 即可调用、不扣积分。官方文档同时提示：2027-01-01 起转为按 Token 收费，且免费活动期间的未付费请求可能被留存。",
+      "value": "2027-01-01 前全站开源权重模型免费推理（含聊天与 OpenAI 兼容 API）",
+      "deadline": "2027-01-01（2027 年 1 月 1 日起开始按量与付费计划计费，官方未标明具体时区）",
+      "cost": "$0（无需绑卡）",
+      "difficulty": 2,
+      "threshold": "需用邮箱或 Google 账号注册 sybil.com 并创建 API Key；适合会改 OpenAI SDK base URL 的开发者",
+      "time": "约 3–5 分钟注册并测试连通",
+      "fit": "年底需要临时跑开源模型批测、脚本实验或工具原型验证的开发者，以及整理「免绑卡 OpenAI 兼容 API 接入清单」的方案素材创作者",
+      "why": "OpenAI SDK 零代码改造成本（只换 base URL、Key 和 model ID），免绑卡且全模型免费到元旦。",
+      "steps": [
+        "访问 sybil.com，使用邮箱或 Google 账号完成注册",
+        "进入 API keys 页面新建并复制 API Key（仅展示一次，妥善保存在服务端环境变量）",
+        "将现有 OpenAI SDK 或客户端的 base URL 设为 https://api.hub.sybil.com/v1",
+        "在 2027-01-01 前仅用于非敏感测试任务，并在 1 月 1 日前及时切换或吊销 Key 避免后续计费"
+      ],
+      "claim_howto": "在 sybil.com 注册后创建 API Key，直接调用 https://api.hub.sybil.com/v1 即可免扣积分",
+      "risk": "不承诺免费额度无上限或零限流；Sybil 官方账单文档明示「免费促销期间未付费请求可能被存储」，严禁上传公司商业代码、客户数据或个人隐私；2027-01-01 起恢复收费，注意提前下线。",
+      "risk_level": "中",
+      "reason": "X 博主线索与 Sybil 官方文档完全一致，接入极快，趁最后 7 天适合跑公开数据或原型验证。",
+      "tags": [
+        "Sybil",
+        "免费API",
+        "OpenAI兼容",
+        "免绑卡",
+        "开源模型"
+      ],
+      "sources": [
+        {
+          "title": "12月24日 AI 羊毛速览提及 Sybil 免费 API（@Harry_Atomi）",
+          "url": "https://x.com/Harry_Atomi/status/2136004495427379344",
+          "publisher": "X 博主 @Harry_Atomi",
+          "published": "2026-12-24",
+          "kind": "community",
+          "checked": "2026-12-25"
+        },
+        {
+          "title": "Getting Started — Inference is free until January 1, 2027 | Sybil Docs",
+          "url": "https://docs.sybil.com/guides/getting-started",
+          "publisher": "Sybil 官方文档",
+          "published": "2026-12-24",
+          "kind": "official",
+          "checked": "2026-12-25"
+        },
+        {
+          "title": "Billing & Credits | Sybil Docs",
+          "url": "https://docs.sybil.com/guides/billing",
+          "publisher": "Sybil 官方文档",
+          "published": "2026-12-24",
+          "kind": "official",
+          "checked": "2026-12-25"
+        }
+      ],
+      "source_url": "https://x.com/Harry_Atomi/status/2136004495427379344"
+    },
+    {
+      "rank": 6,
+      "name": "Munito AI：$0 免费 API 档（免绑卡、手机验证即享每日按模型免费 Token 额度）",
+      "type": "免费额度",
+      "provider": "Munito AI",
+      "region": "海外",
+      "origin": "非官方",
+      "summary": "2026年12月25日核验，由 X 博主 @ThrexeLOfficial 与 @ZionL54543 于 12月24日公开分享线索，并已对照 Munito AI 官方定价页（munito.ai/pricing）与限流文档（docs.munito.ai/rate-limits）交叉验证：Munito AI 提供常设 $0 Free 推理档位，无需绑定信用卡，完成手机号验证即可在空闲算力（spare capacity）上按组织与模型享受每日免费额度（博主实测含 DeepSeek V4.1 Flash、GLM-5.3 Flash 等开源模型，具体日限额以响应头 x-ratelimit-* 与控制台为准）。",
+      "value": "$0 常设免费推理 API 档，按模型每日重置免费额度（免绑卡）",
+      "deadline": "常设免费档，官方未设截止日期（规则与限额可能随时调整）",
+      "cost": "$0（需验证手机号，免信用卡）",
+      "difficulty": 2,
+      "threshold": "需注册 Munito AI 并通过手机号验证；免费档走空闲算力，不提供 SLA 保障",
+      "time": "约 5 分钟注册、验证手机号并生成 Key",
+      "fit": "需要低成本备用开源模型推理接口的独立开发者与 Agent 自动化测试用户，以及整理「免绑卡免费推理 API 对比表」的方案素材创作者",
+      "why": "无需绑卡即可获得按日刷新的开源模型免费推理额度，适合作为个人脚本与非关键 Agent 任务的兜底通道。",
+      "steps": [
+        "访问 munito.ai/pricing 查看 Free 档位说明并点击 Start free 注册",
+        "按引导完成手机号验证并创建组织与 API Key",
+        "查阅 docs.munito.ai/pricing 确认目标开源模型 ID 与上下文规格",
+        "发起测试请求，通过响应头 x-ratelimit-* 观察当前组织与模型的实时配额与限流"
+      ],
+      "claim_howto": "在 munito.ai 注册并完成手机号验证即可启用 $0 Free 档位",
+      "risk": "不承诺博主所述每日百万级额度在所有账号与高峰期均稳定可用；官方明确免费档运行在 spare capacity（空闲算力）上且可能出现 429/503 或账号限额调整，不适合生产核心业务。",
+      "risk_level": "低",
+      "reason": "X 社区双博主分享且官方文档确认 $0 免费档免绑卡、每日按模型限额，适合作为低成本开发测试备选。",
+      "tags": [
+        "Munito AI",
+        "免费API",
+        "免绑卡",
+        "DeepSeek",
+        "开源推理"
+      ],
+      "sources": [
+        {
+          "title": "Munito AI $0 free API tier 分享（@ThrexeLOfficial）",
+          "url": "https://x.com/ThrexeLOfficial/status/2136102105073279127",
+          "publisher": "X 博主 @ThrexeLOfficial",
+          "published": "2026-12-24",
+          "kind": "community",
+          "checked": "2026-12-25"
+        },
+        {
+          "title": "Pricing — Free $0 tier | Munito AI",
+          "url": "https://munito.ai/pricing",
+          "publisher": "Munito AI 官网",
+          "published": "2026-12-01",
+          "kind": "official",
+          "checked": "2026-12-25"
+        },
+        {
+          "title": "API rate limits, 429 and 503 | Munito AI Docs",
+          "url": "https://docs.munito.ai/rate-limits",
+          "publisher": "Munito AI 官方文档",
+          "published": "2026-12-01",
+          "kind": "official",
+          "checked": "2026-12-25"
+        }
+      ],
+      "source_url": "https://x.com/ThrexeLOfficial/status/2136102105073279127"
+    },
+    {
+      "rank": 7,
+      "name": "OpenHands Cloud × micro1：申请领取 $100 免费 AI 编程 Agent 额度（须共享交互数据用于训练）",
+      "type": "免费额度",
+      "provider": "OpenHands（联合 micro1）",
+      "region": "全球",
+      "origin": "官方",
+      "summary": "2026年12月25日核验，OpenHands 官网活动页（openhands.dev/freetokens）开放「$100 Free OpenHands Credits」申请：与 micro1 合作推进真实软件工程模型训练，开发者提交申请并通过审核后可获得 $100 OpenHands Cloud 编程 Agent 额度。关键前提：参与者在开发过程中产生的 Agent 交互数据将共享给 micro1 用于 AI 模型训练，因此仅适合开源项目、个人练手或公开测试仓库。",
+      "value": "审核通过后可获 $100 OpenHands Cloud AI 编程 Agent 额度",
+      "deadline": "官方未公布具体截止日期，名额与审批随时可能收紧",
+      "cost": "$0（以贡献 Agent 交互训练数据为交换条件）",
+      "difficulty": 3,
+      "threshold": "需提交申请表说明背景与用途并等待审核通过；必须接受交互数据共享给 micro1 用于模型训练",
+      "time": "约 5 分钟填表，等待官方审核结果",
+      "fit": "维护开源项目、个人非涉密 side project 且想免费深度试用云端编程 Agent 的开发者",
+      "why": "单人 $100 云端编程 Agent 额度诚意足，只要严格隔离到公开/开源仓库使用，即可零现金跑通云端编程工作流。",
+      "steps": [
+        "访问官方活动页 https://www.openhands.dev/freetokens 并通读数据共享与项目条款",
+        "如实填写申请表单（个人背景与计划用 OpenHands 处理的开发任务）",
+        "等待官方审批邮件与 $100 OpenHands Cloud 额度到账通知",
+        "仅在完全公开、不含密钥与商业机密的开源或练手仓库中使用该额度"
+      ],
+      "claim_howto": "在 https://www.openhands.dev/freetokens 提交申请表，审核通过后发放 $100 额度",
+      "risk": "不承诺申请一定通过或立刻到账；官方明确说明 Agent 交互数据会共享给 micro1 用于 AI 模型训练，严禁用于公司私有代码、客户项目或含 API Key/隐私数据的仓库。",
+      "risk_level": "中",
+      "reason": "官方页面明确开放 $100 云端编程额度，风控边界清晰（只跑开源/非涉密项目），适合有云端 Agent 需求的开发者。",
+      "tags": [
+        "OpenHands",
+        "AI编程",
+        "100美元额度",
+        "云端Agent",
+        "开源项目"
+      ],
+      "sources": [
+        {
+          "title": "Get $100 in Free OpenHands Credits | OpenHands",
+          "url": "https://www.openhands.dev/freetokens",
+          "publisher": "OpenHands 官网",
+          "published": "2026-12-24",
+          "kind": "official",
+          "checked": "2026-12-25"
+        }
+      ],
+      "source_url": "https://www.openhands.dev/freetokens"
+    }
+  ]
+}
