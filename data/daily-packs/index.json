@@ -1,8 +1,16 @@
 {
-  "updated": "2026-12-12T09:40:00+08:00",
+  "updated": "2026-12-26T09:38:00+08:00",
   "start_date": "2026-10-28",
-  "count": 10,
+  "count": 11,
   "packs": [
+    {
+      "date": "2026-12-26",
+      "title": "周末执行包｜闲鱼公众号排版首条上架（不换新项目）",
+      "updated": "2026-12-26T09:38:00+08:00",
+      "path": "data/daily-packs/2026-12-26/",
+      "manifest": "data/daily-packs/2026-12-26/manifest.json",
+      "file_count": 7
+    },
     {
       "date": "2026-12-12",
       "title": "周末执行包｜闲鱼公众号排版首条上架（不换新项目）",
