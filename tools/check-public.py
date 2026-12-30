@@ -1488,7 +1488,7 @@ def check_tracking(browser, base):
         single=download()[root]
         p.click('[data-layout=multi]')
         pages=download()
-        assert len(pages)==11
+        assert len(pages)==13
         assert all(('google_public_verification_token' in body)==(url==root) for url,body in pages.items())
         assert all('G-ABC1234567' in body and 'REPORT_REFRESH_TOKEN' not in body for body in pages.values())
         t=ctx.new_page()
@@ -1543,7 +1543,7 @@ def check_tracking(browser, base):
                                 ('stacked-discount-calculator','discount','#price'),('countdown-timer','timer',''),
                                 ('qr-code-generator','qr',''),('unix-timestamp-converter','timestamp',''),
                                 ('image-compressor','compress',''),('image-converter','convert',''),
-                                ('image-resizer','resize','')]:
+                                ('image-resizer','resize',''),('image-cropper','crop',''),('rotate-image','rotate','')]:
             t.goto(root+slug+'/?SENSITIVE=true')
             assert not events()
             if field:
@@ -1566,7 +1566,7 @@ def check_tracking(browser, base):
                 t.click('#process')
                 expect(t.locator('#preview')).to_be_visible()
             assert events()==['tool_use_'+name],(name,events())
-            if name in ('compress','convert','resize'):
+            if name in ('compress','convert','resize','crop','rotate'):
                 with t.expect_download() as saved:
                     t.click('#download')
                 assert saved.value.path().stat().st_size > 0
@@ -1578,7 +1578,10 @@ def check_tracking(browser, base):
                 expect(t.locator('#download')).to_be_hidden()
                 assert events()==['tool_use_'+name, 'tool_download_'+name]
                 t.set_input_files('#file',{'name':'SENSITIVE.png','mimeType':'image/png','buffer':b'broken'})
-                t.click('#process')
+                if name in ('crop','rotate'):
+                    expect(t.locator('#process')).to_be_disabled()
+                else:
+                    t.click('#process')
                 expect(t.locator('#error')).not_to_be_empty()
                 assert events()==['tool_use_'+name, 'tool_download_'+name]
             assert t.evaluate('document.documentElement.scrollWidth<=innerWidth')
@@ -1592,7 +1595,7 @@ def check_tracking(browser, base):
             t.click('[data-decline]')
         assert t.evaluate('!window.dataLayer')
         assert not errors,errors
-    print('通过：静态与多页 Google 配置、同意与撤回、10 个工具成功事件、错误输入与敏感内容排除',flush=True)
+    print('通过：静态与多页 Google 配置、同意与撤回、12 个工具成功事件、错误输入与敏感内容排除',flush=True)
 
 
 def check_operations(browser, base):
@@ -2408,7 +2411,7 @@ def check_multi_page(browser, base):
         with p.expect_download() as draft:
             p.click('#kit-dl')
         with TemporaryDirectory() as tmp, ZipFile(draft.value.path()) as z:
-            assert len(z.namelist()) == 11
+            assert len(z.namelist()) == 13
             assert all('name="robots" content="noindex"' in z.read(f).decode() and 'rel="canonical"' not in z.read(f).decode() for f in z.namelist())
             z.extractall(tmp)
             local = ctx.new_page()
@@ -2419,7 +2422,7 @@ def check_multi_page(browser, base):
             local.click('.related a[href="../make-qr/index.html"]')
             expect(local.locator('h1')).to_have_text('QR Maker')
             local.click('.tool-switch a')
-            expect(local.locator('.tile')).to_have_count(10)
+            expect(local.locator('.tile')).to_have_count(12)
             local.close()
         url = 'https://my-site.org/Tools/'
         p.fill('#kit-domain',url)
@@ -2438,7 +2441,7 @@ def check_multi_page(browser, base):
             expect(row.locator('[data-issue]')).not_to_be_empty()
             expect(p.locator('#kit-dl')).to_have_text('下载离线草稿 ZIP')
             paths = p.evaluate('QuestTools.files(QuestApp.get().kit).map(f=>f.name)')
-            assert len(paths) == len(set(paths)) == 11 and all('..' not in path for path in paths)
+            assert len(paths) == len(set(paths)) == 13 and all('..' not in path for path in paths)
         slug.fill('tidy-json')
         row.locator('[data-seo=title]').fill('Daily Helpers · Pocket & Co.')
         p.locator('.release-fixes button').first.click()
@@ -2476,17 +2479,17 @@ def check_multi_page(browser, base):
         preview.locator('#format').click()
         expect(preview.locator('#answer')).to_have_text('Valid JSON')
         preview.locator('.brand').click()
-        expect(preview.locator('.tile')).to_have_count(10)
+        expect(preview.locator('.tile')).to_have_count(12)
         p.locator('.site-preview-picker').select_option('word-counter/index.html')
         expect(preview.locator('#text')).to_be_visible()
         p.click('#modal-root .rank-detail-close')
         with p.expect_download() as dl:
             p.click('#kit-dl')
         with TemporaryDirectory() as tmp, ZipFile(dl.value.path()) as z:
-            assert z.testzip() is None and len(z.namelist()) == 13
+            assert z.testzip() is None and len(z.namelist()) == 15
             pages = [f for f in z.namelist() if f.endswith('.html')]
             locs = [n.text for n in ElementTree.fromstring(z.read('sitemap.xml')).findall('.//{*}loc')]
-            assert len(locs) == len(set(locs)) == 11 and locs == [url+f[:-10] for f in pages]
+            assert len(locs) == len(set(locs)) == 13 and locs == [url+f[:-10] for f in pages]
             assert 'Sitemap: '+url+'sitemap.xml' in z.read('robots.txt').decode()
             assert 'qrcode-generator 2.0.4' not in z.read('index.html').decode()
             z.extractall(Path(tmp)/'Tools')
@@ -2511,7 +2514,7 @@ def check_multi_page(browser, base):
                             assert set(links) <= {urljoin(root,f[:-10]) for f in pages},(path,links)
                             assert urljoin(root,'tidy-json/') in links
                             if path == 'index.html':
-                                expect(tab.locator('.tile')).to_have_count(10)
+                                expect(tab.locator('.tile')).to_have_count(12)
                             else:
                                 expect(tab.locator('article')).to_have_count(1)
                                 assert root in links
@@ -2536,7 +2539,7 @@ def check_multi_page(browser, base):
                                 if path == 'image-compressor/index.html':
                                     assert related[0] == root+'image-converter/'
                             assert tab.evaluate('document.documentElement.scrollWidth <= innerWidth'),path
-                        assert len(titles) == len(descriptions) == 11 and title in titles and desc in descriptions
+                        assert len(titles) == len(descriptions) == 13 and title in titles and desc in descriptions
                     tab = ctx.new_page()
                     tab.goto(root+'#tool-json')
                     expect(tab).to_have_url(root+'tidy-json/')
@@ -2591,7 +2594,7 @@ def check_multi_page(browser, base):
         assert 'FAQPage' not in frame.locator('script[type="application/ld+json"]').text_content()
         expect(p.locator('#project-zip')).to_have_text('下载上线 ZIP')
         assert not errors,errors
-    print('通过：多页面上线包、无脚本抓取、11 个独立 SEO 页面、路径校验、旧链接与三处预览',flush=True)
+    print('通过：多页面上线包、无脚本抓取、13 个独立 SEO 页面、路径校验、旧链接与三处预览',flush=True)
 
 
 def check_toolbox(browser, base):
@@ -2683,7 +2686,7 @@ def check_toolbox(browser, base):
             site.goto(f.as_uri())
             expect(site.locator('link[rel=canonical]')).to_have_attribute('href','https://my-site.org/Pocket/')
             expect(site.locator('meta[name=theme-color]')).to_have_attribute('content','#3d4fa6')
-            expect(site.locator('.tile')).to_have_count(10)
+            expect(site.locator('.tile')).to_have_count(12)
             expect(site.locator('nav a').last).to_have_attribute('href','https://my-site.org/more?x=1&y=2')
             assert site.evaluate("document.querySelector('.brand img').naturalWidth === 96")
             assert site.evaluate("new Set([...document.querySelectorAll('[id]')].map(e=>e.id)).size === document.querySelectorAll('[id]').length")
@@ -2696,7 +2699,7 @@ def check_toolbox(browser, base):
             site.fill('#words-text','one two three')
             expect(site.locator('#words-answer')).to_have_text('3')
             picker = site.locator('.tool-switch select')
-            for name in ('json','compress','convert','resize','percent','timestamp','qr','timer','discount'):
+            for name in ('json','compress','convert','resize','crop','rotate','percent','timestamp','qr','timer','discount'):
                 picker.select_option('#tool-'+name)
                 expect(site.locator('#tool-'+name)).to_be_visible()
                 assert site.evaluate('document.documentElement.scrollWidth <= innerWidth'),name
@@ -2743,7 +2746,7 @@ def check_toolbox(browser, base):
         expect(p.locator('[name=intro]')).to_have_value('Keep old copy')
         assert p.evaluate("QuestApp.get().kit.design.brand") == 'Pocket & Co.'
         assert not errors,errors
-    print('通过：工具箱组合、排序、改名、Logo、配色与导航、十工具独立运行、历史与草稿兼容',flush=True)
+    print('通过：工具箱组合、排序、改名、Logo、配色与导航、十二工具独立运行、历史与草稿兼容',flush=True)
 
 
 def check_tool_sites(browser, base):
@@ -2759,7 +2762,7 @@ def check_tool_sites(browser, base):
         page.on('pageerror', lambda e: errors.append(str(e)))
         page.goto(base+'app.html#war-kit')
         expect(page.locator('#kit-tpl-words')).to_be_checked()
-        expect(page.locator('[name=kit-template]')).to_have_count(14)
+        expect(page.locator('[name=kit-template]')).to_have_count(16)
         expect(page.locator('#kit-advanced')).not_to_have_attribute('open','')
         expect(page.locator('#kit-preview')).to_be_hidden()
         expect(page.locator('#kit-dl')).to_be_visible()
@@ -2816,7 +2819,7 @@ def check_tool_sites(browser, base):
         site.on('pageerror', lambda e: errors.append(str(e)))
         requests = []
         site.on('request', lambda request: requests.append(request.url) if request.url.startswith('http') else None)
-        for name in ['discount','words','percent','compress','convert','resize','json','qr','timestamp','timer']:
+        for name in ['discount','words','percent','compress','convert','resize','crop','rotate','json','qr','timestamp','timer']:
             page.locator('#kit-tpl-'+name).check()
             expect(button).to_have_text('下载上线 ZIP')
             expect(page.locator('#kit-publish')).to_be_visible()
@@ -2870,7 +2873,7 @@ def check_tool_sites(browser, base):
                     expect(answer).to_have_text('25%')
                     site.click('#swap')
                     expect(answer).to_have_text('-20%')
-                elif name in ('compress','convert','resize'):
+                elif name in ('compress','convert','resize','crop','rotate'):
                     import base64
                     # A 640 x 360 source with an alpha region and high-frequency detail.
                     source = site.evaluate("""() => {
@@ -2889,6 +2892,8 @@ def check_tool_sites(browser, base):
                         site.fill('#limit','320')
                         site.fill('#quality','68')
                     else:
+                        if name in ('crop','rotate'):
+                            expect(site.locator('#stage')).to_be_visible()
                         if name == 'resize':
                             site.fill('#width','320')
                             site.fill('#height','320')
@@ -2903,7 +2908,8 @@ def check_tool_sites(browser, base):
                         expect(site.locator('#stats')).to_contain_text('320 × 180')
                     else:
                         assert result[8:12] == b'WEBP'
-                        expect(site.locator('#stats')).to_contain_text('320 × 320' if name == 'resize' else '640 × 360')
+                        dims={'resize':[320,320],'crop':[288,288],'rotate':[360,640],'convert':[640,360]}[name]
+                        expect(site.locator('#stats')).to_contain_text(' × '.join(map(str,dims)))
                     decoded = site.evaluate("""async () => {
                       const img = document.querySelector('#preview');
                       await img.decode();
@@ -2925,7 +2931,23 @@ def check_tool_sites(browser, base):
                         expect(site.locator('#download')).to_be_hidden()
                         site.fill('#target','')
                     else:
-                        assert decoded[:2] == ([320,320] if name == 'resize' else [640,360]) and decoded[-1] == 0,decoded
+                        assert decoded[:2] == dims and decoded[-1] == (255 if name == 'crop' else 0),decoded
+                        if name in ('crop','rotate'):
+                            if name=='crop':
+                                site.fill('#horizontal','0')
+                            else:
+                                site.select_option('#turn','0')
+                                site.select_option('#flip','horizontal')
+                            expect(site.locator('#download')).to_be_hidden()
+                            site.click('#process')
+                            expect(site.locator('#preview')).to_be_visible()
+                            alpha=site.evaluate('''async () => {
+                                const img=document.getElementById('preview'); await img.decode();
+                                const ctx=document.createElement('canvas').getContext('2d');
+                                ctx.drawImage(img,0,0);
+                                return ctx.getImageData(0,0,1,1).data[3];
+                            }''')
+                            assert alpha==(0 if name=='crop' else 255)
                         if name == 'resize':
                             site.select_option('#framing','crop')
                             expect(site.locator('#download')).to_be_hidden()
@@ -2948,7 +2970,10 @@ def check_tool_sites(browser, base):
                             site.click('#download')
                         assert png.value.path().read_bytes().startswith(b'\x89PNG')
                     site.set_input_files('#file', {'name':'bad.png','mimeType':'image/png','buffer':b'broken image'})
-                    site.click('#process')
+                    if name in ('crop','rotate'):
+                        expect(site.locator('#process')).to_be_disabled()
+                    else:
+                        site.click('#process')
                     expect(site.locator('#error')).to_contain_text('Cannot read')
                     expect(site.locator('#download')).to_be_hidden()
                 elif name == 'json':
@@ -3048,7 +3073,7 @@ def check_tool_sites(browser, base):
         assert page.evaluate('QuestApp.get().sites.items[0].kw') == 'old topic'
         assert page.evaluate('QuestApp.get().kit.template') == 'timer'
     assert not errors,errors
-    print('通过：10 个工具站 ZIP 离线运行、双入口交互、部署校验、旧模板切换与存档隔离', flush=True)
+    print('通过：12 个工具站 ZIP 离线运行、双入口交互、部署校验、旧模板切换与存档隔离', flush=True)
 
 
 def check_core_flow(browser, base):

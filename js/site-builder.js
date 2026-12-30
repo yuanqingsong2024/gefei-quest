@@ -12,15 +12,19 @@
   // A fresh project never inherits a different site's domain, advertising or billing.
   function imageStarter() {
     return {
-      template:'toolbox', pageMode:'multi', toolIds:['compress','convert','resize'],
-      keyword:'Compress, convert & resize images',
-      intro:'Free tools for JPG, PNG and WebP. Set a file size limit, switch formats or resize images in pixels. Everything runs in your browser without uploading your photos.',
+      template:'toolbox', pageMode:'multi', toolIds:['compress','convert','resize','crop','rotate'],
+      keyword:'Free online image tools',
+      intro:'Compress, convert, resize, crop or rotate JPG, PNG and WebP images in your browser. No uploads or sign-up. Follow a step-by-step guide or pick a tool below.',
       design:{brand:'Pixel Ferry',color:'#2851bc',imageStudio:true,links:[
         {label:'Compress',href:'#tool-compress'}, {label:'Convert',href:'#tool-convert'}, {label:'Resize',href:'#tool-resize'},
-        {label:'Privacy',href:'#privacy'}
+        {label:'Crop',href:'#tool-crop'}, {label:'Rotate',href:'#tool-rotate'}, {label:'Privacy',href:'#privacy'}
       ]},
-      toolLabels:{compress:'Image compressor',convert:'Image converter',resize:'Image resizer'},
+      toolLabels:{compress:'Image compressor',convert:'Image converter',resize:'Image resizer',crop:'Image cropper',rotate:'Rotate & flip'},
       pageSeo:{
+        crop:{suggestion:'Crop Images Online to Square, Portrait or 16:9',
+          desc:'Crop a JPG, PNG or WebP online without uploading. Choose a square, 4:5, 9:16 or 16:9 frame, move it over your subject and download the result.'},
+        rotate:{suggestion:'Rotate or Flip Images Online',
+          desc:'Turn JPG, PNG and WebP photos by 90, 180 or 270 degrees. Mirror a photo horizontally or flip it vertically, then download it in your browser.'},
         compress:{suggestion:'Compress Images to a Target Size in KB',
           desc:'Compress JPG, PNG or WebP to a target such as 100 KB, 200 KB or 1 MB. Adjust quality and dimensions, then download a JPEG or WebP without uploading.'},
         resize:{suggestion:'Resize Images Online in Pixels Without Cropping',
@@ -29,6 +33,16 @@
           desc:'Switch between PNG, JPEG and WebP in your browser. Keep the original dimensions, preview the result and download a new file without uploading your image.'}
       },
       toolContent:{
+        crop:{faq:[
+          {question:'How can I crop a photo for a profile picture?',answer:'Choose Square and drag the frame over your face. Leave a margin around the edges in case the app displays the picture in a circle.'},
+          {question:'Can I crop without resizing?',answer:'Yes. Cropping keeps the source pixels inside the selection. Check the output dimensions under the frame. Choose PNG to avoid another lossy JPEG encode.'},
+          {question:'Why is a position slider disabled?',answer:'At full size a frame may already span the width or height. Reduce the frame size to move it along that axis.'}
+        ]},
+        rotate:{faq:[
+          {question:'How do I fix a sideways phone photo?',answer:'Check the preview first. Choose the quarter turn that makes the subject upright. The downloaded image has the rotation applied to its pixels.'},
+          {question:'How do I mirror an image without rotating it?',answer:'Select No rotation and Horizontal mirror. Check lettering in the preview, since mirroring reverses text too.'},
+          {question:'Can I keep a transparent background?',answer:'Choose PNG or WebP. JPEG fills transparent pixels with white. Only a single still frame is exported.'}
+        ]},
         compress:{
           guide:'Choose a JPEG, PNG or WebP file up to 25 MB. Pick WebP for transparency or JPEG for a photo on a white background.\nStart at 78% quality. For an upload limit, enter a target in KB. The compressor lowers quality first, then reduces dimensions if needed. Leave the target blank for manual control.\nPress Compress image. Compare the preview and file sizes. Lower the quality or edge length if needed, then download your copy.',
           faq:[
@@ -77,7 +91,7 @@
   const publicLink = href => external(href) && publicHost(new URL(href).hostname);
   const slugs = {
     words:'word-counter', discount:'stacked-discount-calculator', percent:'percentage-calculator',
-    timer:'countdown-timer', compress:'image-compressor', convert:'image-converter', resize:'image-resizer',
+    timer:'countdown-timer', compress:'image-compressor', convert:'image-converter', resize:'image-resizer', crop:'image-cropper', rotate:'rotate-image',
     json:'json-formatter', qr:'qr-code-generator', timestamp:'unix-timestamp-converter'
   };
   function pageSettings(kit, items, brand) {
@@ -109,7 +123,7 @@
   }
   const affinity = {
     words:['timer','qr','json'], timer:['words','timestamp'], discount:['percent'], percent:['discount'],
-    compress:['convert','resize','qr'], convert:['compress','resize','qr'], resize:['compress','convert'], qr:['convert','compress','words'],
+    compress:['convert','resize','qr'], convert:['compress','resize','qr'], resize:['compress','crop','convert'], crop:['resize','rotate','compress'], rotate:['crop','convert','resize'], qr:['convert','compress','words'],
     json:['timestamp','words','qr'], timestamp:['json','timer']
   };
   const maxFaq = 10;
@@ -197,9 +211,11 @@
     const error=badMeasurement?'请核对 Google Analytics 的 G- 衡量 ID':
       config.gsc===true && !/^[a-zA-Z0-9_-]{10,150}$/.test(verification)?'请填写 Search Console 验证标签的 content 值':'';
     const analytics={measurement,verification,error,field:badMeasurement?'measurement':'verification'};
-    const imageStudio = spec.imageStudio === true && paged && ids.every(id=>['compress','convert','resize'].includes(id)) &&
+    const imageStudio = spec.imageStudio === true && paged && ids.every(id=>['compress','convert','resize','crop','rotate'].includes(id)) &&
       ids.includes('compress') && ids.includes('convert');
-    return {brand,logo,color,items,links,targets,ids,multi,paged,offers,analytics,imageStudio};
+    const guides = imageStudio ? global.QuestSiteTemplates.imageGuides.filter(guide =>
+      ids.includes(guide.tool) && !items.some(item => item.seo.path===guide.path)) : [];
+    return {brand,logo,color,items,links,targets,ids,multi,paged,offers,analytics,imageStudio,guides};
   }
 
   function syncSeo(root, kit) {

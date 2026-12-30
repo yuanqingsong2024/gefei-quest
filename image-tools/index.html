@@ -3,16 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Compress, convert &amp; resize images · Pixel Ferry</title>
-<meta name="description" content="Free tools for JPG, PNG and WebP. Set a file size limit, switch formats or resize images in pixels. Everything runs in your browser without uploading your photos.">
+<title>Free online image tools · Pixel Ferry</title>
+<meta name="description" content="Compress, convert, resize, crop or rotate JPG, PNG and WebP images in your browser. No uploads or sign-up. Follow a step-by-step guide or pick a tool below.">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Compress, convert &amp; resize images · Pixel Ferry">
-<meta property="og:description" content="Free tools for JPG, PNG and WebP. Set a file size limit, switch formats or resize images in pixels. Everything runs in your browser without uploading your photos.">
+<meta property="og:title" content="Free online image tools · Pixel Ferry">
+<meta property="og:description" content="Compress, convert, resize, crop or rotate JPG, PNG and WebP images in your browser. No uploads or sign-up. Follow a step-by-step guide or pick a tool below.">
 <meta name="theme-color" content="#2851bc">
 
 <link rel="canonical" href="https://yuanqingsong2024.github.io/gefei-quest/image-tools/">
 <meta property="og:url" content="https://yuanqingsong2024.github.io/gefei-quest/image-tools/">
-<meta name="google-site-verification" content="Okzbjapr9NEw85mDie6jycbBUwWVvhDko8Sxka9JXgM"><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"CollectionPage","name":"Compress, convert & resize images · Pixel Ferry","url":"https://yuanqingsong2024.github.io/gefei-quest/image-tools/","description":"Free tools for JPG, PNG and WebP. Set a file size limit, switch formats or resize images in pixels. Everything runs in your browser without uploading your photos.","inLanguage":"en","mainEntity":{"@type":"ItemList","numberOfItems":3,"itemListElement":[{"@type":"ListItem","position":1,"name":"Image compressor","url":"https://yuanqingsong2024.github.io/gefei-quest/image-tools/image-compressor/"},{"@type":"ListItem","position":2,"name":"Image converter","url":"https://yuanqingsong2024.github.io/gefei-quest/image-tools/image-converter/"},{"@type":"ListItem","position":3,"name":"Image resizer","url":"https://yuanqingsong2024.github.io/gefei-quest/image-tools/image-resizer/"}]}}]}</script>
+<meta name="google-site-verification" content="Okzbjapr9NEw85mDie6jycbBUwWVvhDko8Sxka9JXgM"><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"CollectionPage","name":"Free online image tools · Pixel Ferry","url":"https://yuanqingsong2024.github.io/gefei-quest/image-tools/","description":"Compress, convert, resize, crop or rotate JPG, PNG and WebP images in your browser. No uploads or sign-up. Follow a step-by-step guide or pick a tool below.","inLanguage":"en","mainEntity":{"@type":"ItemList","numberOfItems":5,"itemListElement":[{"@type":"ListItem","position":1,"name":"Image compressor","url":"https://yuanqingsong2024.github.io/gefei-quest/image-tools/image-compressor/"},{"@type":"ListItem","position":2,"name":"Image converter","url":"https://yuanqingsong2024.github.io/gefei-quest/image-tools/image-converter/"},{"@type":"ListItem","position":3,"name":"Image resizer","url":"https://yuanqingsong2024.github.io/gefei-quest/image-tools/image-resizer/"},{"@type":"ListItem","position":4,"name":"Image cropper","url":"https://yuanqingsong2024.github.io/gefei-quest/image-tools/image-cropper/"},{"@type":"ListItem","position":5,"name":"Rotate & flip","url":"https://yuanqingsong2024.github.io/gefei-quest/image-tools/rotate-image/"}]}}]}</script>
 <style>
     *{box-sizing:border-box}
     body{margin:0;background:#f7f7f1;color:#173933;font:16px/1.55 system-ui,sans-serif;overflow-wrap:anywhere}
@@ -131,6 +131,23 @@
     .studio-art{width:100%;height:auto;display:block;background:#e4f1ff;color:#28539c;border-radius:12px}
     .tile[data-legacy="#tool-convert"] .studio-art{background:#fff0e4;color:#873842}
     .tile[data-legacy="#tool-resize"] .studio-art{background:#dcf5ed;color:#176f66}
+    .tile[data-legacy="#tool-crop"] .studio-art{background:#f1eaff;color:#65439a}
+    .tile[data-legacy="#tool-rotate"] .studio-art{background:#fff4d8;color:#985717}
+    .guide-links{display:block;border-top:1px solid #dbe1e9;margin:36px 0;padding-top:24px}
+    .guide-links div{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,350px),1fr));gap:0 28px}
+    .guide-links a{display:flex;justify-content:space-between;gap:12px;padding:15px 0;border-bottom:1px solid #dbe1e9;font-weight:600;text-decoration:none}
+    .guide-links a:hover{text-decoration:underline}
+    .lesson{max-width:70ch;line-height:1.7}
+    .lesson .example{background:var(--tint);border-left:4px solid var(--action);padding:18px 22px;margin:24px 0}
+    .lesson ol{padding-left:1.6em;margin:30px 0}
+    .lesson li{margin:22px 0}.lesson li::marker{font-weight:700;color:var(--action)}
+    .lesson h2{font-size:1.2rem;margin-bottom:6px}
+    .guide-open{display:inline-block;background:var(--action);color:white;padding:12px 18px;border-radius:10px;text-decoration:none;font-weight:650}
+    @media(min-width:940px){
+      .gallery:has(.tile:nth-child(5)){grid-template-columns:repeat(6,minmax(0,1fr))}
+      .gallery:has(.tile:nth-child(5)) .tile{grid-column:span 2}
+      .gallery:has(.tile:nth-child(5)) .tile:nth-child(n+4){grid-column:span 3}
+      .studio-art{height:140px}}
     .tile strong,.tile small{margin-left:12px;margin-right:12px}
     .tile strong{align-self:stretch;font-size:1.35rem;letter-spacing:-.035em}
     .tile strong:after{content:"→";float:right;color:var(--action)}
@@ -144,17 +161,21 @@
     .utility aside{background:var(--action)}
     .tool-switch.breadcrumb{font-size:.9rem}
     @media(max-width:620px){header{padding:14px 0;gap:12px}.brand{font-size:1.15rem}.brand span{width:30px;height:30px;border-radius:9px}
-    .gallery{gap:14px}.tile{padding:10px 10px 16px}.tile strong{margin-top:10px}.intro{font-size:1rem}
+    .gallery{gap:12px}.gallery:has(.tile:nth-child(5)) .tile{display:grid;grid-template-columns:28% 1fr;gap:2px 10px;align-items:center;padding:12px}
+    .gallery:has(.tile:nth-child(5)) .studio-art{grid-row:1/3;min-height:74px}
+    .gallery:has(.tile:nth-child(5)) .tile :is(strong,small){margin:0}
+    .gallery:has(.tile:nth-child(5)) .tile strong{font-size:1.1rem}
+    .tile{padding:10px 10px 16px}.tile strong{margin-top:10px}.intro{font-size:1rem}
     header nav{gap:14px;font-size:.84rem}.studio-art{max-height:134px}.controls{padding:10px}}
   </style>
 </head>
 <body id="top">
-<header><a class="brand" href="#tools"><span aria-hidden="true">P</span>Pixel Ferry</a><nav><a href="image-compressor/">Compress</a><a href="image-converter/">Convert</a><a href="image-resizer/">Resize</a><a href="#privacy">Privacy</a></nav></header>
+<header><a class="brand" href="#tools"><span aria-hidden="true">P</span>Pixel Ferry</a><nav><a href="image-compressor/">Compress</a><a href="image-converter/">Convert</a><a href="image-resizer/">Resize</a><a href="image-cropper/">Crop</a><a href="rotate-image/">Rotate</a><a href="#privacy">Privacy</a></nav></header>
 <aside id="analytics-choice" hidden aria-label="Optional analytics" style="max-width:900px;margin:1rem auto;padding:1rem;background:white;color:#163330;border:1px solid #cadad8;border-radius:12px">
       <strong>Allow optional analytics?</strong><p>Google Analytics uses cookies to count page views, successful tool uses, image download clicks and affiliate clicks. Tool input and results are excluded. You can change your choice in Privacy.</p>
       <button type="button" data-allow>Allow analytics</button> <button type="button" data-decline>Decline</button></aside><main>
 <noscript>Enable JavaScript to use these tools. All calculations run on your device.</noscript>
-<div id="tools"><h1 tabindex="-1">Compress, convert &amp; resize images</h1><p class="intro">Free tools for JPG, PNG and WebP. Set a file size limit, switch formats or resize images in pixels. Everything runs in your browser without uploading your photos.</p><div class="gallery"><a class="tile" href="image-compressor/" data-legacy="#tool-compress">
+<div id="tools"><h1 tabindex="-1">Free online image tools</h1><p class="intro">Compress, convert, resize, crop or rotate JPG, PNG and WebP images in your browser. No uploads or sign-up. Follow a step-by-step guide or pick a tool below.</p><div class="gallery"><a class="tile" href="image-compressor/" data-legacy="#tool-compress">
       <svg class="studio-art" aria-hidden="true" viewBox="0 0 390 160" fill="none">
       <g transform="translate(26 28)"><rect x="-5" y="-5" width="154" height="114" rx="8" fill="white"/><rect width="144" height="104" fill="#b8e0fd"/>
       <circle cx="98" cy="33" r="17" fill="#fff5bf"/>
@@ -199,13 +220,29 @@
       <path d="M97 52V12h43m110 0h43v40m0 56v40h-43m-110 0H97v-40" stroke="currentColor" stroke-width="4" stroke-linejoin="round"/>
       <path d="M65 80H15m14-14L15 80l14 14m296-14h50m-14-14 14 14-14 14" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
     </svg>
-      <strong>Image resizer</strong><small>Set pixel dimensions, add padding or crop.</small></a></div>
+      <strong>Image resizer</strong><small>Set pixel dimensions, add padding or crop.</small></a><a class="tile" href="image-cropper/" data-legacy="#tool-crop">
+      <svg class="studio-art" aria-hidden="true" viewBox="0 0 390 160" fill="none">
+        <g transform="translate(123 28) rotate(0 72 52)"><rect x="-5" y="-5" width="154" height="114" rx="8" fill="white"/><rect width="144" height="104" fill="#efe2ff"/>
+      <circle cx="98" cy="33" r="17" fill="#fff4ce"/>
+      <path d="M0 66L40 24L68 51L83 40L144 87V104H0Z" fill="#b794df"/>
+      <path d="M26 39L40 24L55 39L44 34L38 39L35 34Z" fill="#fff"/>
+      <path d="M0 55Q42 81 90 58T144 45V104H0Z" fill="#8966b9"/>
+      <path d="M0 76Q31 63 77 81T144 66V104H0Z" fill="#553581"/></g><path d="M156 8v125h132M103 30h132v122" stroke="white" stroke-width="9"/><path d="M156 8v125h132M103 30h132v122" stroke="currentColor" stroke-width="4"/></svg>
+      <strong>Image cropper</strong><small>Move the frame to keep the part you want.</small></a><a class="tile" href="rotate-image/" data-legacy="#tool-rotate">
+      <svg class="studio-art" aria-hidden="true" viewBox="0 0 390 160" fill="none">
+        <g transform="translate(123 28) rotate(12 72 52)"><rect x="-5" y="-5" width="154" height="114" rx="8" fill="white"/><rect width="144" height="104" fill="#ffe6ac"/>
+      <circle cx="98" cy="33" r="17" fill="#fffde8"/>
+      <path d="M0 66L40 24L68 51L83 40L144 87V104H0Z" fill="#e4aa58"/>
+      <path d="M26 39L40 24L55 39L44 34L38 39L35 34Z" fill="#fff"/>
+      <path d="M0 55Q42 81 90 58T144 45V104H0Z" fill="#bd793b"/>
+      <path d="M0 76Q31 63 77 81T144 66V104H0Z" fill="#80451c"/></g><path d="M86 94a110 66 0 0 1 45-68m-26 0h26l-9 24M304 66a110 66 0 0 1-45 68m26 0h-26l9-24" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <strong>Rotate &amp; flip</strong><small>Turn a photo upright or mirror it.</small></a></div>
         <section id="help"><div><h2>Need a smaller photo?</h2>
         <p><a href="image-compressor/">Compress a JPG, PNG or WebP</a> to meet an upload limit. Enter 100 or 200 for a limit in KB, or 1000 for 1 MB. Check the resulting byte count before downloading.</p></div>
         <div><h2>Need a different format?</h2>
         <p><a href="image-converter/">Convert WebP to JPG</a> for apps that require JPEG. For a transparent logo, choose PNG or WebP. The converter keeps the original pixel dimensions.</p></div>
         <div><h2>Need an exact size?</h2><p><a href="image-resizer/">Resize an image without cropping</a> to fit a square or portrait frame. To keep the original proportions without padding, set only the width or height.</p></div></section>
-        </div>
+        </div><section class="guide-links"><h2>Step-by-step guides</h2><div><a href="how-to-compress-image-to-100kb/">How to compress an image to 100 KB <span aria-hidden="true">→</span></a><a href="how-to-convert-webp-to-jpg/">How to convert WebP to JPG <span aria-hidden="true">→</span></a><a href="resize-image-without-cropping/">How to resize an image without cropping <span aria-hidden="true">→</span></a><a href="crop-square-profile-picture/">How to crop a square profile picture <span aria-hidden="true">→</span></a><a href="rotate-or-mirror-a-photo/">How to rotate or mirror a photo <span aria-hidden="true">→</span></a></div></section>
 </main>
 <footer><div><h2 id="about">About</h2><p>Pixel Ferry is a collection of free browser tools. You can use it without an account.</p>
 <h2 id="privacy">Privacy</h2><p>Inputs stay in this tab. This site does not save or upload them. The web host may log page requests.</p><p>Google Analytics uses cookies to count page views, successful tool uses, image download clicks and affiliate clicks. Tool input and results are excluded. You can change your choice in Privacy.</p><button id="analytics-settings" type="button" hidden>Analytics settings</button></div>
@@ -300,7 +337,7 @@
       }
       return valid=>{
         if (valid==='download') {
-          if (['compress','convert','resize'].includes(id)) event('tool_download_'+id);
+          if (['compress','convert','resize','crop','rotate'].includes(id)) event('tool_download_'+id);
           return;
         }
         clearTimeout(timer);

@@ -2,13 +2,19 @@
 
 ## 当前状态
 
-[Pixel Ferry](https://yuanqingsong2024.github.io/gefei-quest/image-tools/) 采用 GitHub Pages 子目录。首页、[图片压缩](https://yuanqingsong2024.github.io/gefei-quest/image-tools/image-compressor/)、[图片转换](https://yuanqingsong2024.github.io/gefei-quest/image-tools/image-converter/)和[尺寸调整](https://yuanqingsong2024.github.io/gefei-quest/image-tools/image-resizer/)有独立规范网址和结构化数据。站点免费，广告和收款保持关闭。已验证正式站网址前缀，GA4 只在访客同意后加载。使用同款模板创建的新项目不继承本站标识。
+[Pixel Ferry](https://yuanqingsong2024.github.io/gefei-quest/image-tools/) 采用 GitHub Pages 子目录。首页、[图片压缩](https://yuanqingsong2024.github.io/gefei-quest/image-tools/image-compressor/)、[图片转换](https://yuanqingsong2024.github.io/gefei-quest/image-tools/image-converter/)、[尺寸调整](https://yuanqingsong2024.github.io/gefei-quest/image-tools/image-resizer/)、[裁剪](https://yuanqingsong2024.github.io/gefei-quest/image-tools/image-cropper/)、[旋转与镜像](https://yuanqingsong2024.github.io/gefei-quest/image-tools/rotate-image/)和五篇教程都有独立规范网址和结构化数据。站点免费，广告和收款保持关闭。已验证正式站网址前缀，GA4 只在访客同意后加载。使用同款模板创建的新项目不继承本站标识。
+
+## 地图与收录
+
+[XML 地图](https://yuanqingsong2024.github.io/gefei-quest/image-tools/sitemap.xml)和[纯文本地图](https://yuanqingsong2024.github.io/gefei-quest/image-tools/sitemap.txt)共享同一份规范地址清单。文本版按 [Google 支持的格式](https://developers.google.com/search/docs/crawling-indexing/sitemaps/build-sitemap)每行列出一个绝对网址。图片站不再把导出日期当作所有页面的修改日期。旧 XML 入口继续可用。
+
+若 Search Console 显示无法抓取，核对该资源的完整子目录前缀、地图 URL、最终响应与返回内容。在「网址检查」对文件执行实际网址测试，查看「网页抓取」，并单独检查网页的「网址已收录到 Google」状态。记录两种地图各自的读取时间和发现数，两者包含相同页面，不能相加。不要删除旧资源、修改其他项目的域名根目录或重复提交相同文件。
 
 ## 每日运营检查
 
 每日任务在本机按上海时间 09:00 运行。保留项目目录和登录 Google 后台的 Chrome 访问权限。暂停、休眠、离线或 Google 要求重新登录时，记录未检查的时段与受影响报表。不要用前一日的数值代替缺失记录。
 
-1. 运行 `GEFEI_BROWSER_CHANNEL=chrome python3 tools/check-image-site.py --live`。该检查在独立环境阻止第三方请求，测试实际线上文件、两种屏宽和三项操作。它不会给正式 GA4 发送自测事件。若线上版本与本地不一致，分别检查正式网址返回码、规范网址和地图内容，避免误报服务中断。
+1. 运行 `GEFEI_BROWSER_CHANNEL=chrome python3 tools/check-image-site.py --live`。该检查在独立环境阻止第三方请求，测试实际线上文件、两种屏宽和五项图片操作、五篇教程和两种地图。它不会给正式 GA4 发送自测事件。若线上版本与本地不一致，分别检查正式网址返回码、规范网址和地图内容，避免误报服务中断。
 2. 在已授权的 [Search Console 站点地图](https://search.google.com/search-console/sitemaps?resource_id=https%3A%2F%2Fyuanqingsong2024.github.io%2Fgefei-quest%2Fimage-tools%2F)确认选中本站子目录。读取地图状态、最后读取时间、已发现页面数。在「网页」和「网址检查」对比地图里的每个规范网址，记录已编入、未编入、原因和上次抓取时间。实际网址测试成功只表示可访问。若地图报告失败，检查原始 XML、域名根目录抓取规则、重定向和内容类型，对照[官方排查步骤](https://support.google.com/webmasters/answer/7451001?hl=zh-Hans)。不要每天重复提交。
 3. 在同一资源的「效果」中读取搜索类型为网页的查询及页面。记录最新完整日期，按近七个完整日与前七日比较点击、展示、点击率和平均排名。在已登录的 GA4 选择 Pixel Ferry 和 Pixel Ferry Web，确认衡量 ID 与 `content/pixel-ferry.json` 一致。使用「流量获取」「网页和屏幕」「事件」报告，记录用户、会话、自然搜索、浏览和下表事件。分别标注两种报表的日期与时区。实时数据只作采集检查。数据仍在处理、隐私阈值或权限受限时，写明缺失原因。
 4. 按页面比较展示与点击、浏览与成功处理、处理与下载。多次操作按事件计数，做转化分析时使用同一人群和期间的用户数，分母为空或零时不计算。排除已知运营自测，无法分离时标明。报告只存匿名汇总，留在本机，不把私人报表写入发布内容。
@@ -35,9 +41,13 @@
 | `tool_use_compress` | 图片压缩成功并产生可下载结果 |
 | `tool_use_convert` | 格式转换成功并产生可下载结果 |
 | `tool_use_resize` | 调整尺寸成功并产生可下载结果 |
+| `tool_use_crop` | 裁剪成功并产生可下载结果 |
+| `tool_use_rotate` | 旋转或翻转成功并产生可下载结果 |
 | `tool_download_compress` | 点击下载压缩结果 |
 | `tool_download_convert` | 点击下载转换结果 |
 | `tool_download_resize` | 点击下载调整尺寸后的结果 |
+| `tool_download_crop` | 点击下载裁剪结果 |
+| `tool_download_rotate` | 点击下载旋转或翻转结果 |
 | `affiliate_click` | 未来开启联盟推广后，点击已披露的联盟入口 |
 
 下载点击不等于文件已成功保存，重复点击会多次计数。建议在同一观察期按工具比较查看、成功处理、点击下载这三步的去重用户数。使用站点路径前缀 `/gefei-quest/image-tools/` 排除练站营其他页面。未启用或缺少数据时留空。联盟点击不代表成交或收入，后续以平台核实的结算为准。广告收益与订单也需要各自的真实报表。

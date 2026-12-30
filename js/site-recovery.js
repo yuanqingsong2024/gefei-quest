@@ -81,7 +81,7 @@
       r.confirmed=task.launched;
       run('UPDATE recovery_receipts SET data=? WHERE binding=? AND grant_id=?',JSON.stringify(r),binding,plan.grant);
     }
-    const tools=['compress','convert','resize','json','qr','timestamp','words','discount','timer','percent','site'];
+    const tools=['compress','convert','resize','crop','rotate','json','qr','timestamp','words','discount','timer','percent','site'];
     function share(v,p,grant,jobs) {
       if (!v.allowTest || !grant) return {};
       const r=read(one('SELECT data FROM recovery_receipts WHERE binding=? AND grant_id=?',binding,grant));

@@ -131,6 +131,23 @@
     .studio-art{width:100%;height:auto;display:block;background:#e4f1ff;color:#28539c;border-radius:12px}
     .tile[data-legacy="#tool-convert"] .studio-art{background:#fff0e4;color:#873842}
     .tile[data-legacy="#tool-resize"] .studio-art{background:#dcf5ed;color:#176f66}
+    .tile[data-legacy="#tool-crop"] .studio-art{background:#f1eaff;color:#65439a}
+    .tile[data-legacy="#tool-rotate"] .studio-art{background:#fff4d8;color:#985717}
+    .guide-links{display:block;border-top:1px solid #dbe1e9;margin:36px 0;padding-top:24px}
+    .guide-links div{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,350px),1fr));gap:0 28px}
+    .guide-links a{display:flex;justify-content:space-between;gap:12px;padding:15px 0;border-bottom:1px solid #dbe1e9;font-weight:600;text-decoration:none}
+    .guide-links a:hover{text-decoration:underline}
+    .lesson{max-width:70ch;line-height:1.7}
+    .lesson .example{background:var(--tint);border-left:4px solid var(--action);padding:18px 22px;margin:24px 0}
+    .lesson ol{padding-left:1.6em;margin:30px 0}
+    .lesson li{margin:22px 0}.lesson li::marker{font-weight:700;color:var(--action)}
+    .lesson h2{font-size:1.2rem;margin-bottom:6px}
+    .guide-open{display:inline-block;background:var(--action);color:white;padding:12px 18px;border-radius:10px;text-decoration:none;font-weight:650}
+    @media(min-width:940px){
+      .gallery:has(.tile:nth-child(5)){grid-template-columns:repeat(6,minmax(0,1fr))}
+      .gallery:has(.tile:nth-child(5)) .tile{grid-column:span 2}
+      .gallery:has(.tile:nth-child(5)) .tile:nth-child(n+4){grid-column:span 3}
+      .studio-art{height:140px}}
     .tile strong,.tile small{margin-left:12px;margin-right:12px}
     .tile strong{align-self:stretch;font-size:1.35rem;letter-spacing:-.035em}
     .tile strong:after{content:"→";float:right;color:var(--action)}
@@ -144,12 +161,16 @@
     .utility aside{background:var(--action)}
     .tool-switch.breadcrumb{font-size:.9rem}
     @media(max-width:620px){header{padding:14px 0;gap:12px}.brand{font-size:1.15rem}.brand span{width:30px;height:30px;border-radius:9px}
-    .gallery{gap:14px}.tile{padding:10px 10px 16px}.tile strong{margin-top:10px}.intro{font-size:1rem}
+    .gallery{gap:12px}.gallery:has(.tile:nth-child(5)) .tile{display:grid;grid-template-columns:28% 1fr;gap:2px 10px;align-items:center;padding:12px}
+    .gallery:has(.tile:nth-child(5)) .studio-art{grid-row:1/3;min-height:74px}
+    .gallery:has(.tile:nth-child(5)) .tile :is(strong,small){margin:0}
+    .gallery:has(.tile:nth-child(5)) .tile strong{font-size:1.1rem}
+    .tile{padding:10px 10px 16px}.tile strong{margin-top:10px}.intro{font-size:1rem}
     header nav{gap:14px;font-size:.84rem}.studio-art{max-height:134px}.controls{padding:10px}}
   </style>
 </head>
 <body id="top">
-<header><a class="brand" href="../"><span aria-hidden="true">P</span>Pixel Ferry</a><nav><a href="../image-compressor/">Compress</a><a href="../image-converter/">Convert</a><a href="../image-resizer/">Resize</a><a href="#privacy">Privacy</a></nav></header>
+<header><a class="brand" href="../"><span aria-hidden="true">P</span>Pixel Ferry</a><nav><a href="../image-compressor/">Compress</a><a href="../image-converter/">Convert</a><a href="../image-resizer/">Resize</a><a href="../image-cropper/">Crop</a><a href="../rotate-image/">Rotate</a><a href="#privacy">Privacy</a></nav></header>
 <aside id="analytics-choice" hidden aria-label="Optional analytics" style="max-width:900px;margin:1rem auto;padding:1rem;background:white;color:#163330;border:1px solid #cadad8;border-radius:12px">
       <strong>Allow optional analytics?</strong><p>Google Analytics uses cookies to count page views, successful tool uses, image download clicks and affiliate clicks. Tool input and results are excluded. You can change your choice in Privacy.</p>
       <button type="button" data-allow>Allow analytics</button> <button type="button" data-decline>Decline</button></aside><main>
@@ -164,7 +185,7 @@
     </article>
     <section id="help"><div class="instructions"><h2>How to use</h2><ol><li>Choose a still PNG, JPEG or WebP image up to 25 MB.</li><li>Choose PNG for transparent graphics, JPEG for broad photo compatibility or WebP for a web page.</li><li>Press Convert image, check the preview and download the result. Use the resizer for exact pixel dimensions.</li></ol></div>
     <div class="faq"><h2>Frequently asked questions</h2><details open><summary>How do I convert WebP to JPG?</summary><p>Choose your WebP file, select JPEG and press Convert image. The downloaded file ends in .jpg. JPG and JPEG refer to the same format.</p></details><details><summary>Should I convert PNG to JPG or WebP?</summary><p>For a photo that needs to open in older apps, choose JPEG. For a web graphic with a transparent background, choose WebP. Use PNG if you need to preserve sharp text without additional lossy compression.</p></details><details><summary>Will the background stay transparent?</summary><p>PNG and WebP can preserve transparent pixels. JPEG puts them on white. Converting a JPEG back to PNG cannot restore lost transparency.</p></details><details><summary>Will this change the dimensions or keep animation?</summary><p>The converter keeps pixel dimensions and exports a single still frame. Output is limited to 16 megapixels and 8192 px per side. Some browsers cannot export WebP.</p></details></div></section>
-    <section class="related"><h2>Related tools</h2><a href="../image-compressor/">Image compressor</a><a href="../image-resizer/">Image resizer</a></section>
+    <section class="related"><h2>Related tools</h2><a href="../image-compressor/">Image compressor</a><a href="../image-resizer/">Image resizer</a></section><section class="guide-links"><h2>Step-by-step guides</h2><div><a href="../how-to-convert-webp-to-jpg/">How to convert WebP to JPG <span aria-hidden="true">→</span></a></div></section>
 </main>
 <footer><div><h2 id="about">About</h2><p>Pixel Ferry is a collection of free browser tools. You can use it without an account.</p>
 <h2 id="privacy">Privacy</h2><p>Inputs stay in this tab. This site does not save or upload them. The web host may log page requests.</p><p>Google Analytics uses cookies to count page views, successful tool uses, image download clicks and affiliate clicks. Tool input and results are excluded. You can change your choice in Privacy.</p><button id="analytics-settings" type="button" hidden>Analytics settings</button></div>
@@ -259,7 +280,7 @@
       }
       return valid=>{
         if (valid==='download') {
-          if (['compress','convert','resize'].includes(id)) event('tool_download_'+id);
+          if (['compress','convert','resize','crop','rotate'].includes(id)) event('tool_download_'+id);
           return;
         }
         clearTimeout(timer);

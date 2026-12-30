@@ -6,7 +6,7 @@
  * 图片和字体走缓存优先。只缓存同源 GET 且 status === 200 的响应。
  * 新版本 install 后自动 skipWaiting；页面在 controllerchange 时刷新一次。
  * 仍接受页面 postMessage {type:'SKIP_WAITING'}。 */
-const CACHE_VERSION = 142;
+const CACHE_VERSION = 143;
 const CACHE_NAME = 'gefei-quest-v' + CACHE_VERSION;
 
 const PRECACHE = [
@@ -16,6 +16,13 @@ const PRECACHE = [
   './image-tools/image-compressor/index.html',
   './image-tools/image-converter/index.html',
   './image-tools/image-resizer/index.html',
+  './image-tools/image-cropper/index.html',
+  './image-tools/rotate-image/index.html',
+  './image-tools/how-to-compress-image-to-100kb/index.html',
+  './image-tools/how-to-convert-webp-to-jpg/index.html',
+  './image-tools/resize-image-without-cropping/index.html',
+  './image-tools/crop-square-profile-picture/index.html',
+  './image-tools/rotate-or-mirror-a-photo/index.html',
   './overview.html',
   './resources.html',
   './guides/index.html',

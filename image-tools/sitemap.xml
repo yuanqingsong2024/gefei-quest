@@ -1,7 +1,14 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://yuanqingsong2024.github.io/gefei-quest/image-tools/</loc><lastmod>2026-12-30</lastmod></url>
-  <url><loc>https://yuanqingsong2024.github.io/gefei-quest/image-tools/image-compressor/</loc><lastmod>2026-12-30</lastmod></url>
-  <url><loc>https://yuanqingsong2024.github.io/gefei-quest/image-tools/image-converter/</loc><lastmod>2026-12-30</lastmod></url>
-  <url><loc>https://yuanqingsong2024.github.io/gefei-quest/image-tools/image-resizer/</loc><lastmod>2026-12-30</lastmod></url>
+  <url><loc>https://yuanqingsong2024.github.io/gefei-quest/image-tools/</loc></url>
+  <url><loc>https://yuanqingsong2024.github.io/gefei-quest/image-tools/image-compressor/</loc></url>
+  <url><loc>https://yuanqingsong2024.github.io/gefei-quest/image-tools/image-converter/</loc></url>
+  <url><loc>https://yuanqingsong2024.github.io/gefei-quest/image-tools/image-resizer/</loc></url>
+  <url><loc>https://yuanqingsong2024.github.io/gefei-quest/image-tools/image-cropper/</loc></url>
+  <url><loc>https://yuanqingsong2024.github.io/gefei-quest/image-tools/rotate-image/</loc></url>
+  <url><loc>https://yuanqingsong2024.github.io/gefei-quest/image-tools/how-to-compress-image-to-100kb/</loc></url>
+  <url><loc>https://yuanqingsong2024.github.io/gefei-quest/image-tools/how-to-convert-webp-to-jpg/</loc></url>
+  <url><loc>https://yuanqingsong2024.github.io/gefei-quest/image-tools/resize-image-without-cropping/</loc></url>
+  <url><loc>https://yuanqingsong2024.github.io/gefei-quest/image-tools/crop-square-profile-picture/</loc></url>
+  <url><loc>https://yuanqingsong2024.github.io/gefei-quest/image-tools/rotate-or-mirror-a-photo/</loc></url>
 </urlset>

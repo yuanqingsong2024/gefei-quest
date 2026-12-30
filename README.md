@@ -17,14 +17,14 @@ Pages 部署完成后，在相同版本的工作区运行 `GEFEI_BROWSER_CHANNEL
 
 - [Google 资源创建、验证和事件定义](docs/pixel-ferry-google.md)说明如何在 Pixel Ferry 接入 Search Console 和 GA4。原站保留已验证的公开标识，同款新项目默认留空。
 
-[已部署的图片站](https://yuanqingsong2024.github.io/gefei-quest/image-tools/)提供[图片压缩](https://yuanqingsong2024.github.io/gefei-quest/image-tools/image-compressor/)、[格式转换](https://yuanqingsong2024.github.io/gefei-quest/image-tools/image-converter/)和[尺寸调整](https://yuanqingsong2024.github.io/gefei-quest/image-tools/image-resizer/)。三项工具在浏览器里运行，输入图片不会传到站点。支持静态 JPEG、PNG 和 WebP，单个文件不超过 25 MB。WebP 输出取决于浏览器支持。输出上限为 1600 万像素，单边不超过 8192 像素。
+[已部署的图片站](https://yuanqingsong2024.github.io/gefei-quest/image-tools/)提供[图片压缩](https://yuanqingsong2024.github.io/gefei-quest/image-tools/image-compressor/)、[格式转换](https://yuanqingsong2024.github.io/gefei-quest/image-tools/image-converter/)、[尺寸调整](https://yuanqingsong2024.github.io/gefei-quest/image-tools/image-resizer/)、[裁剪](https://yuanqingsong2024.github.io/gefei-quest/image-tools/image-cropper/)和[旋转与镜像](https://yuanqingsong2024.github.io/gefei-quest/image-tools/rotate-image/)。五项工具在浏览器里运行，输入图片不会传到站点。支持静态 JPEG、PNG 和 WebP，单个文件不超过 25 MB。WebP 输出取决于浏览器支持。输出上限为 1600 万像素，单边不超过 8192 像素。
 
 1. 在[页面生成器](https://yuanqingsong2024.github.io/gefei-quest/app.html#war-kit)点击「用同款建站」。首次会在当前浏览器建立独立项目，以后点「继续编辑图片站」即可。生成器不会自动导入或修改公网文件。
 2. 填入实际部署目录。这个站使用 `https://yuanqingsong2024.github.io/gefei-quest/image-tools/`。从 GitHub 仓库链接推算的默认 Pages 地址只到仓库根目录，有子目录时需要补全。为其他站建站时改用自己的实际地址。
-3. 预览首页和三个工具页，下载上线 ZIP。更新本项目时仅替换 `image-tools/` 下的站点文件，保留练站营主站。发布后访问工具页并试下载，核对[图片站地图](https://yuanqingsong2024.github.io/gefei-quest/image-tools/sitemap.xml)，再在项目里确认上线。子目录内的 robots.txt 无法替代域名根目录的配置。
+3. 预览首页、五个工具页和五篇教程，下载上线 ZIP。更新本项目时仅替换 `image-tools/` 下的站点文件，保留练站营主站。发布后访问工具页并试下载，核对[图片站地图](https://yuanqingsong2024.github.io/gefei-quest/image-tools/sitemap.xml)与[纯文本地图](https://yuanqingsong2024.github.io/gefei-quest/image-tools/sitemap.txt)，再在项目里确认上线。子目录内的 robots.txt 无法替代域名根目录的配置。
 4. Pixel Ferry 只在访客同意后加载 GA4，广告、联盟和收款仍关闭。以后需要变现时，在项目「网站变现」中填写已获授权的链接或广告配置并核对披露说明，按托管商及平台要求重新部署。需要后台验单或会员管理时请改用私有服务端，私有包不可上传到公开仓库。
 
-维护时运行 `GEFEI_BROWSER_CHANNEL=chrome python3 tools/check-image-site.py`，检查默认模板能否复现已提交的免费站点（忽略站点地图的导出日期）。添加 `--out` 和新的输出目录可另存导出结果，添加 `--live` 可只读验收已发布的免费站。若已自行定制页面，请先比较差异再更新，避免覆盖定制稿。
+维护时运行 `GEFEI_BROWSER_CHANNEL=chrome python3 tools/check-image-site.py`，检查默认模板能否复现已提交的免费站点。添加 `--out` 和新的输出目录可另存导出结果，添加 `--live` 可只读验收已发布的免费站。若已自行定制页面，请先比较差异再更新，避免覆盖定制稿。
 
 ## 新版网站本地预览
 

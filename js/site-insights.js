@@ -15,6 +15,8 @@
       percent:['How to calculate percentage change','用 80 到 100 演示涨幅，并说明起始值不能为零','增长率计算表'],
       discount:['How to calculate stacked discounts','用 100 元商品连续打八折和九折演示实付 72 元','多商品折扣对比表'],
       compress:['How to compress an image','展示同一张图在两档质量下的文件大小和清晰度','电商图片压缩参数表'],
+      crop:['How to crop a profile photo','对比居中裁剪和手动取景的不同效果','头像构图示例'],
+      rotate:['How to rotate or mirror a photo','用有文字的示例区分旋转和镜像','照片方向修正清单'],
       resize:['How to resize an image without cropping','对比等比缩放、补边和居中裁剪后的图片','社交平台图片尺寸清单'],
       convert:['How to convert PNG to WebP','对照 PNG 和 WebP 的透明背景与文件大小','多平台图片交付规范'],
       json:['How to format JSON','提供一组可复制的嵌套 JSON，展示缩进效果和错逗号修复','接口调试样例包'],

@@ -1,0 +1,470 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Crop Images Online to Square, Portrait or 16:9 · Pixel Ferry</title>
+<meta name="description" content="Crop a JPG, PNG or WebP online without uploading. Choose a square, 4:5, 9:16 or 16:9 frame, move it over your subject and download the result.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Crop Images Online to Square, Portrait or 16:9 · Pixel Ferry">
+<meta property="og:description" content="Crop a JPG, PNG or WebP online without uploading. Choose a square, 4:5, 9:16 or 16:9 frame, move it over your subject and download the result.">
+<meta name="theme-color" content="#2851bc">
+
+<link rel="canonical" href="https://yuanqingsong2024.github.io/gefei-quest/image-tools/image-cropper/">
+<meta property="og:url" content="https://yuanqingsong2024.github.io/gefei-quest/image-tools/image-cropper/">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"Image cropper","description":"Crop a JPG, PNG or WebP online without uploading. Choose a square, 4:5, 9:16 or 16:9 frame, move it over your subject and download the result.","url":"https://yuanqingsong2024.github.io/gefei-quest/image-tools/image-cropper/","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","inLanguage":"en","isAccessibleForFree":true,"offers":{"@type":"Offer","price":0}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"All tools","item":"https://yuanqingsong2024.github.io/gefei-quest/image-tools/"},{"@type":"ListItem","position":2,"name":"Image cropper","item":"https://yuanqingsong2024.github.io/gefei-quest/image-tools/image-cropper/"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How can I crop a photo for a profile picture?","acceptedAnswer":{"@type":"Answer","text":"Choose Square and drag the frame over your face. Leave a margin around the edges in case the app displays the picture in a circle."}},{"@type":"Question","name":"Can I crop without resizing?","acceptedAnswer":{"@type":"Answer","text":"Yes. Cropping keeps the source pixels inside the selection. Check the output dimensions under the frame. Choose PNG to avoid another lossy JPEG encode."}},{"@type":"Question","name":"Why is a position slider disabled?","acceptedAnswer":{"@type":"Answer","text":"At full size a frame may already span the width or height. Reduce the frame size to move it along that axis."}}]}]}</script>
+<style>
+    *{box-sizing:border-box}
+    body{margin:0;background:#f7f7f1;color:#173933;font:16px/1.55 system-ui,sans-serif;overflow-wrap:anywhere}
+    header,main,footer{width:min(960px,92%);margin:auto}
+    header,footer,nav,.actions,.brand,aside p{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+    header,footer,aside p{justify-content:space-between}
+    header,footer{padding:20px 0;font-size:.9rem}
+    header{border-bottom:1px solid #d3ded5}
+    footer{border-top:1px solid #d3ded5;margin-top:36px}
+    footer div{max-width:68ch}footer p{margin:6px 0 12px}footer h2{font-size:.95rem}
+    a{color:#14614e;text-underline-offset:.22em}
+    nav{gap:22px}
+    .brand{font-weight:750;font-size:1.05rem}
+    .brand span{display:grid;place-items:center;inline-size:40px;block-size:40px;border-radius:13px;background:#163f37;color:#dcf580;font-size:1.2rem}
+    h1,h2,p{margin:0}
+    h1{font:500 clamp(2.4rem,6vw,4.2rem)/1.07 Georgia,serif;letter-spacing:-.04em;margin:clamp(24px,5vw,54px) 0 14px}
+    main>p,section p,details p,footer{color:#48615a}
+    main>p{max-width:68ch;font-size:1.07rem}
+    article{margin:30px 0 38px;background:white;border-radius:24px;border:1px solid #dce5df;box-shadow:0 12px 28px #17393309;display:grid;grid-template-columns:1.3fr 1fr;padding:12px;gap:10px}
+    .controls,aside{display:flex;flex-direction:column;min-width:0;padding:clamp(14px,3vw,30px)}
+    .controls{gap:18px;justify-content:center;align-items:flex-start}
+    .pair{display:grid;width:100%;gap:14px;grid-template-columns:repeat(2,minmax(0,1fr))}
+    label{width:100%;font-weight:650;font-size:.93rem;display:flex;flex-direction:column;justify-content:space-between;gap:7px}
+    input,textarea,select,button{font:inherit;color:inherit;border:1px solid #a9beb7;border-radius:10px;background:#fcfdfb;padding:12px;font-size:1rem;min-width:0}
+    input,textarea,select{width:100%}
+    input{font-size:1.25rem;font-variant-numeric:tabular-nums}
+    textarea{resize:vertical;margin-top:-9px}
+    button,summary{cursor:pointer;font-weight:650}
+    button{background:#176452;color:white;padding:11px 18px;border-color:transparent}
+    .quiet{background:#eff5f0;color:#17483c}
+    button:disabled{opacity:.52;cursor:default}
+    button:enabled:hover{background:#123d33;color:#fff}
+    :focus-visible{outline:3px solid #d07431;outline-offset:2px}
+    aside{background:radial-gradient(ellipse at 100% 0,#286458,transparent 80%),#113c34;color:white;border-radius:16px;justify-content:center}
+    aside small{font-size:.8rem;text-transform:uppercase;letter-spacing:.12em;font-weight:700}
+    .answer{font:600 clamp(2.2rem,5vw,3.8rem)/1.18 system-ui;letter-spacing:-.035em;font-variant-numeric:tabular-nums;color:#defb89;margin:10px 0 22px}
+    aside p{padding:12px 0;border-top:1px solid #ffffff45}
+    .error{color:#9b3023}
+    .error:empty,[hidden],[id$="stats"]:empty{display:none}
+    .utility{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)}
+    .utility .answer{font-size:clamp(1.4rem,3vw,2rem);letter-spacing:-.02em}
+    .utility aside{gap:12px}
+    .utility aside .answer{margin:0 0 5px}
+    .utility input{font-size:1rem}
+    .utility input[type=file]{padding:10px;overflow:hidden}
+    .utility input[type=range]{accent-color:#14614e;padding:0}
+    .utility .controls small{margin-top:-12px;color:#48615a}
+    .utility textarea{font:1rem/1.5 ui-monospace,monospace;margin:0}
+    .utility [id$="output"]{color:#effff9;background:#123831;border-color:#63988b}
+    .utility canvas,.utility img{width:100%;max-width:300px;max-height:300px;object-fit:contain;align-self:center;border-radius:6px}
+    .utility canvas{image-rendering:pixelated}
+    .utility .save{color:#143b32;background:#defb89;font-weight:700;text-align:center;text-decoration:none;border-radius:10px;padding:12px}
+    .utility .save:hover{background:#fff}
+    .utility aside p{padding:10px 0 0}
+    @media(max-width:720px){article.utility{grid-template-columns:100%}.utility [id$="output"]{height:12rem}}
+    section{display:grid;grid-template-columns:1fr 1fr;gap:36px}
+    h2,summary{font-size:1.1rem}
+    section p,details p{margin-top:8px}
+    @media(max-width:720px){article,section{grid-template-columns:100%;gap:16px}header{padding:14px 0}article{margin:20px 0 26px}aside{padding:22px}textarea{height:8rem}.answer{margin:4px 0 12px}aside p{padding:7px 0}.actions{gap:6px}button{padding:11px 12px}}
+    [hidden]{display:none!important}
+    .brand{color:inherit;text-decoration:none;max-width:100%;flex-wrap:nowrap}
+    .brand img{display:block;width:44px;height:44px;object-fit:contain}
+    .brand span{flex-shrink:0}
+    .gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,265px),1fr));gap:16px;margin:32px 0 40px}
+    .tile{display:flex;flex-direction:column;align-items:flex-start;padding:24px;background:#fff;color:inherit;border:1px solid #dce5df;border-radius:18px;text-decoration:none;box-shadow:0 8px 18px #17393306}
+    .tile:hover{border-color:var(--accent);box-shadow:0 6px 24px #17393317}
+    .tile-top{display:flex;align-items:center;justify-content:space-between;width:100%;color:var(--action);font-size:1.4rem}
+    .tile-top b{display:grid;place-items:center;width:48px;height:48px;background:var(--tint);border-radius:14px}
+    .tile strong{font-size:1.17rem;line-height:1.28;letter-spacing:-.02em;margin:20px 0 8px}
+    .tile small,.intro{font-size:.96rem;color:var(--muted)}
+    .intro{max-width:68ch;font-size:1.07rem}
+    .tool-switch{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:24px}
+    .tool-switch select{width:min(100%,280px)}
+    .tool-heading{font:500 clamp(2.1rem,5.6vw,3.5rem)/1.1 Georgia,serif;letter-spacing:-.035em;margin:28px 0 12px}
+    [tabindex="-1"]:focus{outline:0}
+    .tool-switch a{font-weight:650}
+    .tool-switch.breadcrumb{justify-content:flex-start;font-size:.92rem;color:var(--muted)}
+    .instructions:only-child{grid-column:1/-1;max-width:72ch}
+    .instructions ol{padding-left:1.5em;margin:8px 0;color:var(--muted)}
+    .instructions li+li{margin-top:8px}
+    .instructions li::marker{color:var(--action);font-weight:bold}
+    .faq h2{margin-bottom:8px}
+    .faq details+details{border-top:1px solid #d3ded5;margin-top:12px;padding-top:12px}
+    .faq summary{font-size:1rem;color:var(--action)}
+    .faq p{white-space:pre-line}
+    .related{display:flex;flex-wrap:wrap;align-items:center;margin-top:32px;border-top:1px solid #d3ded5;padding-top:22px;gap:10px;font-size:.95rem}
+    .related h2{margin-right:10px}
+    .related a{padding:8px 14px;background:var(--tint);border-radius:12px;font-weight:600}
+    .related a:hover{background:white}
+    @media(max-width:720px){.gallery{gap:12px;margin:22px 0}.tile{padding:18px}.tile strong{margin-top:12px}nav{gap:14px}.tool-switch select{width:100%}}
+  :root{--accent:#2851bc;--action:rgb(23,47,108);--tint:rgb(231,236,248);--muted:rgb(50,57,74)}
+      body{color:rgb(29,36,55);background:rgb(247,249,253)}
+      .brand span,button,button:enabled:hover{background:var(--action);color:white}
+      .brand span{box-shadow:inset 0 -4px var(--accent)}
+      .quiet{color:var(--action);background:var(--tint)}
+      a{color:var(--action)}
+      button:enabled:hover{filter:brightness(.83)}
+      main>p,section p,details p,footer,.utility .controls small{color:var(--muted)}
+      aside{background:linear-gradient(145deg,var(--action),rgb(22,28,45))}
+      .answer{color:rgb(212,220,242)}
+      .utility .save{background:var(--tint);color:var(--action)}
+      .utility #output,.utility [id$="-output"]{background:#0003;border-color:#ffffff7a}
+      input[type=range],.utility input[type=range]{accent-color:var(--action)}
+      header{border-top:4px solid var(--accent)}
+      :focus-visible{outline-color:var(--action)}aside :focus-visible{outline-color:white}
+    header,main,footer{width:min(1000px,91%)}
+    header{border-top:none;padding:22px 0;border-color:#dbe1e9}
+    header nav a{text-decoration:none;font-weight:600}
+    header nav a:hover{text-decoration:underline}
+    .brand{letter-spacing:-.04em;font-size:1.28rem}
+    .brand span{background:var(--accent);box-shadow:none;border-radius:12px}
+    h1{font:740 clamp(2rem,5vw,3.4rem)/1.08 system-ui,sans-serif;letter-spacing:-.052em;margin:28px 0 14px}
+    #tools h1{font-size:clamp(2.3rem,6vw,4.2rem);text-align:center;margin-top:clamp(32px,5vw,64px)}
+    #tools .intro{text-align:center;margin:auto;max-width:59ch}
+    .tile{border:1px solid #dde3ef;padding:12px 12px 24px;box-shadow:0 8px 24px #243c740a}
+    .studio-art{width:100%;height:auto;display:block;background:#e4f1ff;color:#28539c;border-radius:12px}
+    .tile[data-legacy="#tool-convert"] .studio-art{background:#fff0e4;color:#873842}
+    .tile[data-legacy="#tool-resize"] .studio-art{background:#dcf5ed;color:#176f66}
+    .tile[data-legacy="#tool-crop"] .studio-art{background:#f1eaff;color:#65439a}
+    .tile[data-legacy="#tool-rotate"] .studio-art{background:#fff4d8;color:#985717}
+    .guide-links{display:block;border-top:1px solid #dbe1e9;margin:36px 0;padding-top:24px}
+    .guide-links div{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,350px),1fr));gap:0 28px}
+    .guide-links a{display:flex;justify-content:space-between;gap:12px;padding:15px 0;border-bottom:1px solid #dbe1e9;font-weight:600;text-decoration:none}
+    .guide-links a:hover{text-decoration:underline}
+    .lesson{max-width:70ch;line-height:1.7}
+    .lesson .example{background:var(--tint);border-left:4px solid var(--action);padding:18px 22px;margin:24px 0}
+    .lesson ol{padding-left:1.6em;margin:30px 0}
+    .lesson li{margin:22px 0}.lesson li::marker{font-weight:700;color:var(--action)}
+    .lesson h2{font-size:1.2rem;margin-bottom:6px}
+    .guide-open{display:inline-block;background:var(--action);color:white;padding:12px 18px;border-radius:10px;text-decoration:none;font-weight:650}
+    @media(min-width:940px){
+      .gallery:has(.tile:nth-child(5)){grid-template-columns:repeat(6,minmax(0,1fr))}
+      .gallery:has(.tile:nth-child(5)) .tile{grid-column:span 2}
+      .gallery:has(.tile:nth-child(5)) .tile:nth-child(n+4){grid-column:span 3}
+      .studio-art{height:140px}}
+    .tile strong,.tile small{margin-left:12px;margin-right:12px}
+    .tile strong{align-self:stretch;font-size:1.35rem;letter-spacing:-.035em}
+    .tile strong:after{content:"→";float:right;color:var(--action)}
+    .tile small{line-height:1.45}
+    .gallery{gap:22px}
+    #tools #help{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,265px),1fr))}
+    #tools #help,footer{gap:22px}footer{align-items:start}footer div{flex:1 1 270px}
+    .utility input[type=file]{padding:12px;background:white;border:1px dashed var(--accent)}
+    input::file-selector-button{font:inherit;background:var(--tint);color:var(--action);border:none;border-radius:6px;padding:9px 12px;margin-right:10px;cursor:pointer}
+    .utility button{width:100%;min-height:48px}
+    .utility aside{background:var(--action)}
+    .tool-switch.breadcrumb{font-size:.9rem}
+    @media(max-width:620px){header{padding:14px 0;gap:12px}.brand{font-size:1.15rem}.brand span{width:30px;height:30px;border-radius:9px}
+    .gallery{gap:12px}.gallery:has(.tile:nth-child(5)) .tile{display:grid;grid-template-columns:28% 1fr;gap:2px 10px;align-items:center;padding:12px}
+    .gallery:has(.tile:nth-child(5)) .studio-art{grid-row:1/3;min-height:74px}
+    .gallery:has(.tile:nth-child(5)) .tile :is(strong,small){margin:0}
+    .gallery:has(.tile:nth-child(5)) .tile strong{font-size:1.1rem}
+    .tile{padding:10px 10px 16px}.tile strong{margin-top:10px}.intro{font-size:1rem}
+    header nav{gap:14px;font-size:.84rem}.studio-art{max-height:134px}.controls{padding:10px}}
+  </style>
+</head>
+<body id="top">
+<header><a class="brand" href="../"><span aria-hidden="true">P</span>Pixel Ferry</a><nav><a href="../image-compressor/">Compress</a><a href="../image-converter/">Convert</a><a href="../image-resizer/">Resize</a><a href="../image-cropper/">Crop</a><a href="../rotate-image/">Rotate</a><a href="#privacy">Privacy</a></nav></header>
+<aside id="analytics-choice" hidden aria-label="Optional analytics" style="max-width:900px;margin:1rem auto;padding:1rem;background:white;color:#163330;border:1px solid #cadad8;border-radius:12px">
+      <strong>Allow optional analytics?</strong><p>Google Analytics uses cookies to count page views, successful tool uses, image download clicks and affiliate clicks. Tool input and results are excluded. You can change your choice in Privacy.</p>
+      <button type="button" data-allow>Allow analytics</button> <button type="button" data-decline>Decline</button></aside><main>
+<noscript>Enable JavaScript to use these tools. All calculations run on your device.</noscript>
+<nav class="tool-switch breadcrumb" aria-label="Breadcrumb"><a href="../">All tools</a>
+        <span aria-hidden="true">/</span><span aria-current="page">Image cropper</span></nav><h1 tabindex="-1">Image cropper</h1><p class="intro">Crop a JPG, PNG or WebP online without uploading. Choose a square, 4:5, 9:16 or 16:9 frame, move it over your subject and download the result.</p><article id="widget" class="utility" aria-label="Image Cropper">
+      <div class="controls"><label>Image file<input type="file" id="file" accept="image/jpeg,image/png,image/webp"></label>
+        <small>JPEG, PNG or WebP · Up to 25 MB · Still images</small>
+        <div id="editor" hidden style="width:100%;text-align:center">
+          <canvas id="stage" aria-label="Edit preview" style="display:block;margin:auto;max-width:100%;width:auto;height:auto;max-height:320px;image-rendering:auto;touch-action:none;cursor:move"></canvas>
+          <small id="dimensions" aria-live="polite"></small>
+        </div>
+        <label>Aspect ratio<select id="ratio"><option value="1">Square · 1:1</option><option value="0">Original ratio</option>
+          <option value="0.8">Portrait · 4:5</option><option value="1.7777777778">Landscape · 16:9</option><option value="0.5625">Story · 9:16</option></select></label>
+          <label>Frame size<input id="zoom" type="range" min="5" max="100" value="80"></label>
+          <div class="pair"><label>Left to right<input id="horizontal" type="range" min="0" max="100" value="50"></label>
+          <label>Top to bottom<input id="vertical" type="range" min="0" max="100" value="50"></label></div>
+          <small>Drag on the image or use the sliders to move the frame.</small>
+        <label>Output format<select id="format"><option value="image/png">PNG</option><option value="image/jpeg">JPEG</option><option value="image/webp">WebP</option></select></label>
+        <button id="process" disabled>Crop image</button><p role="alert" class="error" id="error"></p></div>
+      <aside aria-live="polite"><small>Cropped image</small><div class="answer" id="answer">—</div><img id="preview" alt="Output preview" hidden><p id="stats"></p><a class="save" id="download" hidden>Download</a></aside>
+    </article>
+    <section id="help"><div class="instructions"><h2>How to use</h2><ol><li>Choose a JPG, PNG or WebP file and select an aspect ratio.</li><li>Adjust the frame size. Drag on the photo or use the position sliders to keep your subject in view.</li><li>Choose a format and press Crop image. Check the result and download the file.</li></ol></div>
+    <div class="faq"><h2>Frequently asked questions</h2><details open><summary>How can I crop a photo for a profile picture?</summary><p>Choose Square and drag the frame over your face. Leave a margin around the edges in case the app displays the picture in a circle.</p></details><details><summary>Can I crop without resizing?</summary><p>Yes. Cropping keeps the source pixels inside the selection. Check the output dimensions under the frame. Choose PNG to avoid another lossy JPEG encode.</p></details><details><summary>Why is a position slider disabled?</summary><p>At full size a frame may already span the width or height. Reduce the frame size to move it along that axis.</p></details></div></section>
+    <section class="related"><h2>Related tools</h2><a href="../image-resizer/">Image resizer</a><a href="../rotate-image/">Rotate &amp; flip</a><a href="../image-compressor/">Image compressor</a></section><section class="guide-links"><h2>Step-by-step guides</h2><div><a href="../crop-square-profile-picture/">How to crop a square profile picture <span aria-hidden="true">→</span></a></div></section>
+</main>
+<footer><div><h2 id="about">About</h2><p>Pixel Ferry is a collection of free browser tools. You can use it without an account.</p>
+<h2 id="privacy">Privacy</h2><p>Inputs stay in this tab. This site does not save or upload them. The web host may log page requests.</p><p>Google Analytics uses cookies to count page views, successful tool uses, image download clicks and affiliate clicks. Tool input and results are excluded. You can change your choice in Privacy.</p><button id="analytics-settings" type="button" hidden>Analytics settings</button></div>
+</footer>
+<script>const trackTool=(function tracking(measurement,visit,scope,insights) {
+    const noop=()=>()=>{};
+    const canonical=document.querySelector('link[rel="canonical"]');
+    if (!canonical || top!==window || location.protocol!=='https:' ||
+        location.origin+location.pathname.replace(/\/index\.html$/,'/')!==canonical.href) return noop;
+    const box=document.getElementById('analytics-choice'), settings=document.getElementById('analytics-settings');
+    const preference='analytics:'+scope+':'+measurement+':'+Boolean(visit)+(insights?':first-tool':'');
+    let allowed=false, loaded=false, lastVisit=0;
+    function remember(choice) {
+      try { localStorage.setItem(preference,choice); } catch {}
+    }
+    let queue=Promise.resolve(), sentTool=false;
+    function ping(action) {
+      if (!visit) return;
+      if (action==='forget' || Date.now()-lastVisit>=1800000) sentTool=false;
+      if (action.startsWith('use:')) {
+        if (sentTool) action='visit';
+        else sentTool=true;
+      }
+      if (action==='visit' && Date.now()-lastVisit<60000) return;
+      lastVisit=Date.now();
+      // Wait for the first visit cookie before recording a tool, including rapid interaction on page load.
+      queue=queue.then(()=>fetch(visit,{method:'POST',body:action,credentials:'same-origin',keepalive:true,redirect:'error'})).catch(()=>{});
+    }
+    function tag() { window.dataLayer.push(arguments); }
+    // Only emit fixed event names. Never forward DOM labels, blob URLs or filenames.
+    function event(name) {
+      if (allowed && measurement) tag('event',name,{send_to:measurement,page_location:canonical.href});
+    }
+    if (measurement) document.addEventListener('click',e=>{
+      if (e.isTrusted && e.target.closest?.('a.offer[data-kind="affiliate"]')) event('affiliate_click');
+    });
+    function enable() {
+      box.hidden=true;
+      if (allowed) return;
+      allowed=true;
+      ping('visit');
+      if (!measurement) return;
+      window.dataLayer=window.dataLayer||[];
+      tag('consent','default',{analytics_storage:'granted',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});
+      tag('js',new Date());
+      // Keep acquisition source without transmitting the referring page's path or query.
+      let source='';
+      try {
+        const ref=new URL(document.referrer);
+        if (ref.protocol==='https:' && ref.origin!==location.origin) source=ref.origin+'/';
+      } catch {}
+      tag('config',measurement,{page_location:canonical.href,page_referrer:source,cookie_path:scope,allow_google_signals:false,
+        allow_ad_personalization_signals:false,send_page_view:true});
+      const script=document.createElement('script');
+      script.src='https://www.googletagmanager.com/gtag/js?id='+measurement;
+      script.referrerPolicy='no-referrer';
+      script.async=true;
+      document.head.append(script);
+      loaded=true;
+    }
+    function decline() {
+      remember('no');
+      box.hidden=true;
+      if (allowed) ping('forget');
+      allowed=false;
+      if (loaded) {
+        window['ga-disable-'+measurement]=true;
+        location.reload();
+      }
+    }
+    settings.hidden=false;
+    settings.onclick=()=>{ box.hidden=false; box.querySelector('button').focus(); };
+    box.querySelector('[data-allow]').onclick=()=>{ remember('yes'); enable(); };
+    box.querySelector('[data-decline]').onclick=decline;
+    let saved;
+    try { saved=localStorage.getItem(preference); } catch {}
+    if (saved==='yes') enable();
+    else if (saved!=='no') box.hidden=false;
+    window.addEventListener('pageshow',e=>{
+      if (!e.persisted || !allowed) return;
+      try { if (localStorage.getItem(preference)==='no') decline(); } catch {}
+    });
+    window.addEventListener('storage',e=>{
+      if (e.key===preference && e.newValue!=='yes' && allowed) decline();
+    });
+    return id=>{
+      let timer;
+      function report() {
+        if (!allowed) return;
+        ping(insights?'use:'+id:'visit');
+        event('tool_use_'+id);
+      }
+      return valid=>{
+        if (valid==='download') {
+          if (['compress','convert','resize','crop','rotate'].includes(id)) event('tool_download_'+id);
+          return;
+        }
+        clearTimeout(timer);
+        if (!allowed || valid===false) return;
+        if (valid===true) timer=setTimeout(report,900);
+        else report();
+      };
+    };
+  })("G-28X5CCGF2W","","/gefei-quest/image-tools/",false);
+(function directoryLinks() {
+    const local = location.protocol === 'file:';
+    for (const link of document.querySelectorAll('a[href$="/"]')) {
+      const href = link.getAttribute('href');
+      if (local && !href.includes(':')) link.setAttribute('href',href+'index.html');
+    }
+    // Retain old bookmarks when upgrading a single-page toolbox at the same address.
+    function followBookmark() {
+      if (!location.hash.startsWith('#tool-')) return;
+      const tile = [...document.querySelectorAll('[data-legacy]')].find(a => a.dataset.legacy === location.hash);
+      if (tile) location.replace(tile.href);
+    }
+    if (location.protocol !== 'about:') {
+      followBookmark();
+      window.addEventListener('hashchange',followBookmark);
+    }
+  })();
+(function editPhoto(root, $, used=()=>{}) {
+    const file=$('file'), format=$('format'), run=$('process'), download=$('download');
+    const stage=$('stage'), preview=$('preview'), answer=$('answer'), stats=$('stats');
+    const ratio=$('ratio'), zoom=$('zoom'), x=$('horizontal'), y=$('vertical');
+    const turn=$('turn'), flip=$('flip');
+    let photo, result, revision=0, sourceId=0, drag;
+    const message = text => { $('error').textContent=text; };
+    function resetOutput() {
+      revision++;
+      if (result) URL.revokeObjectURL(result);
+      result=null;
+      download.removeAttribute('href');
+      preview.removeAttribute('src');
+      preview.hidden=download.hidden=true;
+      answer.textContent=photo ? 'Ready' : 'Choose an image';
+      stats.textContent='';
+      run.disabled=!photo;
+    }
+    function frame() {
+      const w=photo.naturalWidth, h=photo.naturalHeight;
+      if (!ratio) return +turn.value%180 ? {width:h,height:w} : {width:w,height:h};
+      const aspect=Number(ratio.value) || w/h;
+      const scale=Number(zoom.value)/100;
+      const width=Math.max(1,Math.round(Math.min(w,h*aspect)*scale));
+      const height=Math.max(1,Math.round(Math.min(h,w/aspect)*scale));
+      return {width,height,left:Math.round((w-width)*x.value/100),top:Math.round((h-height)*y.value/100)};
+    }
+    function transform(ctx,box) {
+      const {width,height}=box;
+      if (ratio) {
+        ctx.drawImage(photo,box.left,box.top,width,height,0,0,width,height);
+      } else {
+        ctx.translate(width/2,height/2);
+        ctx.scale(flip.value==='horizontal'?-1:1,flip.value==='vertical'?-1:1);
+        ctx.rotate(+turn.value*Math.PI/180);
+        ctx.drawImage(photo,-photo.naturalWidth/2,-photo.naturalHeight/2);
+      }
+    }
+    function render() {
+      resetOutput();
+      if (!photo) return;
+      message('');
+      const box=frame(), w=ratio?photo.naturalWidth:box.width, h=ratio?photo.naturalHeight:box.height;
+      const scale=Math.min(1,880/w,680/h);
+      stage.width=Math.max(1,Math.round(w*scale));
+      stage.height=Math.max(1,Math.round(h*scale));
+      const ctx=stage.getContext('2d');
+      ctx.scale(stage.width/w,stage.height/h);
+      if (ratio) {
+        const {left,top,width,height}=box;
+        ctx.drawImage(photo,0,0);
+        ctx.fillStyle='rgba(4, 16, 44, .62)';
+        ctx.fillRect(0,0,w,h);
+        ctx.clearRect(left,top,width,height);
+        ctx.drawImage(photo,left,top,width,height,left,top,width,height);
+        ctx.strokeStyle='white';
+        ctx.lineWidth=3/scale;
+        ctx.strokeRect(left,top,width,height);
+        x.disabled=width===w;
+        y.disabled=height===h;
+      } else transform(ctx,box);
+      $('dimensions').textContent='Output '+box.width+' × '+box.height+' px';
+    }
+    file.onchange=async()=>{
+      const id=++sourceId, input=file.files[0];
+      drag=photo=null;
+      $('editor').hidden=true;
+      resetOutput();
+      message('');
+      if (!input) return;
+      if (!['image/png','image/jpeg','image/webp'].includes(input.type) || input.size>25*1024*1024) {
+        message('Choose a still JPEG, PNG or WebP file up to 25 MB.');
+        return;
+      }
+      const url=URL.createObjectURL(input);
+      try {
+        const img=new Image();
+        img.src=url;
+        await img.decode();
+        if (id!==sourceId) return;
+        photo=img;
+        $('editor').hidden=false;
+        render();
+      } catch {
+        if (id===sourceId) message('Cannot read this image. Try another file.');
+      } finally { URL.revokeObjectURL(url); }
+    };
+    if (ratio) {
+      stage.onpointerdown=e=>{
+        if (!photo || !e.isPrimary || e.button!==0) return;
+        stage.setPointerCapture(e.pointerId);
+        drag={id:e.pointerId,x:e.clientX,y:e.clientY,left:+x.value,top:+y.value};
+      };
+      stage.onpointermove=e=>{
+        if (!photo || drag?.id!==e.pointerId) return;
+        const rect=stage.getBoundingClientRect(), {width,height}=frame();
+        const dx=photo.naturalWidth-width, dy=photo.naturalHeight-height;
+        if (dx) x.value=drag.left+100*(e.clientX-drag.x)*photo.naturalWidth/rect.width/dx;
+        if (dy) y.value=drag.top+100*(e.clientY-drag.y)*photo.naturalHeight/rect.height/dy;
+        render();
+      };
+      stage.onlostpointercapture=()=>{drag=null;};
+    }
+    for (const input of [ratio,zoom,x,y,turn,flip,format]) if (input) input.oninput=render;
+    run.onclick=async()=>{
+      if (!photo) return;
+      resetOutput();
+      const id=revision, box=frame(), mime=format.value;
+      if (box.width*box.height>16000000 || Math.max(box.width,box.height)>8192) {
+        message('Choose a smaller image or crop. Output is limited to 16 megapixels and 8192 px per side.');
+        return;
+      }
+      const canvas=document.createElement('canvas');
+      run.disabled=true;
+      answer.textContent='Processing…';
+      try {
+        canvas.width=box.width;
+        canvas.height=box.height;
+        const ctx=canvas.getContext('2d');
+        if (mime==='image/jpeg') {
+          ctx.fillStyle='#fff';
+          ctx.fillRect(0,0,box.width,box.height);
+        }
+        transform(ctx,box);
+        const blob=await new Promise(resolve=>canvas.toBlob(resolve,mime,.94));
+        if (id!==revision) return;
+        if (!blob?.size || blob.type!==mime) throw new Error();
+        result=URL.createObjectURL(blob);
+        preview.src=download.href=result;
+        download.download=(file.files[0].name.replace(/\.[^.]+$/,'')||'image')+(ratio?'-cropped.':'-rotated.')+
+          (mime==='image/jpeg'?'jpg':mime.split('/')[1]);
+        download.textContent='Download '+format.selectedOptions[0].textContent;
+        preview.hidden=download.hidden=false;
+        answer.textContent=box.width+' × '+box.height;
+        stats.textContent=box.width+' × '+box.height+' px · '+blob.size.toLocaleString('en-US')+' bytes';
+        used();
+      } catch {
+        if (id===revision) {
+          message('Unable to export. Try a smaller image or a different format.');
+          answer.textContent='No output';
+        }
+      } finally {
+        canvas.width=canvas.height=0;
+        if (id===revision) run.disabled=false;
+      }
+    };
+    download.onclick=e=>{ if (e.isTrusted && result && !download.hidden) used('download'); };
+    resetOutput();
+  })(document.getElementById("widget"), id => document.getElementById("" + id), typeof trackTool==="function" ? trackTool("crop") : undefined);</script>
+</body>
+</html>

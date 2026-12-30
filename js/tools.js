@@ -188,9 +188,10 @@
       '</main>\n<footer><p>&copy; ' + y + ' ' + esc(g.kw) + ' &middot; ' + esc(g.domain) + '</p></footer>\n<!-- Paste GA4 / Microsoft Clarity snippet here -->\n</body>\n</html>\n';
   }
   function robotsTxt(g) { return 'User-agent: *\nAllow: /\n\nSitemap: ' + g.base + 'sitemap.xml\n'; }
-  function sitemapXml(urls) {
+  function sitemapXml(urls, includeDate=true) {
     const day = new Date().toISOString().slice(0,10);
-    const entries = urls.map(url => '  <url><loc>' + esc(url) + '</loc><lastmod>' + day + '</lastmod></url>');
+    const lastmod = includeDate ? '<lastmod>' + day + '</lastmod>' : '';
+    const entries = urls.map(url => '  <url><loc>' + esc(url) + '</loc>' + lastmod + '</url>');
     return '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
       entries.join('\n') + '\n</urlset>\n';
   }
@@ -379,9 +380,20 @@
         list.push({name:seo.path+'index.html',text:global.QuestSiteTemplates.page(tool,child,esc,item)});
         urls.push(base);
       }
+      for (const guide of g.design.guides) {
+        const base=g.base ? g.base+guide.path : '';
+        const title=guide.title+(g.design.brand.trim() ? ' · '+g.design.brand.trim() : '');
+        const child={...g,siteName:g.h1,base,title,h1:guide.title,desc:guide.desc,intro:guide.desc};
+        const item=g.design.items.find(row=>row.tool.id===guide.tool);
+        list.push({name:guide.path+'index.html',text:global.QuestSiteTemplates.page(item.tool,child,esc,item,guide)});
+        urls.push(base);
+      }
     }
     if (g.base && !sample) {
-      list.push({name:'robots.txt',text:robotsTxt(g)}, {name:'sitemap.xml',text:sitemapXml(urls)});
+      // The export date alone does not establish a page's last significant edit.
+      const studio=g.design?.imageStudio;
+      list.push({name:'robots.txt',text:robotsTxt(g)}, {name:'sitemap.xml',text:sitemapXml(urls,!studio)});
+      if (studio) list.push({name:'sitemap.txt',text:urls.join('\n')+'\n'});
       const client = g.design?.offers.adsense.client;
       if (client) list.push({name:'ads.txt',text:'google.com, '+client.slice(3)+', DIRECT, f08c47fec0942fa0\n'});
     }
@@ -580,7 +592,7 @@
     var cur = templateId(kit);
     root.innerHTML = '<div class="tool-wrap">' +
       '<section class="block glass tool-card kit-main"><h2 class="block-title">' + I('wrench') + '1 · 选择工具</h2>' +
-      '<div class="kit-starter"><div><strong>快速建站 · 图片工具箱</strong><small>图片压缩、格式转换与尺寸调整，含独立页面、教程和常见问题。单独保存为新项目。</small></div>'+
+      '<div class="kit-starter"><div><strong>快速建站 · 图片工具箱</strong><small>压缩、转换、调整尺寸、裁剪与旋转，含独立教程和常见问题。单独保存为新项目。</small></div>'+
       '<a href="image-tools/index.html" target="_blank" rel="noopener">查看成品 ↗</a><button type="button" class="btn btn-sm" id="kit-images"></button></div>' +
       tplPicker(cur) + '<h2 class="block-title">2 · 自定义网站</h2>' +
       '<p class="hint">工具站留空即可使用英文文案。各工具分别保存文案，共用部署网址和邮箱。<a href="#war-keywords">去选词 →</a></p>' +

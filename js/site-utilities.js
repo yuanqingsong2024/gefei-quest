@@ -158,6 +158,192 @@
     clear();
   }
 
+  // Keep the full-resolution source separate from the small interactive preview.
+  function editPhoto(root, $, used=()=>{}) {
+    const file=$('file'), format=$('format'), run=$('process'), download=$('download');
+    const stage=$('stage'), preview=$('preview'), answer=$('answer'), stats=$('stats');
+    const ratio=$('ratio'), zoom=$('zoom'), x=$('horizontal'), y=$('vertical');
+    const turn=$('turn'), flip=$('flip');
+    let photo, result, revision=0, sourceId=0, drag;
+    const message = text => { $('error').textContent=text; };
+    function resetOutput() {
+      revision++;
+      if (result) URL.revokeObjectURL(result);
+      result=null;
+      download.removeAttribute('href');
+      preview.removeAttribute('src');
+      preview.hidden=download.hidden=true;
+      answer.textContent=photo ? 'Ready' : 'Choose an image';
+      stats.textContent='';
+      run.disabled=!photo;
+    }
+    function frame() {
+      const w=photo.naturalWidth, h=photo.naturalHeight;
+      if (!ratio) return +turn.value%180 ? {width:h,height:w} : {width:w,height:h};
+      const aspect=Number(ratio.value) || w/h;
+      const scale=Number(zoom.value)/100;
+      const width=Math.max(1,Math.round(Math.min(w,h*aspect)*scale));
+      const height=Math.max(1,Math.round(Math.min(h,w/aspect)*scale));
+      return {width,height,left:Math.round((w-width)*x.value/100),top:Math.round((h-height)*y.value/100)};
+    }
+    function transform(ctx,box) {
+      const {width,height}=box;
+      if (ratio) {
+        ctx.drawImage(photo,box.left,box.top,width,height,0,0,width,height);
+      } else {
+        ctx.translate(width/2,height/2);
+        ctx.scale(flip.value==='horizontal'?-1:1,flip.value==='vertical'?-1:1);
+        ctx.rotate(+turn.value*Math.PI/180);
+        ctx.drawImage(photo,-photo.naturalWidth/2,-photo.naturalHeight/2);
+      }
+    }
+    function render() {
+      resetOutput();
+      if (!photo) return;
+      message('');
+      const box=frame(), w=ratio?photo.naturalWidth:box.width, h=ratio?photo.naturalHeight:box.height;
+      const scale=Math.min(1,880/w,680/h);
+      stage.width=Math.max(1,Math.round(w*scale));
+      stage.height=Math.max(1,Math.round(h*scale));
+      const ctx=stage.getContext('2d');
+      ctx.scale(stage.width/w,stage.height/h);
+      if (ratio) {
+        const {left,top,width,height}=box;
+        ctx.drawImage(photo,0,0);
+        ctx.fillStyle='rgba(4, 16, 44, .62)';
+        ctx.fillRect(0,0,w,h);
+        ctx.clearRect(left,top,width,height);
+        ctx.drawImage(photo,left,top,width,height,left,top,width,height);
+        ctx.strokeStyle='white';
+        ctx.lineWidth=3/scale;
+        ctx.strokeRect(left,top,width,height);
+        x.disabled=width===w;
+        y.disabled=height===h;
+      } else transform(ctx,box);
+      $('dimensions').textContent='Output '+box.width+' × '+box.height+' px';
+    }
+    file.onchange=async()=>{
+      const id=++sourceId, input=file.files[0];
+      drag=photo=null;
+      $('editor').hidden=true;
+      resetOutput();
+      message('');
+      if (!input) return;
+      if (!['image/png','image/jpeg','image/webp'].includes(input.type) || input.size>25*1024*1024) {
+        message('Choose a still JPEG, PNG or WebP file up to 25 MB.');
+        return;
+      }
+      const url=URL.createObjectURL(input);
+      try {
+        const img=new Image();
+        img.src=url;
+        await img.decode();
+        if (id!==sourceId) return;
+        photo=img;
+        $('editor').hidden=false;
+        render();
+      } catch {
+        if (id===sourceId) message('Cannot read this image. Try another file.');
+      } finally { URL.revokeObjectURL(url); }
+    };
+    if (ratio) {
+      stage.onpointerdown=e=>{
+        if (!photo || !e.isPrimary || e.button!==0) return;
+        stage.setPointerCapture(e.pointerId);
+        drag={id:e.pointerId,x:e.clientX,y:e.clientY,left:+x.value,top:+y.value};
+      };
+      stage.onpointermove=e=>{
+        if (!photo || drag?.id!==e.pointerId) return;
+        const rect=stage.getBoundingClientRect(), {width,height}=frame();
+        const dx=photo.naturalWidth-width, dy=photo.naturalHeight-height;
+        if (dx) x.value=drag.left+100*(e.clientX-drag.x)*photo.naturalWidth/rect.width/dx;
+        if (dy) y.value=drag.top+100*(e.clientY-drag.y)*photo.naturalHeight/rect.height/dy;
+        render();
+      };
+      stage.onlostpointercapture=()=>{drag=null;};
+    }
+    for (const input of [ratio,zoom,x,y,turn,flip,format]) if (input) input.oninput=render;
+    run.onclick=async()=>{
+      if (!photo) return;
+      resetOutput();
+      const id=revision, box=frame(), mime=format.value;
+      if (box.width*box.height>16000000 || Math.max(box.width,box.height)>8192) {
+        message('Choose a smaller image or crop. Output is limited to 16 megapixels and 8192 px per side.');
+        return;
+      }
+      const canvas=document.createElement('canvas');
+      run.disabled=true;
+      answer.textContent='Processing…';
+      try {
+        canvas.width=box.width;
+        canvas.height=box.height;
+        const ctx=canvas.getContext('2d');
+        if (mime==='image/jpeg') {
+          ctx.fillStyle='#fff';
+          ctx.fillRect(0,0,box.width,box.height);
+        }
+        transform(ctx,box);
+        const blob=await new Promise(resolve=>canvas.toBlob(resolve,mime,.94));
+        if (id!==revision) return;
+        if (!blob?.size || blob.type!==mime) throw new Error();
+        result=URL.createObjectURL(blob);
+        preview.src=download.href=result;
+        download.download=(file.files[0].name.replace(/\.[^.]+$/,'')||'image')+(ratio?'-cropped.':'-rotated.')+
+          (mime==='image/jpeg'?'jpg':mime.split('/')[1]);
+        download.textContent='Download '+format.selectedOptions[0].textContent;
+        preview.hidden=download.hidden=false;
+        answer.textContent=box.width+' × '+box.height;
+        stats.textContent=box.width+' × '+box.height+' px · '+blob.size.toLocaleString('en-US')+' bytes';
+        used();
+      } catch {
+        if (id===revision) {
+          message('Unable to export. Try a smaller image or a different format.');
+          answer.textContent='No output';
+        }
+      } finally {
+        canvas.width=canvas.height=0;
+        if (id===revision) run.disabled=false;
+      }
+    };
+    download.onclick=e=>{ if (e.isTrusted && result && !download.hidden) used('download'); };
+    resetOutput();
+  }
+
+  function photoTemplate(crop) {
+    const action=crop?'Crop':'Rotate';
+    return {
+      id:crop?'crop':'rotate', name:crop?'图片裁剪':'图片旋转与镜像', icon:'file',
+      desc:crop?'拖动选区，裁剪方形、横图或竖图':'按直角转向，水平或垂直翻转',
+      mark:crop?'⌗':'↻',category:'Images',keyword:crop?'Image Cropper':'Image Rotator',
+      intro:crop?'Crop a JPG, PNG or WebP to a square, portrait or landscape. Drag the frame or adjust the sliders, then download the selected area.':
+        'Rotate a JPG, PNG or WebP by 90, 180 or 270 degrees and flip it horizontally or vertically. Preview and save the image locally.',
+      controls:`<label>Image file<input type="file" id="file" accept="image/jpeg,image/png,image/webp"></label>
+        <small>JPEG, PNG or WebP · Up to 25 MB · Still images</small>
+        <div id="editor" hidden style="width:100%;text-align:center">
+          <canvas id="stage" aria-label="Edit preview" style="display:block;margin:auto;max-width:100%;width:auto;height:auto;max-height:320px;image-rendering:auto;${crop?'touch-action:none;cursor:move':''}"></canvas>
+          <small id="dimensions" aria-live="polite"></small>
+        </div>
+        ${crop?`<label>Aspect ratio<select id="ratio"><option value="1">Square · 1:1</option><option value="0">Original ratio</option>
+          <option value="0.8">Portrait · 4:5</option><option value="1.7777777778">Landscape · 16:9</option><option value="0.5625">Story · 9:16</option></select></label>
+          <label>Frame size<input id="zoom" type="range" min="5" max="100" value="80"></label>
+          <div class="pair"><label>Left to right<input id="horizontal" type="range" min="0" max="100" value="50"></label>
+          <label>Top to bottom<input id="vertical" type="range" min="0" max="100" value="50"></label></div>
+          <small>Drag on the image or use the sliders to move the frame.</small>`:
+          `<label>Rotation<select id="turn"><option value="90">90° clockwise</option><option value="270">90° counterclockwise</option>
+          <option value="180">180°</option><option value="0">No rotation</option></select></label>
+          <label>Flip after rotation<select id="flip"><option value="none">None</option><option value="horizontal">Horizontal mirror</option><option value="vertical">Vertical flip</option></select></label>`}
+        <label>Output format<select id="format"><option value="image/png">PNG</option><option value="image/jpeg">JPEG</option><option value="image/webp">WebP</option></select></label>
+        <button id="process" disabled>${action} image</button>`,
+      result:crop?'Cropped image':'Rotated image',
+      details:'<img id="preview" alt="Output preview" hidden><p id="stats"></p><a class="save" id="download" hidden>Download</a>',
+      guide:crop?'Choose a JPG, PNG or WebP file and select an aspect ratio.\nAdjust the frame size. Drag on the photo or use the position sliders to keep your subject in view.\nChoose a format and press Crop image. Check the result and download the file.':
+        'Choose a JPG, PNG or WebP file and select a rotation.\nChoose a flip direction if needed. For a mirror image only, select No rotation.\nChoose a format, press Rotate image and download your copy.',
+      question:crop?'Does cropping stretch the picture?':'Will rotation cut off the corners?',
+      answer:crop?'No. The tool copies pixels inside the selected area. Use the resizer to change their dimensions.':'No. A quarter turn swaps the width and height. A half turn preserves both dimensions.',
+      runtime:editPhoto
+    };
+  }
+
   function jsonTool(root, $, used=()=>{}) {
     const input = $('json'), output = $('output'), link = $('download');
     let url;
@@ -360,6 +546,7 @@
       answer:'Choose Fit without cropping. Extra space is transparent in PNG and WebP, or white in JPEG. For no padding, leave one dimension empty. Output is limited to 16 megapixels and 8192 px per side.',
       runtime:imageTool
     },
+    photoTemplate(true), photoTemplate(false),
     {
       id:'json', name:'JSON 格式化', desc:'校验、缩进、压缩并下载', icon:'list', mark:'{}', category:'Development',
       keyword:'JSON Formatter',

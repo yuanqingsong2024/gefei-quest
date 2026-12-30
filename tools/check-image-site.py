@@ -12,12 +12,12 @@ from xml.etree import ElementTree
 from zipfile import ZipFile
 
 from playwright.sync_api import expect, sync_playwright
-from site_meta import BASE, IMAGE_PAGES
+from site_meta import BASE, IMAGE_PAGES, IMAGE_TOOLS, IMAGE_GUIDES
 
 ROOT = Path(__file__).resolve().parents[1]
 LIVE = BASE + 'image-tools/'
 PAGES = [path.removeprefix('image-tools/') for path in IMAGE_PAGES]
-FILES = set(PAGES + ['sitemap.xml', 'robots.txt'])
+FILES = set(PAGES + ['sitemap.xml', 'sitemap.txt', 'robots.txt'])
 
 
 def public_settings():
@@ -100,6 +100,8 @@ def verify(browser, base, source, shots):
     ga, verification = public_settings()
     urls = [n.text for n in ElementTree.fromstring((source/'sitemap.xml').read_bytes()).findall('.//{*}loc')]
     assert urls == [LIVE + name[:-10] for name in PAGES]
+    assert urls == (source/'sitemap.txt').read_text().splitlines()
+    assert len(urls) == len(set(urls))
     assert 'Sitemap: ' + LIVE + 'sitemap.xml' in (source/'robots.txt').read_text()
     with browser.new_context(service_workers='block') as ctx:
         errors = []
@@ -111,13 +113,16 @@ def verify(browser, base, source, shots):
              if req.method != 'GET' or (req.url.startswith('http') and not req.url.startswith(base)) else None)
         for name in sorted(FILES):
             r = ctx.request.get(base + name)
-            assert r.ok and r.body() == (source/name).read_bytes(), name
+            assert r.status == 200 and r.url == base+name and r.body() == (source/name).read_bytes(), name
+            if name in ('sitemap.xml','sitemap.txt'):
+                mime = r.headers.get('content-type','').split(';')[0]
+                assert mime in (('application/xml','text/xml') if name.endswith('xml') else ('text/plain',)), mime
         for width in (390, 1440):
             p.set_viewport_size({'width':width, 'height':920})
             titles = set()
             for i,name in enumerate(PAGES):
                 response = p.goto(base + name[:-10])
-                assert response.status == 200 and response.body() == (source/name).read_bytes(), name
+                assert response.status == 200 and response.url == base+name[:-10] and response.body() == (source/name).read_bytes(), name
                 assert 'noindex' not in response.headers.get('x-robots-tag','').lower()
                 expect(p.locator('link[rel=canonical]')).to_have_attribute('href', urls[i])
                 expect(p.locator('meta[property="og:url"]')).to_have_attribute('content', urls[i])
@@ -136,7 +141,14 @@ def verify(browser, base, source, shots):
                 nodes = {n['@type']:n for n in graph}
                 if not i:
                     entries = nodes['CollectionPage']['mainEntity']['itemListElement']
-                    assert [row['url'] for row in entries] == urls[1:]
+                    assert [row['url'] for row in entries] == urls[1:1+len(IMAGE_TOOLS)]
+                    assert p.locator('.guide-links a').evaluate_all('(links)=>links.map(a=>a.href)') == [base+n+'/' for n in IMAGE_GUIDES]
+                elif i>len(IMAGE_TOOLS):
+                    assert nodes['Article']['url']==urls[i]
+                    assert nodes['Article']['headline']==p.locator('h1').inner_text()
+                    assert nodes['BreadcrumbList']['itemListElement'][0]['item']==urls[0]
+                    expect(p.locator('.lesson li')).to_have_count(4)
+                    assert p.locator('.guide-open').first.evaluate('a=>a.href')==base+IMAGE_TOOLS[i-len(IMAGE_TOOLS)-1]+'/'
                 else:
                     assert nodes['WebApplication']['url'] == urls[i]
                     assert nodes['WebApplication']['offers']['price'] == 0
@@ -150,21 +162,39 @@ def verify(browser, base, source, shots):
                 if shots:
                     p.screenshot(path=shots / f'{width}-{i}.png', full_page=True)
                 if not i:
-                    expect(p.locator('.tile')).to_have_count(len(PAGES)-1)
+                    expect(p.locator('.tile')).to_have_count(len(IMAGE_TOOLS))
                     p.locator('.tile').first.click()
                     expect(p).to_have_url(base + 'image-compressor/')
                     continue
+                if i>len(IMAGE_TOOLS):
+                    continue
+                assert p.locator('.guide-links a').first.evaluate('a=>a.href')==base+IMAGE_GUIDES[i-1]+'/'
                 related = p.locator('.related a').evaluate_all('(a) => a.map(e => e.href)')
-                assert sorted(related) == sorted(base + f[:-10] for f in PAGES[1:] if f != name)
+                assert 2<=len(related)<=3 and len(set(related))==len(related)
+                assert set(related) <= {base+n+'/' for n in IMAGE_TOOLS if n+'/'!=name[:-10]}
                 p.set_input_files('#file', ROOT / 'assets/apple-touch-icon.png')
                 if i == 1:
                     p.fill('#limit', '96')
                 elif i == 2:
                     p.select_option('#format', 'image/webp')
-                else:
+                elif i == 3:
                     p.select_option('#preset','1200x630')
                     p.fill('#width','160')
                     p.fill('#height','90')
+                else:
+                    expect(p.locator('#stage')).to_be_visible()
+                    if i == 4:
+                        p.select_option('#ratio','0.8')
+                        p.fill('#zoom','100')
+                        p.locator('#stage').scroll_into_view_if_needed()
+                        area=p.locator('#stage').bounding_box()
+                        p.mouse.move(area['x']+area['width']/2, area['y']+area['height']/2)
+                        p.mouse.down()
+                        p.mouse.move(area['x']+area['width']*.7, area['y']+area['height']/2,steps=3)
+                        p.mouse.up()
+                        assert int(p.input_value('#horizontal'))>50
+                    else:
+                        p.select_option('#flip','vertical')
                 p.click('#process')
                 expect(p.locator('#download')).to_be_visible()
                 with p.expect_download() as dl:
@@ -183,7 +213,7 @@ def verify(browser, base, source, shots):
                     print(width, '目标 2 KB', actual, 'bytes', flush=True)
                 elif i == 2:
                     assert data[8:12] == b'WEBP'
-                else:
+                elif i == 3:
                     assert data.startswith(b'\x89PNG') and int.from_bytes(data[16:20],'big')==160 and int.from_bytes(data[20:24],'big')==90
                     p.fill('#height','')
                     expect(p.locator('#download')).to_be_hidden()
@@ -193,6 +223,10 @@ def verify(browser, base, source, shots):
                     p.click('#process')
                     expect(p.locator('#error')).to_contain_text('16 megapixels')
                     expect(p.locator('#download')).to_be_hidden()
+                else:
+                    assert data.startswith(b'\x89PNG')
+                    dims=(int.from_bytes(data[16:20],'big'),int.from_bytes(data[20:24],'big'))
+                    assert dims==((144,180) if i==4 else (180,180))
                 p.locator('.related a').first.click()
                 expect(p).to_have_url(related[0])
             assert len(titles) == len(PAGES)
@@ -226,11 +260,6 @@ if __name__ == '__main__':
                     for file in FILES:
                         expected = (source/'image-tools'/file).read_bytes()
                         actual = (out/'image-tools'/file).read_bytes()
-                        if file == 'sitemap.xml':
-                            # 生成器在重新导出时写入当天的 UTC 日期。
-                            date = rb'<lastmod>\d{4}-\d{2}-\d{2}</lastmod>'
-                            actual = re.sub(date, b'', actual)
-                            expected = re.sub(date, b'', expected)
                         assert actual == expected, file
                 server.shutdown()
         browser.close()

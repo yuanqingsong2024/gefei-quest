@@ -1,0 +1,305 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to crop a square profile picture · Pixel Ferry</title>
+<meta name="description" content="Frame a profile photo for square and circular avatars. Move the crop around the subject, check the corners and export without stretching.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="How to crop a square profile picture · Pixel Ferry">
+<meta property="og:description" content="Frame a profile photo for square and circular avatars. Move the crop around the subject, check the corners and export without stretching.">
+<meta name="theme-color" content="#2851bc">
+
+<link rel="canonical" href="https://yuanqingsong2024.github.io/gefei-quest/image-tools/crop-square-profile-picture/">
+<meta property="og:url" content="https://yuanqingsong2024.github.io/gefei-quest/image-tools/crop-square-profile-picture/">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","headline":"How to crop a square profile picture","description":"Frame a profile photo for square and circular avatars. Move the crop around the subject, check the corners and export without stretching.","url":"https://yuanqingsong2024.github.io/gefei-quest/image-tools/crop-square-profile-picture/","inLanguage":"en","isAccessibleForFree":true},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"All tools","item":"https://yuanqingsong2024.github.io/gefei-quest/image-tools/"},{"@type":"ListItem","position":2,"name":"How to crop a square profile picture","item":"https://yuanqingsong2024.github.io/gefei-quest/image-tools/crop-square-profile-picture/"}]}]}</script>
+<style>
+    *{box-sizing:border-box}
+    body{margin:0;background:#f7f7f1;color:#173933;font:16px/1.55 system-ui,sans-serif;overflow-wrap:anywhere}
+    header,main,footer{width:min(960px,92%);margin:auto}
+    header,footer,nav,.actions,.brand,aside p{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+    header,footer,aside p{justify-content:space-between}
+    header,footer{padding:20px 0;font-size:.9rem}
+    header{border-bottom:1px solid #d3ded5}
+    footer{border-top:1px solid #d3ded5;margin-top:36px}
+    footer div{max-width:68ch}footer p{margin:6px 0 12px}footer h2{font-size:.95rem}
+    a{color:#14614e;text-underline-offset:.22em}
+    nav{gap:22px}
+    .brand{font-weight:750;font-size:1.05rem}
+    .brand span{display:grid;place-items:center;inline-size:40px;block-size:40px;border-radius:13px;background:#163f37;color:#dcf580;font-size:1.2rem}
+    h1,h2,p{margin:0}
+    h1{font:500 clamp(2.4rem,6vw,4.2rem)/1.07 Georgia,serif;letter-spacing:-.04em;margin:clamp(24px,5vw,54px) 0 14px}
+    main>p,section p,details p,footer{color:#48615a}
+    main>p{max-width:68ch;font-size:1.07rem}
+    article{margin:30px 0 38px;background:white;border-radius:24px;border:1px solid #dce5df;box-shadow:0 12px 28px #17393309;display:grid;grid-template-columns:1.3fr 1fr;padding:12px;gap:10px}
+    .controls,aside{display:flex;flex-direction:column;min-width:0;padding:clamp(14px,3vw,30px)}
+    .controls{gap:18px;justify-content:center;align-items:flex-start}
+    .pair{display:grid;width:100%;gap:14px;grid-template-columns:repeat(2,minmax(0,1fr))}
+    label{width:100%;font-weight:650;font-size:.93rem;display:flex;flex-direction:column;justify-content:space-between;gap:7px}
+    input,textarea,select,button{font:inherit;color:inherit;border:1px solid #a9beb7;border-radius:10px;background:#fcfdfb;padding:12px;font-size:1rem;min-width:0}
+    input,textarea,select{width:100%}
+    input{font-size:1.25rem;font-variant-numeric:tabular-nums}
+    textarea{resize:vertical;margin-top:-9px}
+    button,summary{cursor:pointer;font-weight:650}
+    button{background:#176452;color:white;padding:11px 18px;border-color:transparent}
+    .quiet{background:#eff5f0;color:#17483c}
+    button:disabled{opacity:.52;cursor:default}
+    button:enabled:hover{background:#123d33;color:#fff}
+    :focus-visible{outline:3px solid #d07431;outline-offset:2px}
+    aside{background:radial-gradient(ellipse at 100% 0,#286458,transparent 80%),#113c34;color:white;border-radius:16px;justify-content:center}
+    aside small{font-size:.8rem;text-transform:uppercase;letter-spacing:.12em;font-weight:700}
+    .answer{font:600 clamp(2.2rem,5vw,3.8rem)/1.18 system-ui;letter-spacing:-.035em;font-variant-numeric:tabular-nums;color:#defb89;margin:10px 0 22px}
+    aside p{padding:12px 0;border-top:1px solid #ffffff45}
+    .error{color:#9b3023}
+    .error:empty,[hidden],[id$="stats"]:empty{display:none}
+    .utility{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)}
+    .utility .answer{font-size:clamp(1.4rem,3vw,2rem);letter-spacing:-.02em}
+    .utility aside{gap:12px}
+    .utility aside .answer{margin:0 0 5px}
+    .utility input{font-size:1rem}
+    .utility input[type=file]{padding:10px;overflow:hidden}
+    .utility input[type=range]{accent-color:#14614e;padding:0}
+    .utility .controls small{margin-top:-12px;color:#48615a}
+    .utility textarea{font:1rem/1.5 ui-monospace,monospace;margin:0}
+    .utility [id$="output"]{color:#effff9;background:#123831;border-color:#63988b}
+    .utility canvas,.utility img{width:100%;max-width:300px;max-height:300px;object-fit:contain;align-self:center;border-radius:6px}
+    .utility canvas{image-rendering:pixelated}
+    .utility .save{color:#143b32;background:#defb89;font-weight:700;text-align:center;text-decoration:none;border-radius:10px;padding:12px}
+    .utility .save:hover{background:#fff}
+    .utility aside p{padding:10px 0 0}
+    @media(max-width:720px){article.utility{grid-template-columns:100%}.utility [id$="output"]{height:12rem}}
+    section{display:grid;grid-template-columns:1fr 1fr;gap:36px}
+    h2,summary{font-size:1.1rem}
+    section p,details p{margin-top:8px}
+    @media(max-width:720px){article,section{grid-template-columns:100%;gap:16px}header{padding:14px 0}article{margin:20px 0 26px}aside{padding:22px}textarea{height:8rem}.answer{margin:4px 0 12px}aside p{padding:7px 0}.actions{gap:6px}button{padding:11px 12px}}
+    [hidden]{display:none!important}
+    .brand{color:inherit;text-decoration:none;max-width:100%;flex-wrap:nowrap}
+    .brand img{display:block;width:44px;height:44px;object-fit:contain}
+    .brand span{flex-shrink:0}
+    .gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,265px),1fr));gap:16px;margin:32px 0 40px}
+    .tile{display:flex;flex-direction:column;align-items:flex-start;padding:24px;background:#fff;color:inherit;border:1px solid #dce5df;border-radius:18px;text-decoration:none;box-shadow:0 8px 18px #17393306}
+    .tile:hover{border-color:var(--accent);box-shadow:0 6px 24px #17393317}
+    .tile-top{display:flex;align-items:center;justify-content:space-between;width:100%;color:var(--action);font-size:1.4rem}
+    .tile-top b{display:grid;place-items:center;width:48px;height:48px;background:var(--tint);border-radius:14px}
+    .tile strong{font-size:1.17rem;line-height:1.28;letter-spacing:-.02em;margin:20px 0 8px}
+    .tile small,.intro{font-size:.96rem;color:var(--muted)}
+    .intro{max-width:68ch;font-size:1.07rem}
+    .tool-switch{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:24px}
+    .tool-switch select{width:min(100%,280px)}
+    .tool-heading{font:500 clamp(2.1rem,5.6vw,3.5rem)/1.1 Georgia,serif;letter-spacing:-.035em;margin:28px 0 12px}
+    [tabindex="-1"]:focus{outline:0}
+    .tool-switch a{font-weight:650}
+    .tool-switch.breadcrumb{justify-content:flex-start;font-size:.92rem;color:var(--muted)}
+    .instructions:only-child{grid-column:1/-1;max-width:72ch}
+    .instructions ol{padding-left:1.5em;margin:8px 0;color:var(--muted)}
+    .instructions li+li{margin-top:8px}
+    .instructions li::marker{color:var(--action);font-weight:bold}
+    .faq h2{margin-bottom:8px}
+    .faq details+details{border-top:1px solid #d3ded5;margin-top:12px;padding-top:12px}
+    .faq summary{font-size:1rem;color:var(--action)}
+    .faq p{white-space:pre-line}
+    .related{display:flex;flex-wrap:wrap;align-items:center;margin-top:32px;border-top:1px solid #d3ded5;padding-top:22px;gap:10px;font-size:.95rem}
+    .related h2{margin-right:10px}
+    .related a{padding:8px 14px;background:var(--tint);border-radius:12px;font-weight:600}
+    .related a:hover{background:white}
+    @media(max-width:720px){.gallery{gap:12px;margin:22px 0}.tile{padding:18px}.tile strong{margin-top:12px}nav{gap:14px}.tool-switch select{width:100%}}
+  :root{--accent:#2851bc;--action:rgb(23,47,108);--tint:rgb(231,236,248);--muted:rgb(50,57,74)}
+      body{color:rgb(29,36,55);background:rgb(247,249,253)}
+      .brand span,button,button:enabled:hover{background:var(--action);color:white}
+      .brand span{box-shadow:inset 0 -4px var(--accent)}
+      .quiet{color:var(--action);background:var(--tint)}
+      a{color:var(--action)}
+      button:enabled:hover{filter:brightness(.83)}
+      main>p,section p,details p,footer,.utility .controls small{color:var(--muted)}
+      aside{background:linear-gradient(145deg,var(--action),rgb(22,28,45))}
+      .answer{color:rgb(212,220,242)}
+      .utility .save{background:var(--tint);color:var(--action)}
+      .utility #output,.utility [id$="-output"]{background:#0003;border-color:#ffffff7a}
+      input[type=range],.utility input[type=range]{accent-color:var(--action)}
+      header{border-top:4px solid var(--accent)}
+      :focus-visible{outline-color:var(--action)}aside :focus-visible{outline-color:white}
+    header,main,footer{width:min(1000px,91%)}
+    header{border-top:none;padding:22px 0;border-color:#dbe1e9}
+    header nav a{text-decoration:none;font-weight:600}
+    header nav a:hover{text-decoration:underline}
+    .brand{letter-spacing:-.04em;font-size:1.28rem}
+    .brand span{background:var(--accent);box-shadow:none;border-radius:12px}
+    h1{font:740 clamp(2rem,5vw,3.4rem)/1.08 system-ui,sans-serif;letter-spacing:-.052em;margin:28px 0 14px}
+    #tools h1{font-size:clamp(2.3rem,6vw,4.2rem);text-align:center;margin-top:clamp(32px,5vw,64px)}
+    #tools .intro{text-align:center;margin:auto;max-width:59ch}
+    .tile{border:1px solid #dde3ef;padding:12px 12px 24px;box-shadow:0 8px 24px #243c740a}
+    .studio-art{width:100%;height:auto;display:block;background:#e4f1ff;color:#28539c;border-radius:12px}
+    .tile[data-legacy="#tool-convert"] .studio-art{background:#fff0e4;color:#873842}
+    .tile[data-legacy="#tool-resize"] .studio-art{background:#dcf5ed;color:#176f66}
+    .tile[data-legacy="#tool-crop"] .studio-art{background:#f1eaff;color:#65439a}
+    .tile[data-legacy="#tool-rotate"] .studio-art{background:#fff4d8;color:#985717}
+    .guide-links{display:block;border-top:1px solid #dbe1e9;margin:36px 0;padding-top:24px}
+    .guide-links div{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,350px),1fr));gap:0 28px}
+    .guide-links a{display:flex;justify-content:space-between;gap:12px;padding:15px 0;border-bottom:1px solid #dbe1e9;font-weight:600;text-decoration:none}
+    .guide-links a:hover{text-decoration:underline}
+    .lesson{max-width:70ch;line-height:1.7}
+    .lesson .example{background:var(--tint);border-left:4px solid var(--action);padding:18px 22px;margin:24px 0}
+    .lesson ol{padding-left:1.6em;margin:30px 0}
+    .lesson li{margin:22px 0}.lesson li::marker{font-weight:700;color:var(--action)}
+    .lesson h2{font-size:1.2rem;margin-bottom:6px}
+    .guide-open{display:inline-block;background:var(--action);color:white;padding:12px 18px;border-radius:10px;text-decoration:none;font-weight:650}
+    @media(min-width:940px){
+      .gallery:has(.tile:nth-child(5)){grid-template-columns:repeat(6,minmax(0,1fr))}
+      .gallery:has(.tile:nth-child(5)) .tile{grid-column:span 2}
+      .gallery:has(.tile:nth-child(5)) .tile:nth-child(n+4){grid-column:span 3}
+      .studio-art{height:140px}}
+    .tile strong,.tile small{margin-left:12px;margin-right:12px}
+    .tile strong{align-self:stretch;font-size:1.35rem;letter-spacing:-.035em}
+    .tile strong:after{content:"→";float:right;color:var(--action)}
+    .tile small{line-height:1.45}
+    .gallery{gap:22px}
+    #tools #help{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,265px),1fr))}
+    #tools #help,footer{gap:22px}footer{align-items:start}footer div{flex:1 1 270px}
+    .utility input[type=file]{padding:12px;background:white;border:1px dashed var(--accent)}
+    input::file-selector-button{font:inherit;background:var(--tint);color:var(--action);border:none;border-radius:6px;padding:9px 12px;margin-right:10px;cursor:pointer}
+    .utility button{width:100%;min-height:48px}
+    .utility aside{background:var(--action)}
+    .tool-switch.breadcrumb{font-size:.9rem}
+    @media(max-width:620px){header{padding:14px 0;gap:12px}.brand{font-size:1.15rem}.brand span{width:30px;height:30px;border-radius:9px}
+    .gallery{gap:12px}.gallery:has(.tile:nth-child(5)) .tile{display:grid;grid-template-columns:28% 1fr;gap:2px 10px;align-items:center;padding:12px}
+    .gallery:has(.tile:nth-child(5)) .studio-art{grid-row:1/3;min-height:74px}
+    .gallery:has(.tile:nth-child(5)) .tile :is(strong,small){margin:0}
+    .gallery:has(.tile:nth-child(5)) .tile strong{font-size:1.1rem}
+    .tile{padding:10px 10px 16px}.tile strong{margin-top:10px}.intro{font-size:1rem}
+    header nav{gap:14px;font-size:.84rem}.studio-art{max-height:134px}.controls{padding:10px}}
+  </style>
+</head>
+<body id="top">
+<header><a class="brand" href="../"><span aria-hidden="true">P</span>Pixel Ferry</a><nav><a href="../image-compressor/">Compress</a><a href="../image-converter/">Convert</a><a href="../image-resizer/">Resize</a><a href="../image-cropper/">Crop</a><a href="../rotate-image/">Rotate</a><a href="#privacy">Privacy</a></nav></header>
+<aside id="analytics-choice" hidden aria-label="Optional analytics" style="max-width:900px;margin:1rem auto;padding:1rem;background:white;color:#163330;border:1px solid #cadad8;border-radius:12px">
+      <strong>Allow optional analytics?</strong><p>Google Analytics uses cookies to count page views, successful tool uses, image download clicks and affiliate clicks. Tool input and results are excluded. You can change your choice in Privacy.</p>
+      <button type="button" data-allow>Allow analytics</button> <button type="button" data-decline>Decline</button></aside><main>
+<noscript>Enable JavaScript to use these tools. All calculations run on your device.</noscript>
+<nav class="tool-switch breadcrumb" aria-label="Breadcrumb"><a href="../">All tools</a>
+        <span aria-hidden="true">/</span><span aria-current="page">How to crop a square profile picture</span></nav><h1 tabindex="-1">How to crop a square profile picture</h1><p class="intro">Frame a profile photo for square and circular avatars. Move the crop around the subject, check the corners and export without stretching.</p><div class="lesson"><p class="example">On a 1600 × 900 original, a square frame at 80% produces a 720 × 720 crop.</p><a class="guide-open" href="../image-cropper/">Open Image cropper →</a>
+      <ol id="help"><li><h2>Choose the square frame</h2><p>Select a still photo and choose Square. The largest possible square is limited by the shorter edge of the photo. Move the frame size slider to keep more of the surroundings or focus on a face.</p></li><li><h2>Move the subject into view</h2><p>Drag on the preview or use the two position sliders. To include a face on the far right, drag the frame to the right. If a slider is disabled, shrink the frame to make room.</p></li><li><h2>Allow for a circular mask</h2><p>Keep eyes, hair and important details away from the corners. The downloaded image is square, even if the profile app later displays it inside a circle.</p></li><li><h2>Check the final resolution</h2><p>Press Crop image and check the pixel count. If you need 400 × 400, start with a crop at least that large, save a PNG and use the resizer for the final dimensions.</p></li></ol>
+      <a class="guide-open" href="../image-cropper/">Open Image cropper →</a></div><section class="guide-links"><h2>Step-by-step guides</h2><div><a href="../how-to-compress-image-to-100kb/">How to compress an image to 100 KB <span aria-hidden="true">→</span></a><a href="../how-to-convert-webp-to-jpg/">How to convert WebP to JPG <span aria-hidden="true">→</span></a><a href="../resize-image-without-cropping/">How to resize an image without cropping <span aria-hidden="true">→</span></a><a href="../rotate-or-mirror-a-photo/">How to rotate or mirror a photo <span aria-hidden="true">→</span></a></div></section>
+</main>
+<footer><div><h2 id="about">About</h2><p>Pixel Ferry is a collection of free browser tools. You can use it without an account.</p>
+<h2 id="privacy">Privacy</h2><p>Inputs stay in this tab. This site does not save or upload them. The web host may log page requests.</p><p>Google Analytics uses cookies to count page views, successful tool uses, image download clicks and affiliate clicks. Tool input and results are excluded. You can change your choice in Privacy.</p><button id="analytics-settings" type="button" hidden>Analytics settings</button></div>
+</footer>
+<script>const trackTool=(function tracking(measurement,visit,scope,insights) {
+    const noop=()=>()=>{};
+    const canonical=document.querySelector('link[rel="canonical"]');
+    if (!canonical || top!==window || location.protocol!=='https:' ||
+        location.origin+location.pathname.replace(/\/index\.html$/,'/')!==canonical.href) return noop;
+    const box=document.getElementById('analytics-choice'), settings=document.getElementById('analytics-settings');
+    const preference='analytics:'+scope+':'+measurement+':'+Boolean(visit)+(insights?':first-tool':'');
+    let allowed=false, loaded=false, lastVisit=0;
+    function remember(choice) {
+      try { localStorage.setItem(preference,choice); } catch {}
+    }
+    let queue=Promise.resolve(), sentTool=false;
+    function ping(action) {
+      if (!visit) return;
+      if (action==='forget' || Date.now()-lastVisit>=1800000) sentTool=false;
+      if (action.startsWith('use:')) {
+        if (sentTool) action='visit';
+        else sentTool=true;
+      }
+      if (action==='visit' && Date.now()-lastVisit<60000) return;
+      lastVisit=Date.now();
+      // Wait for the first visit cookie before recording a tool, including rapid interaction on page load.
+      queue=queue.then(()=>fetch(visit,{method:'POST',body:action,credentials:'same-origin',keepalive:true,redirect:'error'})).catch(()=>{});
+    }
+    function tag() { window.dataLayer.push(arguments); }
+    // Only emit fixed event names. Never forward DOM labels, blob URLs or filenames.
+    function event(name) {
+      if (allowed && measurement) tag('event',name,{send_to:measurement,page_location:canonical.href});
+    }
+    if (measurement) document.addEventListener('click',e=>{
+      if (e.isTrusted && e.target.closest?.('a.offer[data-kind="affiliate"]')) event('affiliate_click');
+    });
+    function enable() {
+      box.hidden=true;
+      if (allowed) return;
+      allowed=true;
+      ping('visit');
+      if (!measurement) return;
+      window.dataLayer=window.dataLayer||[];
+      tag('consent','default',{analytics_storage:'granted',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});
+      tag('js',new Date());
+      // Keep acquisition source without transmitting the referring page's path or query.
+      let source='';
+      try {
+        const ref=new URL(document.referrer);
+        if (ref.protocol==='https:' && ref.origin!==location.origin) source=ref.origin+'/';
+      } catch {}
+      tag('config',measurement,{page_location:canonical.href,page_referrer:source,cookie_path:scope,allow_google_signals:false,
+        allow_ad_personalization_signals:false,send_page_view:true});
+      const script=document.createElement('script');
+      script.src='https://www.googletagmanager.com/gtag/js?id='+measurement;
+      script.referrerPolicy='no-referrer';
+      script.async=true;
+      document.head.append(script);
+      loaded=true;
+    }
+    function decline() {
+      remember('no');
+      box.hidden=true;
+      if (allowed) ping('forget');
+      allowed=false;
+      if (loaded) {
+        window['ga-disable-'+measurement]=true;
+        location.reload();
+      }
+    }
+    settings.hidden=false;
+    settings.onclick=()=>{ box.hidden=false; box.querySelector('button').focus(); };
+    box.querySelector('[data-allow]').onclick=()=>{ remember('yes'); enable(); };
+    box.querySelector('[data-decline]').onclick=decline;
+    let saved;
+    try { saved=localStorage.getItem(preference); } catch {}
+    if (saved==='yes') enable();
+    else if (saved!=='no') box.hidden=false;
+    window.addEventListener('pageshow',e=>{
+      if (!e.persisted || !allowed) return;
+      try { if (localStorage.getItem(preference)==='no') decline(); } catch {}
+    });
+    window.addEventListener('storage',e=>{
+      if (e.key===preference && e.newValue!=='yes' && allowed) decline();
+    });
+    return id=>{
+      let timer;
+      function report() {
+        if (!allowed) return;
+        ping(insights?'use:'+id:'visit');
+        event('tool_use_'+id);
+      }
+      return valid=>{
+        if (valid==='download') {
+          if (['compress','convert','resize','crop','rotate'].includes(id)) event('tool_download_'+id);
+          return;
+        }
+        clearTimeout(timer);
+        if (!allowed || valid===false) return;
+        if (valid===true) timer=setTimeout(report,900);
+        else report();
+      };
+    };
+  })("G-28X5CCGF2W","","/gefei-quest/image-tools/",false);
+(function directoryLinks() {
+    const local = location.protocol === 'file:';
+    for (const link of document.querySelectorAll('a[href$="/"]')) {
+      const href = link.getAttribute('href');
+      if (local && !href.includes(':')) link.setAttribute('href',href+'index.html');
+    }
+    // Retain old bookmarks when upgrading a single-page toolbox at the same address.
+    function followBookmark() {
+      if (!location.hash.startsWith('#tool-')) return;
+      const tile = [...document.querySelectorAll('[data-legacy]')].find(a => a.dataset.legacy === location.hash);
+      if (tile) location.replace(tile.href);
+    }
+    if (location.protocol !== 'about:') {
+      followBookmark();
+      window.addEventListener('hashchange',followBookmark);
+    }
+  })();
+</script>
+</body>
+</html>

@@ -401,7 +401,7 @@
         ({'@type':'Question',name:question,acceptedAnswer:{'@type':'Answer',text:answer}}))});
       return structured(graph);
     }
-    return {help,meta,schema,directorySchema};
+    return {help,meta,schema,directorySchema,structured};
   }
 
   const editable=(enabled,key,html)=>enabled?'<!--seo:'+key+'-->'+html+'<!--/seo-->':html;
@@ -497,7 +497,8 @@
   // Inline artwork keeps the image starter usable offline, including at a subpath.
   function studioArt(id) {
     const compress = id==='compress';
-    const colors = id==='resize' ? ['#b3e8df','#fff2b4','#6fc2b3','#2c8a83','#155254'] : compress ? ['#b8e0fd','#fff5bf','#618cca','#3265a2','#173c70'] :
+    const colors = id==='crop' ? ['#efe2ff','#fff4ce','#b794df','#8966b9','#553581'] :
+      id==='rotate' ? ['#ffe6ac','#fffde8','#e4aa58','#bd793b','#80451c'] : id==='resize' ? ['#b3e8df','#fff2b4','#6fc2b3','#2c8a83','#155254'] : compress ? ['#b8e0fd','#fff5bf','#618cca','#3265a2','#173c70'] :
       ['#ffddbd','#fffcdd','#ec9c77','#b85049','#733846'];
     const [sky,sun,far,mid,near]=colors;
     const landscape = `<rect width="144" height="104" fill="${sky}"/>
@@ -506,6 +507,13 @@
       <path d="M26 39L40 24L55 39L44 34L38 39L35 34Z" fill="#fff"/>
       <path d="M0 55Q42 81 90 58T144 45V104H0Z" fill="${mid}"/>
       <path d="M0 76Q31 63 77 81T144 66V104H0Z" fill="${near}"/>`;
+    if (id==='crop' || id==='rotate') {
+      const symbol=id==='crop' ?
+        '<path d="M156 8v125h132M103 30h132v122" stroke="white" stroke-width="9"/><path d="M156 8v125h132M103 30h132v122" stroke="currentColor" stroke-width="4"/>' :
+        '<path d="M86 94a110 66 0 0 1 45-68m-26 0h26l-9 24M304 66a110 66 0 0 1-45 68m26 0h-26l9-24" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>';
+      return `<svg class="studio-art" aria-hidden="true" viewBox="0 0 390 160" fill="none">
+        <g transform="translate(123 28) rotate(${id==='crop'?0:12} 72 52)"><rect x="-5" y="-5" width="154" height="114" rx="8" fill="white"/>${landscape}</g>${symbol}</svg>`;
+    }
     if (id==='resize') return `<svg class="studio-art" aria-hidden="true" viewBox="0 0 390 160" fill="none">
       <g transform="translate(123 28)"><rect x="-5" y="-5" width="154" height="114" rx="8" fill="white"/>${landscape}</g>
       <path d="M97 52V12h43m110 0h43v40m0 56v40h-43m-110 0H97v-40" stroke="currentColor" stroke-width="4" stroke-linejoin="round"/>
@@ -533,6 +541,23 @@
     .studio-art{width:100%;height:auto;display:block;background:#e4f1ff;color:#28539c;border-radius:12px}
     .tile[data-legacy="#tool-convert"] .studio-art{background:#fff0e4;color:#873842}
     .tile[data-legacy="#tool-resize"] .studio-art{background:#dcf5ed;color:#176f66}
+    .tile[data-legacy="#tool-crop"] .studio-art{background:#f1eaff;color:#65439a}
+    .tile[data-legacy="#tool-rotate"] .studio-art{background:#fff4d8;color:#985717}
+    .guide-links{display:block;border-top:1px solid #dbe1e9;margin:36px 0;padding-top:24px}
+    .guide-links div{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,350px),1fr));gap:0 28px}
+    .guide-links a{display:flex;justify-content:space-between;gap:12px;padding:15px 0;border-bottom:1px solid #dbe1e9;font-weight:600;text-decoration:none}
+    .guide-links a:hover{text-decoration:underline}
+    .lesson{max-width:70ch;line-height:1.7}
+    .lesson .example{background:var(--tint);border-left:4px solid var(--action);padding:18px 22px;margin:24px 0}
+    .lesson ol{padding-left:1.6em;margin:30px 0}
+    .lesson li{margin:22px 0}.lesson li::marker{font-weight:700;color:var(--action)}
+    .lesson h2{font-size:1.2rem;margin-bottom:6px}
+    .guide-open{display:inline-block;background:var(--action);color:white;padding:12px 18px;border-radius:10px;text-decoration:none;font-weight:650}
+    @media(min-width:940px){
+      .gallery:has(.tile:nth-child(5)){grid-template-columns:repeat(6,minmax(0,1fr))}
+      .gallery:has(.tile:nth-child(5)) .tile{grid-column:span 2}
+      .gallery:has(.tile:nth-child(5)) .tile:nth-child(n+4){grid-column:span 3}
+      .studio-art{height:140px}}
     .tile strong,.tile small{margin-left:12px;margin-right:12px}
     .tile strong{align-self:stretch;font-size:1.35rem;letter-spacing:-.035em}
     .tile strong:after{content:"→";float:right;color:var(--action)}
@@ -546,7 +571,11 @@
     .utility aside{background:var(--action)}
     .tool-switch.breadcrumb{font-size:.9rem}
     @media(max-width:620px){header{padding:14px 0;gap:12px}.brand{font-size:1.15rem}.brand span{width:30px;height:30px;border-radius:9px}
-    .gallery{gap:14px}.tile{padding:10px 10px 16px}.tile strong{margin-top:10px}.intro{font-size:1rem}
+    .gallery{gap:12px}.gallery:has(.tile:nth-child(5)) .tile{display:grid;grid-template-columns:28% 1fr;gap:2px 10px;align-items:center;padding:12px}
+    .gallery:has(.tile:nth-child(5)) .studio-art{grid-row:1/3;min-height:74px}
+    .gallery:has(.tile:nth-child(5)) .tile :is(strong,small){margin:0}
+    .gallery:has(.tile:nth-child(5)) .tile strong{font-size:1.1rem}
+    .tile{padding:10px 10px 16px}.tile strong{margin-top:10px}.intro{font-size:1rem}
     header nav{gap:14px;font-size:.84rem}.studio-art{max-height:134px}.controls{padding:10px}}
   `;
 
@@ -558,6 +587,8 @@
       percent:'Calculate a share or percentage change.',
       timer:'Set a countdown with pause and resume.',
       compress:'Set a target in KB or adjust quality by hand.',
+      crop:'Move the frame to keep the part you want.',
+      rotate:'Turn a photo upright or mirror it.',
       resize:'Set pixel dimensions, add padding or crop.',
       convert:'Convert between JPEG, PNG and WebP.',
       json:'Validate, format or minify JSON.',
@@ -614,13 +645,88 @@
     Google and its partners may personalize ads using these cookies. See <a href="https://policies.google.com/technologies/partner-sites" rel="noopener noreferrer">how Google uses data</a>
     and <a href="https://www.google.com/settings/ads" rel="noopener noreferrer">manage personalized ads</a>.</p>`;
 
-  function page(t, g, esc, current = null) {
+  const imageGuides = [
+    {
+      tool:'compress', path:'how-to-compress-image-to-100kb/', title:'How to compress an image to 100 KB',
+      desc:'Meet a photo upload limit in your browser. Set a target in KB, check the exact bytes and keep small details legible before sending the file.',
+      example:'100 KB = 100,000 bytes. For a form that says “under 100 KB”, use 99 KB.',
+      steps:[
+        ['Check the upload rules','Look for accepted formats and minimum dimensions. A 600 × 600 profile picture can still exceed a 100 KB limit. If the form requires a square, crop the original first.'],
+        ['Start with a single export','Select the original photo. Choose JPEG for a typical photo or WebP if the form accepts it. Start at 78% quality. For a 1200 × 800 photo, use 1200 as the longest edge. Enter 100 in Target size and press Compress image.'],
+        ['Check the actual file','The compressor lowers quality first and can then reduce pixel dimensions. Read the exact byte count and final width and height beside the download. Zoom in on text, faces and signatures before using the copy.'],
+        ['If the upload still fails','For a strict 50 KB limit, try 49. For a decimal 1 MB limit, enter 1000. If the dimensions are now too small, remove unused borders from the original or try another permitted format. Avoid repeatedly compressing the previous result.']
+      ]
+    },
+    {
+      tool:'convert', path:'how-to-convert-webp-to-jpg/', title:'How to convert WebP to JPG',
+      desc:'Make a WebP photo work with an app that only accepts JPEG. Check transparency, preserve the original dimensions and verify the new file.',
+      example:'A 1600 × 900 WebP produces a 1600 × 900 JPG. Transparent pixels become white.',
+      steps:[
+        ['Check whether JPEG fits the image','JPEG is widely accepted for photos. If you need a transparent logo, choose PNG instead. This converter exports a single frame, so keep the original for animated images.'],
+        ['Convert the image data','Open the converter and choose the WebP file. Select JPEG and press Convert image. The browser decodes and saves new image data. Renaming the extension alone leaves the original WebP data unchanged.'],
+        ['Review edges and size','Look closely at text and transparent edges in the preview. White artwork may disappear against the new white background. The JPG can be larger because the two formats store detail differently.'],
+        ['Save the right copy','Download the .jpg file and open it in the destination app. If there is also a size limit, start over with the WebP in the compressor and select JPEG there to avoid a second lossy export.']
+      ]
+    },
+    {
+      tool:'resize', path:'resize-image-without-cropping/', title:'How to resize an image without cropping',
+      desc:'Keep an entire photo in a square or portrait frame. Compare proportional resizing, padding and center cropping with a 1600 × 900 example.',
+      example:'A 1600 × 900 landscape photo becomes 800 × 450 when you set only the width to 800.',
+      steps:[
+        ['For a web page, set one side','Choose Custom size. Enter the desired width and clear the height field. The resizer calculates the height from the original proportions. The same approach works when only the height is fixed.'],
+        ['For a square post, keep the whole scene','Choose the 1080 × 1080 preset and Fit without cropping. A landscape photo will have space above and below it. For a 4:5 portrait frame, choose 1080 × 1350.'],
+        ['Decide how to fill the space','JPEG creates white padding. PNG and supported WebP exports leave it transparent. A destination app may display transparent areas against its own background. Use JPEG if the border must stay white.'],
+        ['Check the preview','Look for missing edges and verify the output dimensions. Fill with center crop removes part of a photo when its proportions differ from the frame. Choose Fit if you need all four edges. Enlarging a small source cannot restore detail.']
+      ]
+    },
+    {
+      tool:'crop', path:'crop-square-profile-picture/', title:'How to crop a square profile picture',
+      desc:'Frame a profile photo for square and circular avatars. Move the crop around the subject, check the corners and export without stretching.',
+      example:'On a 1600 × 900 original, a square frame at 80% produces a 720 × 720 crop.',
+      steps:[
+        ['Choose the square frame','Select a still photo and choose Square. The largest possible square is limited by the shorter edge of the photo. Move the frame size slider to keep more of the surroundings or focus on a face.'],
+        ['Move the subject into view','Drag on the preview or use the two position sliders. To include a face on the far right, drag the frame to the right. If a slider is disabled, shrink the frame to make room.'],
+        ['Allow for a circular mask','Keep eyes, hair and important details away from the corners. The downloaded image is square, even if the profile app later displays it inside a circle.'],
+        ['Check the final resolution','Press Crop image and check the pixel count. If you need 400 × 400, start with a crop at least that large, save a PNG and use the resizer for the final dimensions.']
+      ]
+    },
+    {
+      tool:'rotate', path:'rotate-or-mirror-a-photo/', title:'How to rotate or mirror a photo',
+      desc:'Fix a sideways phone photo, turn an upside-down scan or undo a mirror effect on a selfie. Use lettering to check the result.',
+      example:'A 1200 × 800 photo becomes 800 × 1200 after a quarter turn. A horizontal flip keeps both dimensions.',
+      steps:[
+        ['Find a visual reference','Open the photo and look at the sky, a face or a line of text in the preview. Some browsers already use the orientation saved by a phone, so check the displayed picture first.'],
+        ['Choose the turn','If the top of the scene points left, select 90° clockwise. If it points right, select 90° counterclockwise. Use 180° for an upside-down page.'],
+        ['Correct reversed text','For an upright selfie with backward lettering, select No rotation and Horizontal mirror. When both controls are active, the flip is applied after rotation, relative to the new frame.'],
+        ['Export a new file','Choose PNG for a transparent graphic or JPEG for a photo. Press Rotate image and check the corners and lettering before downloading. Open the downloaded copy to confirm the direction.']
+      ]
+    }
+  ];
+  function guideLinks(guides,prefix,esc) {
+    if (!guides.length) return '';
+    return `<section class="guide-links"><h2>Step-by-step guides</h2><div>${guides.map(guide =>
+      '<a href="'+prefix+guide.path+'">'+esc(guide.title)+' <span aria-hidden="true">→</span></a>').join('')}</div></section>`;
+  }
+  function guideBody(guide,item,esc) {
+    const link='<a class="guide-open" href="../'+esc(item.seo.path)+'">Open '+esc(item.label)+' →</a>';
+    return `<div class="lesson"><p class="example">${esc(guide.example)}</p>${link}
+      <ol id="help">${guide.steps.map(([title,body])=>'<li><h2>'+esc(title)+'</h2><p>'+esc(body)+'</p></li>').join('')}</ol>
+      ${link}</div>`;
+  }
+
+  function page(t, g, esc, current = null, guide = null) {
     const blocks=pageBlocks(esc);
     const {brand,logo,color,links,items,multi,paged} = g.design;
     const {published,adsense} = g.design.offers;
     const admin=g.base && g.design.offers.admin;
-    const publishing=admin?.publishing && (!paged || current);
-    const schema=!g.base ? '' : paged && !current ? blocks.directorySchema(g,items) :
+    const publishing=!guide && admin?.publishing && (!paged || current);
+    const schema=!g.base ? '' : guide ? blocks.structured([
+      {'@type':'Article',headline:guide.title,description:g.desc,url:g.base,inLanguage:'en',isAccessibleForFree:true},
+      {'@type':'BreadcrumbList',itemListElement:[
+        {'@type':'ListItem',position:1,name:'All tools',item:new URL('../',g.base).href},
+        {'@type':'ListItem',position:2,name:guide.title,item:g.base}
+      ]}
+    ]) : paged && !current ? blocks.directorySchema(g,items) :
       (!multi || current)?blocks.schema({desc:g.desc,faq:(current||items[0]).content.faq},g.h1,g.base,!!current):'';
     const {measurement,verification}=g.design.analytics;
     const tracking=!!g.base && (measurement || admin?.conversion);
@@ -657,14 +763,18 @@
     let body, scripts;
     if (current) {
       body = `<nav class="tool-switch breadcrumb" aria-label="Breadcrumb"><a href="../">All tools</a>
-        <span aria-hidden="true">/</span><span aria-current="page">${esc(g.h1)}</span></nav>${heading}${toolHTML(current,'',esc,offers,publishing)}`;
-      scripts = runtime(t,'');
+        <span aria-hidden="true">/</span><span aria-current="page">${esc(g.h1)}</span></nav>${heading}${guide ? guideBody(guide,current,esc) : toolHTML(current,'',esc,offers,publishing)}`;
+      scripts = guide ? '' : runtime(t,'');
     } else if (multi) {
       body = directory(items,esc,heading,paged,offers,publishing,g.design.imageStudio);
       scripts = paged ? '' : items.map(({tool}) => runtime(tool,tool.id+'-')).join('\n') + '\n(' + navigate.toString() + ')();';
     } else {
       body = heading + toolHTML(items[0],'',esc,offers,publishing);
       scripts = runtime(t,'');
+    }
+    if (g.design.imageStudio) {
+      const links = g.design.guides.filter(row=>guide ? row!==guide : !current || row.tool===current.tool.id);
+      body+=guideLinks(links,current?'../':'',esc);
     }
     if (paged) scripts = '(' + directoryLinks.toString() + ')();\n' + scripts;
     if (tracking) {
@@ -697,5 +807,5 @@ ${g.email ? '<a href="mailto:' + esc(g.email) + '">' + esc(g.email) + '</a>' : '
 </body>
 </html>\n`;
   }
-  global.QuestSiteTemplates = {templates, page, pageBlocks};
+  global.QuestSiteTemplates = {templates, page, pageBlocks, imageGuides};
 })(typeof window !== 'undefined' ? window : globalThis);
