@@ -148,7 +148,9 @@
 </head>
 <body id="top">
 <header><a class="brand" href="../"><span aria-hidden="true">P</span>Pixel Ferry</a><nav><a href="../image-compressor/">Compress</a><a href="../image-converter/">Convert</a><a href="#privacy">Privacy</a></nav></header>
-<main>
+<aside id="analytics-choice" hidden aria-label="Optional analytics" style="max-width:900px;margin:1rem auto;padding:1rem;background:white;color:#163330;border:1px solid #cadad8;border-radius:12px">
+      <strong>Allow optional analytics?</strong><p>Google Analytics uses cookies to count page views, successful tool uses, image download clicks and affiliate clicks. Tool input and results are excluded. You can change your choice in Privacy.</p>
+      <button type="button" data-allow>Allow analytics</button> <button type="button" data-decline>Decline</button></aside><main>
 <noscript>Enable JavaScript to use these tools. All calculations run on your device.</noscript>
 <nav class="tool-switch breadcrumb" aria-label="Breadcrumb"><a href="../">All tools</a>
         <span aria-hidden="true">/</span><span aria-current="page">Image compressor</span></nav><h1 tabindex="-1">Image compressor</h1><p class="intro">Compress a photo to JPEG or WebP in your browser. Set the longest edge and quality, compare file sizes and download a smaller copy without uploading.</p><article id="widget" class="utility" aria-label="Image Compressor">
@@ -164,9 +166,109 @@
     <section class="related"><h2>Related tools</h2><a href="../image-converter/">Image converter</a></section>
 </main>
 <footer><div><h2 id="about">About</h2><p>Pixel Ferry is a collection of free browser tools. You can use it without an account.</p>
-<h2 id="privacy">Privacy</h2><p>Inputs stay in this tab. This site does not save or upload them. The web host may log page requests.</p></div>
+<h2 id="privacy">Privacy</h2><p>Inputs stay in this tab. This site does not save or upload them. The web host may log page requests.</p><p>Google Analytics uses cookies to count page views, successful tool uses, image download clicks and affiliate clicks. Tool input and results are excluded. You can change your choice in Privacy.</p><button id="analytics-settings" type="button" hidden>Analytics settings</button></div>
 </footer>
-<script>(function directoryLinks() {
+<script>const trackTool=(function tracking(measurement,visit,scope,insights) {
+    const noop=()=>()=>{};
+    const canonical=document.querySelector('link[rel="canonical"]');
+    if (!canonical || top!==window || location.protocol!=='https:' ||
+        location.origin+location.pathname.replace(/\/index\.html$/,'/')!==canonical.href) return noop;
+    const box=document.getElementById('analytics-choice'), settings=document.getElementById('analytics-settings');
+    const preference='analytics:'+scope+':'+measurement+':'+Boolean(visit)+(insights?':first-tool':'');
+    let allowed=false, loaded=false, lastVisit=0;
+    function remember(choice) {
+      try { localStorage.setItem(preference,choice); } catch {}
+    }
+    let queue=Promise.resolve(), sentTool=false;
+    function ping(action) {
+      if (!visit) return;
+      if (action==='forget' || Date.now()-lastVisit>=1800000) sentTool=false;
+      if (action.startsWith('use:')) {
+        if (sentTool) action='visit';
+        else sentTool=true;
+      }
+      if (action==='visit' && Date.now()-lastVisit<60000) return;
+      lastVisit=Date.now();
+      // Wait for the first visit cookie before recording a tool, including rapid interaction on page load.
+      queue=queue.then(()=>fetch(visit,{method:'POST',body:action,credentials:'same-origin',keepalive:true,redirect:'error'})).catch(()=>{});
+    }
+    function tag() { window.dataLayer.push(arguments); }
+    // Only emit fixed event names. Never forward DOM labels, blob URLs or filenames.
+    function event(name) {
+      if (allowed && measurement) tag('event',name,{send_to:measurement,page_location:canonical.href});
+    }
+    if (measurement) document.addEventListener('click',e=>{
+      if (e.isTrusted && e.target.closest?.('a.offer[data-kind="affiliate"]')) event('affiliate_click');
+    });
+    function enable() {
+      box.hidden=true;
+      if (allowed) return;
+      allowed=true;
+      ping('visit');
+      if (!measurement) return;
+      window.dataLayer=window.dataLayer||[];
+      tag('consent','default',{analytics_storage:'granted',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});
+      tag('js',new Date());
+      // Keep acquisition source without transmitting the referring page's path or query.
+      let source='';
+      try {
+        const ref=new URL(document.referrer);
+        if (ref.protocol==='https:' && ref.origin!==location.origin) source=ref.origin+'/';
+      } catch {}
+      tag('config',measurement,{page_location:canonical.href,page_referrer:source,cookie_path:scope,allow_google_signals:false,
+        allow_ad_personalization_signals:false,send_page_view:true});
+      const script=document.createElement('script');
+      script.src='https://www.googletagmanager.com/gtag/js?id='+measurement;
+      script.referrerPolicy='no-referrer';
+      script.async=true;
+      document.head.append(script);
+      loaded=true;
+    }
+    function decline() {
+      remember('no');
+      box.hidden=true;
+      if (allowed) ping('forget');
+      allowed=false;
+      if (loaded) {
+        window['ga-disable-'+measurement]=true;
+        location.reload();
+      }
+    }
+    settings.hidden=false;
+    settings.onclick=()=>{ box.hidden=false; box.querySelector('button').focus(); };
+    box.querySelector('[data-allow]').onclick=()=>{ remember('yes'); enable(); };
+    box.querySelector('[data-decline]').onclick=decline;
+    let saved;
+    try { saved=localStorage.getItem(preference); } catch {}
+    if (saved==='yes') enable();
+    else if (saved!=='no') box.hidden=false;
+    window.addEventListener('pageshow',e=>{
+      if (!e.persisted || !allowed) return;
+      try { if (localStorage.getItem(preference)==='no') decline(); } catch {}
+    });
+    window.addEventListener('storage',e=>{
+      if (e.key===preference && e.newValue!=='yes' && allowed) decline();
+    });
+    return id=>{
+      let timer;
+      function report() {
+        if (!allowed) return;
+        ping(insights?'use:'+id:'visit');
+        event('tool_use_'+id);
+      }
+      return valid=>{
+        if (valid==='download') {
+          if (id==='compress' || id==='convert') event('tool_download_'+id);
+          return;
+        }
+        clearTimeout(timer);
+        if (!allowed || valid===false) return;
+        if (valid===true) timer=setTimeout(report,900);
+        else report();
+      };
+    };
+  })("G-28X5CCGF2W","","/gefei-quest/image-tools/",false);
+(function directoryLinks() {
     const local = location.protocol === 'file:';
     for (const link of document.querySelectorAll('a[href$="/"]')) {
       const href = link.getAttribute('href');
