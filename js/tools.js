@@ -617,7 +617,7 @@
     root.innerHTML = '<div class="tool-wrap">' +
       '<section class="block glass tool-card kit-main"><h2 class="block-title">' + I('wrench') + '1 · 选择工具</h2>' +
       '<div class="kit-starter"><div><strong>快速建站 · 图片工具箱</strong><small>压缩、转换、调整尺寸、裁剪、旋转和图片转 PDF，含独立教程和常见问题。单独保存为新项目。</small></div>'+
-      '<a href="image-tools/index.html" target="_blank" rel="noopener">查看成品 ↗</a><button type="button" class="btn btn-sm" id="kit-images"></button></div>' +
+      '<a href="image-tools/'+(global.location?.protocol==='file:'?'index.html':'')+'" target="_blank" rel="noopener">查看成品 ↗</a><button type="button" class="btn btn-sm" id="kit-images"></button></div>' +
       tplPicker(cur) + '<h2 class="block-title">2 · 自定义网站</h2>' +
       '<p class="hint">工具站留空即可使用英文文案。各工具分别保存文案，共用部署网址和邮箱。<a href="#war-keywords">去选词 →</a></p>' +
       '<div class="form-grid">' +

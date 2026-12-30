@@ -10,7 +10,17 @@
 
 教程提供 [RSS 2.0 订阅源](https://yuanqingsong2024.github.io/gefei-quest/image-tools/guides.xml)，各页通过普通链接和 head 中的 alternate 链接指向该文件。订阅源只覆盖教程。它可以单独提交给 Google，原有完整地图仍需保留。三者的发现数量不可相加。不要用重复提交来测试是否恢复。
 
-单独运行 `GEFEI_BROWSER_CHANNEL=chrome python3 tools/check-image-site.py --maps-only` 可检查已上线版本。脚本以正式站地图为准，检查响应码、重定向、内容类型、XML 命名空间、重复网址、主站和两份子站地图的覆盖范围，以及页面原始 HTML 的规范网址和首页往返链接。每个子页还需至少一个来自其他子页的可抓取链接。它不会执行页面脚本或写入访问统计。若根目录 robots.txt 返回 200，另行检查对 Googlebot 生效的规则。子目录内的 robots.txt 不能代替根目录配置。
+单独运行 `GEFEI_BROWSER_CHANNEL=chrome python3 tools/check-image-site.py --maps-only` 可检查已上线版本。脚本以正式站地图为准，检查响应码、重定向、内容类型、XML 命名空间、重复网址、主站和两份子站地图的覆盖范围，以及页面原始 HTML 的规范网址和首页往返链接。每个子页还需至少一个来自其他子页的可抓取链接。它不会执行页面脚本或写入访问统计。检查也会报告域名根目录是否声明图片站 XML 地址。主机启用该声明后，可追加 `--require-root-sitemap`，在声明缺失、指向其他网站或误写路径时返回失败。出现非空 Disallow 时，应按 Googlebot 对应分组与路径单独核实。
+
+### 子目录的地图入口
+
+在页面生成器的「流量与搜索」中展开「子目录网站如何让 Google 找到地图」，核实域名根目录和完整地图声明。Google 从[域名根目录](https://yuanqingsong2024.github.io/robots.txt)读取规则。仅在有该域名管理权限且未声明时，向根目录的 robots.txt 追加下面一行，保留所有现有规则和其他项目声明。
+
+```text
+Sitemap: https://yuanqingsong2024.github.io/gefei-quest/image-tools/sitemap.xml
+```
+
+[Google 的抓取规则](https://developers.google.com/search/docs/crawling-indexing/robots/robots_txt)说明根文件返回 404 时默认没有抓取限制。子目录内的 robots.txt 不控制主机。根目录的声明能提供一个[额外发现入口](https://developers.google.com/search/docs/crawling-indexing/sitemaps/build-sitemap)，无法保证 Google 在某个时间读取或收录页面。不管理根目录时保留已验证前缀下的 Search Console 提交。
 
 若 Search Console 显示无法抓取，核对该资源的完整子目录前缀、地图 URL、最终响应与返回内容。在「网址检查」对文件执行实际网址测试，查看「网页抓取」，并单独检查网页的「网址已收录到 Google」状态。记录两种地图各自的读取时间和发现数，两者包含相同页面，不能相加。若正式站与 Google 实际网址测试均可访问而地图报告仍失败，记录两次检查日期和地图详情中的具体错误，留待 Google 重试。不要删除旧资源、修改其他项目的域名根目录或重复提交相同文件。地图发现页数、网址检查已收录页数、实际搜索展示应各自记录。
 

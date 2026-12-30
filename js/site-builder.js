@@ -235,6 +235,11 @@
       setup.querySelector('code').textContent = base;
       const sitemap = setup.querySelector('[data-google-map]');
       sitemap.href = sitemap.textContent = base+'sitemap.xml';
+      const help = setup.querySelector('[data-subdirectory-map]');
+      help.hidden = base==='/' || new URL(base).pathname==='/';
+      if (help.hidden) help.open=false;
+      help.querySelector('a').href = help.hidden ? '' : new URL('/robots.txt',base).href;
+      help.querySelector('samp').textContent = help.hidden ? '' : 'Sitemap: '+base+'sitemap.xml';
       setup.querySelector('[data-search-console]').href =
         'https://search.google.com/search-console?resource_id='+encodeURIComponent(base);
     }
@@ -292,6 +297,12 @@
       <div class="offer-group">
         <div data-google-setup hidden style="overflow-wrap:anywhere">
           <p>在 <a href="https://search.google.com/search-console" data-search-console target="_blank" rel="noopener noreferrer">Search Console</a> 添加网址前缀 <code></code>。验证归属后提交 <a data-google-map target="_blank" rel="noopener noreferrer"></a>。</p>
+          <details data-subdirectory-map hidden>
+            <summary>子目录网站如何让 Google 找到地图？</summary>
+            <p>Google 从<a target="_blank" rel="noopener noreferrer">域名根目录的 robots.txt</a> 读取地图入口。子目录内的同名文件不生效。如果你有根目录管理权限，先检查现有内容，缺少下方声明时只追加这一行。</p>
+            <samp style="user-select:all"></samp>
+            <p class="hint">没有根目录权限时，可直接在已验证的网址前缀下提交地图。实际网址测试成功后，还需在站点地图报告核对上次读取时间和发现页数。不要反复提交。</p>
+          </details>
           <p>在 <a href="https://analytics.google.com/" target="_blank" rel="noopener noreferrer">Google Analytics</a> 创建网站数据流。发布后，同意统计并完成一次工具操作，再核对实时报告。</p>
         </div>
         <label class="offer-toggle"><input type="checkbox" data-track="ga4"><span>Google Analytics 4<small>访客同意后统计访问和工具使用情况</small></span></label>

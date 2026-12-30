@@ -1,6 +1,9 @@
 // 公开页面只读取当前推广来源、清单进度和本机预览事件。
 (function () {
   const page = document.body.dataset.page;
+  if (location.protocol === 'file:') {
+    for (const link of document.querySelectorAll('a[data-directory][href$="/"]')) link.href += 'index.html';
+  }
   // 复用工作台的主菜单、下拉项和主题控件；不启动工作台路由。
   window.QuestNav?.renderTopNav();
   // 首次只看公开页也能准备离线资源，不因 worker 更新打断当前阅读或表单。

@@ -56,6 +56,7 @@ def export(browser, base, out):
         errors = []
         p.on('pageerror', lambda error: errors.append(str(error)))
         p.goto(base + 'app.html#war-kit')
+        expect(p.locator('.kit-starter a')).to_have_attribute('href','image-tools/')
         p.fill('#kit-keyword', 'Keep this original draft')
         p.click('#kit-images')
         expect(p.locator('#project-zip')).to_have_text('下载离线草稿 ZIP')
@@ -71,11 +72,23 @@ def export(browser, base, out):
         expect(p.locator('#project-zip')).to_have_text('下载离线草稿 ZIP')
         p.click('[data-pages-url]')
         expect(address).to_have_value('https://owner.github.io/MySite/')
+        address.fill('https://owner.github.io/')
+        expect(p.locator('[data-subdirectory-map]')).to_be_hidden()
         address.fill(LIVE)
         ga, verification = public_settings()
         p.click('.builder-analytics summary')
         expect(p.locator('[data-google-map]')).to_have_attribute('href', LIVE+'sitemap.xml')
         expect(p.locator('[data-google-setup] code')).to_have_text(LIVE)
+        help_box = p.locator('[data-subdirectory-map]')
+        help_box.locator('summary').click()
+        expect(help_box.locator('a')).to_have_attribute('href',urljoin(LIVE,'/robots.txt'))
+        expect(help_box.locator('samp')).to_have_text('Sitemap: '+LIVE+'sitemap.xml')
+        assert p.evaluate('document.documentElement.scrollWidth <= innerWidth')
+        address.fill('https://owner.github.io/')
+        expect(help_box).to_be_hidden()
+        expect(help_box.locator('samp')).to_be_empty()
+        address.fill(LIVE)
+        expect(help_box).to_be_visible()
         if ga:
             p.check('[data-track=ga4]')
             p.fill('[data-track=measurement]',ga)
@@ -151,7 +164,18 @@ def guide_urls(data):
     return links
 
 
-def audit_maps(browser):
+def root_sitemaps(data):
+    # Sitemap fields aren't scoped to a User-agent group. Preserve path case.
+    text = data.decode('utf-8-sig')
+    result = set()
+    for line in text.splitlines():
+        key, sep, value = line.split('#',1)[0].partition(':')
+        if sep and key.strip().lower()=='sitemap' and value.strip():
+            result.add(value.strip())
+    return result
+
+
+def audit_maps(browser, require_root=False):
     # Independent of local release files so an unpublished draft cannot mask a live outage.
     with browser.new_context(service_workers='block') as ctx:
         def fetch(url, *allowed):
@@ -164,8 +188,14 @@ def audit_maps(browser):
         root = ctx.request.get(urljoin(LIVE,'/robots.txt'), max_redirects=0)
         print('主机根 robots.txt', root.status, flush=True)
         assert root.status in (200,404,410), '请检查主机根目录 robots.txt 的访问状态'
+        announced = False
         if root.status == 200:
-            print('请核对主机抓取规则', urljoin(LIVE,'/robots.txt'), flush=True)
+            assert root.headers.get('content-type','').split(';')[0].strip().lower()=='text/plain', '根目录 robots.txt 应为纯文本'
+            robots = root.body()
+            announced = LIVE+'sitemap.xml' in root_sitemaps(robots)
+            if re.search(r'(?im)^\s*disallow\s*:\s*[^#\s]', robots.decode('utf-8-sig')):
+                print('发现非空 Disallow，请按 Googlebot 分组与路径核对实际权限。',flush=True)
+        print('根目录已声明图片站 XML 地图' if announced else '根目录未声明图片站 XML 地图，需另查 Search Console 的提交与处理结果。',flush=True)
         urls = read_map(fetch(LIVE+'sitemap.xml','text/xml','application/xml'))
         text = fetch(LIVE+'sitemap.txt','text/plain').decode('utf-8').splitlines()
         assert urls == text, 'XML 与文本地图不一致'
@@ -187,7 +217,26 @@ def audit_maps(browser):
                     incoming[dest].add(url)
         sparse = [url for url,sources in incoming.items() if len(sources)<2]
         assert not sparse, ('除首页外缺少其他页面的静态链接',sparse)
+        if require_root:
+            assert announced, '主机根目录 robots.txt 未列出 '+LIVE+'sitemap.xml'
         print('规范网址均直接返回 200，原始 HTML 含首页往返链接和自指 canonical。Google 收录状态需单独核实。',flush=True)
+
+
+def verify_entry_links(browser, source, base):
+    targets = ('', 'image-cropper/', 'resize-image-to-20kb-or-50kb/', 'jpg-to-pdf/')
+    html = (source/'toolbox/index.html').read_text()
+    links = StaticPage(html,base+'toolbox/').links
+    assert {base+'image-tools/'+slug for slug in targets} <= links
+    with browser.new_context(viewport={'width':390,'height':844}) as ctx:
+        page = ctx.new_page()
+        page.goto((source/'toolbox/index.html').as_uri())
+        urls = page.locator('.hub-intro a[data-directory]').evaluate_all('(links)=>links.map(a=>a.href)')
+        assert urls == [(source/'image-tools'/slug/'index.html').as_uri() for slug in targets]
+        assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
+        page.locator('.hub-intro a[data-directory]').last.click()
+        expect(page.locator('#file')).to_be_attached()
+        assert page.evaluate('!window.dataLayer')
+        print('通过主站规范链接及离线工具入口检查',flush=True)
 
 
 def verify_events(browser, source):
@@ -445,14 +494,17 @@ if __name__ == '__main__':
     report = parser.add_mutually_exclusive_group()
     report.add_argument('--maps-only',action='store_true',help='只读检查正式站两种地图、主站地图及原始 HTML，不依赖本地版本')
     report.add_argument('--live', action='store_true', help='只读验证已发布的图片站')
+    parser.add_argument('--require-root-sitemap',action='store_true',help='根目录已配置时，校验 robots.txt 中的完整 XML 地址')
     parser.add_argument('--shots', type=Path)
     args = parser.parse_args()
+    if args.require_root_sitemap and not (args.maps_only or args.live):
+        parser.error('--require-root-sitemap 须与 --live 或 --maps-only 同用')
     if args.shots:
         args.shots.mkdir(parents=True, exist_ok=True)
     with TemporaryDirectory() as tmp, sync_playwright() as engine:
         browser = engine.chromium.launch(channel=os.environ.get('GEFEI_BROWSER_CHANNEL'))
         if args.maps_only or args.live:
-            audit_maps(browser)
+            audit_maps(browser,args.require_root_sitemap)
         if args.live:
             verify(browser, LIVE, ROOT/'image-tools', args.shots)
         elif not args.maps_only:
@@ -462,6 +514,7 @@ if __name__ == '__main__':
                 threading.Thread(target=server.serve_forever, daemon=True).start()
                 origin=f'http://127.0.0.1:{server.server_port}/'
                 out = args.out or Path(tmp)/'generated'
+                verify_entry_links(browser,source,origin+'gefei-quest/')
                 export(browser,origin+'gefei-quest/',out)
                 if public_settings()[0]:
                     verify_events(browser, out/'image-tools')
