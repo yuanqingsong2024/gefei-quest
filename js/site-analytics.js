@@ -7,7 +7,7 @@
         location.origin+location.pathname.replace(/\/index\.html$/,'/')!==canonical.href) return noop;
     const box=document.getElementById('analytics-choice'), settings=document.getElementById('analytics-settings');
     const preference='analytics:'+scope+':'+measurement+':'+Boolean(visit)+(insights?':first-tool':'');
-    let allowed=false, loaded=false, lastVisit=0;
+    let allowed=false, loaded=false, lastVisit=0, generation=0;
     function remember(choice) {
       try { localStorage.setItem(preference,choice); } catch {}
     }
@@ -22,7 +22,11 @@
       if (action==='visit' && Date.now()-lastVisit<60000) return;
       lastVisit=Date.now();
       // Wait for the first visit cookie before recording a tool, including rapid interaction on page load.
-      queue=queue.then(()=>fetch(visit,{method:'POST',body:action,credentials:'same-origin',keepalive:true,redirect:'error'})).catch(()=>{});
+      const current=generation;
+      queue=queue.then(()=>{
+        if (action!=='forget' && current!==generation) return;
+        return fetch(visit,{method:'POST',body:action,credentials:'same-origin',keepalive:true,redirect:'error'});
+      }).catch(()=>{});
     }
     function tag() { window.dataLayer.push(arguments); }
     // Only emit fixed event names. Never forward DOM labels, blob URLs or filenames.
@@ -36,12 +40,22 @@
       const tool=e.target.closest?.('.lesson a[data-tool]')?.dataset.tool;
       if (imageTools.includes(tool)) event('guide_open_'+tool);
     });
-    function enable() {
+    function closeChoice() {
       box.hidden=true;
-      if (allowed) return;
+      settings.textContent=allowed?'Analytics settings · On':'Analytics settings · Off';
+      if (box.previousElementSibling===settings) settings.focus();
+    }
+    function enable() {
+      if (allowed) return closeChoice();
       allowed=true;
+      closeChoice();
       ping('visit');
       if (!measurement) return;
+      if (loaded) {
+        window['ga-disable-'+measurement]=false;
+        tag('consent','update',{analytics_storage:'granted'});
+        return;
+      }
       window.dataLayer=window.dataLayer||[];
       tag('consent','default',{analytics_storage:'granted',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});
       tag('js',new Date());
@@ -61,53 +75,60 @@
       loaded=true;
     }
     function decline() {
-      remember('no');
-      box.hidden=true;
-      if (allowed) ping('forget');
+      if (!allowed) return closeChoice();
       allowed=false;
+      closeChoice();
+      generation++;
       if (loaded) {
         window['ga-disable-'+measurement]=true;
-        location.reload();
+        tag('consent','update',{analytics_storage:'denied'});
       }
+      ping('forget');
+      lastVisit=0;
     }
     settings.hidden=false;
-    settings.onclick=()=>{ box.hidden=false; box.querySelector('button').focus(); };
+    settings.onclick=()=>{
+      settings.after(box);
+      box.hidden=false;
+      box.querySelector('button').focus();
+    };
     box.querySelector('[data-allow]').onclick=()=>{ remember('yes'); enable(); };
-    box.querySelector('[data-decline]').onclick=decline;
+    box.querySelector('[data-decline]').onclick=()=>{ remember('no'); decline(); };
     let saved;
     try { saved=localStorage.getItem(preference); } catch {}
     if (saved==='yes') enable();
-    else if (saved!=='no') box.hidden=false;
+    else if (saved==='no') closeChoice();
+    else box.hidden=false;
     window.addEventListener('pageshow',e=>{
       if (!e.persisted || !allowed) return;
       try { if (localStorage.getItem(preference)==='no') decline(); } catch {}
     });
     window.addEventListener('storage',e=>{
-      if (e.key===preference && e.newValue!=='yes' && allowed) decline();
+      if ((e.key===preference || e.key===null) && e.newValue!=='yes' && allowed) decline();
     });
     return id=>{
       const downloadable=imageTools.includes(id);
-      let timer, awaitingDownload=false;
-      function report() {
-        if (!allowed) return;
+      let timer, measuredAt;
+      function report(current) {
+        if (!allowed || current!==generation) return;
         ping(insights?'use:'+id:'visit');
         event('tool_use_'+id);
-        awaitingDownload=downloadable;
+        if (downloadable) measuredAt=current;
       }
       return valid=>{
         if (valid==='download') {
           if (!downloadable || !allowed) return;
           event('tool_download_'+id);
           // Count each measured output once, even when its link is used repeatedly.
-          if (awaitingDownload) event('tool_first_download_'+id);
-          awaitingDownload=false;
+          if (measuredAt===generation) event('tool_first_download_'+id);
+          measuredAt=undefined;
           return;
         }
         clearTimeout(timer);
-        awaitingDownload=false;
+        measuredAt=undefined;
         if (!allowed || valid===false) return;
-        if (valid===true) timer=setTimeout(report,900);
-        else report();
+        if (valid===true) timer=setTimeout(report,900,generation);
+        else report(generation);
       };
     };
   };

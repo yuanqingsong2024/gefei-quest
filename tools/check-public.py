@@ -1604,9 +1604,16 @@ def check_tracking(browser, base):
         t.click('#json-format')
         assert events()==['tool_use_json']
         t.click('#analytics-settings')
-        with t.expect_navigation():
-            t.click('[data-decline]')
-        assert t.evaluate('!window.dataLayer')
+        t.click('[data-decline]')
+        assert t.evaluate('window["ga-disable-G-ABC1234567"]===true')
+        expect(t.locator('#json-json')).to_have_value('{}')
+        t.click('#json-format')
+        assert events()==['tool_use_json']
+        t.click('#analytics-settings')
+        t.click('[data-allow]')
+        t.click('#json-format')
+        assert events()==['tool_use_json','tool_use_json']
+        assert t.evaluate('window.dataLayer.filter(e=>e[0]==="config").length')==1
         assert not errors,errors
     print('通过：静态与多页 Google 配置、同意与撤回、13 个工具成功事件、错误输入与敏感内容排除',flush=True)
 

@@ -239,19 +239,109 @@ def verify_entry_links(browser, source, base):
         print('通过主站规范链接及离线工具入口检查',flush=True)
 
 
-def verify_events(browser, source):
+def verify_presets(browser, source, base):
+    examples = {
+        '100kb': ('compress', {'format':'image/jpeg','target':'100','limit':'1200','quality':'78'}),
+        'under-100kb': ('compress', {'target':'99'}),
+        'jpg': ('convert', {'format':'image/jpeg'}),
+        'fit-800': ('resize', {'width':'800','height':'','preset':'','framing':'fit'}),
+        'square': ('crop', {'ratio':'1','zoom':'80'}),
+        'clockwise': ('rotate', {'turn':'90','flip':'none'}),
+        'mirror': ('rotate', {'turn':'0','flip':'horizontal'}),
+        'a4': ('pdf', {'paper':'a4'}),
+        'letter': ('pdf', {'paper':'letter'}),
+    }
+    for kb in ('20','50','49'):
+        examples[kb+'kb']=('resize',{'width':'300','height':'400','preset':'','format':'image/jpeg','target':kb})
+    with browser.new_context(viewport={'width':390,'height':844}) as ctx:
+        p=ctx.new_page()
+        seen=set()
+        for guide,tool in GUIDE_TARGETS.items():
+            p.goto(base+guide+'/')
+            keys=p.locator('.guide-actions').first.locator('a').evaluate_all('links=>links.map(a=>a.hash.slice(8))')
+            for key in keys:
+                assert key not in seen and key in examples, key
+                seen.add(key)
+                name,fields=examples[key]
+                assert tool.startswith('image-'+name) or name in ('rotate','pdf')
+                p.goto(base+guide+'/')
+                p.locator('.guide-open[href$="#preset-'+key+'"]').first.click()
+                expect(p).to_have_url(base+tool+'/#preset-'+key)
+                assert p.locator('.guide-open').count()==0
+                for field,value in fields.items():
+                    expect(p.locator('#'+field)).to_have_value(value)
+                if key=='fit-800':
+                    expect(p.locator('#framing')).to_be_disabled()
+                if name=='resize':
+                    p.set_input_files('#file',ROOT/'assets/apple-touch-icon.png')
+                    p.click('#process')
+                    expect(p.locator('#download')).to_be_visible()
+                    expect(p.locator('#stats')).to_contain_text('800 × 800' if key=='fit-800' else '300 × 400')
+                    assert p.locator('#download').evaluate('a=>a.getBoundingClientRect().bottom<=innerHeight')
+                    with p.expect_download() as dl:
+                        p.click('#download')
+                    if key!='fit-800':
+                        data=dl.value.path().read_bytes()
+                        assert data.startswith(bytes.fromhex('ffd8')) and len(data)<=int(fields['target'])*1000
+                    p.click('.preset-settings summary')
+                    p.click('[data-kb="100"]')
+                    expect(p.locator('#download')).to_be_hidden()
+                    expect(p.locator('.preset-settings summary')).to_contain_text('100 KB')
+                    assert p.evaluate('document.documentElement.scrollWidth<=innerWidth')
+        assert seen==set(examples)
+        p.goto(base+'image-resizer/#preset-unknown')
+        expect(p.locator('#preset')).to_have_value('1080x1080')
+        expect(p.locator('#target')).to_have_value('')
+        p.goto((source/'resize-image-to-20kb-or-50kb/index.html').as_uri())
+        p.locator('.guide-open[href$="#preset-20kb"]').last.click()
+        expect(p.locator('#target')).to_have_value('20')
+        assert p.url.endswith('/image-resizer/index.html#preset-20kb')
+        assert p.evaluate('!window.dataLayer')
+        print('通过七篇教程的全部预设、可编辑设置、尺寸和字节限制、未知预设及离线跳转',flush=True)
+
+
+def verify_events(browser, source, shots):
     # Serve the exported HTML at its canonical URL with every network request intercepted.
-    with browser.new_context(service_workers="block") as ctx:
+    with browser.new_context(service_workers="block",viewport={'width':390,'height':844}) as ctx:
         p = ctx.new_page()
+        ga,_ = public_settings()
+        disabled = 'window["ga-disable-'+ga+'"]'
         def intercept(route):
             url = route.request.url.split('?')[0]
             if url == 'https://www.googletagmanager.com/gtag/js':
                 route.fulfill(content_type='text/javascript',body='/* local stub */')
-            elif url in (LIVE+'how-to-compress-image-to-100kb/', LIVE+'image-compressor/'):
+            elif url in (LIVE+name[:-10] for name in PAGES):
                 route.fulfill(content_type='text/html',body=(source/url.removeprefix(LIVE)/'index.html').read_text())
             else:
                 route.abort()
-        p.route('**/*',intercept)
+        ctx.route('**/*',intercept)
+        for width in (320,390,1440):
+            p.set_viewport_size({'width':width,'height':844})
+            for slug in IMAGE_TOOLS+IMAGE_GUIDES:
+                p.goto(LIVE+slug+'/')
+                assert p.evaluate('document.documentElement.scrollWidth<=innerWidth'), (slug,width)
+                assert p.evaluate('!window.dataLayer')
+                if width==390:
+                    panel=p.locator('#analytics-choice').bounding_box()
+                    assert panel['height']<160, panel
+                    action=p.locator('#file,.guide-open').first.bounding_box()
+                    assert action['y']+action['height']<=844, (slug,action)
+                    if slug in ('image-resizer','resize-image-to-20kb-or-50kb'):
+                        print(slug,'390px consent',round(panel['height']),'action bottom',round(action['y']+action['height']),flush=True)
+                        if shots:
+                            p.screenshot(path=shots/('first-'+slug+'.png'))
+        p.set_viewport_size({'width':390,'height':844})
+        p.goto(LIVE+'resize-image-to-20kb-or-50kb/')
+        p.locator('.guide-open[href$="#preset-20kb"]').first.click()
+        assert p.locator('#process').evaluate('b=>b.getBoundingClientRect().bottom<=innerHeight')
+        if shots:
+            p.screenshot(path=shots/'preset-20kb.png')
+        p.set_input_files('#file',ROOT/'assets/apple-touch-icon.png')
+        p.click('#process')
+        expect(p.locator('#download')).to_be_visible()
+        assert p.locator('#download').evaluate('a=>a.getBoundingClientRect().bottom<=innerHeight')
+        if shots:
+            p.screenshot(path=shots/'result-20kb.png')
         p.goto(LIVE+'image-compressor/')
         p.set_input_files('#file', ROOT/'assets/apple-touch-icon.png')
         p.click('#process')
@@ -262,12 +352,59 @@ def verify_events(browser, source):
             p.click('#download')
         events = 'window.dataLayer.filter(e=>e[0]==="event").map(e=>e[1])'
         assert p.evaluate(events)==['tool_download_compress'], 'No conversion for a pre-consent result'
+        result=p.locator('#download').get_attribute('href')
+        p.click('#analytics-settings')
+        p.click('[data-decline]')
+        expect(p.locator('#download')).to_have_attribute('href',result)
+        expect(p.locator('#preview')).to_have_attribute('src',result)
+        assert p.evaluate("document.querySelector('#file').files.length===1")
+        with p.expect_download() as image:
+            p.click('#download')
+        assert image.value.path().read_bytes().startswith(bytes.fromhex('ffd8'))
+        assert p.evaluate(events)==['tool_download_compress']
+        p.click('#analytics-settings')
+        p.click('[data-allow]')
         p.goto(LIVE+'how-to-compress-image-to-100kb/?SENSITIVE')
         p.evaluate("document.querySelectorAll('.lesson a').forEach(a=>a.onclick=e=>e.preventDefault())")
         p.locator('.guide-step').first.click()
         p.locator('.guide-open').first.click()
         assert p.evaluate(events)==['guide_open_crop','guide_open_compress']
         assert 'SENSITIVE' not in p.evaluate('JSON.stringify(window.dataLayer)')
+
+        p.goto(LIVE+'jpg-to-pdf/')
+        p.set_input_files('#file',[ROOT/'assets/apple-touch-icon.png',ROOT/'assets/icon-192.png'])
+        p.click('button[aria-label="Move up page 2"]')
+        p.click('#process')
+        expect(p.locator('#download')).to_be_visible()
+        original=p.locator('#download').get_attribute('href')
+        assert p.evaluate(events)==['tool_use_pdf']
+        p.click('#analytics-settings')
+        p.click('[data-decline]')
+        assert p.evaluate(disabled)
+        assert p.evaluate('window.dataLayer.at(-1)[2].analytics_storage')=='denied'
+        expect(p.locator('#pages li').first).to_contain_text('icon-192.png')
+        expect(p.locator('#download')).to_have_attribute('href',original)
+        with p.expect_download() as dl:
+            p.click('#download')
+        assert dl.value.path().read_bytes().count(b'/Type /Page ')==2
+        assert p.evaluate(events)==['tool_use_pdf']
+        p.click('#analytics-settings')
+        p.click('[data-allow]')
+        assert p.evaluate(disabled) is False
+        assert p.evaluate('window.dataLayer.filter(e=>e[0]==="config").length')==1
+        with p.expect_download():
+            p.click('#download')
+        assert p.evaluate(events)==['tool_use_pdf','tool_download_pdf']
+        other=ctx.new_page()
+        other.goto(LIVE+'image-compressor/')
+        other.click('#analytics-settings')
+        other.click('[data-decline]')
+        p.wait_for_function(disabled)
+        expect(p.locator('#download')).to_have_attribute('href',original)
+        p.click('#process')
+        expect(p.locator('#download')).to_be_visible()
+        assert p.evaluate(events)==['tool_use_pdf','tool_download_pdf']
+        print('通过手机首屏、撤回授权保留 PDF、重新同意及跨标签页停用统计',flush=True)
 
 
 def verify(browser, base, source, shots):
@@ -330,7 +467,8 @@ def verify(browser, base, source, shots):
                         assert base+'image-cropper/' in targets
                     if slug=='how-to-convert-webp-to-jpg':
                         assert base+'jpg-to-pdf/' in targets
-                    assert p.locator('.guide-open').first.evaluate('a=>a.href')==base+GUIDE_TARGETS[slug]+'/'
+                    actions=p.locator('.guide-open').evaluate_all('(links)=>links.map(a=>a.href)')
+                    assert actions and all(url.startswith(base+GUIDE_TARGETS[slug]+'/#preset-') for url in actions)
                 else:
                     assert nodes['WebApplication']['url'] == urls[i]
                     assert nodes['WebApplication']['offers']['price'] == 0
@@ -517,8 +655,9 @@ if __name__ == '__main__':
                 verify_entry_links(browser,source,origin+'gefei-quest/')
                 export(browser,origin+'gefei-quest/',out)
                 if public_settings()[0]:
-                    verify_events(browser, out/'image-tools')
+                    verify_events(browser, out/'image-tools',args.shots)
                 (Path(tmp)/'images').symlink_to((out/'image-tools').resolve(), target_is_directory=True)
+                verify_presets(browser, out/'image-tools',origin+'images/')
                 verify(browser,origin+'images/',out/'image-tools',args.shots)
                 if not args.out:
                     for file in FILES:

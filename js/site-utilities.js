@@ -4,6 +4,7 @@
     const file = $('file'), format = $('format'), quality = $('quality'), limit = $('limit');
     const run = $('process'), link = $('download'), preview = $('preview');
     const target = $('target'), preset = $('preset'), x = $('width'), y = $('height'), framing = $('framing');
+    const summary = root.querySelector('.preset-settings summary');
     const size = n => n < 1000 ? n + ' B' : n < 1000000 ? (n / 1000).toFixed(1) + ' KB' : (n / 1000000).toFixed(2) + ' MB';
     let revision = 0, output;
     function clear() {
@@ -26,6 +27,12 @@
           : 'Quality and dimensions may decrease to meet the limit.';
       }
       if (quality) $('level').textContent = quality.value + '%';
+      if (preset) framing.disabled = !x.value || !y.value;
+      if (summary) {
+        const pixels = preset ? (x.value || 'Auto') + ' × ' + (y.value || 'Auto') + ' px' : limit.value + ' px max';
+        summary.textContent = 'Edit · ' + pixels + ' · ' + format.selectedOptions[0].textContent +
+          (target.value ? ' · ' + target.value + ' KB' : '');
+      }
     }
     async function process() {
       clear();
@@ -166,17 +173,13 @@
       }
     }
     if (preset) {
-      const dimensionsChanged = () => {
-        framing.disabled = !x.value || !y.value;
-        clear();
-      };
       preset.onchange = () => {
         if (preset.value) [x.value,y.value] = preset.value.split('x');
-        dimensionsChanged();
+        clear();
       };
       x.oninput = y.oninput = () => {
         preset.value = '';
-        dimensionsChanged();
+        clear();
       };
       framing.onchange = clear;
     }
@@ -700,9 +703,9 @@
         : 'Convert a PNG, JPEG or WebP image to a new format on your device. Preview the result and download a fresh copy without uploading your photo.',
       controls:`<label>Image file<input type="file" id="file" accept="image/jpeg,image/png,image/webp"></label>
         <small>JPEG, PNG or WebP · Up to 25 MB · Still images</small>
-        <label>Output format<select id="format">${compress ? '' : '<option value="image/png">PNG</option>'}<option value="image/jpeg">JPEG</option><option value="image/webp">WebP</option></select></label>
+        <div class="image-settings"><label>Output format<select id="format">${compress ? '' : '<option value="image/png">PNG</option>'}<option value="image/jpeg">JPEG</option><option value="image/webp">WebP</option></select></label>
         ${compress ? '<label><span>Quality · <b id="level"></b></span><input id="quality" type="range" min="1" max="100" value="78"></label><label>Longest edge (px)<input id="limit" type="number" value="1920" min="1" max="8192" required></label>' + fileLimit : ''}
-        <button id="process" disabled>${name} image</button>`,
+        </div><button id="process" disabled>${name} image</button>`,
       result:compress ? 'Compressed file' : 'Converted file',
       details:'<img id="preview" alt="Output preview" hidden><p id="stats"></p><a class="save" id="download" hidden>Download</a>',
       guide:compress
@@ -722,7 +725,7 @@
       intro:'Resize a JPG, PNG or WebP image in pixels. Set a file size limit in KB while keeping your chosen dimensions. Fit the whole image or crop it to fill the frame.',
       controls:`<label>Image file<input type="file" id="file" accept="image/jpeg,image/png,image/webp"></label>
         <small>JPEG, PNG or WebP · Up to 25 MB · Still images</small>
-        <label>Size preset<select id="preset"><option value="">Custom size</option>
+        <div class="image-settings"><label>Size preset<select id="preset"><option value="">Custom size</option>
           <option value="1080x1080" selected>Square · 1080 × 1080</option>
           <option value="1080x1350">Portrait · 1080 × 1350</option>
           <option value="1080x1920">Story · 1080 × 1920</option>
@@ -733,7 +736,7 @@
         <label>Fit to frame<select id="framing"><option value="fit">Fit without cropping</option><option value="crop">Fill with center crop</option></select></label>
         <label>Output format<select id="format"><option value="image/png">PNG</option><option value="image/jpeg">JPEG</option><option value="image/webp">WebP</option></select></label>
         ${fileLimit}
-        <button id="process" disabled>Resize image</button>`,
+        </div><button id="process" disabled>Resize image</button>`,
       result:'Resized file',
       details:'<img id="preview" alt="Output preview" hidden><p id="stats"></p><a class="save" id="download" hidden>Download</a>',
       guide:'Choose a still photo up to 25 MB and select a preset or enter pixel dimensions.\nLeave one side blank for proportional resizing. With both dimensions set, choose fit or center crop.\nFor a file size limit, select JPEG or WebP and enter the maximum KB. Press Resize image, review the dimensions and download your copy.',

@@ -35,6 +35,7 @@
     article{margin:30px 0 38px;background:white;border-radius:24px;border:1px solid #dce5df;box-shadow:0 12px 28px #17393309;display:grid;grid-template-columns:1.3fr 1fr;padding:12px;gap:10px}
     .controls,aside{display:flex;flex-direction:column;min-width:0;padding:clamp(14px,3vw,30px)}
     .controls{gap:18px;justify-content:center;align-items:flex-start}
+    .image-settings{display:contents}
     .pair{display:grid;width:100%;gap:14px;grid-template-columns:repeat(2,minmax(0,1fr))}
     label{width:100%;font-weight:650;font-size:.93rem;display:flex;flex-direction:column;justify-content:space-between;gap:7px}
     input,textarea,select,button{font:inherit;color:inherit;border:1px solid #a9beb7;border-radius:10px;background:#fcfdfb;padding:12px;font-size:1rem;min-width:0}
@@ -129,6 +130,12 @@
       input[type=range],.utility input[type=range]{accent-color:var(--action)}
       header{border-top:4px solid var(--accent)}
       :focus-visible{outline-color:var(--action)}aside :focus-visible{outline-color:white}
+    #analytics-choice{width:min(1000px,91%);margin:12px auto;display:flex;flex-wrap:wrap;align-items:center;
+      gap:8px 16px;padding:10px 14px;border:1px solid #dbe1e9;border-radius:12px;background:white;font-size:.9rem;line-height:1.4}
+    #analytics-choice p{flex:1 1 300px;margin:0}
+    #analytics-choice div{display:flex;gap:8px;flex:1 0 min(230px,100%);max-width:360px}
+    #analytics-choice button{flex:1;padding:8px 4px;min-height:44px;font-size:.9rem}
+    footer #analytics-choice{width:100%}
     header,main,footer{width:min(1000px,91%)}
     header{border-top:none;padding:22px 0;border-color:#dbe1e9}
     header nav a{text-decoration:none;font-weight:600}
@@ -161,7 +168,12 @@
     .lesson li{margin:22px 0}.lesson li::marker{font-weight:700;color:var(--action)}
     .lesson h2{font-size:1.2rem;margin-bottom:6px}
     .guide-step{color:var(--action);font-weight:600;text-decoration:underline;text-underline-offset:3px}
-    .guide-open{display:inline-block;background:var(--action);color:white;padding:12px 18px;border-radius:10px;text-decoration:none;font-weight:650}
+    .guide-actions{display:flex;gap:8px;flex-wrap:wrap}
+    .guide-open{display:inline-block;background:var(--action);color:white;padding:11px 16px;border-radius:10px;text-decoration:none;font-weight:650}
+    .guide-open:hover{filter:brightness(.85)}
+    .preset-settings{width:100%}
+    .preset-settings summary{font-size:.95rem;color:var(--action);padding:12px;background:var(--tint);border-radius:10px}
+    .preset-settings>div{display:flex;flex-direction:column;gap:18px;padding-top:14px}
     @media(min-width:940px){
       .gallery:has(.tile:nth-child(5)){grid-template-columns:repeat(6,minmax(0,1fr))}
       .gallery:has(.tile:nth-child(5)) .tile{grid-column:span 2}
@@ -180,6 +192,19 @@
     .utility aside{background:var(--action)}
     .tool-switch.breadcrumb{font-size:.9rem}
     @media(max-width:620px){header{padding:14px 0;gap:12px}.brand{font-size:1.15rem}.brand span{width:30px;height:30px;border-radius:9px}
+    .tool-switch.breadcrumb{margin-top:12px;gap:6px}
+    .breadcrumb [aria-current]{flex:1}
+    .breadcrumb+h1{margin:14px 0 8px}
+    .lesson .example{margin:14px 0;padding:12px 14px}
+    .lesson{line-height:1.5}
+    .utility{margin-top:14px;padding:6px;gap:6px}
+    .utility .controls{gap:14px}
+    .utility .controls small{margin-top:-8px}
+    .utility .kb-options{margin-top:-6px}
+    .utility input[type=file]{padding:8px}
+    .utility aside{gap:8px;padding:16px}
+    .utility aside img{order:1;max-height:210px}
+    .utility .save{scroll-margin:16px}
     .gallery{gap:12px}.gallery:has(.tile:nth-child(5)) .tile{display:grid;grid-template-columns:28% 1fr;gap:2px 10px;align-items:center;padding:12px}
     .gallery:has(.tile:nth-child(5)) .studio-art{grid-row:1/3;min-height:74px}
     .gallery:has(.tile:nth-child(5)) .tile :is(strong,small){margin:0}
@@ -190,9 +215,9 @@
 </head>
 <body id="top">
 <header><a class="brand" href="#tools"><span aria-hidden="true">P</span>Pixel Ferry</a><nav><a href="image-compressor/">Compress</a><a href="image-converter/">Convert</a><a href="image-resizer/">Resize</a><a href="image-cropper/">Crop</a><a href="rotate-image/">Rotate</a><a href="jpg-to-pdf/">PDF</a><a href="#privacy" data-studio-privacy>Privacy</a></nav></header>
-<aside id="analytics-choice" hidden aria-label="Optional analytics" style="max-width:900px;margin:1rem auto;padding:1rem;background:white;color:#163330;border:1px solid #cadad8;border-radius:12px">
-      <strong>Allow optional analytics?</strong><p>Google Analytics uses cookies to count page views, successful tool uses, guide links to tools, first and repeat download clicks, and affiliate clicks. Tool input and results are excluded. You can change your choice in Privacy.</p>
-      <button type="button" data-allow>Allow analytics</button> <button type="button" data-decline>Decline</button></aside><main>
+<div id="analytics-choice" hidden role="region" aria-label="Optional analytics">
+      <p>Allow Google Analytics cookies to measure visits, tool use and clicks? Tool inputs stay private. <a href="#privacy">Privacy</a></p>
+      <div><button type="button" data-allow>Allow</button><button type="button" data-decline>Decline</button></div></div><main>
 <noscript>Enable JavaScript to use these tools. All calculations run on your device.</noscript>
 <div id="tools"><h1 tabindex="-1">Free online image tools</h1><p class="intro">Compress, convert, resize, crop or rotate images and combine photos into a PDF. Everything runs in your browser. No uploads or sign-up.</p><div class="gallery"><a class="tile" href="image-compressor/" data-legacy="#tool-compress">
       <svg class="studio-art" aria-hidden="true" viewBox="0 0 390 160" fill="none">
@@ -290,7 +315,7 @@
         location.origin+location.pathname.replace(/\/index\.html$/,'/')!==canonical.href) return noop;
     const box=document.getElementById('analytics-choice'), settings=document.getElementById('analytics-settings');
     const preference='analytics:'+scope+':'+measurement+':'+Boolean(visit)+(insights?':first-tool':'');
-    let allowed=false, loaded=false, lastVisit=0;
+    let allowed=false, loaded=false, lastVisit=0, generation=0;
     function remember(choice) {
       try { localStorage.setItem(preference,choice); } catch {}
     }
@@ -305,7 +330,11 @@
       if (action==='visit' && Date.now()-lastVisit<60000) return;
       lastVisit=Date.now();
       // Wait for the first visit cookie before recording a tool, including rapid interaction on page load.
-      queue=queue.then(()=>fetch(visit,{method:'POST',body:action,credentials:'same-origin',keepalive:true,redirect:'error'})).catch(()=>{});
+      const current=generation;
+      queue=queue.then(()=>{
+        if (action!=='forget' && current!==generation) return;
+        return fetch(visit,{method:'POST',body:action,credentials:'same-origin',keepalive:true,redirect:'error'});
+      }).catch(()=>{});
     }
     function tag() { window.dataLayer.push(arguments); }
     // Only emit fixed event names. Never forward DOM labels, blob URLs or filenames.
@@ -319,12 +348,22 @@
       const tool=e.target.closest?.('.lesson a[data-tool]')?.dataset.tool;
       if (imageTools.includes(tool)) event('guide_open_'+tool);
     });
-    function enable() {
+    function closeChoice() {
       box.hidden=true;
-      if (allowed) return;
+      settings.textContent=allowed?'Analytics settings · On':'Analytics settings · Off';
+      if (box.previousElementSibling===settings) settings.focus();
+    }
+    function enable() {
+      if (allowed) return closeChoice();
       allowed=true;
+      closeChoice();
       ping('visit');
       if (!measurement) return;
+      if (loaded) {
+        window['ga-disable-'+measurement]=false;
+        tag('consent','update',{analytics_storage:'granted'});
+        return;
+      }
       window.dataLayer=window.dataLayer||[];
       tag('consent','default',{analytics_storage:'granted',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});
       tag('js',new Date());
@@ -344,61 +383,68 @@
       loaded=true;
     }
     function decline() {
-      remember('no');
-      box.hidden=true;
-      if (allowed) ping('forget');
+      if (!allowed) return closeChoice();
       allowed=false;
+      closeChoice();
+      generation++;
       if (loaded) {
         window['ga-disable-'+measurement]=true;
-        location.reload();
+        tag('consent','update',{analytics_storage:'denied'});
       }
+      ping('forget');
+      lastVisit=0;
     }
     settings.hidden=false;
-    settings.onclick=()=>{ box.hidden=false; box.querySelector('button').focus(); };
+    settings.onclick=()=>{
+      settings.after(box);
+      box.hidden=false;
+      box.querySelector('button').focus();
+    };
     box.querySelector('[data-allow]').onclick=()=>{ remember('yes'); enable(); };
-    box.querySelector('[data-decline]').onclick=decline;
+    box.querySelector('[data-decline]').onclick=()=>{ remember('no'); decline(); };
     let saved;
     try { saved=localStorage.getItem(preference); } catch {}
     if (saved==='yes') enable();
-    else if (saved!=='no') box.hidden=false;
+    else if (saved==='no') closeChoice();
+    else box.hidden=false;
     window.addEventListener('pageshow',e=>{
       if (!e.persisted || !allowed) return;
       try { if (localStorage.getItem(preference)==='no') decline(); } catch {}
     });
     window.addEventListener('storage',e=>{
-      if (e.key===preference && e.newValue!=='yes' && allowed) decline();
+      if ((e.key===preference || e.key===null) && e.newValue!=='yes' && allowed) decline();
     });
     return id=>{
       const downloadable=imageTools.includes(id);
-      let timer, awaitingDownload=false;
-      function report() {
-        if (!allowed) return;
+      let timer, measuredAt;
+      function report(current) {
+        if (!allowed || current!==generation) return;
         ping(insights?'use:'+id:'visit');
         event('tool_use_'+id);
-        awaitingDownload=downloadable;
+        if (downloadable) measuredAt=current;
       }
       return valid=>{
         if (valid==='download') {
           if (!downloadable || !allowed) return;
           event('tool_download_'+id);
           // Count each measured output once, even when its link is used repeatedly.
-          if (awaitingDownload) event('tool_first_download_'+id);
-          awaitingDownload=false;
+          if (measuredAt===generation) event('tool_first_download_'+id);
+          measuredAt=undefined;
           return;
         }
         clearTimeout(timer);
-        awaitingDownload=false;
+        measuredAt=undefined;
         if (!allowed || valid===false) return;
-        if (valid===true) timer=setTimeout(report,900);
-        else report();
+        if (valid===true) timer=setTimeout(report,900,generation);
+        else report(generation);
       };
     };
   })("G-28X5CCGF2W","","/gefei-quest/image-tools/",false);
 (function directoryLinks() {
     const local = location.protocol === 'file:';
-    for (const link of document.querySelectorAll('a[href$="/"]')) {
+    for (const link of document.querySelectorAll('a[href$="/"],a[href*="/#preset-"]')) {
       const href = link.getAttribute('href');
-      if (local && !href.includes(':')) link.setAttribute('href',href+'index.html');
+      if (local && !href.includes(':')) link.setAttribute('href',href.replace(/\/(?=#preset-|$)/,'/index.html'));
     }
     // Retain old bookmarks when upgrading a single-page toolbox at the same address.
     function followBookmark() {

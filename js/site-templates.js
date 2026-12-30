@@ -220,6 +220,7 @@
     article{margin:30px 0 38px;background:white;border-radius:24px;border:1px solid #dce5df;box-shadow:0 12px 28px #17393309;display:grid;grid-template-columns:1.3fr 1fr;padding:12px;gap:10px}
     .controls,aside{display:flex;flex-direction:column;min-width:0;padding:clamp(14px,3vw,30px)}
     .controls{gap:18px;justify-content:center;align-items:flex-start}
+    .image-settings{display:contents}
     .pair{display:grid;width:100%;gap:14px;grid-template-columns:repeat(2,minmax(0,1fr))}
     label{width:100%;font-weight:650;font-size:.93rem;display:flex;flex-direction:column;justify-content:space-between;gap:7px}
     input,textarea,select,button{font:inherit;color:inherit;border:1px solid #a9beb7;border-radius:10px;background:#fcfdfb;padding:12px;font-size:1rem;min-width:0}
@@ -327,6 +328,14 @@
       header{border-top:4px solid var(--accent)}
       :focus-visible{outline-color:var(--action)}aside :focus-visible{outline-color:white}`;
   }
+
+  const choiceCSS = `
+    #analytics-choice{width:min(1000px,91%);margin:12px auto;display:flex;flex-wrap:wrap;align-items:center;
+      gap:8px 16px;padding:10px 14px;border:1px solid #dbe1e9;border-radius:12px;background:white;font-size:.9rem;line-height:1.4}
+    #analytics-choice p{flex:1 1 300px;margin:0}
+    #analytics-choice div{display:flex;gap:8px;flex:1 0 min(230px,100%);max-width:360px}
+    #analytics-choice button{flex:1;padding:8px 4px;min-height:44px;font-size:.9rem}
+    footer #analytics-choice{width:100%}`;
 
   const offerCSS = `
     .offers{display:grid;gap:12px;margin:28px 0;grid-template-columns:repeat(auto-fit,minmax(min(100%,350px),1fr))}
@@ -488,9 +497,9 @@
   // HTTP hosts serve directory indexes. A ZIP opened via file: needs explicit filenames.
   function directoryLinks() {
     const local = location.protocol === 'file:';
-    for (const link of document.querySelectorAll('a[href$="/"]')) {
+    for (const link of document.querySelectorAll('a[href$="/"],a[href*="/#preset-"]')) {
       const href = link.getAttribute('href');
-      if (local && !href.includes(':')) link.setAttribute('href',href+'index.html');
+      if (local && !href.includes(':')) link.setAttribute('href',href.replace(/\/(?=#preset-|$)/,'/index.html'));
     }
     // Retain old bookmarks when upgrading a single-page toolbox at the same address.
     function followBookmark() {
@@ -576,7 +585,12 @@
     .lesson li{margin:22px 0}.lesson li::marker{font-weight:700;color:var(--action)}
     .lesson h2{font-size:1.2rem;margin-bottom:6px}
     .guide-step{color:var(--action);font-weight:600;text-decoration:underline;text-underline-offset:3px}
-    .guide-open{display:inline-block;background:var(--action);color:white;padding:12px 18px;border-radius:10px;text-decoration:none;font-weight:650}
+    .guide-actions{display:flex;gap:8px;flex-wrap:wrap}
+    .guide-open{display:inline-block;background:var(--action);color:white;padding:11px 16px;border-radius:10px;text-decoration:none;font-weight:650}
+    .guide-open:hover{filter:brightness(.85)}
+    .preset-settings{width:100%}
+    .preset-settings summary{font-size:.95rem;color:var(--action);padding:12px;background:var(--tint);border-radius:10px}
+    .preset-settings>div{display:flex;flex-direction:column;gap:18px;padding-top:14px}
     @media(min-width:940px){
       .gallery:has(.tile:nth-child(5)){grid-template-columns:repeat(6,minmax(0,1fr))}
       .gallery:has(.tile:nth-child(5)) .tile{grid-column:span 2}
@@ -595,6 +609,19 @@
     .utility aside{background:var(--action)}
     .tool-switch.breadcrumb{font-size:.9rem}
     @media(max-width:620px){header{padding:14px 0;gap:12px}.brand{font-size:1.15rem}.brand span{width:30px;height:30px;border-radius:9px}
+    .tool-switch.breadcrumb{margin-top:12px;gap:6px}
+    .breadcrumb [aria-current]{flex:1}
+    .breadcrumb+h1{margin:14px 0 8px}
+    .lesson .example{margin:14px 0;padding:12px 14px}
+    .lesson{line-height:1.5}
+    .utility{margin-top:14px;padding:6px;gap:6px}
+    .utility .controls{gap:14px}
+    .utility .controls small{margin-top:-8px}
+    .utility .kb-options{margin-top:-6px}
+    .utility input[type=file]{padding:8px}
+    .utility aside{gap:8px;padding:16px}
+    .utility aside img{order:1;max-height:210px}
+    .utility .save{scroll-margin:16px}
     .gallery{gap:12px}.gallery:has(.tile:nth-child(5)) .tile{display:grid;grid-template-columns:28% 1fr;gap:2px 10px;align-items:center;padding:12px}
     .gallery:has(.tile:nth-child(5)) .studio-art{grid-row:1/3;min-height:74px}
     .gallery:has(.tile:nth-child(5)) .tile :is(strong,small){margin:0}
@@ -674,6 +701,10 @@
   const imageGuides = [
     {
       tool:'compress', path:'how-to-compress-image-to-100kb/', title:'How to compress an image to 100 KB',
+      presets:[
+        ['100kb','Compress to 100 KB',{format:'image/jpeg',quality:78,limit:1200,target:100}],
+        ['under-100kb','Under 100 KB',{format:'image/jpeg',quality:78,limit:1200,target:99}]
+      ],
       desc:'Meet a photo upload limit in your browser. Set a target in KB, check the exact bytes and keep small details legible before sending the file.',
       example:'100 KB = 100,000 bytes. For a form that says “under 100 KB”, use 99 KB.',
       steps:[
@@ -685,6 +716,7 @@
     },
     {
       tool:'convert', path:'how-to-convert-webp-to-jpg/', title:'How to convert WebP to JPG',
+      presets:[['jpg','Convert to JPG',{format:'image/jpeg'}]],
       desc:'Make a WebP photo work with an app that only accepts JPEG. Check transparency, preserve the original dimensions and verify the new file.',
       example:'A 1600 × 900 WebP produces a 1600 × 900 JPG. Transparent pixels become white.',
       steps:[
@@ -696,6 +728,7 @@
     },
     {
       tool:'resize', path:'resize-image-without-cropping/', title:'How to resize an image without cropping',
+      presets:[['fit-800','Resize to 800 px wide',{preset:'',width:800,height:'',framing:'fit',format:'image/png',target:''}]],
       desc:'Keep an entire photo in a square or portrait frame. Compare proportional resizing, padding and center cropping with a 1600 × 900 example.',
       example:'A 1600 × 900 landscape photo becomes 800 × 450 when you set only the width to 800.',
       steps:[
@@ -707,6 +740,7 @@
     },
     {
       tool:'crop', path:'crop-square-profile-picture/', alsoFor:'resize', title:'How to crop a square profile picture',
+      presets:[['square','Crop a square at 80%',{ratio:1,zoom:80,horizontal:50,vertical:50,format:'image/png'}]],
       desc:'Frame a profile photo for square and circular avatars. Move the crop around the subject, check the corners and export without stretching.',
       example:'On a 1600 × 900 original, a square frame at 80% produces a 720 × 720 crop.',
       steps:[
@@ -718,6 +752,7 @@
     },
     {
       tool:'rotate', path:'rotate-or-mirror-a-photo/', alsoFor:'convert', title:'How to rotate or mirror a photo',
+      presets:[['clockwise','Rotate 90° clockwise',{turn:90,flip:'none'}],['mirror','Mirror horizontally',{turn:0,flip:'horizontal'}]],
       desc:'Fix a sideways phone photo, turn an upside-down scan or undo a mirror effect on a selfie. Use lettering to check the result.',
       example:'A 1200 × 800 photo becomes 800 × 1200 after a quarter turn. A horizontal flip keeps both dimensions.',
       steps:[
@@ -729,8 +764,10 @@
     },
     {
       tool:'resize', path:'resize-image-to-20kb-or-50kb/', alsoFor:'compress', title:'How to resize an image to 20 KB or 50 KB',
+      presets:[20,50,49].map(target=>[target+'kb',target===49?'Under 50 KB':target+' KB',
+        {preset:'',width:300,height:400,framing:'fit',format:'image/jpeg',target}]),
       desc:'Meet a file size limit and a pixel requirement in one export. Resize a photo to 20 KB or 50 KB, verify the bytes and keep the requested dimensions.',
-      example:'A 300 × 400 px JPG under 50 KB must pass two checks. Keep the frame at 300 × 400 and choose 49 KB for a strict “less than” rule.',
+      example:'Open the resizer with a 300 × 400 px JPEG preset. Choose a limit below. “Under 50 KB” uses 49 KB for a strict limit.',
       steps:[
         ['Read the form before you crop','Check the exact width, height, allowed formats and whether the file must also exceed a minimum size. A 20 KB limit allows 20,000 bytes. If the form says less than 20 KB, enter 19. These examples are not official document specifications.'],
         ['Set the pixels once','Start with your original photo. Enter 300 for width and 400 for height if the form requests those dimensions. Choose Fit to keep the whole subject with padding, or Fill to crop the center. If only width is required, clear the height field.'],
@@ -740,6 +777,7 @@
     },
     {
       tool:'pdf', path:'combine-jpg-images-into-one-pdf/', alsoFor:'convert', title:'How to combine multiple JPGs into one PDF',
+      presets:[['a4','Create A4 PDF',{paper:'a4'}],['letter','Create US Letter PDF',{paper:'letter'}]],
       desc:'Turn phone photos or scans into a single PDF. Sort the pages, choose A4 or US Letter and check text and margins before sharing.',
       example:'For a two-sided document, add the front first and the back second. You should have two pages in one file.',
       steps:[
@@ -756,10 +794,11 @@
       '<a href="'+prefix+guide.path+'">'+esc(guide.title)+' <span aria-hidden="true">→</span></a>').join('')}</div></section>`;
   }
   function guideBody(guide,item,items,esc) {
-    function toolLink(target,label,style) {
-      return '<a class="'+style+'" data-tool="'+esc(target.tool.id)+'" href="../'+esc(target.seo.path)+'">'+esc(label)+'</a>';
+    function toolLink(target,label,style,fragment='') {
+      return '<a class="'+style+'" data-tool="'+esc(target.tool.id)+'" href="../'+esc(target.seo.path+fragment)+'">'+esc(label)+'</a>';
     }
-    const link=toolLink(item,'Open '+item.label+' →','guide-open');
+    const link='<div class="guide-actions">'+guide.presets.map(([key,label])=>
+      toolLink(item,label,'guide-open','#preset-'+key)).join('')+'</div>';
     const steps=guide.steps.map(([title,body,id,label])=>{
       const target=id && items.find(row=>row.tool.id===id);
       const action=target ? ' '+toolLink(target,label,'guide-step') : '';
@@ -768,6 +807,32 @@
     return `<div class="lesson"><p class="example">${esc(guide.example)}</p>${link}
       <ol id="help">${steps}</ol>
       ${link}</div>`;
+  }
+
+  function studioTool(presets) {
+    const run=document.getElementById('process'), link=document.getElementById('download');
+    const error=document.getElementById('error');
+    // Keep the next action visible without pulling someone back from another part of the page.
+    const reveal=new MutationObserver(()=>{
+      if (innerWidth>620) return;
+      const next=error.textContent ? error : !link.hidden ? link : null;
+      if (!next) return;
+      const rect=run.getBoundingClientRect();
+      if (rect.bottom>0 && rect.top<innerHeight) next.scrollIntoView({block:'nearest'});
+    });
+    reveal.observe(link,{attributes:true,attributeFilter:['hidden']});
+    reveal.observe(error,{childList:true});
+
+    // Only built-in examples are accepted. Neither user values nor files travel in a link.
+    const match=presets.find(([key])=>location.hash==='#preset-'+key);
+    if (!match) return;
+    const fields=match[1];
+    for (const [id,value] of Object.entries(fields)) document.getElementById(id).value=value;
+    if (!('target' in fields)) return;
+    const body=document.querySelector('.image-settings'), settings=document.createElement('details');
+    settings.className='preset-settings';
+    body.before(settings);
+    settings.append(document.createElement('summary'),body);
   }
 
   function page(t, g, esc, current = null, guide = null) {
@@ -792,9 +857,11 @@
       (admin?.conversion?'We use a 30-minute visit cookie to count visits that lead to a verified purchase. ':'')+
       (admin?.conversion && admin.insights?'We link the first tool used successfully to later orders during this visit. ':'')+
       'Tool input and results are excluded. You can change your choice in Privacy.';
-    const choices=tracking?`<aside id="analytics-choice" hidden aria-label="Optional analytics" style="max-width:900px;margin:1rem auto;padding:1rem;background:white;color:#163330;border:1px solid #cadad8;border-radius:12px">
-      <strong>Allow optional analytics?</strong><p>${disclosure}</p>
-      <button type="button" data-allow>Allow analytics</button> <button type="button" data-decline>Decline</button></aside>`:'';
+    const prompt=admin?.conversion ? 'Allow optional analytics? '+disclosure :
+      'Allow Google Analytics cookies to measure visits, tool use and clicks? Tool inputs stay private.';
+    const choices=tracking?`<div id="analytics-choice" hidden role="region" aria-label="Optional analytics">
+      <p>${prompt} <a href="#privacy">Privacy</a></p>
+      <div><button type="button" data-allow>Allow</button><button type="button" data-decline>Decline</button></div></div>`:'';
     const store = current ? '../_store/' : '_store/';
     const offers = published.filter(o => (g.base || !o.checkout) && (!paged || matchesPage(o.scope,current?.tool.id || 'home')))
       .map(o => o.auto ? {...o,url:store+'product/'+o.key,managed:admin?.products} : o);
@@ -833,6 +900,11 @@
       const links = g.design.guides.filter(row=>guide ? row!==guide : !current || row.tool===current.tool.id || row.alsoFor===current.tool.id);
       body+=guideLinks(links,current?'../':'',esc);
     }
+    if (g.design.imageStudio && current && !guide) {
+      const presets=g.design.guides.filter(row=>row.tool===current.tool.id)
+        .flatMap(row=>row.presets.map(([key,,fields])=>[key,fields]));
+      scripts='('+studioTool.toString()+')('+JSON.stringify(presets)+');\n'+scripts;
+    }
     if (paged) scripts = '(' + directoryLinks.toString() + ')();\n' + scripts;
     if (tracking) {
       const scope=new URL(current?'../':'./',g.base).pathname;
@@ -850,7 +922,7 @@ ${logo ? '<link rel="icon" type="image/png" href="' + logo + '">' : ''}
 ${g.base ? '<link rel="canonical" href="' + esc(g.base) + '">\n<meta property="og:url" content="' + esc(g.base) + '">' : '<meta name="robots" content="noindex">'}
 ${feed?'<link rel="alternate" type="application/rss+xml" title="Image tool guides" href="'+feed+'">':''}
 ${verifyTag}${adTags}${editable(publishing && schema,'schema',schema)}
-<style>${css.trimEnd()}${collectionCSS}${theme(color)}${g.design.imageStudio ? studioCSS : ""}${offers.length ? offerCSS : ''}</style>
+<style>${css.trimEnd()}${collectionCSS}${theme(color)}${tracking ? choiceCSS : ""}${g.design.imageStudio ? studioCSS : ""}${offers.length ? offerCSS : ''}</style>
 </head>
 <body id="top">
 <header><a class="brand" href="${home}">${mark}${esc(name)}</a><nav>${menu}${admin?.products && published.some(o=>o.auto) ? '<a href="'+store+'catalog" rel="nofollow">Shop</a>' : ''}${admin?.accounts ? '<a href="'+store+'account" rel="nofollow">My account</a>' : ''}${delivery && published.some(o=>o.auto) ? '<a href="'+store+'purchases" rel="nofollow">My purchases</a>' : ''}</nav></header>
