@@ -398,7 +398,7 @@
     const links = related.map(({label,href}) => '<a href="'+esc(href)+'">'+esc(label)+'</a>').join('');
     const scope = markup => markup.replace(/\b(id|for)="([^"]+)"/g, (_,attr,id) => attr+'="'+prefix+id+'"');
     return `${slot('top')}<article id="${prefix}widget" class="${utilities.includes(t) ? 'utility' : ''}" aria-label="${t.keyword}">
-      <div class="controls">${scope(t.controls)}<p role="alert" class="error" id="${prefix}error"></p></div>
+      <div class="controls">${scope(t.controls.replace(/\n +\n/g,'\n'))}<p role="alert" class="error" id="${prefix}error"></p></div>
       <aside${t.id === 'timer' ? '' : ' aria-live="polite"'}><small>${t.result}</small><div class="answer" id="${prefix}answer"${t.id === 'timer' ? ' role="timer"' : ''}>—</div>${scope(t.details)}</aside>
     </article>${slot('middle')}
     <section id="${prefix}help">${editable(publishing,t.id,pageBlocks(esc).help(content))}</section>
@@ -481,7 +481,55 @@
     }
   }
 
-  function directory(items,esc,heading,paged,offers,publishing) {
+  // Inline artwork keeps the image starter usable offline, including at a subpath.
+  function studioArt(compress) {
+    const colors = compress ? ['#b8e0fd','#fff5bf','#618cca','#3265a2','#173c70'] :
+      ['#ffddbd','#fffcdd','#ec9c77','#b85049','#733846'];
+    const [sky,sun,far,mid,near]=colors;
+    const landscape = `<rect width="144" height="104" fill="${sky}"/>
+      <circle cx="98" cy="33" r="17" fill="${sun}"/>
+      <path d="M0 66L40 24L68 51L83 40L144 87V104H0Z" fill="${far}"/>
+      <path d="M26 39L40 24L55 39L44 34L38 39L35 34Z" fill="#fff"/>
+      <path d="M0 55Q42 81 90 58T144 45V104H0Z" fill="${mid}"/>
+      <path d="M0 76Q31 63 77 81T144 66V104H0Z" fill="${near}"/>`;
+    return `<svg class="studio-art" aria-hidden="true" viewBox="0 0 390 160" fill="none">
+      <g transform="translate(26 28)"><rect x="-5" y="-5" width="154" height="114" rx="8" fill="white"/>${landscape}</g>
+      <path d="M186 80h22m-8-8 8 8-8 8" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+      <g transform="translate(${compress?'249 46) scale(.65)':'221 28)' }"><rect x="-5" y="-5" width="154" height="114" rx="8" fill="white"/>${landscape}</g>
+      ${compress?'<path d="M236 51V35h16m84 0h16v16m0 58v16h-16m-84 0h-16v-16" stroke="currentColor" stroke-width="3"/>':
+        '<g font-size="12" font-weight="750" fill="white" text-anchor="middle"><rect x="12" y="103" width="59" height="26" rx="6" fill="#602638"/><text x="41" y="121">PNG</text><rect x="305" y="103" width="72" height="26" rx="6" fill="#602638"/><text x="341" y="121">WebP</text></g>'}
+    </svg>`;
+  }
+  const studioCSS = `
+    header,main,footer{width:min(1000px,91%)}
+    header{border-top:none;padding:22px 0;border-color:#dbe1e9}
+    header nav a{text-decoration:none;font-weight:600}
+    header nav a:hover{text-decoration:underline}
+    .brand{letter-spacing:-.04em;font-size:1.28rem}
+    .brand span{background:var(--accent);box-shadow:none;border-radius:12px}
+    h1{font:740 clamp(2rem,5vw,3.4rem)/1.08 system-ui,sans-serif;letter-spacing:-.052em;margin:28px 0 14px}
+    #tools h1{font-size:clamp(2.3rem,6vw,4.2rem);text-align:center;margin-top:clamp(32px,5vw,64px)}
+    #tools .intro{text-align:center;margin:auto;max-width:59ch}
+    .tile{border:1px solid #dde3ef;padding:12px 12px 24px;box-shadow:0 8px 24px #243c740a}
+    .studio-art{width:100%;height:auto;display:block;background:#e4f1ff;color:#28539c;border-radius:12px}
+    .tile[data-legacy="#tool-convert"] .studio-art{background:#fff0e4;color:#873842}
+    .tile strong,.tile small{margin-left:12px;margin-right:12px}
+    .tile strong{align-self:stretch;font-size:1.35rem;letter-spacing:-.035em}
+    .tile strong:after{content:"→";float:right;color:var(--action)}
+    .tile small{line-height:1.45}
+    .gallery{gap:22px}
+    #tools #help,footer{gap:24px}footer{align-items:start}footer div{flex:1 1 270px}
+    .utility input[type=file]{padding:12px;background:white;border:1px dashed var(--accent)}
+    input::file-selector-button{font:inherit;background:var(--tint);color:var(--action);border:none;border-radius:6px;padding:9px 12px;margin-right:10px;cursor:pointer}
+    .utility button{width:100%;min-height:48px}
+    .utility aside{background:var(--action)}
+    .tool-switch.breadcrumb{font-size:.9rem}
+    @media(max-width:620px){header{padding:14px 0;gap:12px}.brand{font-size:1.15rem}.brand span{width:30px;height:30px;border-radius:9px}
+    .gallery{gap:14px}.tile{padding:10px 10px 16px}.tile strong{margin-top:10px}.intro{font-size:1rem}
+    header nav{gap:14px;font-size:.84rem}.studio-art{max-height:134px}.controls{padding:10px}}
+  `;
+
+  function directory(items,esc,heading,paged,offers,publishing,studio) {
     const slot = placements(offers,'home',esc);
     const summaries = {
       words:'Count words, characters and reading time.',
@@ -495,9 +543,12 @@
       timestamp:'Convert Unix time to a date and back.'
     };
     const cards = items.map(({tool:t,label,seo}) => `<a class="tile" href="${paged ? seo.path : '#tool-'+t.id}"${paged ? ' data-legacy="#tool-'+t.id+'"' : ''}>
-      <span class="tile-top" aria-hidden="true"><b>${t.mark}</b>↗</span>
+      ${studio ? studioArt(t.id==='compress') : `<span class="tile-top" aria-hidden="true"><b>${t.mark}</b>↗</span>`}
       <strong>${esc(label)}</strong><small>${summaries[t.id] || t.intro}</small></a>`).join('');
     const gallery = `${heading}${slot('top')}<div class="gallery">${cards}</div>${slot('middle')}`;
+    if (studio) return `<div id="tools">${gallery}
+      <section id="help"><div><h2>Which format should I use?</h2><p>Choose JPEG for photos, PNG for sharp graphics with transparency, or WebP to keep web images small.</p></div>
+      <div><h2>What stays on my device?</h2><p>Your image is processed in this tab. Download your copy before leaving the page. Your original file stays unchanged.</p></div></section>${slot('bottom')}</div>`;
     if (paged) return `<div id="tools">${gallery}
       <section id="help"><div><h2>How to use</h2><p>Select a tool to open its own page. Follow the instructions below the tool to get started.</p></div>
       <div><h2>Save a shortcut</h2><p>Bookmark the tool page to open it directly. Save your work before leaving the page.</p></div></section>${slot('bottom')}</div>`;
@@ -578,7 +629,7 @@
         <span aria-hidden="true">/</span><span aria-current="page">${esc(g.h1)}</span></nav>${heading}${toolHTML(current,'',esc,offers,publishing)}`;
       scripts = runtime(t,'');
     } else if (multi) {
-      body = directory(items,esc,heading,paged,offers,publishing);
+      body = directory(items,esc,heading,paged,offers,publishing,g.design.imageStudio);
       scripts = paged ? '' : items.map(({tool}) => runtime(tool,tool.id+'-')).join('\n') + '\n(' + navigate.toString() + ')();';
     } else {
       body = heading + toolHTML(items[0],'',esc,offers,publishing);
@@ -600,7 +651,7 @@ ${editable(publishing,'meta',blocks.meta(g))}
 ${logo ? '<link rel="icon" type="image/png" href="' + logo + '">' : ''}
 ${g.base ? '<link rel="canonical" href="' + esc(g.base) + '">\n<meta property="og:url" content="' + esc(g.base) + '">' : '<meta name="robots" content="noindex">'}
 ${verifyTag}${adTags}${editable(publishing && schema,'schema',schema)}
-<style>${css}${collectionCSS}${theme(color)}${offers.length ? offerCSS : ''}</style>
+<style>${css.trimEnd()}${collectionCSS}${theme(color)}${g.design.imageStudio ? studioCSS : ""}${offers.length ? offerCSS : ''}</style>
 </head>
 <body id="top">
 <header><a class="brand" href="${home}">${mark}${esc(name)}</a><nav>${menu}${admin?.products && published.some(o=>o.auto) ? '<a href="'+store+'catalog" rel="nofollow">Shop</a>' : ''}${admin?.accounts ? '<a href="'+store+'account" rel="nofollow">My account</a>' : ''}${delivery && published.some(o=>o.auto) ? '<a href="'+store+'purchases" rel="nofollow">My purchases</a>' : ''}</nav></header>

@@ -8,7 +8,7 @@ from html.parser import HTMLParser
 from pathlib import Path
 from tempfile import NamedTemporaryFile
 
-from site_meta import BASE, decorate, sitemap
+from site_meta import BASE, IMAGE_PAGES, decorate, sitemap
 
 parser = argparse.ArgumentParser(description=__doc__)
 parser.add_argument('--local-preview', action='store_true', help='附加本机测试预约表单，发布前请重新运行默认构建')
@@ -363,5 +363,5 @@ page(SERVICE, '工具小站上线诊断', '查看一页报告样例、试卖价�
 <details hidden class="local-only"><summary>开发预览 · 测试预约</summary>
 <p id="lead-preview-note" hidden>本地测试表单：请只使用示例信息。</p><form id="lead" hidden><label>项目网址<input type="url" name="projectUrl" placeholder="https://example.com" required maxlength="500"></label><label>遇到的问题<textarea name="question" required maxlength="1000" rows="3" placeholder="例如，部署后子页面刷新时打不开"></textarea></label><label>联系方式<input name="contact" required maxlength="120" placeholder="测试邮箱或微信号"></label><button type="submit">提交测试预约</button><p role="status" id="receipt"></p></form></details></div></section>''')
 
-write('sitemap.xml', sitemap(args.base_url, pages))
+write('sitemap.xml', sitemap(args.base_url, pages + list(IMAGE_PAGES)))
 write('sw.js', (ROOT / 'sw.js').read_text(encoding='utf-8'))

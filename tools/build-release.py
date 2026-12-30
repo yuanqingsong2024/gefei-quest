@@ -13,7 +13,7 @@ from pathlib import Path
 from urllib.parse import unquote, urljoin, urlsplit
 from xml.etree import ElementTree as ET
 
-from site_meta import BASE, canonical
+from site_meta import BASE, IMAGE_PAGES, canonical
 
 ROOT = Path(__file__).resolve().parents[1]
 DEMO = 'data/daily-packs/2026-12-12/stacked-discount-calculator/index.html'
@@ -39,6 +39,9 @@ def site_url(value):
 
 def sources():
     yield from STATIC
+    yield from IMAGE_PAGES
+    yield 'image-tools/sitemap.xml'
+    yield 'image-tools/robots.txt'
     yield 'tools/build-public.py'
     yield 'tools/site_meta.py'
     yield 'content/review-email.txt'
@@ -76,6 +79,10 @@ def build(stage, site, base, verification):
     for name in names + pages:
         if not name.startswith(('content/', 'tools/')):
             copy_file(stage, name, site)
+            if name.startswith('image-tools/') and base != BASE:
+                path = site / name
+                path.write_text(path.read_text().replace(BASE + 'image-tools/', base + 'image-tools/'))
+    pages.extend(IMAGE_PAGES)
     copy_file(stage, 'sitemap.xml', site)
     # The local-only form is not shipped, nor is the code posting it to the preview server.
     public = site / 'js/public.js'

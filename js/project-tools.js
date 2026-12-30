@@ -79,6 +79,9 @@
     } else if (view === 'kit') {
       const T = QuestTools;
       const draft = site.pageDraft || {};
+      const registered = QuestSiteUrl.publishedPage(site.publicUrl);
+      const directory = registered && /\/index\.html?$/i.test(registered.pathname)
+        ? new URL('./',registered).href : site.publicUrl || site.domain || '';
       const group = (label, functional) => '<optgroup label="' + label + '">' +
         T.TEMPLATES.filter(t => t.id !== 'toolbox' && !!t.runtime === functional).map(t =>
           '<option value="' + t.id + '">' + esc(t.name) + '</option>').join('') + '</optgroup>';
@@ -93,7 +96,7 @@
           <div data-tool-selection class="fld-wide"></div>
           <label class="fld fld-wide" id="tool-name"><span>工具站标题（选填，独立于项目主词）</span><input name="keyword" maxlength="150"></label>
           <label class="fld fld-wide"><span>一句英文介绍</span><textarea name="intro" rows="3" maxlength="1200"></textarea></label>
-          <label class="fld"><span>部署网址（含子目录，练习时可留空）</span><input name="domain" value="${esc(draft.domain ?? (site.publicUrl || site.domain))}"></label>
+          <label class="fld"><span>部署网址（含子目录，练习时可留空）</span><input name="domain" placeholder="https://你的域名/tools/" value="${esc(draft.domain ?? directory)}"><small>也可粘贴 GitHub 仓库网址，确认后换成默认 Pages 网址。</small></label>
         </div>
         <div data-site-design></div>
         <details id="project-preview"><summary>预览生成的首页 · 可点击进入工具页</summary><iframe class="wb-preview" sandbox="allow-scripts allow-downloads" title="项目草稿预览"></iframe></details>
@@ -106,7 +109,7 @@
         </details>`;
       function model() {
         const data = site.pageDraft || {};
-        return {...data, keyword:T.toolFor(data) ? data.keyword : site.kw, domain:data.domain ?? (site.publicUrl || site.domain)};
+        return {...data, keyword:T.toolFor(data) ? data.keyword : site.kw, domain:data.domain ?? directory};
       }
       function loadCopy() {
         const data = model(), tool = T.toolFor(data);
@@ -248,7 +251,7 @@
         $('[role=status]').textContent = '已保存到「' + site.name + '」。';
       };
     } else {
-      body.innerHTML = '<h3>登记已部署的网址</h3><p>先下载本站 ZIP 并部署到托管平台。用另一台设备打开后再记录；此操作本身不会发布或联网验证。</p><form class="form-grid"><label class="fld fld-wide"><span>公开页面完整网址</span><input name="url" type="url" required placeholder="https://example.com/my-tool/" value="' + esc(site.publicUrl) + '"></label><div><button class="' + primary + '">确认已访问并保存</button></div></form><p role="status"></p><a href="' + checklist + '">打开本站上线清单 →</a>';
+      body.innerHTML = '<h3>登记已部署的网址</h3><p>先下载本站 ZIP 并部署到托管平台。用另一台设备打开后再记录；此操作本身不会发布或联网验证。</p><form class="form-grid"><label class="fld fld-wide"><span>公开页面完整网址</span><input name="url" type="url" required placeholder="https://example.com/my-tool/" value="' + esc(site.publicUrl || QuestTools.releaseBase(site.pageDraft?.domain)) + '"></label><div><button class="' + primary + '">确认已访问并保存</button></div></form><p role="status"></p><a href="' + checklist + '">打开本站上线清单 →</a>';
       $('form').onsubmit = event => {
         event.preventDefault();
         const input = event.currentTarget.elements.url;

@@ -11,7 +11,7 @@
     if (!/^https?:\/\/[^/]/i.test(raw) || /[\\\s]/.test(raw)) return null;
     try {
       const url = new URL(raw);
-      return !url.username && !url.password && publicHost(url.hostname) ? url : null;
+      return !url.username && !url.password && publicHost(url.hostname) && !/^(www\.)?github\.com$/i.test(url.hostname) ? url : null;
     } catch {
       return null;
     }
@@ -20,6 +20,6 @@
   global.QuestSiteUrl = {
     publicHost,
     publishedPage,
-    message: '请填写实际部署的 HTTP 或 HTTPS 公开网址。不能使用示例域名、本机地址、IP 地址或含账号密码的网址。'
+    message: '请填写实际部署的 HTTP 或 HTTPS 公开网址。不能使用 GitHub 仓库、示例域名、本机地址、IP 地址或含账号密码的网址。'
   };
 })(window);

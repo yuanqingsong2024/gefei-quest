@@ -81,11 +81,19 @@
     } catch (_) { return ''; }
   }
   const publicHost = builder.publicHost;
+  function pagesSuggestion(value) {
+    const match = /^https:\/\/github\.com\/([a-z0-9][a-z0-9-]{0,38})\/([a-z0-9_.-]+)\/?$/i.exec(String(value || '').trim());
+    if (!match) return '';
+    const host = match[1].toLowerCase() + '.github.io';
+    const repo = match[2].replace(/\.git$/i,'');
+    if (!repo || /^\.+$/.test(repo)) return '';
+    return 'https://' + host + '/' + (repo.toLowerCase() === host ? '' : repo + '/');
+  }
   function releaseBase(value) {
     const url=deployBase(value);
     if (!url || /[<>"]|^https:\/{3}|(?:^|\/)(?:\.|%2e){1,2}(?:\/|$)|%2f|%5c/i.test(String(value).trim())) return '';
     const u=new URL(url);
-    return u.protocol==='https:' && publicHost(u.hostname) && !u.pathname.includes('//') &&
+    return u.protocol==='https:' && publicHost(u.hostname) && !/^(www\.)?github\.com$/i.test(u.hostname) && !u.pathname.includes('//') &&
       !/\.(?:html?|php|aspx?|xml|txt|js|css|json|zip)\/$/i.test(u.pathname) ? url : '';
   }
   function toolSite(kit, tool) {
@@ -512,6 +520,21 @@
         row.appendChild(button);
       }
       panel.appendChild(row);
+      const address=root.querySelector('#kit-domain, [name=domain]');
+      const suggested=pagesSuggestion(address?.value);
+      if (suggested) {
+        const use=document.createElement('button');
+        use.type='button';
+        use.className='btn btn-sm';
+        use.dataset.pagesUrl=suggested;
+        use.textContent='使用默认 Pages 网址 '+suggested;
+        use.onclick=()=>{
+          address.value=suggested;
+          address.dispatchEvent(new Event('input',{bubbles:true}));
+          address.focus();
+        };
+        row.appendChild(use);
+      }
     } else {
       const steps=document.createElement('details');
       const tasks=offers.server?
@@ -525,6 +548,14 @@
       steps.innerHTML='<summary>下载后怎么上线</summary><ol>'+tasks.map(t=>'<li>'+esc(t)+'</li>').join('')+'</ol>';
       steps.open=!!expanded;
       panel.appendChild(steps);
+      const links=document.createElement('div');
+      links.className='release-fixes';
+      links.innerHTML='<span>部署后核对</span><a target="_blank" rel="noopener noreferrer" href="'+esc(g.base)+'">打开网站 ↗</a>'+
+        '<a target="_blank" rel="noopener noreferrer" href="'+esc(g.base)+'sitemap.xml">站点地图 ↗</a>';
+      if (!offers.server && root.querySelector('#kit-publish')) {
+        links.innerHTML+='<a href="#war-publish">GitHub 发布</a>';
+      }
+      panel.appendChild(links);
     }
   }
   function syncFileButtons(root, kit) {
@@ -549,6 +580,8 @@
     var cur = templateId(kit);
     root.innerHTML = '<div class="tool-wrap">' +
       '<section class="block glass tool-card kit-main"><h2 class="block-title">' + I('wrench') + '1 · 选择工具</h2>' +
+      '<div class="kit-starter"><div><strong>快速建站 · 图片工具箱</strong><small>图片压缩与格式转换，含独立页面、教程和常见问题。单独保存为新项目。</small></div>'+
+      '<a href="image-tools/index.html" target="_blank" rel="noopener">查看成品 ↗</a><button type="button" class="btn btn-sm" id="kit-images"></button></div>' +
       tplPicker(cur) + '<h2 class="block-title">2 · 自定义网站</h2>' +
       '<p class="hint">工具站留空即可使用英文文案。各工具分别保存文案，共用部署网址和邮箱。<a href="#war-keywords">去选词 →</a></p>' +
       '<div class="form-grid">' +
@@ -569,6 +602,23 @@
       }).join('') +
       '<li id="kit-tpl-row"' + (cur === 'basic' ? ' hidden' : '') + '><label><input type="checkbox" id="kit-tpl-done"' + (kit.templateDone ? ' checked' : '') + ' /><span>模板占位内容已替换（tool/compare/glossary 里的 placeholder）</span></label></li>' +
       '</ul></details>' + PRIV + '</div>';
+    const startImages=root.querySelector('#kit-images');
+    const existing=state.sites.items.find(s=>s.starter==='image-tools');
+    startImages.textContent=existing?'继续编辑图片站':'用同款建站';
+    startImages.onclick=()=>{
+      const project=existing || {id:uid(),starter:'image-tools',name:'Pixel Ferry',kw:'image compressor',
+        status:'筹备',station:'站一',logs:[],pageDraft:builder.imageStarter()};
+      if (!existing) {
+        state.sites.items.push(project);
+        try { ctx.save(); }
+        catch {
+          state.sites.items.pop();
+          global.QuestModal?.showToast('创建失败，请先备份存档，检查本机剩余空间。');
+          return;
+        }
+      }
+      location.assign(QuestProjectTools.href(project.id,'kit'));
+    };
     function syncChrome() {
       var tool = toolFor(kit);
       var extra = !tool && templateId(kit) !== 'basic';

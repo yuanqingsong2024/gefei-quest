@@ -1611,6 +1611,12 @@ body.is-home .view { max-width: none; padding: 0; }
 .release-summary { justify-content:space-between; }
 .release-summary span { font-size:.85rem; color:var(--muted); }
 .release-fixes,[data-release-check] details { margin-top:10px; }
+.release-fixes { font-size:.9rem; }
+.release-fixes button { white-space:normal; overflow-wrap:anywhere; max-width:100%; }
+.kit-starter { display:flex; flex-wrap:wrap; align-items:center; gap:10px 16px; padding:14px 16px; margin:12px 0 18px; border:1px solid var(--line); border-radius:14px; }
+.kit-starter div { flex:1 1 260px; }
+.kit-starter small { display:block; color:var(--muted); margin-top:4px; }
+.kit-starter a { font-size:.9rem; }
 [data-release-check] summary { cursor:pointer; font-weight:600; }
 [data-release-check] ol { padding-left:1.25em; line-height:1.7; }
 #kit-dl-hint { margin-block:10px 14px; overflow-wrap:anywhere; }

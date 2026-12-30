@@ -1,0 +1,163 @@
+"""从真实生成器导出免费的图片站，在本机或线上验证下载结果。"""
+import argparse
+from functools import partial
+from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
+import os
+import re
+from pathlib import Path
+from tempfile import TemporaryDirectory
+import threading
+from xml.etree import ElementTree
+from zipfile import ZipFile
+
+from playwright.sync_api import expect, sync_playwright
+from site_meta import BASE
+
+ROOT = Path(__file__).resolve().parents[1]
+LIVE = BASE + 'image-tools/'
+PAGES = ['index.html', 'image-compressor/index.html', 'image-converter/index.html']
+FILES = set(PAGES + ['sitemap.xml', 'robots.txt'])
+
+
+class Handler(SimpleHTTPRequestHandler):
+    protocol_version = 'HTTP/1.1'
+
+    def log_message(self, *_):
+        pass
+
+
+def export(browser, base, out):
+    # 预览使用沙盒 iframe。站点自身在自动化环境跳过 SW 注册。
+    with browser.new_context(viewport={'width': 390, 'height': 844}) as ctx:
+        p = ctx.new_page()
+        errors = []
+        p.on('pageerror', lambda error: errors.append(str(error)))
+        p.goto(base + 'app.html#war-kit')
+        p.fill('#kit-keyword', 'Keep this original draft')
+        p.click('#kit-images')
+        expect(p.locator('#project-zip')).to_have_text('下载离线草稿 ZIP')
+        assert p.evaluate('QuestSave.loadSave().kit.keyword') == 'Keep this original draft'
+        p.click('.builder-design summary')
+        p.fill('[data-brand-name]', 'My Studio')
+        assert p.evaluate("""() => QuestSiteBuilder.settings(QuestSave.loadSave().sites.items[0].pageDraft)
+            .items.every(i => i.seo.title.endsWith(' · My Studio'))""")
+        p.fill('[data-brand-name]', 'Pixel Ferry')
+        p.click('.builder-design summary')
+        address = p.locator('#project-step [name=domain]')
+        address.fill('https://github.com/owner/MySite.git')
+        expect(p.locator('#project-zip')).to_have_text('下载离线草稿 ZIP')
+        p.click('[data-pages-url]')
+        expect(address).to_have_value('https://owner.github.io/MySite/')
+        address.fill(LIVE)
+        expect(p.locator('#project-zip')).to_have_text('下载上线 ZIP')
+        expect(p.locator('[data-release-check] a').first).to_have_attribute('href', LIVE)
+        assert p.evaluate('document.documentElement.scrollWidth <= innerWidth')
+        p.goto(base + 'app.html#war-kit')
+        expect(p.locator('#kit-images')).to_have_text('继续编辑图片站')
+        p.click('#kit-images')
+        expect(address).to_have_value(LIVE)
+        assert p.evaluate('QuestSave.loadSave().sites.items.length') == 1
+        with p.expect_download() as download:
+            p.click('#project-zip')
+        out.mkdir(parents=True, exist_ok=False)
+        download.value.save_as(out / 'pixel-ferry.zip')
+        with ZipFile(out / 'pixel-ferry.zip') as archive:
+            assert set(archive.namelist()) == FILES and archive.testzip() is None
+            archive.extractall(out / 'image-tools')
+        p.get_by_text('部署后记录网址 →').click()
+        expect(p.get_by_label('公开页面完整网址')).to_have_value(LIVE)
+        assert p.evaluate('QuestSave.loadSave().sites.items[0].status') == '筹备'
+        assert not errors, errors
+        print('通过生成器新建、独立存档、Pages 网址、下载与登记预填', flush=True)
+
+
+def verify(browser, base, source, shots):
+    urls = [n.text for n in ElementTree.fromstring((source/'sitemap.xml').read_bytes()).findall('.//{*}loc')]
+    assert urls == [LIVE + name[:-10] for name in PAGES]
+    assert 'Sitemap: ' + LIVE + 'sitemap.xml' in (source/'robots.txt').read_text()
+    with browser.new_context(service_workers='block') as ctx:
+        errors = []
+        p = ctx.new_page()
+        p.on('pageerror', lambda error: errors.append(str(error)))
+        p.on('request', lambda req: errors.append(req.method+' '+req.url)
+             if req.method != 'GET' or (req.url.startswith('http') and not req.url.startswith(base)) else None)
+        for name in sorted(FILES):
+            r = ctx.request.get(base + name)
+            assert r.ok and r.body() == (source/name).read_bytes(), name
+        for width in (390, 1440):
+            p.set_viewport_size({'width':width, 'height':920})
+            titles = set()
+            for i,name in enumerate(PAGES):
+                response = p.goto(base + name[:-10])
+                assert response.status == 200 and response.body() == (source/name).read_bytes(), name
+                expect(p.locator('link[rel=canonical]')).to_have_attribute('href', urls[i])
+                expect(p.locator('meta[name=robots], [data-offer], script[src]')).to_have_count(0)
+                expect(p.locator('h1')).to_have_count(1)
+                assert p.locator('meta[name=description]').get_attribute('content')
+                assert p.evaluate('document.documentElement.scrollWidth <= innerWidth')
+                titles.add(p.title())
+                if shots:
+                    p.screenshot(path=shots / f'{width}-{i}.png', full_page=True)
+                if not i:
+                    expect(p.locator('.tile')).to_have_count(2)
+                    p.locator('.tile').first.click()
+                    expect(p).to_have_url(base + 'image-compressor/')
+                    continue
+                expect(p.locator('.related a')).to_have_count(1)
+                p.set_input_files('#file', ROOT / 'assets/apple-touch-icon.png')
+                if i == 1:
+                    p.fill('#limit', '96')
+                else:
+                    p.select_option('#format', 'image/webp')
+                p.click('#process')
+                expect(p.locator('#download')).to_be_visible()
+                with p.expect_download() as dl:
+                    p.click('#download')
+                data = dl.value.path().read_bytes()
+                if i == 1:
+                    assert data.startswith(bytes.fromhex('ffd8')) and len(data) < (ROOT/'assets/apple-touch-icon.png').stat().st_size
+                    expect(p.locator('#stats')).to_contain_text('96 × 96')
+                else:
+                    assert data[8:12] == b'WEBP'
+                print(width, name, len(data), p.locator('#stats').inner_text(), flush=True)
+                p.locator('.related a').click()
+                expect(p).to_have_url(base + PAGES[3-i][:-10])
+            assert len(titles) == 3
+        assert not errors, errors
+        print('通过图片站五个文件、页面目录、SEO、双向导航、手机与桌面图像处理及下载', flush=True)
+
+
+if __name__ == '__main__':
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--out', type=Path, help='导出到新目录')
+    parser.add_argument('--live', action='store_true', help='只读验证已发布的图片站')
+    parser.add_argument('--shots', type=Path)
+    args = parser.parse_args()
+    if args.shots:
+        args.shots.mkdir(parents=True, exist_ok=True)
+    with TemporaryDirectory() as tmp, sync_playwright() as engine:
+        browser = engine.chromium.launch(channel=os.environ.get('GEFEI_BROWSER_CHANNEL'))
+        if args.live:
+            verify(browser, LIVE, ROOT/'image-tools', args.shots)
+        else:
+            source = Path(os.environ.get('GEFEI_WEB_ROOT',ROOT)).resolve()
+            (Path(tmp)/'gefei-quest').symlink_to(source, target_is_directory=True)
+            with ThreadingHTTPServer(('127.0.0.1',0), partial(Handler,directory=tmp)) as server:
+                threading.Thread(target=server.serve_forever, daemon=True).start()
+                origin=f'http://127.0.0.1:{server.server_port}/'
+                out = args.out or Path(tmp)/'generated'
+                export(browser,origin+'gefei-quest/',out)
+                (Path(tmp)/'images').symlink_to((out/'image-tools').resolve(), target_is_directory=True)
+                verify(browser,origin+'images/',out/'image-tools',args.shots)
+                if not args.out:
+                    for file in FILES:
+                        expected = (source/'image-tools'/file).read_bytes()
+                        actual = (out/'image-tools'/file).read_bytes()
+                        if file == 'sitemap.xml':
+                            # 生成器在重新导出时写入当天的 UTC 日期。
+                            date = rb'<lastmod>\d{4}-\d{2}-\d{2}</lastmod>'
+                            actual = re.sub(date, b'', actual)
+                            expected = re.sub(date, b'', expected)
+                        assert actual == expected, file
+                server.shutdown()
+        browser.close()

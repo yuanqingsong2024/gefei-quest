@@ -12,6 +12,9 @@ const CACHE_NAME = 'gefei-quest-v' + CACHE_VERSION;
 const PRECACHE = [
   './index.html',
   './app.html',
+  './image-tools/index.html',
+  './image-tools/image-compressor/index.html',
+  './image-tools/image-converter/index.html',
   './overview.html',
   './resources.html',
   './guides/index.html',

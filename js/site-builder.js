@@ -9,6 +9,43 @@
   const palette = [['松绿','#176452'],['靛蓝','#3d4fa6'],['葡萄紫','#713c91'],['赤陶','#aa462c'],['石墨','#334155']];
   const destinations = [['#help','使用说明','How to use'],['#about','关于','About'],['#privacy','隐私','Privacy']];
   const defaults = [{label:'How to use',href:'#help'},{label:'Privacy',href:'#privacy'}];
+  // A fresh project never inherits a different site's domain, advertising or billing.
+  function imageStarter() {
+    return {
+      template:'toolbox', pageMode:'multi', toolIds:['compress','convert'],
+      keyword:'Compress & convert images',
+      intro:'Shrink a photo for the web or change its format. Work with JPEG, PNG and WebP right in your browser. No uploads, accounts or watermarks.',
+      design:{brand:'Pixel Ferry',color:'#2851bc',imageStudio:true,links:[
+        {label:'Compress',href:'#tool-compress'}, {label:'Convert',href:'#tool-convert'},
+        {label:'Privacy',href:'#privacy'}
+      ]},
+      toolLabels:{compress:'Image compressor',convert:'Image converter'},
+      pageSeo:{
+        compress:{suggestion:'Free Image Compressor for JPEG, PNG & WebP',
+          desc:'Compress a photo to JPEG or WebP in your browser. Set the longest edge and quality, compare file sizes and download a smaller copy without uploading.'},
+        convert:{suggestion:'Convert JPEG, PNG & WebP Images Online',
+          desc:'Switch between PNG, JPEG and WebP in your browser. Keep the original dimensions, preview the result and download a new file without uploading your image.'}
+      },
+      toolContent:{
+        compress:{
+          guide:'Choose a JPEG, PNG or WebP file up to 25 MB. Pick WebP for transparency or JPEG for a photo on a white background.\nStart with 78% quality. For a 600 px wide card on a high-density screen, try a longest edge of 1200 px for a landscape photo. Smaller originals are never enlarged.\nPress Compress image. Compare the preview and file sizes. Lower the quality or edge length if needed, then download your copy.',
+          faq:[
+            {question:'Can I compress a photo below 200 KB?',answer:'Try a longest edge of 1200 px at 75% quality. Check the result and reduce the edge or quality in small steps. The exact size depends on the photo.'},
+            {question:'Why did the file get bigger?',answer:'A file that is already optimized may grow when re-encoded. Try WebP or a shorter edge. Keep the original if it is smaller and looks just as good.'},
+            {question:'Which images can I use?',answer:'Use still JPEG, PNG or WebP files. Only a single frame is saved. Output is limited to 16 megapixels and 8192 px per side. WebP export depends on your browser.'}
+          ]
+        },
+        convert:{
+          guide:'Choose a still PNG, JPEG or WebP image up to 25 MB.\nChoose PNG for transparent graphics, JPEG for broad photo compatibility or WebP for a web page.\nPress Convert image, check the preview and download the result. Use the compressor if you also need to reduce pixel dimensions.',
+          faq:[
+            {question:'How do I convert WebP to JPG?',answer:'Choose your WebP file, select JPEG and press Convert image. The downloaded file ends in .jpg. JPG and JPEG refer to the same format.'},
+            {question:'Will the background stay transparent?',answer:'PNG and WebP can preserve transparent pixels. JPEG puts them on white. Converting a JPEG back to PNG cannot restore lost transparency.'},
+            {question:'Will this change the dimensions or keep animation?',answer:'The converter keeps pixel dimensions and exports a single still frame. Output is limited to 16 megapixels and 8192 px per side. Some browsers cannot export WebP.'}
+          ]
+        }
+      }
+    };
+  }
   const text = (s, max) => typeof s === 'string' ? s.slice(0,max) : '';
   const esc = s => String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
   const known = id => tools.find(t => t.id === id);
@@ -39,7 +76,8 @@
       const slug = raw.trim() || slugs[id];
       const valid = slug.length <= 64 && /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug) &&
         !/^(?:con|prn|aux|nul|com[1-9]|lpt[1-9])$/.test(slug);
-      const defaultTitle = brand && !item.label.toLowerCase().includes(brand.toLowerCase()) ? item.label + ' · ' + brand : item.label;
+      const subject = text(saved?.suggestion,100).trim() || item.label;
+      const defaultTitle = brand && !subject.toLowerCase().includes(brand.toLowerCase()) ? subject + ' · ' + brand : subject;
       const input = {slug:raw, title:text(saved?.title,160), desc:text(saved?.desc,500)};
       item.seo = {input, defaultTitle, title:input.title.trim() || defaultTitle, desc:input.desc.trim() || item.tool.intro,
         error:!valid ? '请用小写字母、数字和中划线，最长 64 个字符，避开系统保留名。' :
@@ -146,7 +184,9 @@
     const error=badMeasurement?'请核对 Google Analytics 的 G- 衡量 ID':
       config.gsc===true && !/^[a-zA-Z0-9_-]{10,150}$/.test(verification)?'请填写 Search Console 验证标签的 content 值':'';
     const analytics={measurement,verification,error,field:badMeasurement?'measurement':'verification'};
-    return {brand,logo,color,items,links,targets,ids,multi,paged,offers,analytics};
+    const imageStudio = spec.imageStudio === true && paged && ids.length === 2 &&
+      ids.includes('compress') && ids.includes('convert');
+    return {brand,logo,color,items,links,targets,ids,multi,paged,offers,analytics,imageStudio};
   }
 
   function syncSeo(root, kit) {
@@ -567,5 +607,5 @@
     render();
     return render;
   }
-  global.QuestSiteBuilder = {toolbox,settings,checkPages,syncSeo,mount,publicHost};
+  global.QuestSiteBuilder = {toolbox,settings,checkPages,syncSeo,mount,publicHost,imageStarter};
 })(typeof window !== 'undefined' ? window : globalThis);

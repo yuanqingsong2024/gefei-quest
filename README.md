@@ -13,6 +13,17 @@ Pages 部署完成后，在相同版本的工作区运行 `GEFEI_BROWSER_CHANNEL
 
 - 在项目中记录上线地址或从清单新建站点时，请填写实际访问过的公开页面网址。示例域名、本机地址、IP 地址和含账号密码的网址无法登记。登记保留子目录和文件名，允许记录仍需修复 HTTPS 的 HTTP 页面。检查只在本机进行，不能证明外网可访问或搜索引擎已收录。原有记录不自动修改。
 
+## 图片站 Pixel Ferry
+
+[已部署的图片站](https://yuanqingsong2024.github.io/gefei-quest/image-tools/)提供[图片压缩](https://yuanqingsong2024.github.io/gefei-quest/image-tools/image-compressor/)和[格式转换](https://yuanqingsong2024.github.io/gefei-quest/image-tools/image-converter/)。两项工具在浏览器里运行，输入图片不会传到站点。支持静态 JPEG、PNG 和 WebP，单个文件不超过 25 MB。WebP 输出取决于浏览器支持。输出上限为 1600 万像素，单边不超过 8192 像素。
+
+1. 在[页面生成器](https://yuanqingsong2024.github.io/gefei-quest/app.html#war-kit)点击「用同款建站」。首次会在当前浏览器建立独立项目，以后点「继续编辑图片站」即可。生成器不会自动导入或修改公网文件。
+2. 填入实际部署目录。这个站使用 `https://yuanqingsong2024.github.io/gefei-quest/image-tools/`。从 GitHub 仓库链接推算的默认 Pages 地址只到仓库根目录，有子目录时需要补全。为其他站建站时改用自己的实际地址。
+3. 预览首页和两个工具页，下载上线 ZIP。更新本项目时仅替换 `image-tools/` 下的站点文件，保留练站营主站。发布后访问工具页并试下载，核对[图片站地图](https://yuanqingsong2024.github.io/gefei-quest/image-tools/sitemap.xml)，再在项目里确认上线。子目录内的 robots.txt 无法替代域名根目录的配置。
+4. 免费版未开启广告、联盟、收款或统计。以后需要变现时，在项目「网站变现」中填写已获授权的链接或广告配置并核对披露说明，按托管商及平台要求重新部署。需要后台验单或会员管理时请改用私有服务端，私有包不可上传到公开仓库。
+
+维护时运行 `GEFEI_BROWSER_CHANNEL=chrome python3 tools/check-image-site.py`，检查默认模板能否复现已提交的免费站点（忽略站点地图的导出日期）。添加 `--out` 和新的输出目录可另存导出结果，添加 `--live` 可只读验收已发布的免费站。若已自行定制页面，请先比较差异再更新，避免覆盖定制稿。
+
 ## 新版网站本地预览
 
 双击根目录的 `index.html` 进入新版练站营首页，保留水墨纸、海岸青和像素暖沙；公开教程和上线清单总入口位于 `overview.html`。文件模式中的预约仅生成模拟回执；浏览器可能把不同文件的存档隔离。要验证清单和工作台共用进度，或体验预约入库，macOS 可双击 `本地预览.command`，也可在项目目录运行 `python3 tools/preview-local.py --open`。默认地址为 `http://127.0.0.1:8765/`；退出服务按 Ctrl+C。本地 SQLite 数据文件位于启动时打印的临时目录，只用示例资料测试。

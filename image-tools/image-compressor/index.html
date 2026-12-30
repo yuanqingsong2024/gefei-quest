@@ -1,0 +1,276 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free Image Compressor for JPEG, PNG &amp; WebP · Pixel Ferry</title>
+<meta name="description" content="Compress a photo to JPEG or WebP in your browser. Set the longest edge and quality, compare file sizes and download a smaller copy without uploading.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Free Image Compressor for JPEG, PNG &amp; WebP · Pixel Ferry">
+<meta property="og:description" content="Compress a photo to JPEG or WebP in your browser. Set the longest edge and quality, compare file sizes and download a smaller copy without uploading.">
+<meta name="theme-color" content="#2851bc">
+
+<link rel="canonical" href="https://yuanqingsong2024.github.io/gefei-quest/image-tools/image-compressor/">
+<meta property="og:url" content="https://yuanqingsong2024.github.io/gefei-quest/image-tools/image-compressor/">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"Image compressor","description":"Compress a photo to JPEG or WebP in your browser. Set the longest edge and quality, compare file sizes and download a smaller copy without uploading.","url":"https://yuanqingsong2024.github.io/gefei-quest/image-tools/image-compressor/","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","isAccessibleForFree":true},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"All tools","item":"https://yuanqingsong2024.github.io/gefei-quest/image-tools/"},{"@type":"ListItem","position":2,"name":"Image compressor","item":"https://yuanqingsong2024.github.io/gefei-quest/image-tools/image-compressor/"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Can I compress a photo below 200 KB?","acceptedAnswer":{"@type":"Answer","text":"Try a longest edge of 1200 px at 75% quality. Check the result and reduce the edge or quality in small steps. The exact size depends on the photo."}},{"@type":"Question","name":"Why did the file get bigger?","acceptedAnswer":{"@type":"Answer","text":"A file that is already optimized may grow when re-encoded. Try WebP or a shorter edge. Keep the original if it is smaller and looks just as good."}},{"@type":"Question","name":"Which images can I use?","acceptedAnswer":{"@type":"Answer","text":"Use still JPEG, PNG or WebP files. Only a single frame is saved. Output is limited to 16 megapixels and 8192 px per side. WebP export depends on your browser."}}]}]}</script>
+<style>
+    *{box-sizing:border-box}
+    body{margin:0;background:#f7f7f1;color:#173933;font:16px/1.55 system-ui,sans-serif;overflow-wrap:anywhere}
+    header,main,footer{width:min(960px,92%);margin:auto}
+    header,footer,nav,.actions,.brand,aside p{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+    header,footer,aside p{justify-content:space-between}
+    header,footer{padding:20px 0;font-size:.9rem}
+    header{border-bottom:1px solid #d3ded5}
+    footer{border-top:1px solid #d3ded5;margin-top:36px}
+    footer div{max-width:68ch}footer p{margin:6px 0 12px}footer h2{font-size:.95rem}
+    a{color:#14614e;text-underline-offset:.22em}
+    nav{gap:22px}
+    .brand{font-weight:750;font-size:1.05rem}
+    .brand span{display:grid;place-items:center;inline-size:40px;block-size:40px;border-radius:13px;background:#163f37;color:#dcf580;font-size:1.2rem}
+    h1,h2,p{margin:0}
+    h1{font:500 clamp(2.4rem,6vw,4.2rem)/1.07 Georgia,serif;letter-spacing:-.04em;margin:clamp(24px,5vw,54px) 0 14px}
+    main>p,section p,details p,footer{color:#48615a}
+    main>p{max-width:68ch;font-size:1.07rem}
+    article{margin:30px 0 38px;background:white;border-radius:24px;border:1px solid #dce5df;box-shadow:0 12px 28px #17393309;display:grid;grid-template-columns:1.3fr 1fr;padding:12px;gap:10px}
+    .controls,aside{display:flex;flex-direction:column;min-width:0;padding:clamp(14px,3vw,30px)}
+    .controls{gap:18px;justify-content:center;align-items:flex-start}
+    .pair{display:grid;width:100%;gap:14px;grid-template-columns:repeat(2,minmax(0,1fr))}
+    label{width:100%;font-weight:650;font-size:.93rem;display:flex;flex-direction:column;justify-content:space-between;gap:7px}
+    input,textarea,select,button{font:inherit;color:inherit;border:1px solid #a9beb7;border-radius:10px;background:#fcfdfb;padding:12px;font-size:1rem;min-width:0}
+    input,textarea,select{width:100%}
+    input{font-size:1.25rem;font-variant-numeric:tabular-nums}
+    textarea{resize:vertical;margin-top:-9px}
+    button,summary{cursor:pointer;font-weight:650}
+    button{background:#176452;color:white;padding:11px 18px;border-color:transparent}
+    .quiet{background:#eff5f0;color:#17483c}
+    button:disabled{opacity:.52;cursor:default}
+    button:enabled:hover{background:#123d33;color:#fff}
+    :focus-visible{outline:3px solid #d07431;outline-offset:2px}
+    aside{background:radial-gradient(ellipse at 100% 0,#286458,transparent 80%),#113c34;color:white;border-radius:16px;justify-content:center}
+    aside small{font-size:.8rem;text-transform:uppercase;letter-spacing:.12em;font-weight:700}
+    .answer{font:600 clamp(2.2rem,5vw,3.8rem)/1.18 system-ui;letter-spacing:-.035em;font-variant-numeric:tabular-nums;color:#defb89;margin:10px 0 22px}
+    aside p{padding:12px 0;border-top:1px solid #ffffff45}
+    .error{color:#9b3023}
+    .error:empty,[hidden],[id$="stats"]:empty{display:none}
+    .utility{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)}
+    .utility .answer{font-size:clamp(1.4rem,3vw,2rem);letter-spacing:-.02em}
+    .utility aside{gap:12px}
+    .utility aside .answer{margin:0 0 5px}
+    .utility input{font-size:1rem}
+    .utility input[type=file]{padding:10px;overflow:hidden}
+    .utility input[type=range]{accent-color:#14614e;padding:0}
+    .utility .controls small{margin-top:-12px;color:#48615a}
+    .utility textarea{font:1rem/1.5 ui-monospace,monospace;margin:0}
+    .utility [id$="output"]{color:#effff9;background:#123831;border-color:#63988b}
+    .utility canvas,.utility img{width:100%;max-width:300px;max-height:300px;object-fit:contain;align-self:center;border-radius:6px}
+    .utility canvas{image-rendering:pixelated}
+    .utility .save{color:#143b32;background:#defb89;font-weight:700;text-align:center;text-decoration:none;border-radius:10px;padding:12px}
+    .utility .save:hover{background:#fff}
+    .utility aside p{padding:10px 0 0}
+    @media(max-width:720px){article.utility{grid-template-columns:100%}.utility [id$="output"]{height:12rem}}
+    section{display:grid;grid-template-columns:1fr 1fr;gap:36px}
+    h2,summary{font-size:1.1rem}
+    section p,details p{margin-top:8px}
+    @media(max-width:720px){article,section{grid-template-columns:100%;gap:16px}header{padding:14px 0}article{margin:20px 0 26px}aside{padding:22px}textarea{height:8rem}.answer{margin:4px 0 12px}aside p{padding:7px 0}.actions{gap:6px}button{padding:11px 12px}}
+    [hidden]{display:none!important}
+    .brand{color:inherit;text-decoration:none;max-width:100%;flex-wrap:nowrap}
+    .brand img{display:block;width:44px;height:44px;object-fit:contain}
+    .brand span{flex-shrink:0}
+    .gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,265px),1fr));gap:16px;margin:32px 0 40px}
+    .tile{display:flex;flex-direction:column;align-items:flex-start;padding:24px;background:#fff;color:inherit;border:1px solid #dce5df;border-radius:18px;text-decoration:none;box-shadow:0 8px 18px #17393306}
+    .tile:hover{border-color:var(--accent);box-shadow:0 6px 24px #17393317}
+    .tile-top{display:flex;align-items:center;justify-content:space-between;width:100%;color:var(--action);font-size:1.4rem}
+    .tile-top b{display:grid;place-items:center;width:48px;height:48px;background:var(--tint);border-radius:14px}
+    .tile strong{font-size:1.17rem;line-height:1.28;letter-spacing:-.02em;margin:20px 0 8px}
+    .tile small,.intro{font-size:.96rem;color:var(--muted)}
+    .intro{max-width:68ch;font-size:1.07rem}
+    .tool-switch{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:24px}
+    .tool-switch select{width:min(100%,280px)}
+    .tool-heading{font:500 clamp(2.1rem,5.6vw,3.5rem)/1.1 Georgia,serif;letter-spacing:-.035em;margin:28px 0 12px}
+    [tabindex="-1"]:focus{outline:0}
+    .tool-switch a{font-weight:650}
+    .tool-switch.breadcrumb{justify-content:flex-start;font-size:.92rem;color:var(--muted)}
+    .instructions:only-child{grid-column:1/-1;max-width:72ch}
+    .instructions ol{padding-left:1.5em;margin:8px 0;color:var(--muted)}
+    .instructions li+li{margin-top:8px}
+    .instructions li::marker{color:var(--action);font-weight:bold}
+    .faq h2{margin-bottom:8px}
+    .faq details+details{border-top:1px solid #d3ded5;margin-top:12px;padding-top:12px}
+    .faq summary{font-size:1rem;color:var(--action)}
+    .faq p{white-space:pre-line}
+    .related{display:flex;flex-wrap:wrap;align-items:center;margin-top:32px;border-top:1px solid #d3ded5;padding-top:22px;gap:10px;font-size:.95rem}
+    .related h2{margin-right:10px}
+    .related a{padding:8px 14px;background:var(--tint);border-radius:12px;font-weight:600}
+    .related a:hover{background:white}
+    @media(max-width:720px){.gallery{gap:12px;margin:22px 0}.tile{padding:18px}.tile strong{margin-top:12px}nav{gap:14px}.tool-switch select{width:100%}}
+  :root{--accent:#2851bc;--action:rgb(23,47,108);--tint:rgb(231,236,248);--muted:rgb(50,57,74)}
+      body{color:rgb(29,36,55);background:rgb(247,249,253)}
+      .brand span,button,button:enabled:hover{background:var(--action);color:white}
+      .brand span{box-shadow:inset 0 -4px var(--accent)}
+      .quiet{color:var(--action);background:var(--tint)}
+      a{color:var(--action)}
+      button:enabled:hover{filter:brightness(.83)}
+      main>p,section p,details p,footer,.utility .controls small{color:var(--muted)}
+      aside{background:linear-gradient(145deg,var(--action),rgb(22,28,45))}
+      .answer{color:rgb(212,220,242)}
+      .utility .save{background:var(--tint);color:var(--action)}
+      .utility #output,.utility [id$="-output"]{background:#0003;border-color:#ffffff7a}
+      input[type=range],.utility input[type=range]{accent-color:var(--action)}
+      header{border-top:4px solid var(--accent)}
+      :focus-visible{outline-color:var(--action)}aside :focus-visible{outline-color:white}
+    header,main,footer{width:min(1000px,91%)}
+    header{border-top:none;padding:22px 0;border-color:#dbe1e9}
+    header nav a{text-decoration:none;font-weight:600}
+    header nav a:hover{text-decoration:underline}
+    .brand{letter-spacing:-.04em;font-size:1.28rem}
+    .brand span{background:var(--accent);box-shadow:none;border-radius:12px}
+    h1{font:740 clamp(2rem,5vw,3.4rem)/1.08 system-ui,sans-serif;letter-spacing:-.052em;margin:28px 0 14px}
+    #tools h1{font-size:clamp(2.3rem,6vw,4.2rem);text-align:center;margin-top:clamp(32px,5vw,64px)}
+    #tools .intro{text-align:center;margin:auto;max-width:59ch}
+    .tile{border:1px solid #dde3ef;padding:12px 12px 24px;box-shadow:0 8px 24px #243c740a}
+    .studio-art{width:100%;height:auto;display:block;background:#e4f1ff;color:#28539c;border-radius:12px}
+    .tile[data-legacy="#tool-convert"] .studio-art{background:#fff0e4;color:#873842}
+    .tile strong,.tile small{margin-left:12px;margin-right:12px}
+    .tile strong{align-self:stretch;font-size:1.35rem;letter-spacing:-.035em}
+    .tile strong:after{content:"→";float:right;color:var(--action)}
+    .tile small{line-height:1.45}
+    .gallery{gap:22px}
+    #tools #help,footer{gap:24px}footer{align-items:start}footer div{flex:1 1 270px}
+    .utility input[type=file]{padding:12px;background:white;border:1px dashed var(--accent)}
+    input::file-selector-button{font:inherit;background:var(--tint);color:var(--action);border:none;border-radius:6px;padding:9px 12px;margin-right:10px;cursor:pointer}
+    .utility button{width:100%;min-height:48px}
+    .utility aside{background:var(--action)}
+    .tool-switch.breadcrumb{font-size:.9rem}
+    @media(max-width:620px){header{padding:14px 0;gap:12px}.brand{font-size:1.15rem}.brand span{width:30px;height:30px;border-radius:9px}
+    .gallery{gap:14px}.tile{padding:10px 10px 16px}.tile strong{margin-top:10px}.intro{font-size:1rem}
+    header nav{gap:14px;font-size:.84rem}.studio-art{max-height:134px}.controls{padding:10px}}
+  </style>
+</head>
+<body id="top">
+<header><a class="brand" href="../"><span aria-hidden="true">P</span>Pixel Ferry</a><nav><a href="../image-compressor/">Compress</a><a href="../image-converter/">Convert</a><a href="#privacy">Privacy</a></nav></header>
+<main>
+<noscript>Enable JavaScript to use these tools. All calculations run on your device.</noscript>
+<nav class="tool-switch breadcrumb" aria-label="Breadcrumb"><a href="../">All tools</a>
+        <span aria-hidden="true">/</span><span aria-current="page">Image compressor</span></nav><h1 tabindex="-1">Image compressor</h1><p class="intro">Compress a photo to JPEG or WebP in your browser. Set the longest edge and quality, compare file sizes and download a smaller copy without uploading.</p><article id="widget" class="utility" aria-label="Image Compressor">
+      <div class="controls"><label>Image file<input type="file" id="file" accept="image/jpeg,image/png,image/webp"></label>
+        <small>JPEG, PNG or WebP · Up to 25 MB · Still images</small>
+        <label>Output format<select id="format"><option value="image/jpeg">JPEG</option><option value="image/webp">WebP</option></select></label>
+        <label><span>Quality · <b id="level"></b></span><input id="quality" type="range" min="1" max="100" value="78"></label><label>Longest edge (px)<input id="limit" type="number" value="1920" min="1" max="8192" required></label>
+        <button id="process" disabled>Compress image</button><p role="alert" class="error" id="error"></p></div>
+      <aside aria-live="polite"><small>Compressed file</small><div class="answer" id="answer">—</div><img id="preview" alt="Output preview" hidden><p id="stats"></p><a class="save" id="download" hidden>Download</a></aside>
+    </article>
+    <section id="help"><div class="instructions"><h2>How to use</h2><ol><li>Choose a JPEG, PNG or WebP file up to 25 MB. Pick WebP for transparency or JPEG for a photo on a white background.</li><li>Start with 78% quality. For a 600 px wide card on a high-density screen, try a longest edge of 1200 px for a landscape photo. Smaller originals are never enlarged.</li><li>Press Compress image. Compare the preview and file sizes. Lower the quality or edge length if needed, then download your copy.</li></ol></div>
+    <div class="faq"><h2>Frequently asked questions</h2><details open><summary>Can I compress a photo below 200 KB?</summary><p>Try a longest edge of 1200 px at 75% quality. Check the result and reduce the edge or quality in small steps. The exact size depends on the photo.</p></details><details><summary>Why did the file get bigger?</summary><p>A file that is already optimized may grow when re-encoded. Try WebP or a shorter edge. Keep the original if it is smaller and looks just as good.</p></details><details><summary>Which images can I use?</summary><p>Use still JPEG, PNG or WebP files. Only a single frame is saved. Output is limited to 16 megapixels and 8192 px per side. WebP export depends on your browser.</p></details></div></section>
+    <section class="related"><h2>Related tools</h2><a href="../image-converter/">Image converter</a></section>
+</main>
+<footer><div><h2 id="about">About</h2><p>Pixel Ferry is a collection of free browser tools. You can use it without an account.</p>
+<h2 id="privacy">Privacy</h2><p>Inputs stay in this tab. This site does not save or upload them. The web host may log page requests.</p></div>
+</footer>
+<script>(function directoryLinks() {
+    const local = location.protocol === 'file:';
+    for (const link of document.querySelectorAll('a[href$="/"]')) {
+      const href = link.getAttribute('href');
+      if (local && !href.includes(':')) link.setAttribute('href',href+'index.html');
+    }
+    // Retain old bookmarks when upgrading a single-page toolbox at the same address.
+    function followBookmark() {
+      if (!location.hash.startsWith('#tool-')) return;
+      const tile = [...document.querySelectorAll('[data-legacy]')].find(a => a.dataset.legacy === location.hash);
+      if (tile) location.replace(tile.href);
+    }
+    if (location.protocol !== 'about:') {
+      followBookmark();
+      window.addEventListener('hashchange',followBookmark);
+    }
+  })();
+(function imageTool(root, $, used=()=>{}) {
+    const file = $('file'), format = $('format'), quality = $('quality'), limit = $('limit');
+    const run = $('process'), link = $('download'), preview = $('preview');
+    const size = n => n < 1024 ? n + ' B' : n < 1048576 ? (n / 1024).toFixed(1) + ' KB' : (n / 1048576).toFixed(2) + ' MB';
+    let revision = 0, output;
+    function clear() {
+      revision++;
+      if (output) URL.revokeObjectURL(output);
+      output = null;
+      preview.removeAttribute('src');
+      link.removeAttribute('href');
+      preview.hidden = link.hidden = true;
+      $('error').textContent = $('stats').textContent = '';
+      $('answer').textContent = file.files.length ? 'Ready' : 'Choose an image';
+      run.disabled = !file.files.length;
+      if (quality) $('level').textContent = quality.value + '%';
+    }
+    async function process() {
+      clear();
+      const input = file.files[0], token = revision;
+      const mime = format.value;
+      if (!input) return;
+      if (!['image/png','image/jpeg','image/webp'].includes(input.type)) {
+        $('error').textContent = 'Choose a PNG, JPEG or WebP file.';
+        return;
+      }
+      if (input.size > 25 * 1024 * 1024) {
+        $('error').textContent = 'Use a file up to 25 MB.';
+        return;
+      }
+      if (limit && !limit.validity.valid) {
+        $('error').textContent = 'Use a whole-number edge length from 1 to 8192 pixels.';
+        return;
+      }
+      run.disabled = true;
+      $('answer').textContent = 'Processing…';
+      const url = URL.createObjectURL(input);
+      const img = new Image();
+      const canvas = document.createElement('canvas');
+      try {
+        img.src = url;
+        await img.decode();
+        if (revision !== token) return;
+        const w = img.naturalWidth, h = img.naturalHeight;
+        const scale = limit ? Math.min(1, Number(limit.value) / Math.max(w,h)) : 1;
+        const width = Math.max(1, Math.round(w * scale)), height = Math.max(1, Math.round(h * scale));
+        if (width * height > 16000000 || Math.max(width,height) > 8192) {
+          throw new RangeError('Use a smaller image. Output is limited to 16 megapixels and 8192 pixels per side.');
+        }
+        canvas.width = width;
+        canvas.height = height;
+        const ctx = canvas.getContext('2d');
+        if (mime === 'image/jpeg') {
+          ctx.fillStyle = '#fff';
+          ctx.fillRect(0,0,width,height);
+        }
+        ctx.imageSmoothingQuality = 'high';
+        ctx.drawImage(img,0,0,width,height);
+        const blob = await new Promise(resolve => canvas.toBlob(resolve, mime, quality ? Number(quality.value) / 100 : 0.92));
+        if (revision !== token) return;
+        if (!blob || !blob.size || blob.type !== mime) {
+          throw new RangeError('This browser could not encode that format. Choose another format or a smaller image.');
+        }
+        output = URL.createObjectURL(blob);
+        preview.src = link.href = output;
+        const ext = mime === 'image/jpeg' ? 'jpg' : mime.split('/')[1];
+        link.download = (input.name.replace(/\.[^.]+$/, '') || 'image') + (quality ? '-compressed.' : '-converted.') + ext;
+        link.textContent = 'Download ' + format.selectedOptions[0].textContent;
+        preview.hidden = link.hidden = false;
+        used();
+        const savings = (1 - blob.size / input.size) * 100;
+        $('answer').textContent = size(blob.size);
+        $('stats').textContent = width + ' × ' + height + ' px · Original ' + size(input.size) + ' · ' +
+          (savings > 0 ? savings.toFixed(1) + '% smaller' : savings < 0 ? (-savings).toFixed(1) + '% larger' : 'Same size');
+      } catch (e) {
+        if (revision !== token) return;
+        $('answer').textContent = 'No output';
+        $('error').textContent = e instanceof RangeError ? e.message : 'Cannot read this file. Try another supported image.';
+      } finally {
+        canvas.width = canvas.height = 0;
+        URL.revokeObjectURL(url);
+        if (revision === token) run.disabled = false;
+      }
+    }
+    file.onchange = format.onchange = clear;
+    if (quality) quality.oninput = limit.oninput = clear;
+    run.onclick = process;
+    clear();
+  })(document.getElementById("widget"), id => document.getElementById("" + id), typeof trackTool==="function" ? trackTool("compress") : undefined);</script>
+</body>
+</html>
