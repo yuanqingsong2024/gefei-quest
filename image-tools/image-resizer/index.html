@@ -3,16 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Resize Images Online in Pixels Without Cropping · Pixel Ferry</title>
-<meta name="description" content="Resize JPG, PNG or WebP in your browser. Set a width or height, fit a photo into a square without cropping, or crop to an exact size. No upload.">
+<title>Resize Images in Pixels and KB Online · Pixel Ferry</title>
+<meta name="description" content="Resize a JPG, PNG or WebP without cropping or fill an exact frame. Target 20 KB, 50 KB or 100 KB while keeping the chosen pixel dimensions. No upload.">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Resize Images Online in Pixels Without Cropping · Pixel Ferry">
-<meta property="og:description" content="Resize JPG, PNG or WebP in your browser. Set a width or height, fit a photo into a square without cropping, or crop to an exact size. No upload.">
+<meta property="og:title" content="Resize Images in Pixels and KB Online · Pixel Ferry">
+<meta property="og:description" content="Resize a JPG, PNG or WebP without cropping or fill an exact frame. Target 20 KB, 50 KB or 100 KB while keeping the chosen pixel dimensions. No upload.">
 <meta name="theme-color" content="#2851bc">
 
 <link rel="canonical" href="https://yuanqingsong2024.github.io/gefei-quest/image-tools/image-resizer/">
 <meta property="og:url" content="https://yuanqingsong2024.github.io/gefei-quest/image-tools/image-resizer/">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"Image resizer","description":"Resize JPG, PNG or WebP in your browser. Set a width or height, fit a photo into a square without cropping, or crop to an exact size. No upload.","url":"https://yuanqingsong2024.github.io/gefei-quest/image-tools/image-resizer/","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","inLanguage":"en","isAccessibleForFree":true,"offers":{"@type":"Offer","price":0}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"All tools","item":"https://yuanqingsong2024.github.io/gefei-quest/image-tools/"},{"@type":"ListItem","position":2,"name":"Image resizer","item":"https://yuanqingsong2024.github.io/gefei-quest/image-tools/image-resizer/"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How do I resize an image for Instagram without cropping?","acceptedAnswer":{"@type":"Answer","text":"Choose the 1080 × 1080 square or 1080 × 1350 portrait preset and Fit without cropping. JPEG fills extra space with white. PNG and WebP leave it transparent."}},{"@type":"Question","name":"Can I resize a photo to 600 pixels wide?","acceptedAnswer":{"@type":"Answer","text":"Enter 600 for width and clear the height. A 1600 × 900 original becomes 600 × 338 after rounding to whole pixels."}},{"@type":"Question","name":"Why does enlarging a photo look soft?","acceptedAnswer":{"@type":"Answer","text":"Enlargement cannot recover missing detail. Start with the highest resolution original. Output is limited to 16 megapixels and 8192 px on either side."}},{"@type":"Question","name":"Will resizing meet a file size limit?","acceptedAnswer":{"@type":"Answer","text":"Pixel dimensions and file size are different. Use the image compressor to set a limit in KB."}}]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"Image resizer","description":"Resize a JPG, PNG or WebP without cropping or fill an exact frame. Target 20 KB, 50 KB or 100 KB while keeping the chosen pixel dimensions. No upload.","url":"https://yuanqingsong2024.github.io/gefei-quest/image-tools/image-resizer/","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","inLanguage":"en","isAccessibleForFree":true,"offers":{"@type":"Offer","price":0}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"All tools","item":"https://yuanqingsong2024.github.io/gefei-quest/image-tools/"},{"@type":"ListItem","position":2,"name":"Image resizer","item":"https://yuanqingsong2024.github.io/gefei-quest/image-tools/image-resizer/"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How do I resize an image for Instagram without cropping?","acceptedAnswer":{"@type":"Answer","text":"Choose the 1080 × 1080 square or 1080 × 1350 portrait preset and Fit without cropping. JPEG fills extra space with white. PNG and WebP leave it transparent."}},{"@type":"Question","name":"Can I resize a photo to 600 pixels wide?","acceptedAnswer":{"@type":"Answer","text":"Enter 600 for width and clear the height. A 1600 × 900 original becomes 600 × 338 after rounding to whole pixels."}},{"@type":"Question","name":"Why does enlarging a photo look soft?","acceptedAnswer":{"@type":"Answer","text":"Enlargement cannot recover missing detail. Start with the highest resolution original. Output is limited to 16 megapixels and 8192 px on either side."}},{"@type":"Question","name":"Will resizing meet a file size limit?","acceptedAnswer":{"@type":"Answer","text":"Set Target size to 20 KB, 50 KB or a custom maximum. JPEG and WebP adjust quality while keeping the selected pixel dimensions. If the image cannot fit, you will see an error instead of a smaller frame."}}]}]}</script>
 <style>
     *{box-sizing:border-box}
     body{margin:0;background:#f7f7f1;color:#173933;font:16px/1.55 system-ui,sans-serif;overflow-wrap:anywhere}
@@ -59,6 +59,10 @@
     .utility input{font-size:1rem}
     .utility input[type=file]{padding:10px;overflow:hidden}
     .utility input[type=range]{accent-color:#14614e;padding:0}
+    .kb-options{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;width:100%;margin:-10px 0 4px}
+    .utility .kb-options button{padding:6px 1px;min-height:40px;font-size:.83rem;line-height:1.15;color:var(--action);background:var(--tint)}
+    .utility .kb-options button:is([aria-pressed=true],:hover){color:white;background:var(--action)}
+    @media(max-width:360px){.kb-options{grid-template-columns:repeat(2,1fr)}}
     .utility .controls small{margin-top:-12px;color:#48615a}
     .utility textarea{font:1rem/1.5 ui-monospace,monospace;margin:0}
     .utility [id$="output"]{color:#effff9;background:#123831;border-color:#63988b}
@@ -176,7 +180,7 @@
       <button type="button" data-allow>Allow analytics</button> <button type="button" data-decline>Decline</button></aside><main>
 <noscript>Enable JavaScript to use these tools. All calculations run on your device.</noscript>
 <nav class="tool-switch breadcrumb" aria-label="Breadcrumb"><a href="../">All tools</a>
-        <span aria-hidden="true">/</span><span aria-current="page">Image resizer</span></nav><h1 tabindex="-1">Image resizer</h1><p class="intro">Resize JPG, PNG or WebP in your browser. Set a width or height, fit a photo into a square without cropping, or crop to an exact size. No upload.</p><article id="widget" class="utility" aria-label="Image Resizer">
+        <span aria-hidden="true">/</span><span aria-current="page">Image resizer</span></nav><h1 tabindex="-1">Image resizer</h1><p class="intro">Resize a JPG, PNG or WebP without cropping or fill an exact frame. Target 20 KB, 50 KB or 100 KB while keeping the chosen pixel dimensions. No upload.</p><article id="widget" class="utility" aria-label="Image Resizer">
       <div class="controls"><label>Image file<input type="file" id="file" accept="image/jpeg,image/png,image/webp"></label>
         <small>JPEG, PNG or WebP · Up to 25 MB · Still images</small>
         <label>Size preset<select id="preset"><option value="">Custom size</option>
@@ -189,12 +193,16 @@
         <small>Leave one side empty to keep the original proportions.</small>
         <label>Fit to frame<select id="framing"><option value="fit">Fit without cropping</option><option value="crop">Fill with center crop</option></select></label>
         <label>Output format<select id="format"><option value="image/png">PNG</option><option value="image/jpeg">JPEG</option><option value="image/webp">WebP</option></select></label>
+        <label>Target size (KB, optional)<input id="target" type="number" min="1" max="25000" placeholder="No limit"></label>
+        <div class="kb-options" role="group" aria-label="Quick file size limits">
+          <button type="button" data-kb="20" aria-pressed="false">20 KB</button><button type="button" data-kb="50" aria-pressed="false">50 KB</button><button type="button" data-kb="100" aria-pressed="false">100 KB</button><button type="button" data-kb="200" aria-pressed="false">200 KB</button>
+        </div><small><span id="budget-note"></span> 1 KB = 1,000 bytes.</small>
         <button id="process" disabled>Resize image</button><p role="alert" class="error" id="error"></p></div>
       <aside aria-live="polite"><small>Resized file</small><div class="answer" id="answer">—</div><img id="preview" alt="Output preview" hidden><p id="stats"></p><a class="save" id="download" hidden>Download</a></aside>
     </article>
-    <section id="help"><div class="instructions"><h2>How to use</h2><ol><li>Select a JPG, PNG or WebP file up to 25 MB. Choose a preset or enter dimensions in pixels.</li><li>To set just the width, clear the height. For a square photo, set both sides to 1080 and choose Fit without cropping or Fill with center crop.</li><li>Choose a format and press Resize image. Check the preview for clipped edges before downloading.</li></ol></div>
-    <div class="faq"><h2>Frequently asked questions</h2><details open><summary>How do I resize an image for Instagram without cropping?</summary><p>Choose the 1080 × 1080 square or 1080 × 1350 portrait preset and Fit without cropping. JPEG fills extra space with white. PNG and WebP leave it transparent.</p></details><details><summary>Can I resize a photo to 600 pixels wide?</summary><p>Enter 600 for width and clear the height. A 1600 × 900 original becomes 600 × 338 after rounding to whole pixels.</p></details><details><summary>Why does enlarging a photo look soft?</summary><p>Enlargement cannot recover missing detail. Start with the highest resolution original. Output is limited to 16 megapixels and 8192 px on either side.</p></details><details><summary>Will resizing meet a file size limit?</summary><p>Pixel dimensions and file size are different. Use the image compressor to set a limit in KB.</p></details></div></section>
-    <section class="related"><h2>Related tools</h2><a href="../image-compressor/">Image compressor</a><a href="../image-cropper/">Image cropper</a><a href="../image-converter/">Image converter</a></section><section class="guide-links"><h2>Step-by-step guides</h2><div><a href="../resize-image-without-cropping/">How to resize an image without cropping <span aria-hidden="true">→</span></a></div></section>
+    <section id="help"><div class="instructions"><h2>How to use</h2><ol><li>Select a JPG, PNG or WebP file up to 25 MB. Choose a preset or enter dimensions in pixels.</li><li>To set just the width, clear the height. For a square photo, set both sides to 1080 and choose Fit without cropping or Fill with center crop.</li><li>Choose JPEG or WebP for a target in KB. Press Resize image, check the dimensions and review the preview before downloading.</li></ol></div>
+    <div class="faq"><h2>Frequently asked questions</h2><details open><summary>How do I resize an image for Instagram without cropping?</summary><p>Choose the 1080 × 1080 square or 1080 × 1350 portrait preset and Fit without cropping. JPEG fills extra space with white. PNG and WebP leave it transparent.</p></details><details><summary>Can I resize a photo to 600 pixels wide?</summary><p>Enter 600 for width and clear the height. A 1600 × 900 original becomes 600 × 338 after rounding to whole pixels.</p></details><details><summary>Why does enlarging a photo look soft?</summary><p>Enlargement cannot recover missing detail. Start with the highest resolution original. Output is limited to 16 megapixels and 8192 px on either side.</p></details><details><summary>Will resizing meet a file size limit?</summary><p>Set Target size to 20 KB, 50 KB or a custom maximum. JPEG and WebP adjust quality while keeping the selected pixel dimensions. If the image cannot fit, you will see an error instead of a smaller frame.</p></details></div></section>
+    <section class="related"><h2>Related tools</h2><a href="../image-compressor/">Image compressor</a><a href="../image-cropper/">Image cropper</a><a href="../image-converter/">Image converter</a></section><section class="guide-links"><h2>Step-by-step guides</h2><div><a href="../resize-image-without-cropping/">How to resize an image without cropping <span aria-hidden="true">→</span></a><a href="../resize-image-to-20kb-or-50kb/">How to resize an image to 20 KB or 50 KB <span aria-hidden="true">→</span></a></div></section>
 </main>
 <footer><div><h2 id="about">About</h2><p>Pixel Ferry is a collection of free browser tools. You can use it without an account.</p>
 <h2 id="privacy">Privacy</h2><p>Inputs stay in this tab. This site does not save or upload them. The web host may log page requests.</p><p>Google Analytics uses cookies to count page views, successful tool uses, image download clicks and affiliate clicks. Tool input and results are excluded. You can change your choice in Privacy.</p><button id="analytics-settings" type="button" hidden>Analytics settings</button></div>
@@ -320,7 +328,7 @@
     const file = $('file'), format = $('format'), quality = $('quality'), limit = $('limit');
     const run = $('process'), link = $('download'), preview = $('preview');
     const target = $('target'), preset = $('preset'), x = $('width'), y = $('height'), framing = $('framing');
-    const size = n => n < 1024 ? n + ' B' : n < 1048576 ? (n / 1024).toFixed(1) + ' KB' : (n / 1048576).toFixed(2) + ' MB';
+    const size = n => n < 1000 ? n + ' B' : n < 1000000 ? (n / 1000).toFixed(1) + ' KB' : (n / 1000000).toFixed(2) + ' MB';
     let revision = 0, output;
     function clear() {
       revision++;
@@ -332,6 +340,15 @@
       $('error').textContent = $('stats').textContent = '';
       $('answer').textContent = file.files.length ? 'Ready' : 'Choose an image';
       run.disabled = !file.files.length;
+      if (target) {
+        for (const button of root.querySelectorAll('[data-kb]')) {
+          button.setAttribute('aria-pressed', String(button.dataset.kb === target.value));
+        }
+        $('budget-note').textContent = preset && target.value && format.value === 'image/png'
+          ? 'PNG keeps its quality. If it exceeds the limit, choose JPEG or WebP.'
+          : preset ? 'Pixel size stays fixed. JPEG and WebP can reduce quality to fit.'
+          : 'Quality and dimensions may decrease to meet the limit.';
+      }
       if (quality) $('level').textContent = quality.value + '%';
     }
     async function process() {
@@ -406,9 +423,17 @@
         const ceiling = quality ? Number(quality.value) : 92;
         let blob = await encode(ceiling);
         if (maxBytes && blob.size > maxBytes) {
+          if (mime === 'image/png') {
+            throw new RangeError('This PNG needs ' + blob.size.toLocaleString('en-US') +
+              ' bytes. Try JPEG or WebP, or raise the limit.');
+          }
           // Prefer the current dimensions. Redraw from the original, never from a lossy intermediate.
-          let low = Math.min(35,ceiling), high = ceiling;
+          let low = preset ? 10 : Math.min(35,ceiling), high = ceiling;
           blob = await encode(low);
+          if (preset && blob.size > maxBytes) {
+            throw new RangeError('Cannot fit ' + width + ' × ' + height + ' px within ' + target.value +
+              ' KB at the minimum quality. Try another format or raise the limit. Dimensions were not reduced.');
+          }
           for (let step=0; blob.size>maxBytes && step<8; step++) {
             const ratio = Math.min(.85, Math.sqrt(maxBytes/blob.size)*.94);
             const next = Math.floor(Math.max(width,height)*ratio) / Math.max(w,h);
@@ -454,7 +479,16 @@
       if (event.isTrusted && output && !link.hidden && link.href === output) used('download');
     });
     file.onchange = format.onchange = clear;
-    if (quality) quality.oninput = limit.oninput = target.oninput = clear;
+    if (quality) quality.oninput = limit.oninput = clear;
+    if (target) {
+      target.oninput = clear;
+      for (const button of root.querySelectorAll('[data-kb]')) {
+        button.onclick = () => {
+          target.value = target.value === button.dataset.kb ? '' : button.dataset.kb;
+          clear();
+        };
+      }
+    }
     if (preset) {
       const dimensionsChanged = () => {
         framing.disabled = !x.value || !y.value;

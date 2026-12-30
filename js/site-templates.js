@@ -245,6 +245,10 @@
     .utility input{font-size:1rem}
     .utility input[type=file]{padding:10px;overflow:hidden}
     .utility input[type=range]{accent-color:#14614e;padding:0}
+    .kb-options{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;width:100%;margin:-10px 0 4px}
+    .utility .kb-options button{padding:6px 1px;min-height:40px;font-size:.83rem;line-height:1.15;color:var(--action);background:var(--tint)}
+    .utility .kb-options button:is([aria-pressed=true],:hover){color:white;background:var(--action)}
+    @media(max-width:360px){.kb-options{grid-template-columns:repeat(2,1fr)}}
     .utility .controls small{margin-top:-12px;color:#48615a}
     .utility textarea{font:1rem/1.5 ui-monospace,monospace;margin:0}
     .utility [id$="output"]{color:#effff9;background:#123831;border-color:#63988b}
@@ -589,7 +593,7 @@
       compress:'Set a target in KB or adjust quality by hand.',
       crop:'Move the frame to keep the part you want.',
       rotate:'Turn a photo upright or mirror it.',
-      resize:'Set pixel dimensions, add padding or crop.',
+      resize:'Set pixel dimensions and a limit in KB.',
       convert:'Convert between JPEG, PNG and WebP.',
       json:'Validate, format or minify JSON.',
       qr:'Turn text or a link into a scannable PNG.',
@@ -607,7 +611,7 @@
         <p><a href="${path('compress')}">Compress a JPG, PNG or WebP</a> to meet an upload limit. Enter 100 or 200 for a limit in KB, or 1000 for 1 MB. Check the resulting byte count before downloading.</p></div>
         <div><h2>Need a different format?</h2>
         <p><a href="${path('convert')}">Convert WebP to JPG</a> for apps that require JPEG. For a transparent logo, choose PNG or WebP. The converter keeps the original pixel dimensions.</p></div>
-        ${resize ? `<div><h2>Need an exact size?</h2><p><a href="${path('resize')}">Resize an image without cropping</a> to fit a square or portrait frame. To keep the original proportions without padding, set only the width or height.</p></div>` : ''}</section>
+        ${resize ? `<div><h2>Need an exact size?</h2><p><a href="${path('resize')}">Resize an image without cropping</a> to fit a square or portrait frame. For a form that specifies both pixels and KB, choose JPEG and set both limits in one step.</p></div>` : ''}</section>
         ${slot('bottom')}</div>`;
     }
     if (paged) return `<div id="tools">${gallery}
@@ -699,6 +703,17 @@
         ['Choose the turn','If the top of the scene points left, select 90° clockwise. If it points right, select 90° counterclockwise. Use 180° for an upside-down page.'],
         ['Correct reversed text','For an upright selfie with backward lettering, select No rotation and Horizontal mirror. When both controls are active, the flip is applied after rotation, relative to the new frame.'],
         ['Export a new file','Choose PNG for a transparent graphic or JPEG for a photo. Press Rotate image and check the corners and lettering before downloading. Open the downloaded copy to confirm the direction.']
+      ]
+    },
+    {
+      tool:'resize', path:'resize-image-to-20kb-or-50kb/', title:'How to resize an image to 20 KB or 50 KB',
+      desc:'Meet a file size limit and a pixel requirement in one export. Resize a photo to 20 KB or 50 KB, verify the bytes and keep the requested dimensions.',
+      example:'A 300 × 400 px JPG under 50 KB must pass two checks. Keep the frame at 300 × 400 and choose 49 KB for a strict “less than” rule.',
+      steps:[
+        ['Read the form before you crop','Check the exact width, height, allowed formats and whether the file must also exceed a minimum size. A 20 KB limit allows 20,000 bytes. If the form says less than 20 KB, enter 19. These examples are not official document specifications.'],
+        ['Set the pixels once','Start with your original photo. Enter 300 for width and 400 for height if the form requests those dimensions. Choose Fit to keep the whole subject with padding, or Fill to crop the center. If only width is required, clear the height field.'],
+        ['Choose a file size','Select JPEG for a photo. Pick 20 KB or 50 KB under Target size and press Resize image. The resizer adjusts quality without changing the requested pixels. PNG does not have an adjustable quality setting. Try WebP only if the form accepts it.'],
+        ['Verify before uploading','Read the exact bytes and dimensions beside the download. Zoom in to check faces, signatures and small text. If the file is too large at minimum quality, try another permitted format or simplify the background. Only reduce dimensions if the form allows it. A maximum size does not guarantee a minimum.']
       ]
     }
   ];

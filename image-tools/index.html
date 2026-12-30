@@ -59,6 +59,10 @@
     .utility input{font-size:1rem}
     .utility input[type=file]{padding:10px;overflow:hidden}
     .utility input[type=range]{accent-color:#14614e;padding:0}
+    .kb-options{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;width:100%;margin:-10px 0 4px}
+    .utility .kb-options button{padding:6px 1px;min-height:40px;font-size:.83rem;line-height:1.15;color:var(--action);background:var(--tint)}
+    .utility .kb-options button:is([aria-pressed=true],:hover){color:white;background:var(--action)}
+    @media(max-width:360px){.kb-options{grid-template-columns:repeat(2,1fr)}}
     .utility .controls small{margin-top:-12px;color:#48615a}
     .utility textarea{font:1rem/1.5 ui-monospace,monospace;margin:0}
     .utility [id$="output"]{color:#effff9;background:#123831;border-color:#63988b}
@@ -220,7 +224,7 @@
       <path d="M97 52V12h43m110 0h43v40m0 56v40h-43m-110 0H97v-40" stroke="currentColor" stroke-width="4" stroke-linejoin="round"/>
       <path d="M65 80H15m14-14L15 80l14 14m296-14h50m-14-14 14 14-14 14" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
     </svg>
-      <strong>Image resizer</strong><small>Set pixel dimensions, add padding or crop.</small></a><a class="tile" href="image-cropper/" data-legacy="#tool-crop">
+      <strong>Image resizer</strong><small>Set pixel dimensions and a limit in KB.</small></a><a class="tile" href="image-cropper/" data-legacy="#tool-crop">
       <svg class="studio-art" aria-hidden="true" viewBox="0 0 390 160" fill="none">
         <g transform="translate(123 28) rotate(0 72 52)"><rect x="-5" y="-5" width="154" height="114" rx="8" fill="white"/><rect width="144" height="104" fill="#efe2ff"/>
       <circle cx="98" cy="33" r="17" fill="#fff4ce"/>
@@ -241,8 +245,8 @@
         <p><a href="image-compressor/">Compress a JPG, PNG or WebP</a> to meet an upload limit. Enter 100 or 200 for a limit in KB, or 1000 for 1 MB. Check the resulting byte count before downloading.</p></div>
         <div><h2>Need a different format?</h2>
         <p><a href="image-converter/">Convert WebP to JPG</a> for apps that require JPEG. For a transparent logo, choose PNG or WebP. The converter keeps the original pixel dimensions.</p></div>
-        <div><h2>Need an exact size?</h2><p><a href="image-resizer/">Resize an image without cropping</a> to fit a square or portrait frame. To keep the original proportions without padding, set only the width or height.</p></div></section>
-        </div><section class="guide-links"><h2>Step-by-step guides</h2><div><a href="how-to-compress-image-to-100kb/">How to compress an image to 100 KB <span aria-hidden="true">→</span></a><a href="how-to-convert-webp-to-jpg/">How to convert WebP to JPG <span aria-hidden="true">→</span></a><a href="resize-image-without-cropping/">How to resize an image without cropping <span aria-hidden="true">→</span></a><a href="crop-square-profile-picture/">How to crop a square profile picture <span aria-hidden="true">→</span></a><a href="rotate-or-mirror-a-photo/">How to rotate or mirror a photo <span aria-hidden="true">→</span></a></div></section>
+        <div><h2>Need an exact size?</h2><p><a href="image-resizer/">Resize an image without cropping</a> to fit a square or portrait frame. For a form that specifies both pixels and KB, choose JPEG and set both limits in one step.</p></div></section>
+        </div><section class="guide-links"><h2>Step-by-step guides</h2><div><a href="how-to-compress-image-to-100kb/">How to compress an image to 100 KB <span aria-hidden="true">→</span></a><a href="how-to-convert-webp-to-jpg/">How to convert WebP to JPG <span aria-hidden="true">→</span></a><a href="resize-image-without-cropping/">How to resize an image without cropping <span aria-hidden="true">→</span></a><a href="crop-square-profile-picture/">How to crop a square profile picture <span aria-hidden="true">→</span></a><a href="rotate-or-mirror-a-photo/">How to rotate or mirror a photo <span aria-hidden="true">→</span></a><a href="resize-image-to-20kb-or-50kb/">How to resize an image to 20 KB or 50 KB <span aria-hidden="true">→</span></a></div></section>
 </main>
 <footer><div><h2 id="about">About</h2><p>Pixel Ferry is a collection of free browser tools. You can use it without an account.</p>
 <h2 id="privacy">Privacy</h2><p>Inputs stay in this tab. This site does not save or upload them. The web host may log page requests.</p><p>Google Analytics uses cookies to count page views, successful tool uses, image download clicks and affiliate clicks. Tool input and results are excluded. You can change your choice in Privacy.</p><button id="analytics-settings" type="button" hidden>Analytics settings</button></div>

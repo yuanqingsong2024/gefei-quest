@@ -4,7 +4,7 @@
     const file = $('file'), format = $('format'), quality = $('quality'), limit = $('limit');
     const run = $('process'), link = $('download'), preview = $('preview');
     const target = $('target'), preset = $('preset'), x = $('width'), y = $('height'), framing = $('framing');
-    const size = n => n < 1024 ? n + ' B' : n < 1048576 ? (n / 1024).toFixed(1) + ' KB' : (n / 1048576).toFixed(2) + ' MB';
+    const size = n => n < 1000 ? n + ' B' : n < 1000000 ? (n / 1000).toFixed(1) + ' KB' : (n / 1000000).toFixed(2) + ' MB';
     let revision = 0, output;
     function clear() {
       revision++;
@@ -16,6 +16,15 @@
       $('error').textContent = $('stats').textContent = '';
       $('answer').textContent = file.files.length ? 'Ready' : 'Choose an image';
       run.disabled = !file.files.length;
+      if (target) {
+        for (const button of root.querySelectorAll('[data-kb]')) {
+          button.setAttribute('aria-pressed', String(button.dataset.kb === target.value));
+        }
+        $('budget-note').textContent = preset && target.value && format.value === 'image/png'
+          ? 'PNG keeps its quality. If it exceeds the limit, choose JPEG or WebP.'
+          : preset ? 'Pixel size stays fixed. JPEG and WebP can reduce quality to fit.'
+          : 'Quality and dimensions may decrease to meet the limit.';
+      }
       if (quality) $('level').textContent = quality.value + '%';
     }
     async function process() {
@@ -90,9 +99,17 @@
         const ceiling = quality ? Number(quality.value) : 92;
         let blob = await encode(ceiling);
         if (maxBytes && blob.size > maxBytes) {
+          if (mime === 'image/png') {
+            throw new RangeError('This PNG needs ' + blob.size.toLocaleString('en-US') +
+              ' bytes. Try JPEG or WebP, or raise the limit.');
+          }
           // Prefer the current dimensions. Redraw from the original, never from a lossy intermediate.
-          let low = Math.min(35,ceiling), high = ceiling;
+          let low = preset ? 10 : Math.min(35,ceiling), high = ceiling;
           blob = await encode(low);
+          if (preset && blob.size > maxBytes) {
+            throw new RangeError('Cannot fit ' + width + ' × ' + height + ' px within ' + target.value +
+              ' KB at the minimum quality. Try another format or raise the limit. Dimensions were not reduced.');
+          }
           for (let step=0; blob.size>maxBytes && step<8; step++) {
             const ratio = Math.min(.85, Math.sqrt(maxBytes/blob.size)*.94);
             const next = Math.floor(Math.max(width,height)*ratio) / Math.max(w,h);
@@ -138,7 +155,16 @@
       if (event.isTrusted && output && !link.hidden && link.href === output) used('download');
     });
     file.onchange = format.onchange = clear;
-    if (quality) quality.oninput = limit.oninput = target.oninput = clear;
+    if (quality) quality.oninput = limit.oninput = clear;
+    if (target) {
+      target.oninput = clear;
+      for (const button of root.querySelectorAll('[data-kb]')) {
+        button.onclick = () => {
+          target.value = target.value === button.dataset.kb ? '' : button.dataset.kb;
+          clear();
+        };
+      }
+    }
     if (preset) {
       const dimensionsChanged = () => {
         framing.disabled = !x.value || !y.value;
@@ -495,6 +521,11 @@
     display(Date.now(),false);
   }
 
+  const fileLimit = `<label>Target size (KB, optional)<input id="target" type="number" min="1" max="25000" placeholder="No limit"></label>
+        <div class="kb-options" role="group" aria-label="Quick file size limits">
+          ${[20,50,100,200].map(kb=>'<button type="button" data-kb="'+kb+'" aria-pressed="false">'+kb+' KB</button>').join('')}
+        </div><small><span id="budget-note"></span> 1 KB = 1,000 bytes.</small>`;
+
   function imageTemplate(compress) {
     const name = compress ? 'Compress' : 'Convert';
     return {
@@ -507,7 +538,7 @@
       controls:`<label>Image file<input type="file" id="file" accept="image/jpeg,image/png,image/webp"></label>
         <small>JPEG, PNG or WebP · Up to 25 MB · Still images</small>
         <label>Output format<select id="format">${compress ? '' : '<option value="image/png">PNG</option>'}<option value="image/jpeg">JPEG</option><option value="image/webp">WebP</option></select></label>
-        ${compress ? '<label><span>Quality · <b id="level"></b></span><input id="quality" type="range" min="1" max="100" value="78"></label><label>Longest edge (px)<input id="limit" type="number" value="1920" min="1" max="8192" required></label><label>Target size (KB, optional)<input id="target" type="number" min="1" max="25000" placeholder="e.g. 200"></label><small>With a target, quality and dimensions may decrease. 1 KB = 1,000 bytes for upload limits.</small>' : ''}
+        ${compress ? '<label><span>Quality · <b id="level"></b></span><input id="quality" type="range" min="1" max="100" value="78"></label><label>Longest edge (px)<input id="limit" type="number" value="1920" min="1" max="8192" required></label>' + fileLimit : ''}
         <button id="process" disabled>${name} image</button>`,
       result:compress ? 'Compressed file' : 'Converted file',
       details:'<img id="preview" alt="Output preview" hidden><p id="stats"></p><a class="save" id="download" hidden>Download</a>',
@@ -524,8 +555,8 @@
     imageTemplate(true), imageTemplate(false),
     {
       id:'resize', name:'图片尺寸调整', icon:'file', mark:'⤢', category:'Images',
-      desc:'按像素等比缩放，支持补边或居中裁剪', keyword:'Image Resizer',
-      intro:'Resize a JPG, PNG or WebP image in pixels. Keep the entire picture or crop it to fill an exact size. Your image stays on your device.',
+      desc:'按像素缩放、补边或裁剪，同时满足 KB 上限', keyword:'Image Resizer',
+      intro:'Resize a JPG, PNG or WebP image in pixels. Set a file size limit in KB while keeping your chosen dimensions. Fit the whole image or crop it to fill the frame.',
       controls:`<label>Image file<input type="file" id="file" accept="image/jpeg,image/png,image/webp"></label>
         <small>JPEG, PNG or WebP · Up to 25 MB · Still images</small>
         <label>Size preset<select id="preset"><option value="">Custom size</option>
@@ -538,10 +569,11 @@
         <small>Leave one side empty to keep the original proportions.</small>
         <label>Fit to frame<select id="framing"><option value="fit">Fit without cropping</option><option value="crop">Fill with center crop</option></select></label>
         <label>Output format<select id="format"><option value="image/png">PNG</option><option value="image/jpeg">JPEG</option><option value="image/webp">WebP</option></select></label>
+        ${fileLimit}
         <button id="process" disabled>Resize image</button>`,
       result:'Resized file',
       details:'<img id="preview" alt="Output preview" hidden><p id="stats"></p><a class="save" id="download" hidden>Download</a>',
-      guide:'Choose a still photo up to 25 MB and select a preset or enter pixel dimensions.\nLeave one side blank for proportional resizing. With both dimensions set, choose fit or center crop.\nChoose PNG, JPEG or WebP. Press Resize image, review the dimensions and download your copy.',
+      guide:'Choose a still photo up to 25 MB and select a preset or enter pixel dimensions.\nLeave one side blank for proportional resizing. With both dimensions set, choose fit or center crop.\nFor a file size limit, select JPEG or WebP and enter the maximum KB. Press Resize image, review the dimensions and download your copy.',
       question:'How do I resize an image without cropping it?',
       answer:'Choose Fit without cropping. Extra space is transparent in PNG and WebP, or white in JPEG. For no padding, leave one dimension empty. Output is limited to 16 megapixels and 8192 px per side.',
       runtime:imageTool

@@ -2,6 +2,8 @@
 import argparse
 import json
 from functools import partial
+from html.parser import HTMLParser
+from urllib.parse import urljoin
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 import os
 import re
@@ -12,11 +14,12 @@ from xml.etree import ElementTree
 from zipfile import ZipFile
 
 from playwright.sync_api import expect, sync_playwright
-from site_meta import BASE, IMAGE_PAGES, IMAGE_TOOLS, IMAGE_GUIDES
+from site_meta import BASE, IMAGE_PAGES, IMAGE_TOOLS, IMAGE_GUIDES, SITEMAP
 
 ROOT = Path(__file__).resolve().parents[1]
 LIVE = BASE + 'image-tools/'
 PAGES = [path.removeprefix('image-tools/') for path in IMAGE_PAGES]
+GUIDE_TARGETS = dict(zip(IMAGE_GUIDES, IMAGE_TOOLS + ('image-resizer',), strict=True))
 FILES = set(PAGES + ['sitemap.xml', 'sitemap.txt', 'robots.txt'])
 
 
@@ -76,6 +79,8 @@ def export(browser, base, out):
         p.click('.builder-analytics summary')
         expect(p.locator('#project-zip')).to_have_text('下载上线 ZIP')
         expect(p.locator('[data-release-check] a').first).to_have_attribute('href', LIVE)
+        expect(p.locator('[data-release-check] .release-summary')).to_contain_text(f'{len(PAGES)} 页')
+        expect(p.locator('[data-release-check] a[href$="sitemap.txt"]')).to_have_attribute('href',LIVE+'sitemap.txt')
         assert p.evaluate('document.documentElement.scrollWidth <= innerWidth')
         p.goto(base + 'app.html#war-kit')
         expect(p.locator('#kit-images')).to_have_text('继续编辑图片站')
@@ -96,9 +101,71 @@ def export(browser, base, out):
         print('通过生成器新建、独立存档、Pages 网址、下载与登记预填', flush=True)
 
 
+class StaticPage(HTMLParser):
+    """Inspect links and metadata sent over HTTP, before any client scripts run."""
+    def __init__(self, html, url):
+        super().__init__()
+        self.url = url
+        self.canonical = []
+        self.links = set()
+        self.feed(html)
+        self.close()
+
+    def handle_starttag(self, tag, attrs):
+        a = dict(attrs)
+        rel = (a.get('rel') or '').lower().split()
+        if tag == 'link' and 'canonical' in rel:
+            self.canonical.append(a.get('href'))
+        if tag == 'meta' and (a.get('name') or '').lower() in ('robots','googlebot'):
+            assert not re.search(r'\b(noindex|nofollow|none)\b', a.get('content',''), re.I), self.url
+        if tag == 'a' and a.get('href') and 'nofollow' not in rel:
+            self.links.add(urljoin(self.url,a['href']).split('#')[0])
+
+
+def read_map(xml):
+    root = ElementTree.fromstring(xml)
+    assert root.tag == f'{{{SITEMAP}}}urlset' and len(root), 'XML 根节点或命名空间错误，或地图为空'
+    urls = []
+    for entry in root:
+        assert entry.tag == f'{{{SITEMAP}}}url' and len(entry.findall('{*}loc')) == 1
+        urls.append(entry.find('{*}loc').text)
+    assert len(set(urls)) == len(urls), '地图中有重复网址'
+    return urls
+
+
+def audit_maps(browser):
+    # Independent of local release files so an unpublished draft cannot mask a live outage.
+    with browser.new_context(service_workers='block') as ctx:
+        def fetch(url, *allowed):
+            response = ctx.request.get(url, max_redirects=0)
+            mime = response.headers.get('content-type','').split(';')[0].strip().lower()
+            assert response.status == 200 and response.url == url and mime in allowed, (url, response.status, mime, response.headers.get('location'))
+            if mime == 'text/html':
+                assert not re.search(r'\b(noindex|nofollow|none)\b', response.headers.get('x-robots-tag',''), re.I), url
+            return response.body()
+        root = ctx.request.get(urljoin(LIVE,'/robots.txt'), max_redirects=0)
+        print('主机根 robots.txt', root.status, flush=True)
+        assert root.status in (200,404,410), '请检查主机根目录 robots.txt 的访问状态'
+        if root.status == 200:
+            print('请核对主机抓取规则', urljoin(LIVE,'/robots.txt'), flush=True)
+        urls = read_map(fetch(LIVE+'sitemap.xml','text/xml','application/xml'))
+        text = fetch(LIVE+'sitemap.txt','text/plain').decode('utf-8').splitlines()
+        assert urls == text, 'XML 与文本地图不一致'
+        assert LIVE in urls and all(re.fullmatch(re.escape(LIVE)+r'(?:[a-z0-9-]+/)?',url) for url in urls), '非本站规范网址'
+        parent = read_map(fetch(BASE+'sitemap.xml','text/xml','application/xml'))
+        assert {u for u in parent if u.startswith(LIVE)} == set(urls), '主站和图片站地图覆盖不一致'
+        print('两份图片站地图和主站地图一致，规范网址数', len(urls),flush=True)
+        for url in urls:
+            page = StaticPage(fetch(url,'text/html').decode('utf-8'),url)
+            assert page.canonical == [url], (url,page.canonical)
+            required = set(urls)-{LIVE} if url == LIVE else {LIVE}
+            assert required <= page.links, (url,'缺少静态链接',required-page.links)
+        print('规范网址均直接返回 200，原始 HTML 含首页往返链接和自指 canonical。Google 收录状态需单独核实。',flush=True)
+
+
 def verify(browser, base, source, shots):
     ga, verification = public_settings()
-    urls = [n.text for n in ElementTree.fromstring((source/'sitemap.xml').read_bytes()).findall('.//{*}loc')]
+    urls = read_map((source/'sitemap.xml').read_bytes())
     assert urls == [LIVE + name[:-10] for name in PAGES]
     assert urls == (source/'sitemap.txt').read_text().splitlines()
     assert len(urls) == len(set(urls))
@@ -148,7 +215,8 @@ def verify(browser, base, source, shots):
                     assert nodes['Article']['headline']==p.locator('h1').inner_text()
                     assert nodes['BreadcrumbList']['itemListElement'][0]['item']==urls[0]
                     expect(p.locator('.lesson li')).to_have_count(4)
-                    assert p.locator('.guide-open').first.evaluate('a=>a.href')==base+IMAGE_TOOLS[i-len(IMAGE_TOOLS)-1]+'/'
+                    slug = name.split('/')[0]
+                    assert p.locator('.guide-open').first.evaluate('a=>a.href')==base+GUIDE_TARGETS[slug]+'/'
                 else:
                     assert nodes['WebApplication']['url'] == urls[i]
                     assert nodes['WebApplication']['offers']['price'] == 0
@@ -168,7 +236,8 @@ def verify(browser, base, source, shots):
                     continue
                 if i>len(IMAGE_TOOLS):
                     continue
-                assert p.locator('.guide-links a').first.evaluate('a=>a.href')==base+IMAGE_GUIDES[i-1]+'/'
+                expected = [base+slug+'/' for slug,tool in GUIDE_TARGETS.items() if tool==name.split('/')[0]]
+                assert p.locator('.guide-links a').evaluate_all('(links)=>links.map(a=>a.href)')==expected
                 related = p.locator('.related a').evaluate_all('(a) => a.map(e => e.href)')
                 assert 2<=len(related)<=3 and len(set(related))==len(related)
                 assert set(related) <= {base+n+'/' for n in IMAGE_TOOLS if n+'/'!=name[:-10]}
@@ -215,6 +284,44 @@ def verify(browser, base, source, shots):
                     assert data[8:12] == b'WEBP'
                 elif i == 3:
                     assert data.startswith(b'\x89PNG') and int.from_bytes(data[16:20],'big')==160 and int.from_bytes(data[20:24],'big')==90
+                    p.fill('#width','300')
+                    p.fill('#height','400')
+                    p.click('[data-kb="20"]')
+                    expect(p.locator('#target')).to_have_value('20')
+                    expect(p.locator('#download')).to_be_hidden()
+                    p.click('#process')
+                    expect(p.locator('#error')).to_contain_text('PNG')
+                    expect(p.locator('#download')).to_be_hidden()
+                    for mime,kb in [('image/jpeg',20), ('image/webp',50), ('image/jpeg',100)]:
+                        p.select_option('#format',mime)
+                        if kb!=20:
+                            p.click(f'[data-kb="{kb}"]')
+                        expect(p.locator('#download')).to_be_hidden()
+                        p.click('#process')
+                        expect(p.locator('#download')).to_be_visible()
+                        with p.expect_download() as limited:
+                            p.click('#download')
+                        content=limited.value.path().read_bytes()
+                        assert 0<len(content)<=kb*1000
+                        assert content.startswith(b'\xff\xd8') if mime=='image/jpeg' else content[8:12]==b'WEBP'
+                        expect(p.locator('#stats')).to_contain_text(f'{len(content):,} bytes')
+                        assert p.locator('#preview').evaluate('async img=>{await img.decode();return [img.naturalWidth,img.naturalHeight]}')==[300,400]
+                        print(width, '300 × 400', mime, kb, 'KB', len(content), 'bytes',flush=True)
+                    # Force at least one quality reduction, not just a size check.
+                    p.fill('#target','8')
+                    p.click('#process')
+                    expect(p.locator('#download')).to_be_visible()
+                    with p.expect_download() as adjusted:
+                        p.click('#download')
+                    assert 0 < adjusted.value.path().stat().st_size <= 8000
+                    assert p.locator('#preview').evaluate('async img=>{await img.decode();return [img.naturalWidth,img.naturalHeight]}')==[300,400]
+                    p.fill('#target','1')
+                    p.click('#process')
+                    expect(p.locator('#download')).to_be_hidden()
+                    expect(p.locator('#error')).to_contain_text('Dimensions were not reduced')
+                    p.fill('#target','')
+                    p.select_option('#format','image/png')
+                    p.fill('#width','160')
                     p.fill('#height','')
                     expect(p.locator('#download')).to_be_hidden()
                     p.click('#process')
@@ -237,16 +344,20 @@ def verify(browser, base, source, shots):
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--out', type=Path, help='导出到新目录')
-    parser.add_argument('--live', action='store_true', help='只读验证已发布的图片站')
+    report = parser.add_mutually_exclusive_group()
+    report.add_argument('--maps-only',action='store_true',help='只读检查正式站两种地图、主站地图及原始 HTML，不依赖本地版本')
+    report.add_argument('--live', action='store_true', help='只读验证已发布的图片站')
     parser.add_argument('--shots', type=Path)
     args = parser.parse_args()
     if args.shots:
         args.shots.mkdir(parents=True, exist_ok=True)
     with TemporaryDirectory() as tmp, sync_playwright() as engine:
         browser = engine.chromium.launch(channel=os.environ.get('GEFEI_BROWSER_CHANNEL'))
+        if args.maps_only or args.live:
+            audit_maps(browser)
         if args.live:
             verify(browser, LIVE, ROOT/'image-tools', args.shots)
-        else:
+        elif not args.maps_only:
             source = Path(os.environ.get('GEFEI_WEB_ROOT',ROOT)).resolve()
             (Path(tmp)/'gefei-quest').symlink_to(source, target_is_directory=True)
             with ThreadingHTTPServer(('127.0.0.1',0), partial(Handler,directory=tmp)) as server:

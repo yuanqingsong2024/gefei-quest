@@ -59,6 +59,10 @@
     .utility input{font-size:1rem}
     .utility input[type=file]{padding:10px;overflow:hidden}
     .utility input[type=range]{accent-color:#14614e;padding:0}
+    .kb-options{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;width:100%;margin:-10px 0 4px}
+    .utility .kb-options button{padding:6px 1px;min-height:40px;font-size:.83rem;line-height:1.15;color:var(--action);background:var(--tint)}
+    .utility .kb-options button:is([aria-pressed=true],:hover){color:white;background:var(--action)}
+    @media(max-width:360px){.kb-options{grid-template-columns:repeat(2,1fr)}}
     .utility .controls small{margin-top:-12px;color:#48615a}
     .utility textarea{font:1rem/1.5 ui-monospace,monospace;margin:0}
     .utility [id$="output"]{color:#effff9;background:#123831;border-color:#63988b}

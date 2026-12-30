@@ -336,7 +336,7 @@
   function templateNotice(kit) {
     if (toolFor(kit)) {
       const g = gen(kit);
-      const scope = g.design.paged ? '共 ' + (g.design.items.length+1) + ' 页。解压时保留所有子目录。' : '';
+      const scope = g.design.paged ? '共 ' + (g.design.items.length+g.design.guides.length+1) + ' 页。解压时保留所有子目录。' : '';
       const {adsense,published} = g.design.offers;
       const checkout = published.some(o => o.checkout);
       if (!g.base) return scope + '可离线试用。' + g.problems.join('，') + '后再下载上线包。草稿禁止索引，不展示邮箱。' +
@@ -490,7 +490,7 @@
 
   function fileButtons() {
     return '<small class="hint" data-multi-note hidden>单独下载 index.html 只包含首页。部署和离线试用请下载完整 ZIP。</small>' +
-      ['index.html','robots.txt','sitemap.xml','ads.txt'].map(name =>
+      ['index.html','robots.txt','sitemap.xml','sitemap.txt','ads.txt'].map(name =>
       '<button type="button" class="btn btn-sm" data-dl="' + name + '">' + name + '</button>').join('');
   }
   function bindFileButtons(root, model) {
@@ -509,7 +509,7 @@
     const {offers,items,paged}=g.design;
     const type=offers.server?'Node 私有服务':'静态托管';
     const summary=g.base?'配置检查通过':'离线草稿 · 待完善 '+g.fixes.length+' 项';
-    const pages=paged?items.length+1:1;
+    const pages=paged?items.length+g.design.guides.length+1:1;
     const expanded=panel.querySelector('details')?.open;
     panel.innerHTML='<div class="release-summary"><strong>'+summary+'</strong><span>'+items.length+' 个工具 · '+pages+' 页 · '+type+'</span></div>';
     if (g.fixes.length) {
@@ -554,6 +554,10 @@
          '运行 node --env-file=.env server.mjs --check。通过后再启动服务，核对 HTTPS 和持久目录。']:
         ['解压 ZIP，保留目录结构。按下方网址上传到静态托管空间。'];
       tasks.push('在手机和电脑打开首页'+(paged?'及每个独立工具页':'')+'，试用工具并检查 sitemap.xml。');
+      if (g.design.imageStudio) {
+        tasks.push('核对 XML 和文本地图，均应列出 '+pages+' 个规范网址。两份地图的网址相同，不要重复计算。');
+        if (new URL(g.base).pathname !== '/') tasks.push('子目录中的 robots.txt 不控制抓取。请检查主机根目录规则，并在对应的网址前缀资源核对地图状态。');
+      }
       if (offers.published.some(o=>o.auto)) tasks.push('在沙盒验证付款、交付和退款，确认回调后再切换正式环境。');
       if (offers.published.some(o=>!o.auto)) tasks.push('逐一核对推广和付款链接的目标、价格及收款人。');
       if (offers.adsense.client) tasks.push('检查域名根目录的 ads.txt，并在 AdSense 确认验证状态。');
@@ -564,6 +568,10 @@
       links.className='release-fixes';
       links.innerHTML='<span>部署后核对</span><a target="_blank" rel="noopener noreferrer" href="'+esc(g.base)+'">打开网站 ↗</a>'+
         '<a target="_blank" rel="noopener noreferrer" href="'+esc(g.base)+'sitemap.xml">站点地图 ↗</a>';
+      if (g.design.imageStudio) {
+        links.innerHTML+='<a target="_blank" rel="noopener noreferrer" href="'+esc(g.base)+'sitemap.txt">文本地图 ↗</a>'+
+          '<a target="_blank" rel="noopener noreferrer" href="https://search.google.com/search-console/sitemaps?resource_id='+esc(encodeURIComponent(g.base))+'">Google 地图报告 ↗</a>';
+      }
       if (!offers.server && root.querySelector('#kit-publish')) {
         links.innerHTML+='<a href="#war-publish">GitHub 发布</a>';
       }
@@ -581,6 +589,7 @@
     if (heading) heading.hidden = server;
     root.querySelectorAll('[data-dl], #kit-publish').forEach(b => {
       b.hidden = server || (draft && b.dataset.dl !== 'index.html') ||
+        (b.dataset.dl === 'sitemap.txt' && !g.design?.imageStudio) ||
         (b.dataset.dl === 'ads.txt' && !g.design?.offers.adsense.client);
     });
     return server;

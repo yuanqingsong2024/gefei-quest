@@ -27,8 +27,8 @@
           desc:'Turn JPG, PNG and WebP photos by 90, 180 or 270 degrees. Mirror a photo horizontally or flip it vertically, then download it in your browser.'},
         compress:{suggestion:'Compress Images to a Target Size in KB',
           desc:'Compress JPG, PNG or WebP to a target such as 100 KB, 200 KB or 1 MB. Adjust quality and dimensions, then download a JPEG or WebP without uploading.'},
-        resize:{suggestion:'Resize Images Online in Pixels Without Cropping',
-          desc:'Resize JPG, PNG or WebP in your browser. Set a width or height, fit a photo into a square without cropping, or crop to an exact size. No upload.'},
+        resize:{suggestion:'Resize Images in Pixels and KB Online',
+          desc:'Resize a JPG, PNG or WebP without cropping or fill an exact frame. Target 20 KB, 50 KB or 100 KB while keeping the chosen pixel dimensions. No upload.'},
         convert:{suggestion:'Free Image Converter for JPG, PNG & WebP',
           desc:'Switch between PNG, JPEG and WebP in your browser. Keep the original dimensions, preview the result and download a new file without uploading your image.'}
       },
@@ -53,12 +53,12 @@
           ]
         },
         resize:{
-          guide:'Select a JPG, PNG or WebP file up to 25 MB. Choose a preset or enter dimensions in pixels.\nTo set just the width, clear the height. For a square photo, set both sides to 1080 and choose Fit without cropping or Fill with center crop.\nChoose a format and press Resize image. Check the preview for clipped edges before downloading.',
+          guide:'Select a JPG, PNG or WebP file up to 25 MB. Choose a preset or enter dimensions in pixels.\nTo set just the width, clear the height. For a square photo, set both sides to 1080 and choose Fit without cropping or Fill with center crop.\nChoose JPEG or WebP for a target in KB. Press Resize image, check the dimensions and review the preview before downloading.',
           faq:[
             {question:'How do I resize an image for Instagram without cropping?',answer:'Choose the 1080 × 1080 square or 1080 × 1350 portrait preset and Fit without cropping. JPEG fills extra space with white. PNG and WebP leave it transparent.'},
             {question:'Can I resize a photo to 600 pixels wide?',answer:'Enter 600 for width and clear the height. A 1600 × 900 original becomes 600 × 338 after rounding to whole pixels.'},
             {question:'Why does enlarging a photo look soft?',answer:'Enlargement cannot recover missing detail. Start with the highest resolution original. Output is limited to 16 megapixels and 8192 px on either side.'},
-            {question:'Will resizing meet a file size limit?',answer:'Pixel dimensions and file size are different. Use the image compressor to set a limit in KB.'}
+            {question:'Will resizing meet a file size limit?',answer:'Set Target size to 20 KB, 50 KB or a custom maximum. JPEG and WebP adjust quality while keeping the selected pixel dimensions. If the image cannot fit, you will see an error instead of a smaller frame.'}
           ]
         },
         convert:{

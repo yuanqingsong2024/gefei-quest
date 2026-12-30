@@ -59,6 +59,10 @@
     .utility input{font-size:1rem}
     .utility input[type=file]{padding:10px;overflow:hidden}
     .utility input[type=range]{accent-color:#14614e;padding:0}
+    .kb-options{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;width:100%;margin:-10px 0 4px}
+    .utility .kb-options button{padding:6px 1px;min-height:40px;font-size:.83rem;line-height:1.15;color:var(--action);background:var(--tint)}
+    .utility .kb-options button:is([aria-pressed=true],:hover){color:white;background:var(--action)}
+    @media(max-width:360px){.kb-options{grid-template-columns:repeat(2,1fr)}}
     .utility .controls small{margin-top:-12px;color:#48615a}
     .utility textarea{font:1rem/1.5 ui-monospace,monospace;margin:0}
     .utility [id$="output"]{color:#effff9;background:#123831;border-color:#63988b}
@@ -311,7 +315,7 @@
     const file = $('file'), format = $('format'), quality = $('quality'), limit = $('limit');
     const run = $('process'), link = $('download'), preview = $('preview');
     const target = $('target'), preset = $('preset'), x = $('width'), y = $('height'), framing = $('framing');
-    const size = n => n < 1024 ? n + ' B' : n < 1048576 ? (n / 1024).toFixed(1) + ' KB' : (n / 1048576).toFixed(2) + ' MB';
+    const size = n => n < 1000 ? n + ' B' : n < 1000000 ? (n / 1000).toFixed(1) + ' KB' : (n / 1000000).toFixed(2) + ' MB';
     let revision = 0, output;
     function clear() {
       revision++;
@@ -323,6 +327,15 @@
       $('error').textContent = $('stats').textContent = '';
       $('answer').textContent = file.files.length ? 'Ready' : 'Choose an image';
       run.disabled = !file.files.length;
+      if (target) {
+        for (const button of root.querySelectorAll('[data-kb]')) {
+          button.setAttribute('aria-pressed', String(button.dataset.kb === target.value));
+        }
+        $('budget-note').textContent = preset && target.value && format.value === 'image/png'
+          ? 'PNG keeps its quality. If it exceeds the limit, choose JPEG or WebP.'
+          : preset ? 'Pixel size stays fixed. JPEG and WebP can reduce quality to fit.'
+          : 'Quality and dimensions may decrease to meet the limit.';
+      }
       if (quality) $('level').textContent = quality.value + '%';
     }
     async function process() {
@@ -397,9 +410,17 @@
         const ceiling = quality ? Number(quality.value) : 92;
         let blob = await encode(ceiling);
         if (maxBytes && blob.size > maxBytes) {
+          if (mime === 'image/png') {
+            throw new RangeError('This PNG needs ' + blob.size.toLocaleString('en-US') +
+              ' bytes. Try JPEG or WebP, or raise the limit.');
+          }
           // Prefer the current dimensions. Redraw from the original, never from a lossy intermediate.
-          let low = Math.min(35,ceiling), high = ceiling;
+          let low = preset ? 10 : Math.min(35,ceiling), high = ceiling;
           blob = await encode(low);
+          if (preset && blob.size > maxBytes) {
+            throw new RangeError('Cannot fit ' + width + ' × ' + height + ' px within ' + target.value +
+              ' KB at the minimum quality. Try another format or raise the limit. Dimensions were not reduced.');
+          }
           for (let step=0; blob.size>maxBytes && step<8; step++) {
             const ratio = Math.min(.85, Math.sqrt(maxBytes/blob.size)*.94);
             const next = Math.floor(Math.max(width,height)*ratio) / Math.max(w,h);
@@ -445,7 +466,16 @@
       if (event.isTrusted && output && !link.hidden && link.href === output) used('download');
     });
     file.onchange = format.onchange = clear;
-    if (quality) quality.oninput = limit.oninput = target.oninput = clear;
+    if (quality) quality.oninput = limit.oninput = clear;
+    if (target) {
+      target.oninput = clear;
+      for (const button of root.querySelectorAll('[data-kb]')) {
+        button.onclick = () => {
+          target.value = target.value === button.dataset.kb ? '' : button.dataset.kb;
+          clear();
+        };
+      }
+    }
     if (preset) {
       const dimensionsChanged = () => {
         framing.disabled = !x.value || !y.value;

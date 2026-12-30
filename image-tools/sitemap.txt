@@ -9,3 +9,4 @@ https://yuanqingsong2024.github.io/gefei-quest/image-tools/how-to-convert-webp-t
 https://yuanqingsong2024.github.io/gefei-quest/image-tools/resize-image-without-cropping/
 https://yuanqingsong2024.github.io/gefei-quest/image-tools/crop-square-profile-picture/
 https://yuanqingsong2024.github.io/gefei-quest/image-tools/rotate-or-mirror-a-photo/
+https://yuanqingsong2024.github.io/gefei-quest/image-tools/resize-image-to-20kb-or-50kb/
