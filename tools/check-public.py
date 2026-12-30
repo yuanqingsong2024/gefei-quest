@@ -1476,7 +1476,9 @@ def check_tracking(browser, base):
         expect(p.locator('[data-track=measurement]')).to_be_focused()
         p.fill('[data-track=measurement]','G-ABC1234567')
         p.check('[data-track=gsc]')
-        p.fill('[data-track=verification]','google_public_verification_token')
+        p.fill('[data-track=verification]','<meta name="google-site-verification" content="google_public_verification_token" />')
+        expect(p.locator('[data-track=verification]')).to_have_value('google_public_verification_token')
+        expect(p.locator('[data-google-map]')).to_have_attribute('href',root+'sitemap.xml')
         p.reload()
         expect(p.locator('[data-track=ga4]')).to_be_checked()
         expect(p.locator('#kit-dl')).to_have_text('下载上线 ZIP')
@@ -1515,6 +1517,8 @@ def check_tracking(browser, base):
         t.click('[data-allow]')
         t.wait_for_selector('script[src*="googletagmanager"]',state='attached')
         assert scripts==['https://www.googletagmanager.com/gtag/js?id=G-ABC1234567']
+        config=t.evaluate('window.dataLayer.find(e=>e[0]==="config")[2]')
+        assert config['cookie_path']=='/Tools/' and config['send_page_view'] and not config['allow_google_signals']
         def events():
             data=t.evaluate('JSON.stringify(window.dataLayer)')
             assert 'SENSITIVE' not in data
@@ -1525,6 +1529,16 @@ def check_tracking(browser, base):
         t.fill('#json','{"SENSITIVE": 100}')
         t.click('#format')
         assert events()==['tool_use_json']
+        # A local stub verifies the event without opening an affiliate page.
+        t.evaluate("""() => {
+            const a = document.createElement('a');
+            a.className='offer'; a.dataset.kind='affiliate'; a.href='#SENSITIVE';
+            a.innerHTML='<span>Simulated partner</span>';
+            a.onclick=e=>e.preventDefault();
+            document.body.append(a);
+        }""")
+        t.click('a.offer[data-kind=affiliate] span')
+        assert events()==['tool_use_json','affiliate_click']
         for slug,name,field in [('word-counter','words','#text'),('percentage-calculator','percent','#a'),
                                 ('stacked-discount-calculator','discount','#price'),('countdown-timer','timer',''),
                                 ('qr-code-generator','qr',''),('unix-timestamp-converter','timestamp',''),
@@ -1551,6 +1565,21 @@ def check_tracking(browser, base):
                 t.click('#process')
                 expect(t.locator('#preview')).to_be_visible()
             assert events()==['tool_use_'+name],(name,events())
+            if name in ('compress','convert'):
+                with t.expect_download() as saved:
+                    t.click('#download')
+                assert saved.value.path().stat().st_size > 0
+                assert events()==['tool_use_'+name, 'tool_download_'+name]
+                config=t.evaluate('window.dataLayer.find(e=>e[0]==="config")[2]')
+                assert config['page_location']==root+slug+'/' and config['cookie_path']=='/Tools/'
+                assert 'blob:' not in t.evaluate('JSON.stringify(window.dataLayer)')
+                t.select_option('#format','image/webp')
+                expect(t.locator('#download')).to_be_hidden()
+                assert events()==['tool_use_'+name, 'tool_download_'+name]
+                t.set_input_files('#file',{'name':'SENSITIVE.png','mimeType':'image/png','buffer':b'broken'})
+                t.click('#process')
+                expect(t.locator('#error')).not_to_be_empty()
+                assert events()==['tool_use_'+name, 'tool_download_'+name]
             assert t.evaluate('document.documentElement.scrollWidth<=innerWidth')
         pages[root]=single
         t.goto(root+'#tool-json')

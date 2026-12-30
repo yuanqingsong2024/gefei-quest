@@ -1,5 +1,6 @@
 """从真实生成器导出免费的图片站，在本机或线上验证下载结果。"""
 import argparse
+import json
 from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 import os
@@ -17,6 +18,19 @@ ROOT = Path(__file__).resolve().parents[1]
 LIVE = BASE + 'image-tools/'
 PAGES = ['index.html', 'image-compressor/index.html', 'image-converter/index.html']
 FILES = set(PAGES + ['sitemap.xml', 'robots.txt'])
+
+
+def public_settings():
+    data = json.loads((ROOT/'content/pixel-ferry.json').read_text())
+    if set(data) != {'ga4MeasurementId', 'searchConsoleVerification'}:
+        raise ValueError('配置中只允许填写两个公开标识。')
+    ga = data['ga4MeasurementId'].strip().upper()
+    verification = data['searchConsoleVerification'].strip()
+    if ga and (not re.fullmatch(r'G-[A-Z0-9]{6,20}', ga) or re.fullmatch(r'G-(?:X+|0+|ABC1234567)', ga)):
+        raise ValueError('请提供真实的网站数据流衡量 ID，未开通时留空。')
+    if verification and not re.fullmatch(r'[A-Za-z0-9_-]{10,150}', verification):
+        raise ValueError('仅填写 HTML 验证标签的 content 值。')
+    return ga, verification
 
 
 class Handler(SimpleHTTPRequestHandler):
@@ -49,6 +63,17 @@ def export(browser, base, out):
         p.click('[data-pages-url]')
         expect(address).to_have_value('https://owner.github.io/MySite/')
         address.fill(LIVE)
+        ga, verification = public_settings()
+        p.click('.builder-analytics summary')
+        expect(p.locator('[data-google-map]')).to_have_attribute('href', LIVE+'sitemap.xml')
+        expect(p.locator('[data-google-setup] code')).to_have_text(LIVE)
+        if ga:
+            p.check('[data-track=ga4]')
+            p.fill('[data-track=measurement]',ga)
+        if verification:
+            p.check('[data-track=gsc]')
+            p.fill('[data-track=verification]',verification)
+        p.click('.builder-analytics summary')
         expect(p.locator('#project-zip')).to_have_text('下载上线 ZIP')
         expect(p.locator('[data-release-check] a').first).to_have_attribute('href', LIVE)
         assert p.evaluate('document.documentElement.scrollWidth <= innerWidth')
@@ -72,12 +97,15 @@ def export(browser, base, out):
 
 
 def verify(browser, base, source, shots):
+    ga, verification = public_settings()
     urls = [n.text for n in ElementTree.fromstring((source/'sitemap.xml').read_bytes()).findall('.//{*}loc')]
     assert urls == [LIVE + name[:-10] for name in PAGES]
     assert 'Sitemap: ' + LIVE + 'sitemap.xml' in (source/'robots.txt').read_text()
     with browser.new_context(service_workers='block') as ctx:
         errors = []
         p = ctx.new_page()
+        # Live checks must never be counted in GA4, even on an accidentally ungated build.
+        p.route('https://**/*',lambda route: route.continue_() if route.request.url.startswith(base) else route.abort())
         p.on('pageerror', lambda error: errors.append(str(error)))
         p.on('request', lambda req: errors.append(req.method+' '+req.url)
              if req.method != 'GET' or (req.url.startswith('http') and not req.url.startswith(base)) else None)
@@ -90,8 +118,31 @@ def verify(browser, base, source, shots):
             for i,name in enumerate(PAGES):
                 response = p.goto(base + name[:-10])
                 assert response.status == 200 and response.body() == (source/name).read_bytes(), name
+                assert 'noindex' not in response.headers.get('x-robots-tag','').lower()
                 expect(p.locator('link[rel=canonical]')).to_have_attribute('href', urls[i])
-                expect(p.locator('meta[name=robots], [data-offer], script[src]')).to_have_count(0)
+                expect(p.locator('meta[property="og:url"]')).to_have_attribute('content', urls[i])
+                token = p.locator('meta[name="google-site-verification"]')
+                if verification and not i:
+                    expect(token).to_have_attribute('content',verification)
+                else:
+                    expect(token).to_have_count(0)
+                expect(p.locator('#analytics-choice')).to_have_count(int(bool(ga)))
+                if ga:
+                    assert ga in response.text()
+                    if base == LIVE and not i and width == 390:
+                        p.click('[data-decline]')
+                assert p.evaluate('!window.dataLayer')
+                graph = json.loads(p.locator('script[type="application/ld+json"]').text_content())['@graph']
+                nodes = {n['@type']:n for n in graph}
+                if not i:
+                    entries = nodes['CollectionPage']['mainEntity']['itemListElement']
+                    assert [row['url'] for row in entries] == urls[1:]
+                else:
+                    assert nodes['WebApplication']['url'] == urls[i]
+                    assert nodes['WebApplication']['offers']['price'] == 0
+                    assert nodes['BreadcrumbList']['itemListElement'][0]['item'] == urls[0]
+                    assert [q['name'] for q in nodes['FAQPage']['mainEntity']] == p.locator('.faq summary').all_text_contents()
+                expect(p.locator('meta[name=robots], a.offer, script[src]')).to_have_count(0)
                 expect(p.locator('h1')).to_have_count(1)
                 assert p.locator('meta[name=description]').get_attribute('content')
                 assert p.evaluate('document.documentElement.scrollWidth <= innerWidth')

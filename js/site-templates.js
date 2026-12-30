@@ -376,19 +376,32 @@
 <meta property="og:title" content="${title}">
 <meta property="og:description" content="${desc}">`;
     }
+    function structured(graph) {
+      const json = JSON.stringify({'@context':'https://schema.org','@graph':graph}).replace(/</g,'\\u003c');
+      return '<script type="application/ld+json">'+json+'</script>';
+    }
+    function directorySchema(doc,items) {
+      return structured([{'@type':'CollectionPage',name:doc.title,url:doc.base,
+        description:doc.desc,inLanguage:'en',mainEntity:{
+          '@type':'ItemList',numberOfItems:items.length,
+          itemListElement:items.map(({label,seo},index)=>({
+            '@type':'ListItem',position:index+1,name:label,url:doc.base+seo.path
+          }))
+        }}]);
+    }
     function schema({desc:description,faq},h1,url,child) {
       const graph = [{'@type':'WebApplication',name:h1,description:description,url:url,
-        applicationCategory:'UtilitiesApplication',operatingSystem:'Any',isAccessibleForFree:true}];
+        applicationCategory:'UtilitiesApplication',operatingSystem:'Any',inLanguage:'en',
+        isAccessibleForFree:true,offers:{'@type':'Offer',price:0}}];
       if (child) graph.push({'@type':'BreadcrumbList',itemListElement:[
         {'@type':'ListItem',position:1,name:'All tools',item:new URL('../',url).href},
         {'@type':'ListItem',position:2,name:h1,item:url}
       ]});
       if (faq.length) graph.push({'@type':'FAQPage',mainEntity:faq.map(({question,answer}) =>
         ({'@type':'Question',name:question,acceptedAnswer:{'@type':'Answer',text:answer}}))});
-      const json = JSON.stringify({'@context':'https://schema.org','@graph':graph}).replace(/</g,'\\u003c');
-      return '<script type="application/ld+json">'+json+'</script>';
+      return structured(graph);
     }
-    return {help,meta,schema};
+    return {help,meta,schema,directorySchema};
   }
 
   const editable=(enabled,key,html)=>enabled?'<!--seo:'+key+'-->'+html+'<!--/seo-->':html;
@@ -546,9 +559,15 @@
       ${studio ? studioArt(t.id==='compress') : `<span class="tile-top" aria-hidden="true"><b>${t.mark}</b>↗</span>`}
       <strong>${esc(label)}</strong><small>${summaries[t.id] || t.intro}</small></a>`).join('');
     const gallery = `${heading}${slot('top')}<div class="gallery">${cards}</div>${slot('middle')}`;
-    if (studio) return `<div id="tools">${gallery}
-      <section id="help"><div><h2>Which format should I use?</h2><p>Choose JPEG for photos, PNG for sharp graphics with transparency, or WebP to keep web images small.</p></div>
-      <div><h2>What stays on my device?</h2><p>Your image is processed in this tab. Download your copy before leaving the page. Your original file stays unchanged.</p></div></section>${slot('bottom')}</div>`;
+    if (studio) {
+      const path = id => esc(items.find(item => item.tool.id === id).seo.path);
+      return `<div id="tools">${gallery}
+        <section id="help"><div><h2>Need a smaller photo?</h2>
+        <p><a href="${path('compress')}">Compress a JPG, PNG or WebP</a> to meet an upload limit. For a landscape photo, start at 1200 px and 75% quality. Check the file size before downloading.</p></div>
+        <div><h2>Need a different format?</h2>
+        <p><a href="${path('convert')}">Convert WebP to JPG</a> for apps that require JPEG. For a transparent logo, choose PNG or WebP. The converter keeps the original pixel dimensions.</p></div></section>
+        ${slot('bottom')}</div>`;
+    }
     if (paged) return `<div id="tools">${gallery}
       <section id="help"><div><h2>How to use</h2><p>Select a tool to open its own page. Follow the instructions below the tool to get started.</p></div>
       <div><h2>Save a shortcut</h2><p>Bookmark the tool page to open it directly. Save your work before leaving the page.</p></div></section>${slot('bottom')}</div>`;
@@ -590,11 +609,12 @@
     const {published,adsense} = g.design.offers;
     const admin=g.base && g.design.offers.admin;
     const publishing=admin?.publishing && (!paged || current);
-    const schema=g.base && (!multi || current)?blocks.schema({desc:g.desc,faq:(current||items[0]).content.faq},g.h1,g.base,!!current):'';
+    const schema=!g.base ? '' : paged && !current ? blocks.directorySchema(g,items) :
+      (!multi || current)?blocks.schema({desc:g.desc,faq:(current||items[0]).content.faq},g.h1,g.base,!!current):'';
     const {measurement,verification}=g.design.analytics;
     const tracking=!!g.base && (measurement || admin?.conversion);
     const verifyTag=g.base && verification && !current?'<meta name="google-site-verification" content="'+esc(verification)+'">':'';
-    const disclosure=(measurement?'Google Analytics collects page views and successful tool uses using cookies. ':'')+
+    const disclosure=(measurement?'Google Analytics uses cookies to count page views, successful tool uses, image download clicks and affiliate clicks. ':'')+
       (admin?.conversion?'We use a 30-minute visit cookie to count visits that lead to a verified purchase. ':'')+
       (admin?.conversion && admin.insights?'We link the first tool used successfully to later orders during this visit. ':'')+
       'Tool input and results are excluded. You can change your choice in Privacy.';

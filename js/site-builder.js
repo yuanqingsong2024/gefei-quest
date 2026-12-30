@@ -14,16 +14,16 @@
     return {
       template:'toolbox', pageMode:'multi', toolIds:['compress','convert'],
       keyword:'Compress & convert images',
-      intro:'Shrink a photo for the web or change its format. Work with JPEG, PNG and WebP right in your browser. No uploads, accounts or watermarks.',
+      intro:'Free online image compressor and converter for JPG, PNG and WebP. Reduce file size or change formats in your browser without uploading your photos.',
       design:{brand:'Pixel Ferry',color:'#2851bc',imageStudio:true,links:[
         {label:'Compress',href:'#tool-compress'}, {label:'Convert',href:'#tool-convert'},
         {label:'Privacy',href:'#privacy'}
       ]},
       toolLabels:{compress:'Image compressor',convert:'Image converter'},
       pageSeo:{
-        compress:{suggestion:'Free Image Compressor for JPEG, PNG & WebP',
+        compress:{suggestion:'Free Image Compressor for JPG, PNG & WebP',
           desc:'Compress a photo to JPEG or WebP in your browser. Set the longest edge and quality, compare file sizes and download a smaller copy without uploading.'},
-        convert:{suggestion:'Convert JPEG, PNG & WebP Images Online',
+        convert:{suggestion:'Free Image Converter for JPG, PNG & WebP',
           desc:'Switch between PNG, JPEG and WebP in your browser. Keep the original dimensions, preview the result and download a new file without uploading your image.'}
       },
       toolContent:{
@@ -31,6 +31,7 @@
           guide:'Choose a JPEG, PNG or WebP file up to 25 MB. Pick WebP for transparency or JPEG for a photo on a white background.\nStart with 78% quality. For a 600 px wide card on a high-density screen, try a longest edge of 1200 px for a landscape photo. Smaller originals are never enlarged.\nPress Compress image. Compare the preview and file sizes. Lower the quality or edge length if needed, then download your copy.',
           faq:[
             {question:'Can I compress a photo below 200 KB?',answer:'Try a longest edge of 1200 px at 75% quality. Check the result and reduce the edge or quality in small steps. The exact size depends on the photo.'},
+            {question:'Can I compress a PNG without losing transparency?',answer:'Choose WebP as the output format to keep transparent pixels. If the image needs to stay a PNG, use the converter. JPEG replaces transparency with white.'},
             {question:'Why did the file get bigger?',answer:'A file that is already optimized may grow when re-encoded. Try WebP or a shorter edge. Keep the original if it is smaller and looks just as good.'},
             {question:'Which images can I use?',answer:'Use still JPEG, PNG or WebP files. Only a single frame is saved. Output is limited to 16 megapixels and 8192 px per side. WebP export depends on your browser.'}
           ]
@@ -39,6 +40,7 @@
           guide:'Choose a still PNG, JPEG or WebP image up to 25 MB.\nChoose PNG for transparent graphics, JPEG for broad photo compatibility or WebP for a web page.\nPress Convert image, check the preview and download the result. Use the compressor if you also need to reduce pixel dimensions.',
           faq:[
             {question:'How do I convert WebP to JPG?',answer:'Choose your WebP file, select JPEG and press Convert image. The downloaded file ends in .jpg. JPG and JPEG refer to the same format.'},
+            {question:'Should I convert PNG to JPG or WebP?',answer:'For a photo that needs to open in older apps, choose JPEG. For a web graphic with a transparent background, choose WebP. Use PNG if you need to preserve sharp text without additional lossy compression.'},
             {question:'Will the background stay transparent?',answer:'PNG and WebP can preserve transparent pixels. JPEG puts them on white. Converting a JPEG back to PNG cannot restore lost transparency.'},
             {question:'Will this change the dimensions or keep animation?',answer:'The converter keeps pixel dimensions and exports a single still frame. Output is limited to 16 megapixels and 8192 px per side. Some browsers cannot export WebP.'}
           ]
@@ -193,6 +195,15 @@
     if (kit.template !== toolbox.id && !known(kit.template)) return;
     const g = global.QuestTools.gen(kit);
     const base = global.QuestTools.releaseBase(kit.domain) || '/';
+    const setup = root.querySelector('[data-google-setup]');
+    if (setup) {
+      setup.hidden = base === '/';
+      setup.querySelector('code').textContent = base;
+      const sitemap = setup.querySelector('[data-google-map]');
+      sitemap.href = sitemap.textContent = base+'sitemap.xml';
+      setup.querySelector('[data-search-console]').href =
+        'https://search.google.com/search-console?resource_id='+encodeURIComponent(base);
+    }
     for (const {tool,seo,content} of g.design.items) {
       const row = root.querySelector('[data-seo-id="'+tool.id+'"]');
       if (!row || !!row.querySelector('[data-page-path]') !== !!seo) continue;
@@ -245,10 +256,14 @@
     <details class="kit-options builder-analytics">
       <summary>流量与搜索 <small data-analytics-summary></small></summary>
       <div class="offer-group">
+        <div data-google-setup hidden style="overflow-wrap:anywhere">
+          <p>在 <a href="https://search.google.com/search-console" data-search-console target="_blank" rel="noopener noreferrer">Search Console</a> 添加网址前缀 <code></code>。验证归属后提交 <a data-google-map target="_blank" rel="noopener noreferrer"></a>。</p>
+          <p>在 <a href="https://analytics.google.com/" target="_blank" rel="noopener noreferrer">Google Analytics</a> 创建网站数据流。发布后，同意统计并完成一次工具操作，再核对实时报告。</p>
+        </div>
         <label class="offer-toggle"><input type="checkbox" data-track="ga4"><span>Google Analytics 4<small>访客同意后统计访问和工具使用情况</small></span></label>
         <div data-track-fields="ga4" hidden><label class="fld"><span>网站数据流的衡量 ID</span><input data-track="measurement" maxlength="22" placeholder="G-XXXXXXXXXX"></label></div>
         <label class="offer-toggle"><input type="checkbox" data-track="gsc"><span>Search Console 网站验证<small>网址前缀资源 · 已通过 DNS 验证可跳过</small></span></label>
-        <div data-track-fields="gsc" hidden><label class="fld"><span>HTML 验证标签的 content 值</span><input data-track="verification" maxlength="150" placeholder="仅粘贴公开验证码"></label></div>
+        <div data-track-fields="gsc" hidden><label class="fld"><span>HTML 验证标签或其中的 content 值</span><input data-track="verification" maxlength="260" placeholder="粘贴 Google 提供的公开验证标签"></label></div>
         <p class="hint" data-track-error aria-live="polite"></p>
         <p class="hint">静态网站可直接使用。需要后台报表或付费转化率时，在「管理后台与账号」中开启。请勿在此填写密钥。</p>
       </div>
@@ -317,12 +332,17 @@
           if (field.checked) names.push(key==='ga4'?'GA4':'Search Console');
         } else if (field!==document.activeElement) field.value=config[key]||'';
       }
-      $('[data-analytics-summary]').textContent=names.join(' · ')||'默认关闭';
-      $('[data-track-error]').textContent=settings(model()).analytics.error;
+      const error=settings(model()).analytics.error;
+      $('[data-analytics-summary]').textContent=error?'待完善':names.length?names.join(' · ')+' · 已填写，发布后验证':'默认关闭';
+      $('[data-track-error]').textContent=error;
     }
     $('.builder-analytics').oninput=e=>{
       const f=e.target;
       if (!f.dataset.track) return;
+      if (f.dataset.track==='verification') {
+        const tag=f.value.trim().match(/^<meta\s+name=["']google-site-verification["']\s+content=["']([\w-]{10,150})["']\s*\/?\s*>$/i);
+        if (tag) f.value=tag[1];
+      }
       commit({analytics:{...model().analytics,[f.dataset.track]:f.type==='checkbox'?f.checked:f.value}});
       renderTracking();
     };

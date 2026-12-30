@@ -25,6 +25,13 @@
       queue=queue.then(()=>fetch(visit,{method:'POST',body:action,credentials:'same-origin',keepalive:true,redirect:'error'})).catch(()=>{});
     }
     function tag() { window.dataLayer.push(arguments); }
+    // Only emit fixed event names. Never forward DOM labels, blob URLs or filenames.
+    function event(name) {
+      if (allowed && measurement) tag('event',name,{send_to:measurement,page_location:canonical.href});
+    }
+    if (measurement) document.addEventListener('click',e=>{
+      if (e.isTrusted && e.target.closest?.('a.offer[data-kind="affiliate"]')) event('affiliate_click');
+    });
     function enable() {
       box.hidden=true;
       if (allowed) return;
@@ -34,7 +41,13 @@
       window.dataLayer=window.dataLayer||[];
       tag('consent','default',{analytics_storage:'granted',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});
       tag('js',new Date());
-      tag('config',measurement,{page_location:canonical.href,page_referrer:'',allow_google_signals:false,
+      // Keep acquisition source without transmitting the referring page's path or query.
+      let source='';
+      try {
+        const ref=new URL(document.referrer);
+        if (ref.protocol==='https:' && ref.origin!==location.origin) source=ref.origin+'/';
+      } catch {}
+      tag('config',measurement,{page_location:canonical.href,page_referrer:source,cookie_path:scope,allow_google_signals:false,
         allow_ad_personalization_signals:false,send_page_view:true});
       const script=document.createElement('script');
       script.src='https://www.googletagmanager.com/gtag/js?id='+measurement;
@@ -73,9 +86,13 @@
       function report() {
         if (!allowed) return;
         ping(insights?'use:'+id:'visit');
-        if (measurement) tag('event','tool_use_'+id,{send_to:measurement,page_location:canonical.href});
+        event('tool_use_'+id);
       }
       return valid=>{
+        if (valid==='download') {
+          if (id==='compress' || id==='convert') event('tool_download_'+id);
+          return;
+        }
         clearTimeout(timer);
         if (!allowed || valid===false) return;
         if (valid===true) timer=setTimeout(report,900);

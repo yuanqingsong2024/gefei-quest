@@ -15,6 +15,8 @@ Pages 部署完成后，在相同版本的工作区运行 `GEFEI_BROWSER_CHANNEL
 
 ## 图片站 Pixel Ferry
 
+- [Google 资源创建、验证和事件定义](docs/pixel-ferry-google.md)说明如何在 Pixel Ferry 接入 Search Console 和 GA4。配置文件只接受可公开的值，默认留空。
+
 [已部署的图片站](https://yuanqingsong2024.github.io/gefei-quest/image-tools/)提供[图片压缩](https://yuanqingsong2024.github.io/gefei-quest/image-tools/image-compressor/)和[格式转换](https://yuanqingsong2024.github.io/gefei-quest/image-tools/image-converter/)。两项工具在浏览器里运行，输入图片不会传到站点。支持静态 JPEG、PNG 和 WebP，单个文件不超过 25 MB。WebP 输出取决于浏览器支持。输出上限为 1600 万像素，单边不超过 8192 像素。
 
 1. 在[页面生成器](https://yuanqingsong2024.github.io/gefei-quest/app.html#war-kit)点击「用同款建站」。首次会在当前浏览器建立独立项目，以后点「继续编辑图片站」即可。生成器不会自动导入或修改公网文件。

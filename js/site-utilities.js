@@ -84,6 +84,9 @@
         if (revision === token) run.disabled = false;
       }
     }
+    link.addEventListener('click',event=>{
+      if (event.isTrusted && output && !link.hidden && link.href === output) used('download');
+    });
     file.onchange = format.onchange = clear;
     if (quality) quality.oninput = limit.oninput = clear;
     run.onclick = process;
