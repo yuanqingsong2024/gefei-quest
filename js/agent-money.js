@@ -105,7 +105,7 @@
     var emptyB = '当前筛选没有匹配条目';
     var emptyS = '清除筛选可恢复本期全部条目。';
     root.innerHTML = pageBanner('agent') + disclaimer() +
-      '<p class="rank-intro" data-reveal>每天整理可执行的 Agent 进账路径（接单、小产品、平台激励等）。点卡片看步骤与来源；不承诺收益，以各平台官网规则为准。</p>' +
+      '<p class="rank-intro" data-reveal>按原日期保留的 Agent 进账路径（接单、小产品、平台激励等）。点卡片看步骤与来源；不承诺收益，以各平台官网规则为准。</p>' +
       '<section class="rank-bar"><div class="chip-row rank-types" role="group" aria-label="按类型筛选">' +
       '<button type="button" class="chip' + (view.type === 'all' ? ' active' : '') + '" data-amtype="all">全部 ' + day.items.length + '</button>' +
       types.map(function (t) {

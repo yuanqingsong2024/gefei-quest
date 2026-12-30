@@ -130,7 +130,7 @@
     if (!T) return '';
     var art = 'rank-banner';
     return '<figure class="page-banner page-banner-opc" data-reveal><img data-art="' + art + '" src="' + T.art(art) + '" width="1280" height="720" loading="lazy" decoding="async" alt="' + T.artAlt(art) + '" />' +
-      '<figcaption><span class="page-banner-k">OPC 一人公司</span><b>政策、业务、渠道，先核对再动手</b><small>每周约 3 次情报 · 公开整理 · 不承诺收益</small></figcaption></figure>';
+      '<figcaption><span class="page-banner-k">OPC 一人公司</span><b>政策、业务、渠道，先核对再动手</b><small>历史资料 · 公开整理 · 不承诺收益</small></figcaption></figure>';
   }
   function disclaimer() {
     return '<div class="rank-disclaimer" role="note"><b>免责声明</b>：本页整理公开的政策与渠道信息，' +
@@ -304,7 +304,7 @@
   function paint(root, pack) {
     root.innerHTML = pageBanner() + disclaimer() +
       '<p class="opc-banner-note">公开整理，不是法律或税务意见，不承诺收益，不写灰产。</p>' +
-      '<p class="rank-intro" data-reveal>一人有限责任公司的政策要点、常见合法业务和接活渠道。周报约每周 3 次，每条都附来源。</p>' +
+      '<p class="rank-intro" data-reveal>一人有限责任公司的政策要点、常见合法业务和接活渠道。按原日期归档，请核对来源和最新政策。</p>' +
       evergreen() +
       '<section id="opc-archive" class="opc-sec"><h2>周报归档</h2>' +
       '<p class="hint">按地区、政策或渠道查本期短讯，再打开条目来源核对适用条件。</p>' +

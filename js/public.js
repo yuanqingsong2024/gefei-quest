@@ -61,31 +61,65 @@
     const archive = document.querySelector('#archive-checks');
     const picker = document.querySelector('#archive-site');
     const confirmArchive = document.querySelector('#archive-do');
+    const newSite = document.querySelector('#new-site');
+    const error = document.querySelector('#archive-error');
     function showArchive(state) {
       const applied = state.kit?.checkArchive;
       const sites = Array.isArray(state.sites?.items) ? state.sites.items : [];
-      const hasChecks = fields.some(f => state.kit?.checks?.[f.value]);
-      archive.hidden = siteId !== null || !(applied || (sites.length && hasChecks));
+      const hasChecks = fields.some(f => state.kit?.checks?.[f.value] || state.kit?.checkExceptions?.[f.value]);
+      archive.hidden = siteId !== null || !(applied || hasChecks);
       if (archive.hidden) return;
-      document.querySelector('#archive-controls').hidden = !!applied;
-      const target = applied && sites.find(s => s.id === applied.siteId);
-      document.querySelector('#archive-note').textContent = applied
-        ? '已归档到「' + (target?.name || applied.name) + '」。之后两份清单各自保存。'
-        : '选择这些检查实际对应的站点。仅合并已勾选项，保留原记录；归档后不会继续同步。';
-      if (applied) return;
+      document.querySelector('#archive-controls').hidden = !!applied || !sites.length;
+      newSite.hidden = !!applied;
+      const note = document.querySelector('#archive-note');
+      if (applied) {
+        const target = sites.find(s => s.id === applied.siteId);
+        note.textContent = '已归档到「' + (target?.name || applied.name) + '」。这里是原始记录，后续修改不会同步。';
+        if (target) {
+          const link = document.createElement('a');
+          link.href = '?site=' + encodeURIComponent(target.id);
+          link.textContent = '继续项目检查 →';
+          note.append(link);
+        }
+        return;
+      }
+      note.textContent = '归档只补充未核验项，已有结果不变。原记录保留，之后请在项目里继续。';
       const selected = picker.value;
       picker.replaceChildren(new Option('请选择站点', ''), ...sites.map(s => new Option(s.name, s.id)));
       picker.value = sites.some(s => s.id === selected) ? selected : '';
       confirmArchive.disabled = !picker.value;
     }
+    function archiveTo(state, id) {
+      const next = QuestBoard.archiveLaunchChecks(state, id);
+      if (next === state) { render(); return; }
+      try { QuestSave.saveSave(next); }
+      catch { error.textContent = '当前浏览器无法保存，未归档。可先打印备份。'; return; }
+      location.assign('?site=' + encodeURIComponent(id));
+    }
     picker.addEventListener('change', () => { confirmArchive.disabled = !picker.value; });
     confirmArchive.addEventListener('click', () => {
-      if (siteId !== null || !picker.value) return;
-      const state = QuestSave.loadSave();
-      const next = QuestBoard.archiveLaunchChecks(state, picker.value);
-      if (next !== state) QuestSave.saveSave(next);
-      render();
+      if (siteId === null && picker.value) archiveTo(QuestSave.loadSave(), picker.value);
     });
+    document.querySelector('#archive-create').onsubmit = event => {
+      event.preventDefault();
+      if (siteId !== null) return;
+      const form = event.currentTarget.elements;
+      const name = form.name.value.trim();
+      let url;
+      try { url = new URL(form.url.value.trim()); } catch {}
+      if (!name || !url || !['https:', 'http:'].includes(url.protocol) || url.username || url.password) {
+        error.textContent = '请填写站名和不含账号密码的 HTTP 或 HTTPS 网址。';
+        return;
+      }
+      const state = QuestSave.loadSave();
+      if (state.sites.items.some(s => s.publicUrl === url.href)) {
+        error.textContent = '已有相同网址，请从上方选择对应项目。';
+        return;
+      }
+      const id = globalThis.crypto?.randomUUID?.() || Date.now().toString(36) + Math.random().toString(36).slice(2);
+      state.sites.items.push({id, name, domain:url.host, publicUrl:url.href, status:'已上线', station:'站一', logs:[]});
+      archiveTo(state, id);
+    };
     function render() {
       const state = QuestSave.loadSave();
       showArchive(state);
@@ -93,38 +127,65 @@
       const site = scoped && Array.isArray(state.sites?.items) && state.sites.items.find(s => s.id === siteId);
       const missing = scoped && !site;
       const checked = (scoped ? site?.launchChecks : state.kit?.checks) || {};
+      const exceptions = (scoped ? site?.checkExceptions : state.kit?.checkExceptions) || {};
+      const summary = QuestBoard.launchSummary(checked, exceptions);
       document.querySelector('#check-scope').textContent = missing ? '本机找不到这个项目。请回工作台选择站点；这里不会写入其他项目。'
         : scoped ? '当前项目：' + site.name + '。勾选只记入这个站点。' : state.kit?.checkArchive ? '原始检查 · 与站一实操助手同步。归档后的项目清单独立保存。' : '进度保存在本机 · 未归档，不计入任何项目。';
       const back = document.querySelector('#check-back');
-      back.textContent = site ? '返回项目 · ' + site.name : missing ? '返回工作台' : '返回站一实操助手';
-      back.href = site ? projectLink('app.html#work') : document.body.dataset.root + (missing ? 'app.html#work' : 'app.html#war-kit');
+      back.textContent = site ? '返回项目 · ' + site.name : '返回工作台';
+      back.href = site ? projectLink('app.html#work') : document.body.dataset.root + 'app.html#work';
       if (scoped) document.querySelector('#check-guide').href = projectLink('guides/check-launch/index.html');
       for (const field of fields) {
-        field.checked = !!checked[field.value];
+        field.checked = checked[field.value] === true;
         field.disabled = missing;
+        const row = field.closest('.check-item');
+        const marks = row.querySelector('.check-marks');
+        marks.hidden = missing;
+        const status = field.checked ? 'pass' : exceptions[field.value] || 'pending';
+        row.dataset.result = status;
+        marks.querySelector('span').textContent = {pass:'已通过', issue:'待修复', skip:'已跳过', pending:'待检查'}[status];
+        for (const button of marks.querySelectorAll('button')) {
+          button.setAttribute('aria-pressed', String(button.dataset.mark === status));
+        }
       }
-      const done = fields.filter(field => field.checked).length;
-      document.querySelector('#progress').value = done;
-      document.querySelector('#count').textContent = '已完成 ' + done + ' / ' + fields.length + ' 项';
+      document.querySelector('#progress').value = summary.passed + summary.skipped;
+      document.querySelector('#count').textContent = '已通过 ' + summary.passed + ' / ' + summary.total + ' 项' +
+        (summary.skipped ? ' · ' + summary.skipped + ' 项不适用' : '') +
+        (summary.issues ? ' · ' + summary.issues + ' 项待修复' : '');
       if (missing) {
         document.querySelector('#count').textContent = '项目进度不可用';
         document.querySelector('#next').textContent = '';
         return;
       }
-      const next = fields.find(field => !field.checked);
-      document.querySelector('#next').textContent = next ? '下一项 · ' + next.closest('label').querySelector('strong').textContent : '六项检查均已完成。';
+      document.querySelector('#next').textContent = summary.complete
+        ? '验收完成，可以开始分发。' : (summary.issues ? '优先复查 · ' : '下一项 · ') + summary.next.t;
     }
     record('checklist_start');
-    document.querySelector('#tasks').addEventListener('change', function (event) {
-      const field = event.target;
+    function updateCheck(field, mark = '') {
       const item = QuestLaunchChecks.find(check => check.id === field.value);
       if (!item) return;
-      const result = QuestBoard.setLaunchCheck(QuestSave.loadSave(), item, field.checked, siteId);
+      const result = QuestBoard.setLaunchCheck(QuestSave.loadSave(), item, !mark && field.checked, siteId, mark);
       if (result.missing) { render(); return; }
-      QuestSave.saveSave(result.state);
+      try { QuestSave.saveSave(result.state); }
+      catch {
+        render();
+        document.querySelector('#count').textContent = '保存失败，请检查浏览器存储权限。';
+        return;
+      }
       if (result.first) record('first_item_done');
       render();
-    });
+    }
+    for (const field of fields) {
+      field.onchange = () => updateCheck(field);
+      const row = field.closest('.check-item');
+      for (const button of row.querySelectorAll('[data-mark]')) {
+        button.onclick = () => {
+          const mark = button.getAttribute('aria-pressed') === 'true' ? '' : button.dataset.mark;
+          updateCheck(field, mark);
+          if (mark === 'issue') row.querySelector('details').open = true;
+        };
+      }
+    }
     document.querySelector('#print').addEventListener('click', () => window.print());
     window.addEventListener('pageshow', render);
     window.addEventListener('storage', event => {

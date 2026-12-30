@@ -508,7 +508,11 @@
     try { ready = !!(global.QuestAI && QuestAI.ready && QuestAI.ready()); } catch (_) { ready = false; }
     try {
       if (ready && global.QuestAI.chat) return sendCustom(mySeq);
-      return sendOffline(text, mySeq);
+      return global.QuestArchive.forSearch().then(() => {
+        if (mySeq !== seq) return '';
+        resetIndex();
+        return sendOffline(text, mySeq);
+      });
     } catch (e) {
       return Promise.resolve(finish(mySeq, '请求没有完成：' + (e && e.message ? e.message : '未知错误')));
     }

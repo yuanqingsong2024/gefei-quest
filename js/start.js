@@ -32,7 +32,7 @@
       img: 'assets/start/do.webp', alt: '工作台页面顶部，显示已登记站点的下一步',
       steps: [
         { t: '记下候选词。页内「关键词灵感」可查免费联想词并加入候选。', links: [['#war-keywords', '打开选词']] },
-        { t: '选起步模板（单页、工具站、对比或术语表），填主词和简介。', links: [['#war-kit', '打开实操助手']] },
+        { t: '选择可用工具站，或用原版模板填写主词和简介。', links: [['#war-kit', '打开实操助手']] },
         { t: '先预演，确认后再写入 GitHub Pages。', links: [['#war-publish', '打开发布上线']] },
         { t: '生成各平台文案，用官方免费链接自己发帖。', links: [['#war-share', '打开内容分发']] },
         { t: '导入 CSV，或连接 Google 只读拉取 Search Console、GA4、AdSense。', links: [['#me-analytics', '数据分析'], ['#me-accounts', 'Google 连接']] },
@@ -40,10 +40,10 @@
       ],
     },
     {
-      id: 'earn', no: '③', name: '赚钱', icon: 'coin', blurb: '从今天的榜选一条',
+      id: 'earn', no: '③', name: '赚钱', icon: 'coin', blurb: '参考历史渠道案例',
       img: 'assets/start/earn.webp', alt: '每日赚钱榜页面顶部',
       steps: [
-        { t: '看今天的条目、类型、成本、难度和来源。不保证收入。', links: [['#war-rank', '打开赚钱榜']] },
+        { t: '查看历史条目、成本和难度，先核对来源和有效期。不保证收入。', links: [['#war-rank', '打开赚钱榜']] },
         { t: '在榜单条目上点「加入实操计划」，先挑 1 条试一周。', links: [['#war-rank', '去加入计划']] },
         { t: '已加入的计划会出现在赚钱榜和站一实操助手页。', links: [['#war-kit', '查看实操计划']] },
         { t: '榜单卡片上的「AI 点评/生成今日步骤」交给赚钱项目实施官。服务商在 AI 设置里切换，默认是 Grok Bot 模式。', links: [['#me-ai', '打开 AI 设置']] },
@@ -91,6 +91,7 @@
       '<div class="start-top"><div><p class="start-lead">三条路线，选一条先走 7 天</p>' +
       '<p class="start-full">找词到收款的全流程写在一份总览里。 <a class="btn btn-sm" href="#guide-full-method-playbook">看完整主线说明（找词→收款）</a></p>' +
       '<p id="start-progress">前 7 天已完成 <b id="start-done">' + n + '</b> / 7</p></div>' +
+      '<button type="button" class="btn btn-sm" id="start-practice">打开选题练习与笔记</button>' +
       '<button type="button" class="btn btn-primary" id="start-tour">' + navI('#start', 'flag') + '重新播放导览</button></div>' +
       '<div class="start-cards" id="start-tracks" role="tablist" aria-label="三条路线">' +
       TRACKS.map(function (tr) {
@@ -120,6 +121,21 @@
       });
       root.querySelectorAll('.start-panel').forEach(function (p) { p.hidden = p.getAttribute('data-track') !== id; });
     }
+    root.querySelector('#start-practice').onclick = () => {
+      const practice = root.querySelector('.launch-practice');
+      practice.open = true;
+      practice.querySelector('summary').focus();
+      practice.scrollIntoView({block:'start'});
+    };
+    root.querySelector('#start-tracks').onkeydown = event => {
+      const tabs = Array.from(event.currentTarget.querySelectorAll('[role=tab]'));
+      const i = tabs.indexOf(event.target);
+      const index = {ArrowRight:(i+1)%tabs.length, ArrowLeft:(i+tabs.length-1)%tabs.length, Home:0, End:tabs.length-1}[event.key];
+      if (i < 0 || !Number.isInteger(index)) return;
+      event.preventDefault();
+      show(tabs[index].dataset.track);
+      tabs[index].focus();
+    };
     root.querySelector('#start-tracks').addEventListener('click', function (e) {
       var b = e.target.closest('[data-track]');
       if (b) show(b.getAttribute('data-track'));

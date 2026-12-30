@@ -10,6 +10,27 @@
   const $ = (sel) => document.querySelector(sel);
   const PANELS = ['home', 'path', 'war', 'lib', 'guides', 'geo-seo', 'weekly', 'me', 'start', 'sitemap'];
 
+  // 旧资料继续随离线包缓存，进入相应页面或搜索时再解析。
+  const resources = {guides:'QUEST_GUIDES_MD', rank:'QUEST_RANK', collection:'QUEST_COLLECTIONS'};
+  const loading = new Map();
+  function loadResource(name) {
+    if (window[resources[name]]) return Promise.resolve();
+    if (!loading.has(name)) {
+      const script = document.createElement('script');
+      script.src = 'js/' + name + '-data.js';
+      const ready = new Promise((resolve, reject) => {
+        script.onload = () => window[resources[name]] ? resolve() : reject();
+        script.onerror = reject;
+      }).finally(() => loading.delete(name));
+      loading.set(name, ready);
+      document.head.append(script);
+    }
+    return loading.get(name);
+  }
+  window.QuestArchive = {
+    forSearch: () => Promise.allSettled(Object.keys(resources).map(loadResource))
+  };
+
   function persist() {
     state = QuestSave.saveSave(state);
   }
@@ -36,7 +57,7 @@
     const records = value => Array.isArray(value) && value.every(row => row && typeof row === 'object' && !Array.isArray(row));
     const validSites = obj?.sites === undefined || (records(sites) && sites.every(site =>
       typeof site.id === 'string' && /^[a-z0-9_-]+$/i.test(site.id) && typeof site.name === 'string' &&
-      (!site.pageDraft || ['domain','intro','template','email'].every(k => site.pageDraft[k] == null || typeof site.pageDraft[k] === 'string')) &&
+      (!site.pageDraft || ['domain','intro','template','email','keyword'].every(k => site.pageDraft[k] == null || typeof site.pageDraft[k] === 'string')) &&
       ['logs','weeklyNotes','distributions','candidates'].every(k => site[k] === undefined || records(site[k]))));
     const uniqueIds = !sites || (validSites && new Set(sites.map(s => s.id)).size === sites.length);
     const validRows = key => obj?.[key] === undefined || records(obj[key]);
@@ -204,10 +225,28 @@
     const sec = route.section;
     const siteId = new URLSearchParams(location.search).get('site');
     const scopedTool = siteId !== null && QuestProjectTools.isRoute(route.hash);
+    const needed = route.view === 'rank' ? [route.param ? 'collection' : 'rank']
+      : route.view === 'share' && !scopedTool ? ['rank']
+      : ['war', 'doc'].includes(route.view) ? ['guides'] : [];
+    if (needed.some(name => !window[resources[name]])) {
+      const pending = route;
+      const panel = $('#panel-' + (sec === 'dev' ? 'guides' : sec));
+      panel.innerHTML = '<p role="status">正在读取资料…</p>';
+      renderShell();
+      Promise.all(needed.map(loadResource)).then(() => {
+        if (pending === route) renderAll({remember});
+      }, () => {
+        if (pending !== route) return;
+        panel.innerHTML = '<p role="alert">资料暂时无法加载，请检查网络或离线缓存。</p><button class="btn" type="button">重试</button>';
+        panel.querySelector('button').onclick = () => renderAll({remember});
+      });
+      return;
+    }
     const group = N.locate(route.hash).group?.id;
     const current = scopedTool || ['work-review', 'me-analytics'].includes(route.hash) ? 'work' : route.hash === 'sitemap' ? 'discover' :
       ({ home: 'home', learn: 'learn', do: 'work', earn: 'discover' }[group] || '');
-    const project = scopedTool || route.hash === 'work' || sec === 'home' ? siteId : null;
+    const homeStep = sec === 'home' ? QuestHome.nextStep(state, siteId) : null;
+    const project = homeStep ? homeStep.site?.id ?? siteId : (scopedTool || route.hash === 'work' ? siteId : null);
     document.querySelectorAll('.camp-sections [data-section], .camp-mobile [data-section]').forEach(link => {
       if (link.dataset.section === 'learn') link.href = 'overview.html' + (project !== null ? '?site=' + encodeURIComponent(project) : '');
       if (link.dataset.section === 'check') {
@@ -217,8 +256,14 @@
       else link.removeAttribute('aria-current');
     });
     if (sec === 'home') {
-      QuestHome.renderHome($('#panel-home'), state);
-      $('#panel-home').querySelectorAll('[data-today-ch]').forEach((a) => a.addEventListener('click', () => { currentChapter = a.getAttribute('data-today-ch'); }));
+      QuestHome.renderHome($('#panel-home'), state, homeStep);
+    } else if (sec === 'start') {
+      const start = $('#panel-start');
+      QuestStart.render(start, state);
+      const practice = document.createElement('div');
+      start.append(practice);
+      QuestHome.renderPractice(practice, state);
+      start.querySelectorAll('[data-today-ch]').forEach((a) => a.addEventListener('click', () => { currentChapter = a.getAttribute('data-today-ch'); }));
     } else if (scopedTool) {
       const root = $('#panel-' + sec);
       const site = state.sites.items.find(s => s.id === siteId);
@@ -314,8 +359,18 @@
       crumb = kit ? '站一实操助手' : '选词练习板';
       root.innerHTML = groupTabs(route) + '<div id="tool-body"></div>' + (kit ? '<div id="kit-plan"></div>' : '');
       QuestTools[kit ? 'renderKit' : 'renderKeywords'](state, $('#tool-body'), toolCtx());
-      $('#tool-body').insertAdjacentHTML('afterbegin', QuestWorkbench.pipeline(state, route.view));
-      $('#tool-body').addEventListener('input', () => setTimeout(() => { const pn = $('#tool-body .wb-pipe'); if (pn) pn.outerHTML = QuestWorkbench.pipeline(state, route.view); }, 60));
+      const body = $('#tool-body');
+      const pipeline = QuestWorkbench.pipeline(state, route.view);
+      body.insertAdjacentHTML('afterbegin', kit ? '<details class="kit-help"><summary>填写说明与建站步骤</summary>' + pipeline + '</details>' : pipeline);
+      let refresh;
+      body.addEventListener('input', () => {
+        clearTimeout(refresh);
+        refresh = setTimeout(() => {
+          if (!body.isConnected) return;
+          body.querySelector('.wb-pipe').outerHTML = QuestWorkbench.pipeline(state, route.view);
+          if (kit && window.QuestHints) QuestHints.mount(route);
+        }, 100);
+      });
       if (kit) { const kp = $('#kit-plan'); kp.innerHTML = QuestRank.planHtml(state); QuestRank.bindPlan(state, kp, toolCtx()); }
     } else if (sec === 'war') {
       $('#panel-war').innerHTML = groupTabs(route) + '<div id="war-body"></div>';
@@ -459,8 +514,6 @@
       });
     } else if (sec === 'sitemap') {
       N.renderSitemap($('#panel-sitemap'), readingTask());
-    } else if (sec === 'start') {
-      if (window.QuestStart) QuestStart.render($('#panel-start'), state);
     }
     renderShell(crumb);
     N.fixLinks(document.getElementById('app'));

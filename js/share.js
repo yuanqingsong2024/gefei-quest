@@ -39,8 +39,10 @@
   function source(state) {
     var d = state.shareDraft, T = global.QuestTools;
     if (d.src === 'kit') {
-      var kit = state.kit || {}; if (!kit.keyword) return null;
-      var g = T.gen(kit), url = publishedUrl(state) || (kit.domain ? 'https://' + g.domain + '/' : '');
+      var kit = state.kit || {};
+      var g = T.gen(kit);
+      if (!kit.keyword && !(T.toolFor(kit) && g.base)) return null;
+      var url = T.toolFor(kit) ? g.base : publishedUrl(state) || (kit.domain ? g.base : '');
       var meta = (T.TEMPLATES || []).filter(function (t) { return t.id === (kit.template || 'basic'); })[0];
       return { kind: 'kit', title: g.title, summary: g.desc, url: url, tags: [g.kw.replace(/\s+/g, '')], kw: g.kw, templateName: meta ? meta.name : '' };
     }

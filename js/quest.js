@@ -144,34 +144,51 @@
     };
   }
 
-  // 清单只是验收记录：取消检查项不撤回已完成任务。结算规则仍走任务板。
-  function setLaunchCheck(state, item, checked, siteId = null) {
+  // 旧存档、实操助手和任务结算只读布尔值。问题和豁免单独保存，避免被当作通过。
+  function launchSummary(checks = {}, exceptions = {}) {
+    const items = global.QuestLaunchChecks;
+    const passed = items.filter(c => checks?.[c.id] === true);
+    const skipped = items.filter(c => c.optional && !checks?.[c.id] && exceptions?.[c.id] === 'skip');
+    const pending = items.filter(c => !passed.includes(c) && !skipped.includes(c));
+    const issues = pending.filter(c => exceptions?.[c.id] === 'issue');
+    return {passed:passed.length, skipped:skipped.length, issues:issues.length,
+      next:issues[0] || pending[0], complete:!pending.length, total:items.length};
+  }
+
+  function setLaunchCheck(state, item, checked, siteId = null, exception = '') {
     const kit = state.kit || {};
     const sites = state.sites;
     const site = siteId !== null && Array.isArray(sites?.items) && sites.items.find(s => s.id === siteId);
     if (siteId !== null && !site) return { state, missing: true };
     const checks = (site ? site.launchChecks : kit.checks) || {};
-    const first = checked && !global.QuestLaunchChecks.some(({ id }) => checks[id]);
+    const first = checked && !launchSummary(checks).passed;
     const updated = { ...checks, [item.id]: checked };
-    const next = site ? { ...state, sites: { ...sites, items: sites.items.map(s => s === site ? { ...s, launchChecks: updated } : s) } }
-                      : { ...state, kit: { ...kit, checks: updated } };
+    const checkExceptions = {...(site || kit).checkExceptions};
+    if (!checked && (exception === 'issue' || (item.optional && exception === 'skip'))) checkExceptions[item.id] = exception;
+    else delete checkExceptions[item.id];
+    const next = site ? { ...state, sites: { ...sites, items: sites.items.map(s => s === site ? { ...s, launchChecks: updated, checkExceptions } : s) } }
+                      : { ...state, kit: { ...kit, checks: updated, checkExceptions } };
     const quest = checked && item.q && !state.done.includes(item.q)
       ? toggleQuest(global.QuestProgress.recomputeUnlocks(next), item.q, true)
       : null;
     return { state: quest?.ok ? quest.state : next, quest, first };
   }
 
-  // 归档只合并已勾选项，不动旧记录、不重新触发任务结算。
+  // 只填补项目中尚未核验的项。保留原清单，不重复结算任务。
   function archiveLaunchChecks(state, siteId) {
-    const kit = state.kit;
-    const sites = state.sites;
-    const target = Array.isArray(sites?.items) && sites.items.find(s => s.id === siteId);
-    const checked = global.QuestLaunchChecks.filter(item => kit?.checks?.[item.id]);
-    if (!target || !checked.length || kit.checkArchive) return state;
-    const launchChecks = { ...target.launchChecks };
-    checked.forEach(item => { launchChecks[item.id] = true; });
+    const {kit, sites} = state;
+    const target = sites?.items?.find(s => s.id === siteId);
+    const records = global.QuestLaunchChecks.filter(c => kit?.checks?.[c.id] || kit?.checkExceptions?.[c.id]);
+    if (!target || !records.length || kit.checkArchive) return state;
+    const launchChecks = {...target.launchChecks};
+    const checkExceptions = {...target.checkExceptions};
+    for (const {id} of records) {
+      if (launchChecks[id] || checkExceptions[id]) continue;
+      if (kit.checks?.[id]) launchChecks[id] = true;
+      else checkExceptions[id] = kit.checkExceptions[id];
+    }
     return { ...state, kit: { ...kit, checkArchive: { siteId, name: target.name } },
-      sites: { ...sites, items: sites.items.map(s => s === target ? { ...s, launchChecks } : s) } };
+      sites: { ...sites, items: sites.items.map(s => s === target ? { ...s, launchChecks, checkExceptions } : s) } };
   }
-  global.QuestBoard = { renderBoard, toggleQuest, floatXp, setLaunchCheck, archiveLaunchChecks };
+  global.QuestBoard = { renderBoard, toggleQuest, floatXp, launchSummary, setLaunchCheck, archiveLaunchChecks };
 })(typeof window !== 'undefined' ? window : globalThis);

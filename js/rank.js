@@ -7,7 +7,7 @@
   var I = function (n) { return global.QuestIcons.svg(n); };
   function pageBanner(kind) {
     var B = {
-      rank: { art: 'rank-banner', k: '今日公开渠道', t: '挑 1 条，先试一周', s: '每条附官方来源 · 每天整理一次 · 不承诺收益' },
+      rank: { art: 'rank-banner', k: '历史渠道资料', t: '挑 1 条，先试一周', s: '每条附官方来源 · 按原日期归档 · 不承诺收益' },
       agent: { art: 'agent-banner', k: 'Agent 进账方案', t: '让 Agent 帮你接单、上架、跑流程', s: '点卡片看步骤与来源 · 以各平台官方规则为准' }
     }[kind];
     var T = global.QuestTheme;

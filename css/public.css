@@ -101,7 +101,8 @@ form input,textarea {display:block;width:100%;background:white;color:var(--ink);
 .lesson-nav a[aria-current] { color:var(--teal); background:var(--sea); text-decoration:none; }
 .lesson-nav small,.lesson-mark { font-size:.82rem; font-weight:700; color:var(--teal); }
 .lesson-nav small { font-variant-numeric:tabular-nums; }
-.lesson-layout .reading { margin:0; padding:0; min-height:0; }
+.lesson-layout .reading { margin:0; padding:0; min-height:0; overflow-wrap:anywhere; min-width:0; }
+.lesson-layout .reading code { font-size:.94em; white-space:normal; }
 .lesson-layout .reading h1 { margin:6px 0 12px; }
 .lesson-layout .reading h2 { font-size:clamp(20px,2vw,24px); margin:1.4em 0 .4em; }
 .lesson-layout .reading p { line-height:1.85; }

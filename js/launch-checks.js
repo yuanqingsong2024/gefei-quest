@@ -13,6 +13,7 @@ window.QuestLaunchChecks = [
   },
   {
     "id": "stats",
+    "optional": true,
     "t": "统计已装（GA4 或 Clarity 看到自己的访问）",
     "g": "h-day-4-统计",
     "q": "q-s1-03"

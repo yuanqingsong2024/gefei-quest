@@ -25,19 +25,44 @@
     const $ = sel => body.querySelector(sel);
     function change(fn) { const next = update(fn); if (next) site = next; return !!next; }
     if (view === 'keywords') {
-      body.innerHTML = '<h3>比较候选词</h3><p class="hint">记下读者会搜索的词，以及你在搜索结果里看到的需求。选中的主词会带入本站草稿。</p><form class="form-grid"><label class="fld"><span>候选词</span><input name="word" required maxlength="150"></label><label class="fld"><span>比较依据（选填）</span><input name="note" maxlength="500"></label><div><button class="' + primary + '">加入候选</button></div></form><p role="status"></p><ul class="project-words"></ul><a href="' + href(site.id,'kit') + '">继续建页 →</a>';
+      body.innerHTML = '<h3>比较候选词</h3><p class="hint">记下读者会搜索的词，以及你在搜索结果里看到的需求。选中的主词会带入本站草稿。</p><p><a href="toolbox/keyword-score/index.html' + query + '">对比搜索结果并保存评分 →</a></p><form class="form-grid"><label class="fld"><span>候选词</span><input name="word" required maxlength="150"></label><label class="fld"><span>比较依据（选填）</span><input name="note" maxlength="500"></label><div><button class="' + primary + '">加入候选</button></div></form><p role="status"></p><ul class="project-words"></ul><a href="' + href(site.id,'kit') + '">继续建页 →</a>';
+      const saved = QuestSave.loadSave().keywords.items;
+      if (saved.length) {
+        const source = document.createElement('select');
+        source.setAttribute('aria-label', '从个人练习板选词');
+        source.append(new Option('从个人练习板选词…', ''), ...saved.map((item,i) => new Option(item.kw, i)));
+        const add = document.createElement('button');
+        add.type = 'button';
+        add.className = 'btn btn-sm';
+        add.textContent = '复制到本站';
+        add.disabled = true;
+        source.onchange = () => { add.disabled = !source.value; };
+        add.onclick = () => {
+          const item = saved[source.value];
+          if (!item) return;
+          const {big, weak, vol, intent} = item;
+          if (change(s => {
+            const existing = s.candidates?.find(c => c.word.toLowerCase() === item.kw.toLowerCase());
+            QuestTools.addCandidate(s, item.kw, {note:existing?.note || item.note,
+              research:{big, weak, vol, intent, observation:'来自个人练习板'}});
+          })) list();
+        };
+        const controls = document.createElement('div');
+        controls.className = 'tool-actions candidate-import';
+        controls.append(source, add);
+        $('form').after(controls);
+      }
       function list() {
         $('[role=status]').textContent = '本站主词：' + (site.kw || '尚未选定');
-        $('ul').innerHTML = (site.candidates || []).map((item,i) => '<li><div><strong>' + esc(item.word) + '</strong><small>' + esc(item.note) + '</small></div><button type="button" class="btn btn-sm" data-pick="' + i + '"' + (site.kw === item.word ? ' disabled' : '') + '>' + (site.kw === item.word ? '当前主词' : '设为主词') + '</button><button type="button" class="btn btn-sm" data-remove="' + i + '"' + (site.kw === item.word ? ' disabled title="请先改选主词"' : '') + '>移除</button></li>').join('');
+        $('ul').innerHTML = (site.candidates || []).map((item,i) => '<li><div><strong>' + esc(item.word) + '</strong>' +
+          (item.research ? '<small>' + QuestTools.score(item.research) + ' 分 · ' + esc(item.research.observation) + '</small>' : '') + '<small>' + esc(item.note) + '</small></div><button type="button" class="btn btn-sm" data-pick="' + i + '"' + (site.kw === item.word ? ' disabled' : '') + '>' + (site.kw === item.word ? '当前主词' : '设为主词') + '</button><button type="button" class="btn btn-sm" data-remove="' + i + '"' + (site.kw === item.word ? ' disabled title="请先改选主词"' : '') + '>移除</button></li>').join('');
       }
       $('form').onsubmit = event => {
         event.preventDefault();
         const form = event.currentTarget, word = form.elements.word.value.trim(), note = form.elements.note.value.trim();
         if (!word) return;
         if (change(s => {
-          const rows = s.candidates || (s.candidates = []);
-          const old = rows.find(x => x.word.toLowerCase() === word.toLowerCase());
-          if (old) { if (note) old.note = note; } else rows.push({word,note});
+          QuestTools.addCandidate(s, word, {note});
         })) { form.reset(); list(); form.elements.word.focus(); }
       };
       $('ul').onclick = event => {
@@ -52,29 +77,83 @@
       };
       list();
     } else if (view === 'kit') {
+      const T = QuestTools;
       const draft = site.pageDraft || {};
-      body.innerHTML = '<h3>编辑页面草稿</h3><p class="hint">本站主词：' + esc(site.kw || '尚未选定') + ' · <a href="' + href(site.id,'keywords') + '">修改主词</a></p><div class="form-grid"><label class="fld fld-wide"><span>一句英文介绍</span><textarea name="intro" rows="3" maxlength="1200">' + esc(draft.intro) + '</textarea></label><label class="fld"><span>页面模板</span><select name="template">' + QuestTools.TEMPLATES.map(t => '<option value="' + t.id + '"' + (draft.template === t.id ? ' selected' : '') + '>' + esc(t.name) + '</option>').join('') + '</select></label><label class="fld"><span>部署基址（正式包必填，保留子目录）</span><input name="domain" value="' + esc(draft.domain ?? (site.publicUrl || site.domain)) + '"></label><label class="fld"><span>公开联系邮箱（选填）</span><input name="email" type="email" value="' + esc(draft.email) + '"></label></div><p role="status"></p><div class="tool-actions"><button type="button" class="' + primary + '" id="project-zip">下载练习草稿 ZIP</button><button type="button" class="btn btn-sm" id="project-release">生成正式发布包</button><a href="' + href(site.id,'publish') + '">部署后记录网址 →</a></div><details><summary>预览生成的首页</summary><iframe class="wb-preview" sandbox title="项目草稿预览"></iframe></details>';
-      function model() { return {keyword:site.kw,domain:site.publicUrl || site.domain,...site.pageDraft}; }
+      const group = (label, functional) => '<optgroup label="' + label + '">' +
+        T.TEMPLATES.filter(t => t.id !== 'toolbox' && !!t.runtime === functional).map(t =>
+          '<option value="' + t.id + '">' + esc(t.name) + '</option>').join('') + '</optgroup>';
+      body.innerHTML = `<h3>生成工具站或编辑模板</h3>
+        <p class="hint">本站主词：${esc(site.kw || '尚未选定')} · <a href="${href(site.id,'keywords')}">修改主词</a></p>
+        <div class="form-grid">
+          <label class="fld fld-wide"><span>页面模板</span><select name="template">
+            <option value="toolbox">综合工具箱 · 单页或多页面</option>
+            ${group('可用工具站 · 自带英文文案',true)}${group('原版模板 · 发布前需编辑',false)}
+          </select></label>
+          <p id="tool-description" class="hint fld-wide"></p>
+          <div data-tool-selection class="fld-wide"></div>
+          <label class="fld fld-wide" id="tool-name"><span>工具站标题（选填，独立于项目主词）</span><input name="keyword" maxlength="150"></label>
+          <label class="fld fld-wide"><span>一句英文介绍</span><textarea name="intro" rows="3" maxlength="1200"></textarea></label>
+          <label class="fld"><span>部署网址（含子目录，练习时可留空）</span><input name="domain" value="${esc(draft.domain ?? (site.publicUrl || site.domain))}"></label>
+        </div>
+        <div data-site-design></div>
+        <details id="project-preview"><summary>预览生成的首页 · 可点击进入工具页</summary><iframe class="wb-preview" sandbox="allow-scripts allow-downloads" title="项目草稿预览"></iframe></details>
+        <div data-release-check></div><p role="status"></p>
+        <div class="tool-actions"><button type="button" class="${primary}" id="project-zip"></button><a href="${href(site.id,'publish')}">部署后记录网址 →</a></div>
+        <details id="project-advanced" class="kit-options"><summary>高级设置 <small>联系邮箱、搜索预览和单文件下载</small></summary>
+          <label class="fld"><span>公开联系邮箱（选填）</span><input name="email" type="email" value="${esc(draft.email)}"></label>
+          <p><b id="project-title"></b></p><p class="hint" id="project-description"></p>
+          <div class="tool-actions">${T.fileButtons()}</div>
+        </details>`;
+      function model() {
+        const data = site.pageDraft || {};
+        return {...data, keyword:T.toolFor(data) ? data.keyword : site.kw, domain:data.domain ?? (site.publicUrl || site.domain)};
+      }
+      function loadCopy() {
+        const data = model(), tool = T.toolFor(data);
+        $('[name=template]').value = T.TEMPLATES.some(t => t.id === data.template) ? data.template : 'basic';
+        $('#tool-name').hidden = !tool;
+        $('[name=keyword]').value = tool ? data.keyword || '' : '';
+        $('[name=keyword]').placeholder = tool?.keyword || '';
+        $('[name=intro]').value = data.intro || '';
+        $('[name=intro]').placeholder = tool?.intro || '';
+        $('#tool-description').textContent = tool
+          ? tool.desc + '。标题和介绍留空即可使用默认文案。各工具分别保存文案，共用网址与邮箱。'
+          : '当前为原版模板，发布前需编辑示例。选择上方「可用工具站」即可试用内置功能，原版文案会保留。';
+      }
       function sync() {
-        const ready = !!(site.kw && site.pageDraft?.intro?.trim());
+        const data = model(), ready = !!(T.toolFor(data) || (site.kw && data.intro?.trim()));
         $('#project-zip').disabled = !ready;
-        $('#project-release').disabled = !ready || !QuestTools.deployBase(model().domain);
-        $('[role=status]').textContent = ready ? '草稿已保存在本机。下载不会发布网站。' : '选定主词并填写介绍后即可下载。';
-        if ($('details').open) $('iframe').srcdoc = QuestTools.files(model())[0].text;
+        $('#project-zip').textContent = T.downloadLabel(data);
+        $('[role=status]').textContent = ready ? T.templateNotice(data) : '选定主词并填写介绍后即可下载原版模板。';
+        const g = T.gen(data);
+        if (g.design?.multi) $('[name=keyword]').placeholder = g.design.brand.trim() || T.toolFor(data).keyword;
+        $('#project-title').textContent = g.title;
+        $('#project-description').textContent = g.desc;
+        $('#project-advanced summary small').textContent = (data.email ? '已填公开邮箱 · ' : '联系邮箱 · ') + (g.design?.offers.server ? '搜索预览' : '搜索预览和单文件下载');
+        T.syncFileButtons(body, data);
+        for (const b of body.querySelectorAll('[data-dl]')) b.disabled = !ready;
+        const frame = $('iframe');
+        T.previewFrame(frame, $('#project-preview').open ? T.files(data) : []);
       }
       for (const field of body.querySelectorAll('[name]')) {
-        field.addEventListener(field.tagName === 'SELECT' ? 'change' : 'input', () => {
-          if (change(s => { (s.pageDraft ||= {})[field.name] = field.value; })) sync();
+        const picker = field.name === 'template';
+        field.addEventListener(picker ? 'change' : 'input', () => {
+          if (!change(s => {
+            const data = s.pageDraft ||= {};
+            if (picker) T.switchTemplate(data, field.value);
+            else data[field.name] = field.value;
+          })) return;
+          if (picker) { loadCopy(); renderDesign(); }
+          sync();
         });
       }
-      $('details').ontoggle = sync;
-      function download(release) {
-        const kit = model();
-        if (release && !QuestTools.deployBase(kit.domain)) return;
-        QuestTools.download(QuestTools.gen(kit).slug + (release ? '-release.zip' : '-draft.zip'), QuestTools.makeZip(QuestTools.files(kit)));
-      }
-      $('#project-zip').onclick = () => download(false);
-      $('#project-release').onclick = () => download(true);
+      const renderDesign = QuestSiteBuilder.mount(body, model, patch => {
+        if (change(s => { Object.assign(s.pageDraft ||= {},patch); })) sync();
+      });
+      T.bindFileButtons(body, model);
+      $('#project-preview').ontoggle = sync;
+      $('#project-zip').onclick = () => T.downloadTemplate(model());
+      loadCopy();
       sync();
     } else if (['share','analytics','review'].includes(view)) {
       const week = QuestWork.currentWeek();

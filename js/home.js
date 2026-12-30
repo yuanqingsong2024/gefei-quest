@@ -5,11 +5,6 @@
     if (hash && Nv && Nv.iconName && Nv.iconName(hash)) return Nv.icon(Nv.iconName(hash));
     return global.QuestIcons ? QuestIcons.svg(fallback || 'compass') : '';
   }
-  function groupSvg(id, fallback) {
-    var nav = global.QuestNav && QuestNav.SITE_NAV, i, name = fallback || 'compass';
-    if (nav) for (i = 0; i < nav.length; i++) if (nav[i].id === id && nav[i].icon) name = nav[i].icon;
-    return global.QuestIcons ? QuestIcons.svg(name) : '';
-  }
   function esc(s) {
     return String(s == null ? '' : s)
       .replace(/&/g, '&amp;')
@@ -18,329 +13,6 @@
       .replace(/"/g, '&quot;');
   }
 
-  /**
-   * 入口定义：action = tab | hash | href
-   * tab → 切主站 Tab；hash → 切 Tab + 深链；href → 外链/静态页
-   */
-  var SECTIONS = [
-    {
-      id: 'play',
-      title: '开始实战',
-      emoji: '⚔️',
-      blurb: '地图闯关、作战室 Day 清单、任务板',
-      cards: [
-        {
-          emoji: '🗺️',
-          title: '地图',
-          desc: '六座岛主线：序章 → 站一 → … → 放大',
-          action: 'tab',
-          target: 'map',
-        },
-        {
-          emoji: '📋',
-          title: '作战室',
-          desc: '站一～放大固定 Day1–7，勾选=线下做完',
-          action: 'hash',
-          target: 'war',
-        },
-        {
-          emoji: '🏝️',
-          title: '站一作战室',
-          desc: '定词 · 上线 · GSC',
-          action: 'hash',
-          target: 'war',
-        },
-        {
-          emoji: '🔎',
-          title: '站二作战室',
-          desc: '一词着陆页（灰锁至站一 Boss）',
-          action: 'hash',
-          target: 'war-s2',
-        },
-        {
-          emoji: '📚',
-          title: '站三作战室',
-          desc: '内容扩容与内链',
-          action: 'hash',
-          target: 'war-s3',
-        },
-        {
-          emoji: '💰',
-          title: '变现作战室',
-          desc: 'AdSense / 联盟门槛清单',
-          action: 'hash',
-          target: 'war-m',
-        },
-        {
-          emoji: '🚀',
-          title: '放大作战室',
-          desc: '多站与流程放大',
-          action: 'hash',
-          target: 'war-x',
-        },
-        {
-          emoji: '✅',
-          title: '任务板',
-          desc: '当前岛可勾选任务详情',
-          action: 'tab',
-          target: 'quest',
-        },
-        {
-          emoji: '⛵',
-          title: '商船',
-          desc: '知识补给卷轴与收入图鉴',
-          action: 'tab',
-          target: 'ship',
-        },
-        {
-          emoji: '🏅',
-          title: '成就',
-          desc: '徽章墙',
-          action: 'tab',
-          target: 'ach',
-        },
-      ],
-    },
-    {
-      id: 'res',
-      title: '资源与羊毛',
-      emoji: '🧺',
-      blurb: '免费工具、托管、变现入口、闲鱼·非实物',
-      cards: [
-        {
-          emoji: '📦',
-          title: '资源库',
-          desc: '分类筛选 + 搜索（站内页签）',
-          action: 'tab',
-          target: 'resources',
-        },
-        {
-          emoji: '🔗',
-          title: '资源库整页',
-          desc: '独立页，方便收藏分享',
-          action: 'href',
-          target: '#lib',
-        },
-        {
-          emoji: '🛠️',
-          title: '羊毛与免费工具',
-          desc: 'GSC / GA4 / Clarity / Pages / 域名…',
-          action: 'href',
-          target: '#lib-tools',
-        },
-        {
-          emoji: '🐟',
-          title: '闲鱼·非实物',
-          desc: '数字商品与技能服务（合法向）',
-          action: 'href',
-          target: '#lib-xianyu',
-        },
-        {
-          emoji: '📝',
-          title: '渠道完整笔记',
-          desc: '#guide-channels-and-tips',
-          action: 'href',
-          target: '#guide-channels-and-tips',
-        },
-        {
-          emoji: '🤝',
-          title: '同路人方法',
-          desc: '公开摘要，非付费社群内容',
-          action: 'href',
-          target: '#guide-peer-methods',
-        },
-      ],
-    },
-    {
-      id: 'starter',
-      title: '模板与手册',
-      emoji: '📄',
-      blurb: '可部署单页 + Day 作战手册',
-      cards: [
-        {
-          emoji: '🗺️',
-          title: '完整主线说明',
-          desc: '找词→建站→SEO→变现→收款',
-          action: 'href',
-          target: '#guide-full-method-playbook',
-        },
-        {
-          emoji: '1️⃣',
-          title: '站一 Starter',
-          desc: '替换 YOURBRAND 即可上线',
-          action: 'href',
-          target: './starters/station-one/',
-        },
-        {
-          emoji: '2️⃣',
-          title: '站二 Starter',
-          desc: '替换 TARGET_KEYWORD',
-          action: 'href',
-          target: './starters/station-two/',
-        },
-        {
-          emoji: '📖',
-          title: '站一手册',
-          desc: 'Day1–7 定词上线 GSC',
-          action: 'href',
-          target: '#guide-station-one-playbook',
-        },
-        {
-          emoji: '📖',
-          title: '站二手册',
-          desc: '一词着陆与收录',
-          action: 'href',
-          target: '#guide-station-two-playbook',
-        },
-        {
-          emoji: '📖',
-          title: '站三手册',
-          desc: '内容与内链',
-          action: 'href',
-          target: '#guide-station-three-playbook',
-        },
-        {
-          emoji: '📖',
-          title: '变现手册',
-          desc: '申请门槛与诚实声明',
-          action: 'href',
-          target: '#guide-monetize-playbook',
-        },
-        {
-          emoji: '📖',
-          title: '放大手册',
-          desc: '多站与流程',
-          action: 'href',
-          target: '#guide-scale-playbook',
-        },
-      ],
-    },
-    {
-      id: 'docs',
-      title: '进度与文档',
-      emoji: '🗂️',
-      blurb: '开发状态、路线图、设置',
-      cards: [
-        {
-          emoji: '📊',
-          title: 'MASTER 状态',
-          desc: 'T01–T83 关闭总览',
-          action: 'href',
-          target: '#dev-MASTER-STATUS',
-        },
-        {
-          emoji: '🧭',
-          title: 'Phase 2 路线图',
-          desc: '站一作战室',
-          action: 'href',
-          target: '#dev-PHASE2-ROADMAP',
-        },
-        {
-          emoji: '🧭',
-          title: 'Phase 3 路线图',
-          desc: '站二作战室',
-          action: 'href',
-          target: '#dev-PHASE3-ROADMAP',
-        },
-        {
-          emoji: '🧭',
-          title: 'Phase 4 路线图',
-          desc: '站三 + 变现',
-          action: 'href',
-          target: '#dev-PHASE4-ROADMAP',
-        },
-        {
-          emoji: '🧭',
-          title: 'Phase 5 路线图',
-          desc: '放大',
-          action: 'href',
-          target: '#dev-PHASE5-ROADMAP',
-        },
-        {
-          emoji: '☑️',
-          title: '任务清单 TASKS',
-          desc: '开发勾选记录',
-          action: 'href',
-          target: '#dev-TASKS',
-        },
-        {
-          emoji: '⚙️',
-          title: '设置',
-          desc: '静音 · 存档导出导入 · 重置',
-          action: 'tab',
-          target: 'settings',
-        },
-      ],
-    },
-  ];
-
-  function cardHtml(c) {
-    var attrs = '';
-    if (c.action === 'href') {
-      return (
-        '<a class="home-card" href="' +
-        esc(c.target) +
-        '" ' +
-        (c.target.indexOf('http') === 0 || c.target.indexOf('./docs/') === 0 || c.target.indexOf('./starters/') === 0 || c.target.indexOf('./resources') === 0 || c.target.indexOf('./TASKS') === 0
-          ? 'target="_blank" rel="noopener noreferrer"'
-          : '') +
-        '>' +
-        '<span class="home-card-emoji" aria-hidden="true">' +
-        esc(c.emoji) +
-        '</span>' +
-        '<span class="home-card-title">' +
-        esc(c.title) +
-        '</span>' +
-        '<span class="home-card-desc">' +
-        esc(c.desc) +
-        '</span>' +
-        '</a>'
-      );
-    }
-    attrs =
-      ' type="button" data-home-action="' +
-      esc(c.action) +
-      '" data-home-target="' +
-      esc(c.target) +
-      '"';
-    return (
-      '<button class="home-card"' +
-      attrs +
-      '>' +
-      '<span class="home-card-emoji" aria-hidden="true">' +
-      esc(c.emoji) +
-      '</span>' +
-      '<span class="home-card-title">' +
-      esc(c.title) +
-      '</span>' +
-      '<span class="home-card-desc">' +
-      esc(c.desc) +
-      '</span>' +
-      '</button>'
-    );
-  }
-
-  function deadlineOf(it) {
-    var blob = [it && it.name, it && it.summary, it && it.why].filter(Boolean).join(' ');
-    var end = blob.match(/(\d{1,2}月\d{1,2}日[^，。；\n]{0,12}截止)/);
-    if (end) return end[1];
-    var day = blob.match(/(\d{1,2}月\d{1,2}日)/);
-    return day ? day[1] : '';
-  }
-  function homeCounts() {
-    var plats = (global.QUEST_PLATFORMS && global.QUEST_PLATFORMS.PLATFORMS) || [];
-    var rank = global.QUEST_RANK || {};
-    var dayItems = (rank.latest && rank.days && rank.days[rank.latest] && rank.days[rank.latest].items) || [];
-    var guides = ((global.QuestNav && global.QuestNav.GUIDES) || []).filter(function (g) { return g.group === 'playbook'; });
-    return {
-      platforms: plats.length,
-      rank: dayItems.length,
-      days: (rank.dates || []).length,
-      templates: (global.QuestTools && global.QuestTools.TEMPLATES || []).length,
-      guides: guides.length,
-      changelog: (global.QUEST_CHANGELOG || []).length,
-    };
-  }
   var HOME_FAQ = [
     ['怎么开始？', '已有网址就从免费清单开始。还没有页面，可以先看练站教程，或在工作台登记第一个站。'],
     ['数据存在哪？', '进度只存在你自己的浏览器里，不上传。换电脑或换浏览器之前，到「我的进度」导出 JSON，再到新浏览器导入。'],
@@ -383,33 +55,6 @@
     return { text: '任务清单', href: '#path-quests', btn: '继续' };
   }
 
-  function sitesSnap(raw) {
-    var T = global.QuestTools; if (!T) return '';
-    raw = raw || {};
-    var S = T.summary(JSON.parse(JSON.stringify(raw)));
-    if (!S.count) return '<p class="snap-sites" id="home-sites-snap"><a href="#me-sites">' + pageSvg('#me-sites', 'ledger') + '站点台账</a>：还没有登记站点，站一上线后记一笔。</p>';
-    return '<p class="snap-sites" id="home-sites-snap"><a href="#me-sites">' + pageSvg('#me-sites', 'ledger') + '站点台账</a>：<b>' + S.count + '</b> 个站' +
-      (S.t ? ' · ' + esc(S.month) + ' 合计 曝光 <b>' + (S.t.imp ?? '未记录') + '</b> · 点击 <b>' + (S.t.clicks ?? '未记录') + '</b> · 收入 <b>' + T.incomeText(S.t) + '</b>' : ' · 还没有月度记录') + '</p>';
-  }
-  function snapshot() {
-    var raw = null;
-    try { raw = JSON.parse(localStorage.getItem('gefei-quest-save-v1') || 'null'); } catch (_) {}
-    if (!raw || typeof raw.xp !== 'number') {
-      return '<div class="snap-empty"><p>还没有进度。点「开始站一」勾下第一项，这里会显示你的等级、XP 与连击。</p></div>' + sitesSnap(raw);
-    }
-    var P = global.QuestProgress, lv = 1, title = '', pct = 0;
-    try {
-      lv = P.getLevel(raw.xp); title = P.getTitle(lv);
-      var xp = P.xpProgress(raw.xp); pct = Math.round((xp.pct != null ? xp.pct : (xp.ratio || 0) * 100) || 0);
-    } catch (_) {}
-    return '<div class="snap-grid">' +
-      '<div class="snap-item"><b>Lv.' + esc(lv) + '</b><span>' + esc(title) + '</span></div>' +
-      '<div class="snap-item"><b>' + esc(raw.xp) + '</b><span>XP</span></div>' +
-      '<div class="snap-item"><b>' + esc(raw.streak || 0) + '</b><span>连击天数</span></div>' +
-      '<div class="snap-item"><b>' + esc((raw.done || []).length) + '</b><span>已完成任务</span></div>' +
-      '</div>' + sitesSnap(raw) + (pct ? '<div class="snap-bar"><i style="width:' + Math.min(100, pct) + '%"></i></div>' : '');
-  }
-
   function asArr(v) { return Array.isArray(v) ? v : []; }
   function sitesOf(save) {
     return save && save.sites && Array.isArray(save.sites.items) ? save.sites.items : [];
@@ -418,6 +63,7 @@
     return String(u || '').replace(/^https?:\/\//i, '').replace(/[\/?#].*$/, '').toLowerCase();
   }
   function kwReady(save) {
+    if (sitesOf(save).some(s => s.kw || isLiveStatus(s.status))) return true;
     var items = save && save.keywords && Array.isArray(save.keywords.items) ? save.keywords.items : [];
     var i;
     for (i = 0; i < items.length; i++) {
@@ -467,33 +113,10 @@
   function oneStep(stage, title, why, href, btn) {
     return { stage: stage, title: title, why: why, href: href, btn: btn };
   }
-  function firstLesson(save) {
-    var title = '完成第一课';
-    var why = '引导已经开始。到任务清单完成入门第一课，只勾你确实做完的。';
-    var btn = '去完成第一课';
-    try {
-      var D = global.QuestData;
-      var done = asArr(save && save.done);
-      if (D && Array.isArray(D.QUESTS)) {
-        var q = null, i;
-        for (i = 0; i < D.QUESTS.length; i++) {
-          if (D.QUESTS[i] && !D.QUESTS[i].side && done.indexOf(D.QUESTS[i].id) < 0) { q = D.QUESTS[i]; break; }
-        }
-        if (q) {
-          title = '完成第一课「' + q.title + '」';
-          if (q.action) why = String(q.action).replace(/\s+/g, ' ').slice(0, 48);
-          btn = '去完成「' + q.title + '」';
-        }
-      }
-    } catch (e) {}
-    return oneStep('学习', title, why, '#path-quests', btn);
-  }
-
-  /** 学习 → 实施 → 赚钱里唯一的下一步。纯函数：只读 save，不改存档。 */
   function nextStep(save, preferredSite) {
     save = save || {};
     const sites = sitesOf(save);
-    if (sites.length && global.QuestWork) {
+    if ((sites.length || preferredSite != null) && global.QuestWork) {
       const model = { ...save, publish: asArr(save.publish), imports: asArr(save.imports),
         shares: asArr(save.shares), reviews: asArr(save.reviews) };
       const selected = sites.find(site => site.id === preferredSite);
@@ -503,10 +126,11 @@
       const ordered = selected ? [selected] : sites;
       for (const site of ordered) {
         if (site.status === '暂停') continue;
-        const next = QuestWork.siteSteps(model, site).find(step => !step.done);
-        if (next) return oneStep('我的项目', site.name + ' · ' + next.label, next.todo, next.href, next.action);
+        const steps = QuestWork.siteSteps(model, site);
+        const next = steps.find(step => !step.done);
+        if (next) return {...oneStep('我的项目', site.name + ' · ' + next.label, next.todo, next.href, next.action), site, steps};
       }
-      return oneStep('我的项目', '查看项目记录', '当前没有待办步骤，可在工作台查看站点与复盘。', '#work', '打开工作台');
+      return {...oneStep('我的项目', '查看项目记录', '当前没有待办步骤，可在工作台查看站点与复盘。', '#work', '打开工作台'), site:selected};
     }
     return oneStep('上线自查', '检查网站是否可以发布', '用自己的网址逐项检查。', 'toolbox/launch-checklist/index.html', '免费开始自查');
   }
@@ -555,10 +179,10 @@
     var doneLine = doneLabels.length
       ? '最近完成：' + doneLabels.map(esc).join('、')
       : '完成第一个节点后，进度会显示在这里。';
-    return '<aside class="home-path-mid" aria-label="主线进度与快捷入口">' +
+    return '<aside class="home-path-mid" aria-label="学习进度与快捷入口">' +
       '<img class="home-mid-illo" data-art="home-mid" src="' + T.art('home-mid') + '" alt="' + T.artAlt('home-mid') + '" width="480" height="480" loading="lazy" decoding="async" />' +
       '<div class="home-mid-card home-mid-progress">' +
-      '<div class="home-mid-head"><h2>主线进度</h2><span class="home-mid-frac">' + doneN + ' / ' + total + '</span></div>' +
+      '<div class="home-mid-head"><h2>学习进度</h2><span class="home-mid-frac">' + doneN + ' / ' + total + '</span></div>' +
       '<p class="home-mid-cur">当前：<b>' + esc((current && current.label) || (step && step.stage) || '主线') + '</b>' +
       '</p>' +
       '<div class="bar bar-xp home-mid-bar" role="progressbar" aria-valuenow="' + pct + '" aria-valuemin="0" aria-valuemax="100"><i style="width:' + pct + '%"></i></div>' +
@@ -576,11 +200,10 @@
   // 与无脚本入口共用同一份首屏；app 初始化完成后会移除原始节点。
   const landing = document.getElementById('app-fallback');
 
-  function renderHome(root, state) {
+  function renderPractice(root, state) {
     if (!root) return;
-    var I = global.QuestNav.icon;
     var T = global.QuestTheme;
-    var resume = sitesOf(state).length ? null : continueNext(state);
+    var resume = continueNext(state);
     const project = new URLSearchParams(location.search).get('site');
     const step = nextStep(state, project);
     var nodes = pathNodes(state);
@@ -594,34 +217,7 @@
         '<span class="home-path-label">' + pageSvg(n.hash, n.icon) + esc(n.label) + '</span>' +
         '</a></li>';
     }).join('');
-    const front = landing.cloneNode(true);
-    front.removeAttribute('id');
-    T.refreshArt(front);
-    const cta = front.querySelector('.btn-primary');
-    cta.id = 'home-cta';
-    if (project !== null) {
-      const scope = '?site=' + encodeURIComponent(project);
-      for (const link of front.querySelectorAll('a')) link.href += scope;
-    }
-    if (sitesOf(state).length) {
-      const copy = front.querySelector('.launch-copy');
-      copy.id = 'home-continue';
-      copy.querySelector('.launch-mark').textContent = '继续上次的项目';
-      copy.querySelector('h1').textContent = step.title;
-      copy.querySelector('.launch-sub').textContent = step.why;
-      cta.setAttribute('href', step.href);
-      cta.textContent = step.btn;
-      const secondary = copy.querySelector('.launch-secondary');
-      secondary.href = step.href.endsWith('#work') ? 'overview.html' : 'app.html#work';
-      secondary.textContent = step.href.endsWith('#work') ? '浏览练站教程' : '查看所有站点';
-    }
-    root.replaceChildren(front);
-    root.insertAdjacentHTML('beforeend',
-      '<div class="launch-width launch-tools-heading"><h2>建站工具</h2><div><a data-cases href="cases/index.html">自查案例集</a>　<a data-tools href="toolbox/index.html">全部工具 →</a></div></div>' +
-      '<section class="launch-links launch-width" aria-label="实用工具">' +
-      '<a href="#war-keywords"><small>01 / 选词</small>对比候选关键词 ↗</a>' +
-      '<a href="#war-kit"><small>02 / 建页</small>生成第一页预览 ↗</a>' +
-      '<a href="services/site-launch-review/index.html" data-review><small>03 / 验收</small>查看人工诊断样例 ↗</a></section>' +
+    root.innerHTML =
       '<section class="home-band band-a home-path-band" id="home-path" data-tour="path" data-reveal>' +
       '<div class="home-inner home-path-layout">' +
       '<section class="home-map"><h2>练站路线</h2><ol class="home-path">' + nodesHtml + '</ol></section>' +
@@ -642,26 +238,7 @@
       '<div class="gap-card-slot home-gap-slot"></div>' +
       '<div class="intent-card-slot home-intent-slot"></div>' +
       '<div class="xy-offer-card-slot home-xy-offer-slot"></div>' +
-      '</div></details>' +
-      '<section class="home-band band-b" id="home-split" data-reveal><div class="home-inner">' +
-      '<details class="home-more">' +
-      '<summary>为什么做 · 常见问题</summary>' +
-      '<div class="home-pair">' +
-      '<section id="home-why"><div class="sec-head"><h2>' + I('bulb') + '为什么做这个网站</h2></div><div class="home-why">' +
-      '<p>这里把做站拆成可验证的步骤。想找新题目或渠道，可以去<a href="#sitemap">资源目录</a>或查看<a href="#war-rank">赚钱榜</a>。</p>' +
-      '<ul><li>不承诺收益。</li><li>榜单每条附来源链接，以官方为准。</li><li>进度只存在你自己的浏览器。</li></ul></div></section>' +
-      '<section id="home-faq"><div class="sec-head"><h2>' + I('list') + '常见问题</h2></div><div class="faq">' +
-      HOME_FAQ.map(function (qa) {
-        return '<details><summary>' + esc(qa[0]) + '</summary><p>' + esc(qa[1]) + '</p></details>';
-      }).join('') + '</div></section></div></details></div></section>');
-    if (project !== null) {
-      root.querySelector('[data-cases]').href += '?site=' + encodeURIComponent(project);
-      root.querySelector('[data-tools]').href += '?site=' + encodeURIComponent(project);
-      root.querySelector('[data-review]').href += '?site=' + encodeURIComponent(project);
-      for (const link of root.querySelectorAll('.launch-links a[href^="#war-"]')) {
-        link.href = QuestProjectTools.href(project, link.hash === '#war-kit' ? 'kit' : 'keywords');
-      }
-    }
+      '</div></details>';
     var slot = root.querySelector('.home-kw-slot');
     if (slot && global.QuestKeywordCard && typeof QuestKeywordCard.mount === 'function') {
       QuestKeywordCard.mount(slot);
@@ -685,5 +262,64 @@
     if (global.QuestShell && QuestShell.mountReveal) QuestShell.mountReveal(root);
   }
 
-  global.QuestHome = { renderHome: renderHome, SECTIONS: SECTIONS, FAQ: HOME_FAQ, nextStep: nextStep, pathNodes: pathNodes, homeMidHtml: homeMidHtml };
+
+  function renderHome(root, state, step) {
+    const T = global.QuestTheme;
+    const project = new URLSearchParams(location.search).get('site');
+    step ||= nextStep(state, project);
+    const id = step.site?.id ?? project;
+    const scope = id == null ? '' : '?site=' + encodeURIComponent(id);
+    const front = landing.cloneNode(true);
+    front.removeAttribute('id');
+    T.refreshArt(front);
+    const cta = front.querySelector('.btn-primary');
+    cta.id = 'home-cta';
+    if (scope) for (const link of front.querySelectorAll('a')) link.href += scope;
+    if (sitesOf(state).length || project !== null) {
+      const copy = front.querySelector('.launch-copy');
+      copy.id = 'home-continue';
+      copy.querySelector('.launch-mark').textContent = step.steps ? '我的项目 · 下一步' : '我的工作台';
+      copy.querySelector('h1').textContent = step.title;
+      copy.querySelector('.launch-sub').textContent = step.why;
+      cta.setAttribute('href', step.href);
+      cta.textContent = step.btn;
+      const secondary = copy.querySelector('.launch-secondary');
+      secondary.href = step.href.endsWith('#work') ? 'overview.html' : 'app.html#work';
+      secondary.textContent = step.href.endsWith('#work') ? '浏览练站教程' : '查看所有站点';
+    }
+    if (step.steps) {
+      const steps = step.steps;
+      const active = steps.find(item => !item.done);
+      const bar = document.createElement('nav');
+      bar.className = 'launch-steps launch-width';
+      bar.setAttribute('aria-label', step.site.name + ' 的项目进度');
+      bar.innerHTML = steps.map((item, i) => '<a href="' + esc(item.href) + '"' +
+        (item === active ? ' aria-current="step"' : '') + '><small>' +
+        (item.done ? '已完成' : '0' + (i+1)) + '</small>' + esc(item.label) + '</a>').join('');
+      front.querySelector('.launch-hero').after(bar);
+    }
+    root.replaceChildren(front);
+    const kit = id == null ? '#war-kit' : QuestProjectTools.href(id, 'kit');
+    root.insertAdjacentHTML('beforeend',
+      '<div id="home-tools" class="launch-width launch-tools-heading"><h2>建站工具</h2><div><a data-cases href="cases/index.html' + scope + '">自查案例集</a>　<a data-tools href="toolbox/index.html' + scope + '">全部工具 →</a></div></div>' +
+      '<section class="launch-links launch-width" aria-label="实用工具">' +
+      '<a href="toolbox/keyword-score/index.html' + scope + '"><small>01 / 选词</small>对比候选关键词 ↗</a>' +
+      '<a href="' + kit + '"><small>02 / 建页</small>生成可用工具站 ↗</a>' +
+      '<a href="toolbox/seo-preview/index.html' + scope + '"><small>03 / 搜索</small>预览标题与描述 ↗</a></section>' +
+      '<div class="launch-width launch-more"><a data-review href="services/site-launch-review/index.html' + scope + '">查看诊断样例 →</a>' +
+      '<a href="#start">练站路线与选题练习 →</a><a href="#sitemap">资料与旧版工具 →</a></div>' +
+      '<section class="home-band band-b" id="home-split" data-reveal><div class="home-inner">' +
+      '<details class="home-more">' +
+      '<summary>为什么做 · 常见问题</summary>' +
+      '<div class="home-pair">' +
+      '<section id="home-why"><div class="sec-head"><h2>' + QuestNav.icon('bulb') + '为什么做这个网站</h2></div><div class="home-why">' +
+      '<p>这里把做站拆成可验证的步骤。历史资料和练习工具可在<a href="#sitemap">资源目录</a>找到。</p>' +
+      '<ul><li>不承诺收益。</li><li>公开资料请以官方最新信息为准。</li><li>进度只存在你自己的浏览器。</li></ul></div></section>' +
+      '<section id="home-faq"><div class="sec-head"><h2>' + QuestNav.icon('list') + '常见问题</h2></div><div class="faq">' +
+      HOME_FAQ.map(function (qa) {
+        return '<details><summary>' + esc(qa[0]) + '</summary><p>' + esc(qa[1]) + '</p></details>';
+      }).join('') + '</div></section></div></details></div></section>');
+    if (global.QuestShell) QuestShell.mountReveal(root);
+  }
+  global.QuestHome = { renderHome, renderPractice, FAQ: HOME_FAQ, nextStep, pathNodes, homeMidHtml };
 })(typeof window !== 'undefined' ? window : globalThis);

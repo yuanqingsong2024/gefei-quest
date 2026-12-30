@@ -76,7 +76,9 @@ def content(section, slug):
         if line.startswith('## '):
             body.append('<h2>' + escape(line[3:]) + '</h2>')
         elif line.strip():
-            body.append('<p>' + escape(line) + '</p>')
+            text = re.sub(r'\*\*([^*]+)\*\*', r'<strong>\1</strong>', escape(line))
+            text = re.sub(r'`([^`]+)`', r'<code>\1</code>', text)
+            body.append('<p>' + text + '</p>')
     return escape(lines[0][2:]), escape(lines[1]), '\n'.join(body)
 
 
@@ -125,7 +127,7 @@ def page(path, title, description, body, scripts=()):
 <body data-page="{path}" data-root="{prefix}"><a class="skip" href="#main">跳到正文</a><div class="page-bg" aria-hidden="true"></div>
 <header id="site-nav"><div class="site-nav-inner"><a class="brand" aria-label="出海小站练站营 首页" href="{prefix}index.html"><img src="{prefix}assets/icon-192.png" width="34" height="34" alt=""><span>出海小站练站营</span></a>{links}{themes}</div></header>
 <main id="main" class="wrap">{body.replace('@root/', prefix)}</main>
-<footer><div class="wrap bar"><span>出海小站练站营</span><div>{nav('toolbox/index.html','工具中心')}{nav('app.html#lib','资源库')}{nav('app.html#war-rank','每日榜单')}{nav(CASES,'自查案例集')}{nav(SERVICE,'上线诊断')}</div></div></footer>{bottom}</body></html>''')
+<footer><div class="wrap bar"><span>出海小站练站营</span><div>{nav('toolbox/index.html','工具中心')}{nav('app.html#lib','资源库')}{nav(CASES,'自查案例集')}{nav(SERVICE,'上线诊断')}</div></div></footer>{bottom}</body></html>''')
 
 
 def action(path, label):
@@ -158,7 +160,7 @@ write('index.html', shell)
 page(OVERVIEW,'工具小站实战指南','用教程、真实工具和六项检查发布你的第一个工具小站。',hero+below)
 page('guides/index.html','建站教程','从选词、部署到上线验收的四篇操作教程。','<section class="reading"><h1>建站教程</h1><p id="overview-scope" hidden></p>'+guide_rows()+'</section>')
 
-for slug, target, label in zip(GUIDES,['app.html#war-keywords','app.html#war-kit','app.html#war-publish',CHECKLIST],['打开选词练习板','打开页面生成器','打开部署记录','使用上线清单']):
+for slug, target, label in zip(GUIDES,['toolbox/keyword-score/index.html','app.html#war-kit','app.html#war-publish',CHECKLIST],['对比候选关键词','打开页面生成器','打开部署记录','使用上线清单']):
     title, desc, text = content('guides',slug)
     scope = f'<p id="guide-scope" data-action="{target}" hidden></p>'
     scripts = ('save',)
@@ -242,7 +244,7 @@ page(CASES, '英文工具站上线自查案例集', '用同一台英文折扣计
 
 for slug, path, title, desc, scripts in [
     ('hub', 'toolbox/index.html', '建站工具中心', '免费对比关键词、预览搜索摘要、检查网站上线结果。无需注册。', ()),
-    ('keyword', 'toolbox/keyword-score/index.html', '关键词对比', '按搜索结果竞争情况、搜索量和意图为候选词打分，比较选题顺序。', ('tools', 'bench')),
+    ('keyword', 'toolbox/keyword-score/index.html', '关键词对比', '按搜索结果竞争情况、搜索量和意图为候选词打分，比较选题顺序。', ('save', 'site-utilities', 'site-templates', 'site-server', 'site-admin', 'site-operations', 'site-sync', 'site-analytics', 'site-insights', 'site-tasks', 'site-planner', 'site-roi', 'site-costs', 'site-limits', 'site-trials', 'site-strategies', 'site-discovery', 'site-portfolio', 'site-growth', 'site-recovery', 'site-playbook', 'site-experiments', 'site-publishing', 'site-ai-seo', 'site-automation', 'site-reports', 'site-report-ai', 'site-delivery', 'site-offers', 'site-builder', 'tools', 'bench')),
     ('seo', 'toolbox/seo-preview/index.html', 'SEO 标题与描述预览', '检查主词和长度，预览搜索摘要，复制标题和描述 HTML。', ('bench',)),
 ]:
     body = (ROOT / 'content/toolbox' / (slug + '.html')).read_text(encoding='utf-8')
@@ -271,7 +273,7 @@ page(CASE, title, desc, f'''<article class="reading">
 notes = {
     'https': '关闭手机 Wi-Fi，用移动网络打开完整网址。刷新后再试一次核心功能。',
     'tags': '对照浏览器标签和页面主标题，检查两处是否都说清工具用途。',
-    'stats': '自己访问一次，在统计后台找到记录。没装统计可先留空。',
+    'stats': '自己访问一次，在统计后台找到记录。决定不收集访问数据时，可选「不适用」。',
     'gsc': '在站长工具中确认已验证当前网址对应的站点所有权。',
     'sitemap': '查看提交记录。已提交不代表已经被搜索引擎收录。',
     'trust': '从首页依次打开关于、隐私说明和联系入口。',
@@ -288,8 +290,10 @@ def check_row(item):
     key = item['id']
     question, answer = help_text[key]
     related = f'<a data-scope href="@root/{SEO_CASE}">对照标题改写案例 →</a>' if key == 'tags' else ''
+    skip = '<button type="button" data-mark="skip" aria-pressed="false">不适用</button>' if item.get('optional') else ''
     return f'''<div class="check-item">
 <label class="task"><input type="checkbox" disabled value="{escape(key)}"><span><strong>{escape(item['t'])}</strong><small>{escape(notes[key])}</small></span></label>
+<div class="check-marks" hidden role="group" aria-label="{escape(item['t'])}"><span>待检查</span><button type="button" data-mark="issue" aria-pressed="false">有问题</button>{skip}</div>
 <details class="check-help"><summary>{escape(question)}</summary><p>{escape(answer)}</p>{related}</details>
 </div>'''
 
@@ -297,9 +301,13 @@ rows = ''.join(check_row(item) for item in CHECKS)
 write('js/launch-checks.js', '// 由 tools/build-public.py 从清单 JSON 生成。\nwindow.QuestLaunchChecks = '+json.dumps(CHECKS,ensure_ascii=False,indent=2)+';\n')
 page(CHECKLIST,'上线清单','六项可操作、可打印的上线检查。',f'''<section class="reading"><p class="launch-mark">免费自查 · 发布前</p>
 <h1>上线清单</h1>
-<p class="intro">先用手机打开你的网址。逐项验证，确认通过再打勾，暂时无法核实的留空。</p>
+<p class="intro">先用手机打开你的网址。通过再打勾，遇到问题可标记并查看排查方法。</p>
 <p id="check-scope" class="summary-note">可打印这份清单。开启 JavaScript 后可在本机保存进度。</p>
-<p><a id="check-guide" href="@root/guides/check-launch/index.html">六项怎么查？</a>　<a data-scope href="@root/{CASE}">看计算器实测 →</a></p><p id="count" aria-live="polite"></p><progress aria-label="已通过的上线检查" id="progress" max="6" value="0"></progress><div id="tasks">{rows}</div><p id="next" role="status"></p><div class="actions"><button id="print" type="button">打印 / 保存 PDF</button><a id="check-back" href="@root/app.html#work">返回工作台</a></div><section id="archive-checks" hidden><h2>归档已有检查</h2><p id="archive-note" role="status"></p><div id="archive-controls"><label>归入项目 <select id="archive-site"></select></label> <button type="button" id="archive-do" disabled>确认归档</button></div></section><section class="support"><h2>有一项始终过不去？</h2>
+<p><a id="check-guide" href="@root/guides/check-launch/index.html">六项怎么查？</a>　<a data-scope href="@root/{CASE}">看计算器实测 →</a></p><p id="count" aria-live="polite"></p><progress aria-label="已通过或不适用的上线检查" id="progress" max="6" value="0"></progress><div id="tasks">{rows}</div><p id="next" role="status"></p><div class="actions"><button id="print" type="button">打印 / 保存 PDF</button><a id="check-back" href="@root/app.html#work">返回工作台</a></div><section id="archive-checks" hidden><h2>把检查记录保存到项目</h2><p id="archive-note" role="status"></p><div id="archive-controls"><label>归入项目 <select id="archive-site"></select></label> <button type="button" id="archive-do" disabled>确认归档</button></div>
+<details id="new-site"><summary>用已上线的网址创建项目</summary>
+<form id="archive-create"><label>站点名称<input name="name" required maxlength="80"></label>
+<label>已部署的完整网址<input name="url" type="url" required placeholder="https://example.org/tool/"></label>
+<button type="submit">创建并归档到该站</button></form></details><p id="archive-error" role="alert"></p></section><section class="support"><h2>有一项始终过不去？</h2>
 <p>记下出错的网址、设备和操作。对照样例，看看应该先修哪一步。</p>
 <a data-scope href="@root/{SERVICE}">查看人工诊断样例与价格 →</a></section></section>''',('save','data','progress','achievements','quest','stats','launch-checks'))
 contact = f'''<p>确认范围前请勿付款。复制下方提纲，填好后发送至业务邮箱：</p>
@@ -313,10 +321,11 @@ page(SERVICE, '工具小站上线诊断', '查看一页报告样例、试卖价�
 <p class="intro">网站能打开了，还差哪一步才能发给用户？我会沿着一位新访客的操作路径，找出最值得先改的问题。</p>
 <div class="actions"><a class="button" href="#sample">看一页报告样例 ↓</a><a data-scope href="@root/{CHECKLIST}">先做免费自查 →</a></div></div>
 <section class="review-ticket"><h2>单站检查 <strong class="price">¥199</strong></h2>
+{'' if REVIEW_EMAIL else '<p class="review-state">仅供预览 · 接单未开放</p>'}
 <p>试卖价 · 首页和一条核心操作路径</p>
 <p>一页报告，含截图、最多三项优先建议和验证步骤。确认范围、收齐资料并到账后，两个工作日内交付。</p>
 <a href="#inquiry">{'查看咨询方式' if REVIEW_EMAIL else '查看服务边界与咨询提纲'} ↓</a>
-{'' if REVIEW_EMAIL else '<p class="review-state">仅供预览 · 接单未开放</p>'}</section>
+</section>
 </div>
 <div class="reading">
 <section id="sample" class="report">

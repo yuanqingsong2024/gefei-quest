@@ -81,6 +81,11 @@
       add('页面', n.label, n.desc || '', n.hash, [n.id, HAY[n.id] || ''].join(' '), n.icon);
       (n.children || []).forEach(addNav);
     }
+    const scope = new URLSearchParams(location.search).get('site');
+    const suffix = scope === null ? '' : '?site=' + encodeURIComponent(scope);
+    add('页面', '关键词研究与对比', '对比候选词、保存到项目', 'toolbox/keyword-score/index.html' + suffix, '选词 评分', 'search');
+    add('页面', '上线清单', '核对上线检查，标记待修复项', 'toolbox/launch-checklist/index.html' + suffix, '免费自查 验收', 'checklist');
+    add('页面', 'SEO 标题与描述预览', '预览搜索摘要', 'toolbox/seo-preview/index.html' + suffix, '摘要 文案', 'search');
     Nv.SITE_NAV.forEach(addNav);
     if (Nv.START_PAGE) addNav(Nv.START_PAGE);
     add('页面', '历史补给', '历史卡片，可继续阅读和领取 XP。', '#weekly', '每周补给 周更 ship 知识卡', 'calendar');
@@ -161,6 +166,10 @@
         var a = e.target.closest('.sr-item'); if (a) { closeSearch(); }
       });
     }
+    global.QuestArchive.forSearch().then(() => {
+      resetIndex();
+      if (!m.hidden && inp2.value) renderResults(inp2.value);
+    });
     lastFocus = doc.activeElement;
     m.hidden = false; doc.body.classList.add('search-open');
     var inp2 = m.querySelector('#search-input'); inp2.value = prefill || ''; renderResults(inp2.value); inp2.focus();

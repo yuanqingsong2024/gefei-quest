@@ -24,7 +24,7 @@
         { id: 'guides', label: '手册与模板', icon: 'file-text', hash: '#guides', owns: ['guides', 'guide-*'],
           desc: '作战手册、单页模板和渠道笔记。' },
         { id: 'geo-seo', label: 'AEO / GEO / SEO', icon: 'search', hash: '#geo-seo', owns: ['geo-seo'],
-          desc: 'AEO / GEO / SEO 原则要点与每周两次公开资讯；每条附来源，不承诺流量或收益。' },
+          desc: 'AEO / GEO / SEO 原则要点与历史公开资讯；每条附来源，不承诺流量或收益。' },
         { id: 'lib', label: '资源库', icon: 'archive', hash: '#lib', owns: ['lib', 'lib-*'],
           desc: '免费工具、托管、渠道和同路人方法。' },
       ] },
@@ -36,7 +36,7 @@
         { id: 'war-keywords', label: '选词练习板', icon: 'tag', hash: '#war-keywords', owns: ['war-keywords'],
           desc: '给候选词打分，决定适不适合练手。' },
         { id: 'war-kit', label: '站一实操助手', icon: 'wand', hash: '#war-kit', owns: ['war-kit'],
-          desc: '填主词，生成可以上线的页面。' },
+          desc: '选工具、试用并下载静态网站。' },
         { id: 'me-sites', label: '我的站点台账', icon: 'ledger', hash: '#me-sites', owns: ['me-sites'],
           desc: '记下站名、域名和主词，按月记数据。' },
         { id: 'war-publish', label: '发布上线', icon: 'rocket', hash: '#war-publish', owns: ['war-publish'],
@@ -54,15 +54,15 @@
         { id: 'work-review', label: '每周复盘', icon: 'clipboard-check', hash: '#work-review', owns: ['work-review'],
           desc: '写下本周事实和下周 3 件事。' },
         { id: 'war-rank', label: '每日赚钱榜', icon: 'trophy', hash: '#war-rank', owns: ['war-rank', 'war-rank-xianyu', 'war-rank-ai-life'],
-          desc: '公开渠道整理成的每日榜，不保证收益。' },
+          desc: '按日期归档的公开渠道资料，不保证收益。' },
         { id: 'war-rank-agent', label: 'Agent 赚钱', icon: 'sparkle', hash: '#war-rank-agent', owns: ['war-rank-agent'],
-          desc: '怎么用 Agent 合法进账的每日方案，不保证收益。' },
+          desc: '历史 Agent 应用案例，按原日期保留。' },
         { id: 'war-rank-ai-wool', label: 'AI 羊毛', icon: 'tag', hash: '#war-rank-ai-wool', owns: ['war-rank-ai-wool'],
           desc: 'AI 订阅折扣、免费额度与 Token 福利，以官方为准。' },
         { id: 'war-rank-opc', label: 'OPC 一人公司', short: 'OPC', icon: 'build', hash: '#war-rank-opc', owns: ['war-rank-opc'],
-          desc: '一人公司政策摘要、可做业务与接活渠道；每周3次情报，不承诺收益。' },
+          desc: '一人公司政策摘要、可做业务与接活渠道；历史情报，不承诺收益。' },
         { id: 'war-tools', label: '工具发掘', icon: 'wrench', hash: '#war-tools', owns: ['war-tools'],
-          desc: '每天整理的 GitHub 项目向与生活向工具，不保证收益。' },
+          desc: '按日期整理的 GitHub 项目与生活工具。' },
         { id: 'pm', label: '平台变现', icon: 'wallet', hash: '#pm', owns: ['pm', 'pm-*'],
           desc: '各平台的门槛和分成，以官网为准。' },
       ] },
@@ -81,7 +81,7 @@
           desc: '这个网站最近改了什么。' },
       ] },
   ];
-  var SITEMAP = { id: 'sitemap', label: '资源目录', icon: 'sitemap', hash: '#sitemap', desc: '按任务查找练站资料、项目工具和选题参考。' };
+  var SITEMAP = { id: 'sitemap', label: '资源目录', icon: 'sitemap', hash: '#sitemap', desc: '常用工具和旧版资料。' };
   var DEV_SECTION = { id: 'dev', label: '开发者文档', icon: 'code', hash: '#dev', desc: '项目开发过程文档，供维护者查阅。' };
   /** 主线顺序。必须是 START_PAGE + SITE_NAV 从上到下的子序列。 */
   var FLOW_IDS = ['start', 'path', 'path-quests', 'war', 'war-keywords', 'war-kit', 'me-sites', 'war-publish', 'war-share', 'work', 'me-analytics', 'work-review', 'war-rank', 'pm'];
@@ -166,7 +166,7 @@
     ach: 'me', settings: 'me', resources: 'lib', 'war-s1': 'war', guide: 'guides', docs: 'guides',
     tools: 'lib-tools', hosting: 'lib-hosting', monetize: 'lib-monetize', paths: 'lib-paths',
     xianyu: 'lib-xianyu', tips: 'lib-tips', peers: 'lib-peers', 'lib-docs': 'guides', 'lib-all': 'lib', rank: 'war-rank', ai: 'me-ai', 'ai-settings': 'me-ai', stats: 'me-stats', 'me-changelog': 'changelog', updates: 'changelog', platforms: 'pm', accounts: 'me-accounts', 'account-center': 'me-accounts', publish: 'war-publish', share: 'war-share', dashboard: 'work', 'war-work': 'work', review: 'work-review', 'weekly-review': 'work-review', 'me-review': 'work-review', fupan: 'work-review', distribute: 'war-share', 'war-distribute': 'war-share', deploy: 'war-publish', analytics: 'me-analytics', import: 'me-analytics', 'data-import': 'me-analytics', workbench: 'me-accounts', monetize: 'pm', 'pm-all': 'pm', cn: 'pm-cn', intl: 'pm-global', overseas: 'pm-global', 'cn-short-drama': 'pm-cn-drama', 'guide-start': 'start', onboarding: 'start', newbie: 'start',
-    'home-progress': 'me', 'home-sections': 'start', 'home-tools': 'war', 'home-steps': 'start', 'home-res': 'pm', 'home-guides': 'guides',
+    'home-today': 'start', 'home-rank': 'war-rank', 'home-path': 'start', 'home-path-today': 'start', 'home-progress': 'me', 'home-sections': 'start', 'home-tools': 'war', 'home-steps': 'start', 'home-res': 'pm', 'home-guides': 'guides',
     learn: 'path', do: 'war', practice: 'war', earn: 'war-rank', money: 'war-rank', 'agent-money': 'war-rank-agent', 'war-agent': 'war-rank-agent', 'ai-wool': 'war-rank-ai-wool', 'war-ai-wool': 'war-rank-ai-wool', 'wool': 'war-rank-ai-wool', opc: 'war-rank-opc', 'github-finds': 'war-tools', 'tool-find': 'war-tools', 'tools-find': 'war-tools', 'war-rank-tools': 'war-tools', res: 'lib',
     aeo: 'geo-seo', seo: 'geo-seo', geo: 'geo-seo', 'aeo-geo': 'geo-seo', 'geo-aeo': 'geo-seo', 'aeo-geo-seo': 'geo-seo',
   };
@@ -586,13 +586,17 @@
     var groups = [];
     groups.push({ title: '入门指引', links: fresh([
       { href: '#home', label: '首页' },
-      { href: START_PAGE.hash, label: START_PAGE.label },
+      { href: START_PAGE.hash, label: '新手引导 · 练站路线与选题练习' },
       { href: 'overview.html', label: '练站教程' },
-      { href: 'toolbox/index.html', label: '建站工具中心' },
+      { href: 'toolbox/index.html', label: '建站工具中心', children: [
+        { href: 'toolbox/keyword-score/index.html', label: '关键词研究与对比' },
+        { href: 'toolbox/seo-preview/index.html', label: 'SEO 标题与描述预览' }
+      ] },
       { href: 'toolbox/launch-checklist/index.html', label: '上线清单' },
-      { href: 'cases/index.html', label: '自查案例集' },
-      { href: 'cases/discount-seo/index.html', label: 'SEO 标题与描述改写案例' },
-      { href: 'cases/stacked-discount-launch/index.html', label: '折扣计算器自查案例' },
+      { href: 'cases/index.html', label: '自查案例集', children: [
+        { href: 'cases/discount-seo/index.html', label: 'SEO 标题与描述改写案例' },
+        { href: 'cases/stacked-discount-launch/index.html', label: '折扣计算器自查案例' }
+      ] },
       { href: 'services/site-launch-review/index.html', label: '人工上线诊断与报告样例' },
     ]) });
     SITE_NAV.forEach(function (g) {
@@ -606,11 +610,13 @@
         work: [{href:'#me-sites',label:'编辑站点台账'}]
       };
       pages = pages.filter(p => !['path-quests','war','me-sites','me-accounts','me-ai'].includes(p.id));
-      groups.push({ title: ({ learn: '教程与参考', do: '建站工具', earn: '选题与机会', mine: '个人设置' })[g.id], links: fresh(pages.map(function (c) {
+      groups.push({ archive:g.id === 'earn', title: ({ learn: '教程与参考', do: '项目与旧版工具', earn: '历史选题与渠道', mine: '个人设置' })[g.id], links: fresh(pages.map(function (c) {
         return { href: c.hash, label: c.label, children: nested[c.id] || subsOf(c) };
       })) });
     });
-    groups.push({ title: '历史与维护', links: fresh([
+    groups.push({ title: '历史与维护', archive:true, links: fresh([
+      { href: '#dev', label: '开发者文档与测试记录' },
+      { href: 'daily.json', label: '历史数据 daily.json' },
       { href: WEEKLY_PAGE.hash, label: WEEKLY_PAGE.label },
       { href: 'https://github.com/yuanqingsong2024/gefei-quest', label: 'GitHub 仓库' },
     ]) });
@@ -624,10 +630,10 @@
       '<div class="foot-about"><div class="foot-brand"><img src="assets/icon-192.png" alt="" width="44" height="44" /><div><b>' + SITE_NAME + '</b><span>出海建站 · SEO · 练习营</span></div></div>' +
       '<p class="foot-desc"><b>关于本站</b>：用免费清单、建站教程和实测案例，发布你的第一个英文工具站。非官方学习项目。不承诺收益。进度只保存在你的浏览器里。</p></div>' +
       '<div class="foot-cols">' +
-      '<div><h4>使用帮助</h4>' + footA('#start', '新手引导') + footA('#sitemap', SITEMAP.label) +
+      '<div><h4>使用帮助</h4>' + footA('#start', '新手引导与练习') +
       '<button type="button" id="foot-tour" data-tour="replay">重播新手导览</button></div>' +
-      '<div><h4>关于项目</h4>' + footA('#dev', DEV_SECTION.label) + footA('#changelog', '更新日志') + '</div>' +
-      '</div><p class="foot-note">© 2026 ' + SITE_NAME + ' · 不承诺收益 · 数据以官方为准 · <span class="foot-ver"><span class="pill">' + V.v + '</span></span> · <a href="daily.json" target="_blank" rel="noopener">daily.json</a> <button type="button" class="btn btn-sm" data-pwa-install hidden>安装到桌面</button><span class="pwa-ios-hint" hidden>Safari 分享 → 添加到主屏幕</span></p></div>';
+      '<div><h4>关于项目</h4>' + footA('#sitemap', '资料与旧版工具') + footA('#changelog', '更新日志') + '</div>' +
+      '</div><p class="foot-note">© 2026 ' + SITE_NAME + ' · 不承诺收益 · 数据以官方为准 · <span class="foot-ver"><span class="pill">' + V.v + '</span></span> <button type="button" class="btn btn-sm" data-pwa-install hidden>安装到桌面</button><span class="pwa-ios-hint" hidden>Safari 分享 → 添加到主屏幕</span></p></div>';
   }
   function isReadingHref(href) {
     return /^#(?:geo-seo|sitemap|lib(?:-[\w-]+)?|guides|guide-[\w-]+|path-quests)$/.test(href);
@@ -661,10 +667,12 @@
         }).join('') + '</ul>' : '<p>未找到入口。试试“选词”“手册”或“复盘”。</p>';
       } else {
         html += '<div class="sitemap-grid">' + groups.map(function (g) {
-          return '<section><h2>' + esc(g.title) + '</h2><ul>' + g.links.map(li).join('') + '</ul></section>';
+          const links = '<ul>' + g.links.map(li).join('') + '</ul>';
+          return g.archive ? '<section><details><summary>' + esc(g.title) + '</summary>' + links + '</details></section>'
+            : '<section><h2>' + esc(g.title) + '</h2>' + links + '</section>';
         }).join('') + '</div>';
       }
-      root.innerHTML = '<div class="sitemap-page"><p class="sitemap-lead">按任务或入口名称查找；也可展开分类浏览。</p>' + html + '</div>';
+      root.innerHTML = '<div class="sitemap-page"><p class="sitemap-lead">按名称查找，也能搜到折叠的历史资料。</p>' + html + '</div>';
       F.bind(root, 'directory', draw);
     }
     draw();

@@ -234,6 +234,10 @@
       prompt = '这是今天「每日赚钱榜」上的一个方案，请客观点评并拆成今天能做的步骤。\n名称：' + it.name + '\n类型：' + it.type + '\n成本：' + it.cost + '\n难度：' + it.difficulty + '/5\n适合：' + it.fit + '\n理由：' + it.why + '\n已知步骤：' + (it.steps || []).join('；') + '\n风险：' + it.risk + '\n来源：' + srcLine + '\n请输出：\n## 一句话点评（适合谁、不适合谁）\n## 主要风险与合规注意\n## 今天 30–60 分钟的步骤（编号）\n## 一周后怎么判断要不要继续\n不要承诺收益。';
     } else {
       var kit = s.kit || {}; host = b.closest('.ai-kit'); title = 'AI 生成 title/描述';
+      if (global.QuestTools.toolFor(kit)) {
+        var page = global.QuestTools.gen(kit);
+        kit = {...kit, keyword:page.kw, intro:page.intro};
+      }
       if (!(kit.keyword || '').trim()) { host.insertAdjacentHTML('beforeend', '<div class="ai-out"><p class="ai-error">先在上面填写「主词 / 品牌名」，再让 AI 生成。</p></div>'); return; }
       prompt = '我要做一个英文单页小站，主词：「' + kit.keyword + '」，一句话介绍：「' + (kit.intro || '未填') + '」，域名：' + (kit.domain || '未填') + '。\n请生成 3 组英文 SEO 文案，每组包括：\n- title（必须包含主词，≤60 个字符，标出字符数）\n- meta description（120–160 个字符，标出字符数，自然包含主词，不夸大、不承诺）\n- H1\n再用中文说明各组的取舍，最后给出你推荐的一组。';
     }

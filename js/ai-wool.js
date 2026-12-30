@@ -9,7 +9,7 @@
     if (!T) return '';
     var art = 'rank-banner';
     return '<figure class="page-banner page-banner-wool" data-reveal><img data-art="' + art + '" src="' + T.art(art) + '" width="1280" height="720" loading="lazy" decoding="async" alt="' + T.artAlt(art) + '" />' +
-      '<figcaption><span class="page-banner-k">AI 订阅 / Token 羊毛</span><b>优惠以官方为准，先核对再开通</b><small>每天整理一次 · 可能随时失效 · 不承诺省钱结果</small></figcaption></figure>';
+      '<figcaption><span class="page-banner-k">AI 订阅 / Token 羊毛</span><b>优惠以官方为准，先核对再开通</b><small>历史资料 · 可能随时失效 · 不承诺省钱结果</small></figcaption></figure>';
   }
   function esc(s) {
     return String(s == null ? '' : s)
@@ -291,7 +291,7 @@
     if (!day || !day.items || !day.items.length) {
       root.innerHTML = pageBanner() + disclaimer() +
         '<div class="empty-illo">' + (global.QuestIcons ? global.QuestIcons.illo('list') : '') +
-        '<p><b>今天还没有 AI 羊毛条目</b><br>雷达推送后会自动出现。可先看每日赚钱榜或 Agent 进账方案。</p>' +
+        '<p><b>暂无 AI 羊毛条目</b><br>可先看每日赚钱榜或 Agent 进账方案。</p>' +
         '<p><a class="btn btn-primary btn-sm" href="#war-rank">打开每日赚钱榜</a> ' +
         '<a class="btn btn-sm" href="#war-rank-agent">打开 Agent 进账方案</a></p></div>';
       if (global.QuestNav) global.QuestNav.fixLinks(root);
@@ -318,7 +318,7 @@
         '</div>'
       : '';
     root.innerHTML = pageBanner() + disclaimer() +
-      '<p class="rank-intro" data-reveal>每天整理 AI 订阅折扣、免费额度、学生计划和 Token 福利。点卡片看领取步骤与官方来源；优惠可能随时失效，开通前核对绑卡与自动续费。</p>' +
+      '<p class="rank-intro" data-reveal>按日期整理 AI 订阅折扣、免费额度、学生计划和 Token 福利。点卡片看领取步骤与官方来源；优惠可能随时失效，开通前核对绑卡与自动续费。</p>' +
       '<section class="rank-bar">' + originBar +
       '<div class="chip-row rank-types" role="group" aria-label="按类型筛选">' +
       '<button type="button" class="chip' + (view.type === 'all' ? ' active' : '') + '" data-wooltype="all">全部 ' + day.items.length + '</button>' +

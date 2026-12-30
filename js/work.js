@@ -28,9 +28,13 @@
   function weekOf(state) { var ws = ymd(weekStart()); return state.reviews.filter(function (r) { return r.week === ws; })[0]; }
 
   function checkHref(s) { return 'toolbox/launch-checklist/index.html?site=' + encodeURIComponent(s.id); }
-  function checkCount(s) { return global.QuestLaunchChecks.filter(function (item) { return s.launchChecks && s.launchChecks[item.id]; }).length; }
+  function checkProgress(s) {
+    const summary = global.QuestBoard.launchSummary(s.launchChecks, s.checkExceptions);
+    return summary.passed + ' / ' + summary.total + ' 项通过' +
+      (summary.skipped ? ' · ' + summary.skipped + ' 项不适用' : '') +
+      (summary.issues ? ' · ' + summary.issues + ' 项待修复' : '');
+  }
 
-  /** 每站 6 步状态 + 下一步 */
   function siteSteps(state, s) {
     var h = hostOf(s.domain);
     var uniqueHost = h && state.sites.items.filter(x => hostOf(x.domain) === h).length === 1;
@@ -38,12 +42,14 @@
     var sh = s.distributions || [];
     var data = state.imports.some(function (x) { return x.siteId === s.id; }) || (s.logs || []).length > 0;
     var live = pub.length > 0 || ['已上线', '已收录', '有点击', '有收入'].indexOf(s.status) >= 0;
+    const checks = global.QuestBoard.launchSummary(s.launchChecks, s.checkExceptions);
     var rv = (s.weeklyNotes || []).find(r => r.week === ymd(weekStart()));
     return [
-      { id: 'keywords', action: '比较候选词', label: '选词', done: live || !!s.kw, href: QuestProjectTools.href(s.id, 'keywords'), todo: '给这个站定一个主词：在选词练习板里比较 3–5 个候选词，将最适合的设为本站主词。' },
-      { id: 'kit', action: '打开页面生成器', label: '建页', done: live || !!(s.kw && s.pageDraft?.intro?.trim()), href: QuestProjectTools.href(s.id, 'kit'), todo: '为这个站写一句英文介绍，选模板，预览并下载页面。' },
-      live ? { id: 'publish', action: '核对上线清单', label: '上线验收', done: checkCount(s) === global.QuestLaunchChecks.length, href: checkHref(s), todo: '逐项核对这个站点的公开页面、统计和收录设置。' } :
-      { id: 'publish', action: '记录上线地址', label: '发布', done: live, href: QuestProjectTools.href(s.id, 'publish'), todo: '部署这个站的页面，确认可以访问后，把实际网址记入项目。' },
+      { id: 'keywords', action: '比较候选词', label: '选词', done: live || !!s.kw, href: QuestProjectTools.href(s.id, 'keywords'), todo: '给这个站定一个主词：对比候选词，将最适合的设为本站主词。' },
+      { id: 'kit', action: '打开页面生成器', label: '建页', done: live || !!(s.kw && (global.QuestTools.toolFor(s.pageDraft) || s.pageDraft?.intro?.trim())), href: QuestProjectTools.href(s.id, 'kit'), todo: '选择可用工具或原版模板，预览并下载页面。' },
+      { id: 'publish', action: '记录上线地址', label: '发布', done: live, href: QuestProjectTools.href(s.id, 'publish'), todo: '部署页面，确认可以访问后，把实际网址记入项目。' },
+      { id: 'check', action: '核对上线清单', label: '上线验收', done: live && checks.complete, href: checkHref(s),
+        todo: checks.issues ? '优先修复 · ' + checks.next.t : '逐项核对公开页面、统计和收录设置。' },
       { id: 'share', action: '记一次实际分发', label: '分发', done: sh.length > 0, href: QuestProjectTools.href(s.id, 'share'), todo: '发布后记录渠道和帖子地址。只写文案或复制链接不算已分发。', n: sh.length },
       { id: 'analytics', action: '查看数据工具', label: '数据', done: data, href: QuestProjectTools.href(s.id, 'analytics'), todo: '查看本站已有数据，或把一个月的点击与曝光记录到台账。' },
       { id: 'review', action: '写本周复盘', label: '复盘', done: !!rv, href: QuestProjectTools.href(s.id, 'review'), todo: '记录这个站本周的变化，并定下周要验证的一件事。' },
@@ -123,10 +129,10 @@
       var st = steps.get(s), nx = st.find(function (x) { return !x.done; }), k = stats28(state, s);
       var paused = s.status === '暂停';
       return '<article class="wk-card glass" data-site="' + esc(s.id) + '">' + (selected === s.id ? '<strong class="wk-current">当前项目</strong>' : '') + '<header><h3>' + esc(s.name) + '</h3>' + (s.domain ? '<small>' + esc(s.domain) + '</small>' : '') + '<span class="pill">' + esc(s.status || '筹备') + '</span></header>' +
-        (paused ? '<p class="hint">已暂停，不安排下一步。</p>' : nx ? '<div class="wk-next"><b>下一步 · ' + esc(nx.label) + '</b><p>' + esc(nx.todo) + '</p><a class="btn btn-sm btn-primary" href="' + nx.href + '">' + esc(nx.action) + '</a></div>' : '<p class="wk-next ok"><b>本周 6 步都完成了</b>下周可继续验证复盘中记录的计划。</p>') +
+        (paused ? '<p class="hint">已暂停，不安排下一步。</p>' : nx ? '<div class="wk-next"><b>下一步 · ' + esc(nx.label) + '</b><p>' + esc(nx.todo) + '</p><a class="btn btn-sm btn-primary" href="' + nx.href + '">' + esc(nx.action) + '</a></div>' : '<p class="wk-next ok"><b>本周 7 步都完成了</b>下周可继续验证复盘中记录的计划。</p>') +
         '<div class="wk-track" aria-hidden="true">' + st.map(x => '<i class="' + (x.done ? 'done' : '') + '"></i>').join('') + '</div>' +
-        '<details class="wk-progress"><summary>查看进度 · 已完成 ' + st.filter(function (x) { return x.done; }).length + ' / 6 步</summary><ol class="wk-steps">' + st.map(function (x) { return '<li class="' + (x.done ? 'done' : !paused && x === nx ? 'next' : '') + '" data-step="' + x.id + '"><a href="' + x.href + '">' + (x.done ? '✓ ' : '') + esc(x.label) + '</a></li>'; }).join('') + '</ol></details>' +
-        (nx && nx.href === checkHref(s) && !paused ? '<small>已验收 ' + checkCount(s) + ' / ' + global.QuestLaunchChecks.length + ' 项</small>' : '<a class="wk-check-link" href="' + checkHref(s) + '">上线清单 · ' + checkCount(s) + ' / ' + global.QuestLaunchChecks.length + ' 项</a>') +
+        '<details class="wk-progress"><summary>查看进度 · 已完成 ' + st.filter(function (x) { return x.done; }).length + ' / 7 步</summary><ol class="wk-steps">' + st.map(function (x) { return '<li class="' + (x.done ? 'done' : !paused && x === nx ? 'next' : '') + '" data-step="' + x.id + '"><a href="' + x.href + '">' + (x.done ? '✓ ' : '') + esc(x.label) + '</a></li>'; }).join('') + '</ol></details>' +
+        (nx && nx.href === checkHref(s) && !paused ? '<small>' + checkProgress(s) + '</small>' : '<a class="wk-check-link" href="' + checkHref(s) + '">上线清单 · ' + checkProgress(s) + '</a>') +
         (k ? '<div class="wk-kpi"><span><b>' + fmt(k.clicks) + '</b>点击</span><span><b>' + fmt(k.imp) + '</b>曝光</span>' + (k.usd != null || k.cny != null ? '<span><b>' + incomeText(k) + '</b>收入</span>' : '') + (k.pct != null ? '<span class="' + (k.pct > 0 ? 'up' : k.pct < 0 ? 'down' : '') + '"><b>' + (k.pct > 0 ? '+' : '') + k.pct + '%</b>点击环比</span>' : '') + '<small>' + esc(k.label) + ' · ' + esc(k.src) + '</small></div>' : '') +
         '<div class="wk-card-links"><a href="' + QuestProjectTools.href(s.id,'analytics') + '">记录流量与收入</a>' +
         (s === activeSite ? '' : '<a href="app.html?site=' + encodeURIComponent(s.id) + '#work">查看本站概览 →</a>') + '</div></article>';

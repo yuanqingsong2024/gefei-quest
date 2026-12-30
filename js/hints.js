@@ -9,7 +9,7 @@
     work: { what: '按每个站点显示下一步。', go: '去登记站点', href: '#me-sites', goal: '看清每个站现在该做的那一步。' },
     'work-review': { what: '写本周做了什么和下周 3 件事。', go: '先登记一个站点', href: '#me-sites', goal: '写下本周事实和下周 3 件事。' },
     war: { what: '每个阶段一张 7 天清单。', go: '勾一项今天已经做完的', goal: '勾完这一站今天能做的一项。' },
-    'war-kit': { what: '用主词生成可以上线的页面。', go: '填写主词', focus: '#kit-keyword', goal: '生成一页能上线的页面。' },
+    'war-kit': { what: '生成可独立运行的英文工具站，或编辑原版起步模板。', go: '选择页面功能', focus: 'input[name="kit-template"]:checked', goal: '试用工具后，填写实际部署网址并下载。' },
     'war-keywords': { what: '给候选词打分，决定做不做。', go: '记一个候选词', focus: '#kw-kw', goal: '留下一个你打算做的候选词。' },
     'war-rank': { what: '整理公开渠道，不承诺收益。', go: '挑一条加入实操计划', goal: '挑 1 条加入实操计划，先试一周。' },
     'war-publish': { what: '把页面写进你的 GitHub 仓库。', go: '先填实操助手', href: '#war-kit', goal: '把页面写进你的仓库并上线。' },
@@ -116,8 +116,14 @@
     }
     if (key === 'war-kit') {
       var kit = s.kit || {};
+      var tool = global.QuestTools.toolFor(kit);
       var checks = kit.checks || {};
       var n = Object.keys(checks).filter(function (id) { return checks[id]; }).length;
+      if (tool) return [
+        { t: '选择工具', done:true },
+        { t: '填写部署网址并核对邮箱', done:!!global.QuestTools.gen(kit).base },
+        { t: '勾上线自查', done:n > 0 }
+      ];
       return [
         { t: '填写主词', done: !!String(kit.keyword || '').trim() },
         { t: '写一句话介绍', done: !!String(kit.intro || '').trim() },
@@ -233,7 +239,7 @@
     for (hi = 0; hi < oldNext.length; hi++) oldNext[hi].remove();
     var panel = panelFor(route);
     if (!panel || !route || QuestProjectTools.active(route.hash)) return;
-    var help = route.hash === 'work' && panel.querySelector('.wk-help');
+    var help = route.hash === 'war-kit' ? panel.querySelector('.kit-help') : route.hash === 'work' && panel.querySelector('.wk-help');
     var key = keyFor(route);
     if (key && !dismissed(key)) {
       var spec = HINTS[key];

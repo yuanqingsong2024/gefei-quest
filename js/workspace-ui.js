@@ -15,7 +15,7 @@
     'path-quests': ['prepare', '只勾选在线下已经完成的事项。', '#war', '#path'],
     war: ['build', '按天完成任务，遇到阻塞再翻当前站的手册。', '#war-kit', '#guides'],
     'war-keywords': ['build', '先留一个能用页面满足的词，再去生成首屏。', '#war-kit', '#guide-station-one-playbook'],
-    'war-kit': ['build', '让页面先跑起来，再逐项检查上线条件。', 'toolbox/launch-checklist/index.html', '#war-publish'],
+    'war-kit': ['build', '让页面先跑起来，再逐项检查上线条件。', 'toolbox/launch-checklist/index.html', 'guides/publish-static/index.html'],
     'me-sites': ['build', '把真实站点写进台账，后续数据才有归属。', '#me-analytics', '#work'],
     'war-publish': ['build', '上线后，用另一个设备检查公开网址。', 'toolbox/launch-checklist/index.html', '#war-share'],
     'war-share': ['build', '先挑一个渠道，发布后留下可追踪的记录。', '#me-analytics', '#work-review'],
@@ -43,6 +43,7 @@
   const publicLabels = {
     'toolbox/launch-checklist/index.html': '打开上线清单',
     'guides/index.html': '阅读公开教程',
+    'guides/publish-static/index.html': '查看部署教程',
     'index.html': '返回练站营首页',
   };
   function linkLabel(href, N) {

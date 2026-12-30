@@ -3,11 +3,17 @@
 ## 免费版发布
 
 默认运行 `python3 tools/build-public.py` 会更新 Pages 根目录页面和 sitemap.xml，不包含预约表单。部署前保留 main 上的最新日更数据。核对页面清单与生产地址，更新 sw.js 的数字版号，再运行 `GEFEI_BROWSER_CHANNEL=chrome python3 tools/check-public.py`。若要打包纯静态目录，使用 `python3 tools/build-release.py --out /private/tmp/gefei-new-release`（指定不存在的输出目录）。
-本机预约测试前可执行 `python3 tools/build-public.py --local-preview`，测试后务必重新运行默认构建。业务邮箱未配置时只开放免费自查，不提供收款。本站事件仅保存在浏览器本机。
+本机预约测试前可执行 `python3 tools/build-public.py --local-preview`，本机表单回归请设置 `GEFEI_LOCAL_PREVIEW=1`。测试后务必重新运行默认构建。业务邮箱未配置时只开放免费自查，不提供收款。本站事件仅保存在浏览器本机。
+
+Pages 部署完成后，在相同版本的工作区运行 `GEFEI_BROWSER_CHANNEL=chrome python3 tools/check-live.py`。它会用独立的浏览器存档检查[线上生成器](https://yuanqingsong2024.github.io/gefei-quest/app.html#war-kit)、静态与私有服务端导出、下载后的 JSON 工具和主要文件内容。遇到文件差异时，先核对 Pages 构建提交和最新的榜单数据，避免用旧快照覆盖日更。
+
+## 页面生成器稳定版
+
+生成器与项目建页共用配置检查。纯工具可以下载静态包。开启管理后台或自动验单后请用私有服务端 ZIP，按 README.txt 设置运行环境，在解压目录运行 `node --env-file=.env server.mjs --check`。通过后再启动服务并进行沙盒验收。检查不连接平台，不证明域名或商户已经可用。
 
 ## 新版网站本地预览
 
-双击根目录的 `index.html` 进入原版练站营首页，保留水墨纸、海岸青和像素暖沙；公开教程和上线清单总入口位于 `overview.html`。文件模式中的预约仅生成模拟回执；浏览器可能把不同文件的存档隔离。要验证清单和工作台共用进度，或体验预约入库，macOS 可双击 `本地预览.command`，也可在项目目录运行 `python3 tools/preview-local.py --open`。默认地址为 `http://127.0.0.1:8765/`；退出服务按 Ctrl+C。本地 SQLite 数据文件位于启动时打印的临时目录，只用示例资料测试。
+双击根目录的 `index.html` 进入新版练站营首页，保留水墨纸、海岸青和像素暖沙；公开教程和上线清单总入口位于 `overview.html`。文件模式中的预约仅生成模拟回执；浏览器可能把不同文件的存档隔离。要验证清单和工作台共用进度，或体验预约入库，macOS 可双击 `本地预览.command`，也可在项目目录运行 `python3 tools/preview-local.py --open`。默认地址为 `http://127.0.0.1:8765/`；退出服务按 Ctrl+C。本地 SQLite 数据文件位于启动时打印的临时目录，只用示例资料测试。
 
 首页和工作台在脚本加载完成前会提供静态首屏和公开版入口；若脚本被浏览器拦截，也能先打开教程和清单，无需清除历史存档。
 
@@ -52,7 +58,7 @@
 
 ## 首页枢纽
 
-打开 [`index.html`](./index.html) 进入原版练站营首页，仍串起地图 / 作战室五站 / 资源库（羊毛+闲鱼）/ Starter / 手册 / MASTER 与 Phase 文档。公开教程与清单的入口为 [`overview.html`](./overview.html)。
+打开 [`index.html`](./index.html) 进入新版练站营首页，仍串起地图 / 作战室五站 / 资源库（羊毛+闲鱼）/ Starter / 手册 / MASTER 与 Phase 文档。公开教程与清单的入口为 [`overview.html`](./overview.html)。
 
 ## 资源库
 

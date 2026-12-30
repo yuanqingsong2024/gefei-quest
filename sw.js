@@ -6,7 +6,7 @@
  * 图片和字体走缓存优先。只缓存同源 GET 且 status === 200 的响应。
  * 新版本 install 后自动 skipWaiting；页面在 controllerchange 时刷新一次。
  * 仍接受页面 postMessage {type:'SKIP_WAITING'}。 */
-const CACHE_VERSION = 107;
+const CACHE_VERSION = 137;
 const CACHE_NAME = 'gefei-quest-v' + CACHE_VERSION;
 
 const PRECACHE = [
@@ -47,7 +47,7 @@ const PRECACHE = [
   './css/workspace.css',
   './js/icons.js',
   './js/theme.js',
-  './js/nav.js?v=fa425774d984',
+  './js/nav.js?v=d4fd93fb2a7a',
   './js/workspace-ui.js',
   './js/save.js',
   './js/data.js',
@@ -59,7 +59,6 @@ const PRECACHE = [
   './js/settings.js',
   './js/sources.js',
   './js/resources.js',
-  './js/guides-data.js',
   './js/guides.js',
   './js/xianyu-card.js',
   './js/keyword-card.js',
@@ -67,11 +66,39 @@ const PRECACHE = [
   './js/gap-card.js',
   './js/intent-card.js',
   './js/xianyu-offer-card.js',
+  './js/qr-library.js',
+  './js/site-utilities.js',
+  './js/site-templates.js',
+  './js/site-server.js',
+  './js/site-admin.js',
+  './js/site-operations.js',
+  './js/site-sync.js',
+  './js/site-analytics.js',
+  './js/site-insights.js',
+  './js/site-tasks.js',
+  './js/site-planner.js',
+  './js/site-roi.js',
+  './js/site-costs.js',
+  './js/site-limits.js',
+  './js/site-trials.js',
+  './js/site-strategies.js',
+  './js/site-discovery.js',
+  './js/site-portfolio.js',
+  './js/site-growth.js',
+  './js/site-recovery.js',
+  './js/site-playbook.js',
+  './js/site-experiments.js',
+  './js/site-publishing.js',
+  './js/site-ai-seo.js',
+  './js/site-automation.js',
+  './js/site-reports.js',
+  './js/site-report-ai.js',
+  './js/site-delivery.js',
+  './js/site-offers.js',
+  './js/site-builder.js',
   './js/tools.js',
   './js/changelog.js',
   './js/stats.js',
-  './js/rank-data.js',
-  './js/collection-data.js',
   './js/list-finder.js',
   './js/rank.js',
   './js/agent-money-data.js',
@@ -166,6 +193,10 @@ const PRECACHE = [
   './assets/icons/pixel/book-open.webp',
   './assets/icons/pixel/tools.webp',
   './assets/icons/pixel/coin.webp',
+  // 核心页面和工具优先，保留旧资料的离线阅读与全文搜索。
+  './js/guides-data.js',
+  './js/rank-data.js',
+  './js/collection-data.js',
 ];
 
 self.addEventListener('install', (event) => {

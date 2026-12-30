@@ -1,0 +1,619 @@
+/* Each runtime is embedded verbatim in the exported index.html. Keep it self-contained. */
+(function (global) {
+  function wordCounter(root, $, used=()=>{}) {
+    const text = root.querySelector('textarea');
+    const words = Intl.Segmenter && new Intl.Segmenter('en', {granularity:'word'});
+    const chars = Intl.Segmenter && new Intl.Segmenter('en');
+    function update() {
+      used(false);
+      const value = text.value;
+      let count = 0, length = 0;
+      if (words) {
+        for (const part of words.segment(value)) if (part.isWordLike) count++;
+        for (const part of chars.segment(value)) length++;
+      } else {
+        count = (value.match(/[\p{L}\p{N}]+(?:['’][\p{L}\p{N}]+)*/gu) || []).length;
+        length = Array.from(value).length;
+      }
+      $('answer').textContent = count.toLocaleString('en-US');
+      $('chars').textContent = length.toLocaleString('en-US');
+      $('time').textContent = Math.ceil(count / 200) + ' min';
+    }
+    text.oninput = () => { update(); used(!!text.value.trim()); };
+    $('clear').onclick = () => { text.value = ''; update(); text.focus(); };
+    $('example').onclick = () => {
+      text.value = 'Short sentences make ideas clear. Try editing these words.';
+      update();
+      text.focus();
+    };
+    update();
+  }
+
+  function discount(root, $, used=()=>{}) {
+    const inputs = [...root.querySelectorAll('input')];
+    const price = $('answer'), saving = $('saving');
+    const rate = $('rate'), error = $('error');
+    const money = cents => (cents / 100).toLocaleString('en-US', {style:'currency', currency:'USD'});
+    function update() {
+      used(false);
+      const invalid = inputs.find(i => !i.validity.valid);
+      error.textContent = invalid ? 'Enter a price from $0 to $1,000,000 and discounts from 0 to 100. Use up to two decimal places.' : '';
+      if (invalid) { price.textContent = saving.textContent = rate.textContent = '—'; return; }
+      const [cents, first, second] = inputs.map(i => Math.round(Number(i.value) * 100));
+      // Apply each discount in basis points. Round the payable amount to cents at each step.
+      const apply = (amount, bps) => Math.round(amount * (10000 - bps) / 10000);
+      const final = apply(apply(cents, first), second);
+      price.textContent = money(final);
+      saving.textContent = money(cents - final);
+      rate.textContent = cents ? Number(((cents - final) * 100 / cents).toFixed(2)) + '%' : '—';
+    }
+    inputs.forEach(i => i.oninput = () => { update(); used(!error.textContent); });
+    $('reset').onclick = () => { inputs.forEach(i => i.value = i.defaultValue); update(); };
+    update();
+  }
+
+  function percentage(root, $, used=()=>{}) {
+    const mode = root.querySelector('select'), a = $('a'), b = $('b');
+    const modes = {
+      of:['Percentage (%)','Amount','Amount × percentage ÷ 100'],
+      share:['Part','Total','Part ÷ total × 100'],
+      change:['Starting value','Ending value','(End − start) ÷ start × 100']
+    };
+    function update() {
+      used(false);
+      const key = mode.value, [first, second, formula] = modes[key];
+      $('first').textContent = first;
+      $('second').textContent = second;
+      $('formula').textContent = formula;
+      const x = Number(a.value), y = Number(b.value);
+      const n = key === 'of' ? x * y / 100 : key === 'share' ? x / y * 100 : (y - x) / x * 100;
+      const error = !a.validity.valid || !b.validity.valid ? 'Enter both numbers.'
+        : key === 'share' && !y ? 'The total cannot be zero.'
+        : key === 'change' && x <= 0 ? 'Use a positive starting value.'
+        : !Number.isFinite(n) ? 'Try smaller numbers.' : '';
+      $('error').textContent = error;
+      const result = Math.abs(n) >= 1e10 || (n && Math.abs(n) < 0.0001) ? n.toExponential(4) : String(Number(n.toFixed(4)));
+      $('answer').textContent = error ? '—' : result + (key === 'of' ? '' : '%');
+    }
+    mode.onchange = a.oninput = b.oninput = () => { update(); used(!$('error').textContent); };
+    $('swap').onclick = () => { [a.value, b.value] = [b.value, a.value]; update(); };
+    update();
+  }
+
+  function countdown(root, $, used=()=>{}) {
+    const mins = $('minutes'), secs = $('seconds');
+    const start = $('start'), pause = $('pause');
+    const clock = $('answer'), status = $('status');
+    const title = document.title;
+    let remaining, deadline, interval;
+    function paint() {
+      const s = Math.ceil(remaining / 1000);
+      const pad = n => String(n).padStart(2, '0');
+      clock.textContent = pad(Math.floor(s / 60)) + ':' + pad(s % 60);
+      document.title = (interval ? clock.textContent + ' · ' : '') + title;
+    }
+    function stop() {
+      clearInterval(interval);
+      interval = null;
+      pause.disabled = true;
+      start.disabled = mins.disabled = secs.disabled = false;
+    }
+    function reset() {
+      stop();
+      remaining = (Number(mins.value) * 60 + Number(secs.value)) * 1000;
+      start.disabled = !mins.validity.valid || !secs.validity.valid || !remaining;
+      start.textContent = 'Start';
+      status.textContent = start.disabled ? 'Enter 00:01 to 99:59 in whole minutes and seconds.' : 'Ready';
+      if (start.disabled) remaining = 0;
+      paint();
+    }
+    function tick() {
+      remaining = Math.max(0, deadline - Date.now());
+      if (!remaining) {
+        stop();
+        status.textContent = 'Time’s up!';
+        start.textContent = 'Start again';
+      }
+      paint();
+      if (!remaining) document.title = 'Time’s up! · ' + title;
+    }
+    start.onclick = () => {
+      if (!remaining) reset();
+      if (start.disabled) return;
+      if (start.textContent !== 'Resume') used();
+      start.disabled = mins.disabled = secs.disabled = true;
+      pause.disabled = false;
+      status.textContent = 'Running';
+      deadline = Date.now() + remaining;
+      interval = setInterval(tick, 200);
+      tick();
+    };
+    pause.onclick = () => {
+      tick();
+      if (!remaining) return;
+      stop();
+      paint();
+      start.textContent = 'Resume';
+      status.textContent = 'Paused';
+    };
+    document.onvisibilitychange = () => { if (interval) tick(); };
+    $('reset').onclick = mins.oninput = secs.oninput = reset;
+    reset();
+  }
+
+  const templates = [
+    {
+      id:'words', name:'字数统计', desc:'字数、字符数和阅读时间', icon:'book', mark:'Aa', category:'Writing',
+      keyword:'Word Counter',
+      intro:'Count words and characters as you type or paste text. Estimate reading time for an article, essay or speech without uploading your draft.',
+      controls:`<label for="text">Your text</label><textarea id="text" rows="7" spellcheck="false" autocomplete="off" placeholder="Start typing or paste your draft…"></textarea>
+        <div class="actions"><button id="example">Try an example</button><button class="quiet" id="clear">Clear</button></div>`,
+      result:'Words', details:'<p>Characters <b id="chars"></b></p><p>Reading time <b id="time"></b></p>',
+      guide:'Paste a draft or select Try an example to replace the current text.\nEdit the draft to see the word count, character count and reading time update.\nCopy any edits you want to keep before selecting Clear.',
+      question:'How are words and reading time counted?',
+      answer:'The counter uses your browser’s word and character boundaries when available, with a simpler letter and number count on older browsers. Characters include spaces and line breaks. Reading time assumes 200 words per minute, rounded up.',
+      runtime:wordCounter
+    },
+    {
+      id:'discount', name:'叠加折扣', desc:'计算折后价、节省金额和总折扣', icon:'wrench', mark:'%', category:'Shopping',
+      keyword:'Stacked Discount Calculator',
+      intro:'Apply two discounts in sequence to see your final price, total savings and effective discount. Compare deals before you check out.',
+      controls:`<label>Original price ($)<input id="price" type="number" inputmode="decimal" min="0" max="1000000" step="0.01" value="100" required></label>
+        <div class="pair"><label>First discount (%)<input id="one" type="number" inputmode="decimal" min="0" max="100" step="0.01" value="20" required></label>
+        <label>Extra discount (%)<input id="two" type="number" inputmode="decimal" min="0" max="100" step="0.01" value="10"></label></div>
+        <button id="reset">Reset example</button>`,
+      result:'Final price', details:'<p>You save <b id="saving"></b></p><p>Effective discount <b id="rate"></b></p>',
+      guide:'Enter the original price in US dollars.\nEnter each discount in order. Leave the extra discount blank for a single sale.\nCompare the final price and total savings. Each price is rounded to cents, excluding tax and shipping.',
+      question:'Why do 20% and 10% give 28% off?',
+      answer:'The first discount takes $100 down to $80. The second saves 10% of $80, or $8. You pay $72 and save $28 in total.',
+      runtime:discount
+    },
+    {
+      id:'percent', name:'百分比计算', desc:'求百分数、占比和增减幅度', icon:'list', mark:'÷', category:'Math',
+      keyword:'Percentage Calculator',
+      intro:'Find a percentage of a number, calculate a part as a share of the total or compare two values to see the percentage increase or decrease.',
+      controls:`<label>Calculation<select id="mode"><option value="of">Percentage of a number</option><option value="share">Part as a percentage</option><option value="change">Percentage change</option></select></label>
+        <div class="pair"><label><span id="first"></span><input id="a" type="number" step="any" value="15" required></label>
+        <label><span id="second"></span><input id="b" type="number" step="any" value="200" required></label></div>
+        <button id="swap">Swap values</button>`,
+      result:'Result', details:'<p id="formula"></p>',
+      guide:'Choose a calculation. To find 15% of 200, select Percentage of a number.\nEnter 15 for the percentage and 200 for the amount. The result is 30.\nCheck the formula below the result. Use Swap values to reverse the inputs.',
+      question:'Which value goes first for percentage change?',
+      answer:'Start with the original positive value. A change from 80 to 100 is a 25% increase. Reversing the values gives a 20% decrease.',
+      runtime:percentage
+    },
+    {
+      id:'timer', name:'倒计时', desc:'自定义时长、暂停、继续和重置', icon:'compass', mark:'◷', category:'Time',
+      keyword:'Countdown Timer',
+      intro:'Set a countdown in minutes and seconds for a coffee break, study session or workout. Pause, resume and track the time left in your browser tab.',
+      controls:`<div class="pair"><label>Minutes<input id="minutes" type="number" inputmode="numeric" min="0" max="99" value="3" required></label>
+        <label>Seconds<input id="seconds" type="number" inputmode="numeric" min="0" max="59" value="0" required></label></div>
+        <div class="actions"><button id="start">Start</button><button class="quiet" id="pause" disabled>Pause</button><button class="quiet" id="reset">Reset</button></div>`,
+      result:'Time remaining', details:'<p role="status" id="status"></p>',
+      guide:'Set up to 99 minutes and 59 seconds and press Start.\nUse Pause and Resume to take a break without losing the time left.\nReset returns to your chosen duration. Editing a paused timer starts a new setup.',
+      question:'Will I hear an alarm?',
+      answer:'This is a silent timer. The page and tab title show when time is up. Keep the page open. Background tabs may update late, and reloading the page resets the timer.',
+      runtime:countdown
+    }
+  ];
+
+  const utilities = global.QuestSiteUtilities || [];
+  templates.push(...utilities);
+  const css = `
+    *{box-sizing:border-box}
+    body{margin:0;background:#f7f7f1;color:#173933;font:16px/1.55 system-ui,sans-serif;overflow-wrap:anywhere}
+    header,main,footer{width:min(960px,92%);margin:auto}
+    header,footer,nav,.actions,.brand,aside p{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+    header,footer,aside p{justify-content:space-between}
+    header,footer{padding:20px 0;font-size:.9rem}
+    header{border-bottom:1px solid #d3ded5}
+    footer{border-top:1px solid #d3ded5;margin-top:36px}
+    footer div{max-width:68ch}footer p{margin:6px 0 12px}footer h2{font-size:.95rem}
+    a{color:#14614e;text-underline-offset:.22em}
+    nav{gap:22px}
+    .brand{font-weight:750;font-size:1.05rem}
+    .brand span{display:grid;place-items:center;inline-size:40px;block-size:40px;border-radius:13px;background:#163f37;color:#dcf580;font-size:1.2rem}
+    h1,h2,p{margin:0}
+    h1{font:500 clamp(2.4rem,6vw,4.2rem)/1.07 Georgia,serif;letter-spacing:-.04em;margin:clamp(24px,5vw,54px) 0 14px}
+    main>p,section p,details p,footer{color:#48615a}
+    main>p{max-width:68ch;font-size:1.07rem}
+    article{margin:30px 0 38px;background:white;border-radius:24px;border:1px solid #dce5df;box-shadow:0 12px 28px #17393309;display:grid;grid-template-columns:1.3fr 1fr;padding:12px;gap:10px}
+    .controls,aside{display:flex;flex-direction:column;min-width:0;padding:clamp(14px,3vw,30px)}
+    .controls{gap:18px;justify-content:center;align-items:flex-start}
+    .pair{display:grid;width:100%;gap:14px;grid-template-columns:repeat(2,minmax(0,1fr))}
+    label{width:100%;font-weight:650;font-size:.93rem;display:flex;flex-direction:column;justify-content:space-between;gap:7px}
+    input,textarea,select,button{font:inherit;color:inherit;border:1px solid #a9beb7;border-radius:10px;background:#fcfdfb;padding:12px;font-size:1rem;min-width:0}
+    input,textarea,select{width:100%}
+    input{font-size:1.25rem;font-variant-numeric:tabular-nums}
+    textarea{resize:vertical;margin-top:-9px}
+    button,summary{cursor:pointer;font-weight:650}
+    button{background:#176452;color:white;padding:11px 18px;border-color:transparent}
+    .quiet{background:#eff5f0;color:#17483c}
+    button:disabled{opacity:.52;cursor:default}
+    button:enabled:hover{background:#123d33;color:#fff}
+    :focus-visible{outline:3px solid #d07431;outline-offset:2px}
+    aside{background:radial-gradient(ellipse at 100% 0,#286458,transparent 80%),#113c34;color:white;border-radius:16px;justify-content:center}
+    aside small{font-size:.8rem;text-transform:uppercase;letter-spacing:.12em;font-weight:700}
+    .answer{font:600 clamp(2.2rem,5vw,3.8rem)/1.18 system-ui;letter-spacing:-.035em;font-variant-numeric:tabular-nums;color:#defb89;margin:10px 0 22px}
+    aside p{padding:12px 0;border-top:1px solid #ffffff45}
+    .error{color:#9b3023}
+    .error:empty,[hidden],[id$="stats"]:empty{display:none}
+    .utility{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)}
+    .utility .answer{font-size:clamp(1.4rem,3vw,2rem);letter-spacing:-.02em}
+    .utility aside{gap:12px}
+    .utility aside .answer{margin:0 0 5px}
+    .utility input{font-size:1rem}
+    .utility input[type=file]{padding:10px;overflow:hidden}
+    .utility input[type=range]{accent-color:#14614e;padding:0}
+    .utility .controls small{margin-top:-12px;color:#48615a}
+    .utility textarea{font:1rem/1.5 ui-monospace,monospace;margin:0}
+    .utility [id$="output"]{color:#effff9;background:#123831;border-color:#63988b}
+    .utility canvas,.utility img{width:100%;max-width:300px;max-height:300px;object-fit:contain;align-self:center;border-radius:6px}
+    .utility canvas{image-rendering:pixelated}
+    .utility .save{color:#143b32;background:#defb89;font-weight:700;text-align:center;text-decoration:none;border-radius:10px;padding:12px}
+    .utility .save:hover{background:#fff}
+    .utility aside p{padding:10px 0 0}
+    @media(max-width:720px){article.utility{grid-template-columns:100%}.utility [id$="output"]{height:12rem}}
+    section{display:grid;grid-template-columns:1fr 1fr;gap:36px}
+    h2,summary{font-size:1.1rem}
+    section p,details p{margin-top:8px}
+    @media(max-width:720px){article,section{grid-template-columns:100%;gap:16px}header{padding:14px 0}article{margin:20px 0 26px}aside{padding:22px}textarea{height:8rem}.answer{margin:4px 0 12px}aside p{padding:7px 0}.actions{gap:6px}button{padding:11px 12px}}
+  `;
+
+  const collectionCSS = `
+    [hidden]{display:none!important}
+    .brand{color:inherit;text-decoration:none;max-width:100%;flex-wrap:nowrap}
+    .brand img{display:block;width:44px;height:44px;object-fit:contain}
+    .brand span{flex-shrink:0}
+    .gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,265px),1fr));gap:16px;margin:32px 0 40px}
+    .tile{display:flex;flex-direction:column;align-items:flex-start;padding:24px;background:#fff;color:inherit;border:1px solid #dce5df;border-radius:18px;text-decoration:none;box-shadow:0 8px 18px #17393306}
+    .tile:hover{border-color:var(--accent);box-shadow:0 6px 24px #17393317}
+    .tile-top{display:flex;align-items:center;justify-content:space-between;width:100%;color:var(--action);font-size:1.4rem}
+    .tile-top b{display:grid;place-items:center;width:48px;height:48px;background:var(--tint);border-radius:14px}
+    .tile strong{font-size:1.17rem;line-height:1.28;letter-spacing:-.02em;margin:20px 0 8px}
+    .tile small,.intro{font-size:.96rem;color:var(--muted)}
+    .intro{max-width:68ch;font-size:1.07rem}
+    .tool-switch{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:24px}
+    .tool-switch select{width:min(100%,280px)}
+    .tool-heading{font:500 clamp(2.1rem,5.6vw,3.5rem)/1.1 Georgia,serif;letter-spacing:-.035em;margin:28px 0 12px}
+    [tabindex="-1"]:focus{outline:0}
+    .tool-switch a{font-weight:650}
+    .tool-switch.breadcrumb{justify-content:flex-start;font-size:.92rem;color:var(--muted)}
+    .instructions:only-child{grid-column:1/-1;max-width:72ch}
+    .instructions ol{padding-left:1.5em;margin:8px 0;color:var(--muted)}
+    .instructions li+li{margin-top:8px}
+    .instructions li::marker{color:var(--action);font-weight:bold}
+    .faq h2{margin-bottom:8px}
+    .faq details+details{border-top:1px solid #d3ded5;margin-top:12px;padding-top:12px}
+    .faq summary{font-size:1rem;color:var(--action)}
+    .faq p{white-space:pre-line}
+    .related{display:flex;flex-wrap:wrap;align-items:center;margin-top:32px;border-top:1px solid #d3ded5;padding-top:22px;gap:10px;font-size:.95rem}
+    .related h2{margin-right:10px}
+    .related a{padding:8px 14px;background:var(--tint);border-radius:12px;font-weight:600}
+    .related a:hover{background:white}
+    @media(max-width:720px){.gallery{gap:12px;margin:22px 0}.tile{padding:18px}.tile strong{margin-top:12px}nav{gap:14px}.tool-switch select{width:100%}}
+  `;
+
+  // Use a dark variant for text and buttons even when the chosen swatch is very light.
+  function theme(color) {
+    const rgb = color.slice(1).match(/../g).map(part => parseInt(part,16));
+    const blend = (target,ratio) => 'rgb(' + rgb.map(c => Math.round(c*(1-ratio) + target*ratio)).join(',') + ')';
+    const darken = Math.min(1, 108 / Math.max(...rgb,1));
+    const action = blend(0,1-darken);
+    const bg = blend(255,.965);
+    return `:root{--accent:${color};--action:${action};--tint:${blend(255,.89)};--muted:${blend(52,.84)}}
+      body{color:${blend(26,.82)};background:${bg}}
+      .brand span,button,button:enabled:hover{background:var(--action);color:white}
+      .brand span{box-shadow:inset 0 -4px var(--accent)}
+      .quiet{color:var(--action);background:var(--tint)}
+      a{color:var(--action)}
+      button:enabled:hover{filter:brightness(.83)}
+      main>p,section p,details p,footer,.utility .controls small{color:var(--muted)}
+      aside{background:linear-gradient(145deg,var(--action),${blend(18,.84)})}
+      .answer{color:${blend(255,.8)}}
+      .utility .save{background:var(--tint);color:var(--action)}
+      .utility #output,.utility [id$="-output"]{background:#0003;border-color:#ffffff7a}
+      input[type=range],.utility input[type=range]{accent-color:var(--action)}
+      header{border-top:4px solid var(--accent)}
+      :focus-visible{outline-color:var(--action)}aside :focus-visible{outline-color:white}`;
+  }
+
+  const offerCSS = `
+    .offers{display:grid;gap:12px;margin:28px 0;grid-template-columns:repeat(auto-fit,minmax(min(100%,350px),1fr))}
+    .offer{display:flex;align-items:center;gap:18px;flex-wrap:wrap;padding:20px;border:1px solid #d3ded5;
+      border-radius:16px;background:white;text-decoration:none;color:inherit;min-width:0}
+    .offer:hover{border-color:var(--accent)}
+    .offer:hover .offer-action{text-decoration:underline}
+    .offer-copy{display:grid;gap:4px;flex:1 1 200px;min-width:0}
+    .offer-copy strong{font-size:1.1rem;line-height:1.3}
+    .offer small,.offer-copy>span{color:var(--muted)}
+    .offer-copy .offer-type{font-size:.78rem;font-weight:700;color:var(--action);letter-spacing:.04em;text-transform:uppercase}
+    .offer img{display:block;width:min(100%,150px);max-height:100px;object-fit:contain;border-radius:8px}
+    .offer-action{font-weight:650;color:var(--action);background:var(--tint);padding:10px 14px;border-radius:10px}
+    .offer[data-kind="ad"]{grid-column:1/-1}
+    @media(max-width:520px){.offer{padding:16px;gap:12px}.offer img{width:100%;max-height:140px}}
+  `;
+
+  function matchesPage(scope,id) {
+    return scope === 'all' || scope === id || (id !== 'home' && scope === 'tools');
+  }
+
+  function placements(offers,id,esc) {
+    const slots = {top:[],middle:[],bottom:[]};
+    for (const o of offers) {
+      if (!matchesPage(o.scope,id)) continue;
+      const commercial = o.kind === 'ad' || o.kind === 'affiliate';
+      const link = `<a class="offer" data-kind="${o.kind}" href="${esc(o.url)}" target="_blank" rel="${commercial ? 'sponsored nofollow ' : ''}noopener noreferrer">
+        ${o.image ? '<img src="'+o.image+'" alt="">' : ''}
+        <span class="offer-copy"><small class="offer-type">${o.label}</small>
+          <strong>${esc(o.title)}${(o.kind === 'service' || o.checkout) && o.price.trim() ? ' · '+esc(o.price) : ''}</strong>
+          ${o.description.trim() ? '<span>'+esc(o.description)+'</span>' : ''}
+          ${o.auto ? '<small>'+(o.membership ? 'Renews every '+o.interval+' until canceled. Cancel in My purchases.' : 'One-time payment · Access your purchase after payment.')+(o.emailDelivery ? ' Delivery by email.' : '')+'</small>' : o.checkout ? '<small>Confirm the total and currency at checkout.</small>' : ''}
+          ${o.kind === 'affiliate' ? '<small>We may earn a commission if you buy through this link.</small>' : ''}
+        </span>
+        <span class="offer-action">${esc(o.action)} <span aria-hidden="true">↗</span></span>
+      </a>`;
+      slots[o.position].push(o.managed ? '<!--item:'+o.key+'-->'+link+'<!--/item-->' : link);
+    }
+    return position => slots[position].length ? '<div class="offers" data-position="'+position+'">'+slots[position].join('')+'</div>' : '';
+  }
+
+  // Shared by the static generator and the private server, so previews and published markup stay in sync.
+  function pageBlocks(esc) {
+    function help({steps,faq}) {
+      const guide = steps.length === 1 ? '<p>'+esc(steps[0])+'</p>' :
+      '<ol>'+steps.map(step => '<li>'+esc(step)+'</li>').join('')+'</ol>';
+      const questions = faq.map(({question,answer},i) =>
+      `<details${i ? '' : ' open'}><summary>${esc(question)}</summary><p>${esc(answer)}</p></details>`).join('');
+      return `<div class="instructions"><h2>How to use</h2>${guide}</div>
+    ${questions ? '<div class="faq"><h2>Frequently asked questions</h2>'+questions+'</div>' : ''}`;
+    }
+    function meta(doc) {
+      const title=esc(doc.title),desc=esc(doc.desc);
+      return `<title>${title}</title>
+<meta name="description" content="${desc}">
+<meta property="og:type" content="website">
+<meta property="og:title" content="${title}">
+<meta property="og:description" content="${desc}">`;
+    }
+    function schema({desc:description,faq},h1,url,child) {
+      const graph = [{'@type':'WebApplication',name:h1,description:description,url:url,
+        applicationCategory:'UtilitiesApplication',operatingSystem:'Any',isAccessibleForFree:true}];
+      if (child) graph.push({'@type':'BreadcrumbList',itemListElement:[
+        {'@type':'ListItem',position:1,name:'All tools',item:new URL('../',url).href},
+        {'@type':'ListItem',position:2,name:h1,item:url}
+      ]});
+      if (faq.length) graph.push({'@type':'FAQPage',mainEntity:faq.map(({question,answer}) =>
+        ({'@type':'Question',name:question,acceptedAnswer:{'@type':'Answer',text:answer}}))});
+      const json = JSON.stringify({'@context':'https://schema.org','@graph':graph}).replace(/</g,'\\u003c');
+      return '<script type="application/ld+json">'+json+'</script>';
+    }
+    return {help,meta,schema};
+  }
+
+  const editable=(enabled,key,html)=>enabled?'<!--seo:'+key+'-->'+html+'<!--/seo-->':html;
+  function toolHTML({tool:t,content}, prefix, esc, offers, publishing) {
+    const slot = placements(offers,t.id,esc);
+    const {related} = content;
+    const links = related.map(({label,href}) => '<a href="'+esc(href)+'">'+esc(label)+'</a>').join('');
+    const scope = markup => markup.replace(/\b(id|for)="([^"]+)"/g, (_,attr,id) => attr+'="'+prefix+id+'"');
+    return `${slot('top')}<article id="${prefix}widget" class="${utilities.includes(t) ? 'utility' : ''}" aria-label="${t.keyword}">
+      <div class="controls">${scope(t.controls)}<p role="alert" class="error" id="${prefix}error"></p></div>
+      <aside${t.id === 'timer' ? '' : ' aria-live="polite"'}><small>${t.result}</small><div class="answer" id="${prefix}answer"${t.id === 'timer' ? ' role="timer"' : ''}>—</div>${scope(t.details)}</aside>
+    </article>${slot('middle')}
+    <section id="${prefix}help">${editable(publishing,t.id,pageBlocks(esc).help(content))}</section>
+    ${links ? '<section class="related"><h2>Related tools</h2>'+links+'</section>' : ''}${slot('bottom')}`;
+  }
+
+  function runtime(t, prefix) {
+    const onUse='typeof trackTool==="function" ? trackTool("'+t.id+'") : undefined';
+    const qr = t.id === 'qr' ? ', (' + global.QuestQrLibrary.toString() + ')()' : '';
+    return '(' + t.runtime.toString() + ')(document.getElementById("' + prefix + 'widget"), id => document.getElementById("' + prefix + '" + id), ' + onUse + qr + ');';
+  }
+
+  // This function is exported with the toolbox. Keep panels mounted so edits, downloads
+  // and a running timer survive trips through the directory and browser history.
+  function navigate() {
+    const home = document.getElementById('tools');
+    const panels = [...document.querySelectorAll('[data-panel]')];
+    const bar = document.querySelector('.tool-switch');
+    const picker = bar.querySelector('select');
+    const preview = location.protocol === 'about:';
+    function show(hash, focus) {
+      const active = panels.find(p => '#' + p.id === hash);
+      home.hidden = !!active;
+      bar.hidden = !active;
+      for (const panel of panels) panel.hidden = panel !== active;
+      if (active) picker.value = hash;
+      for (const link of document.querySelectorAll('nav [data-help]')) {
+        link.setAttribute('href',active ? '#' + active.dataset.panel + '-help' : '#help');
+      }
+      if (focus) {
+        (active || home).querySelector('[tabindex]').focus({preventScroll:true});
+        window.scrollTo(0,0);
+      }
+    }
+    function visit(hash) {
+      if (preview || hash === location.hash) show(hash,true);
+      else location.hash = hash;
+    }
+    picker.onchange = () => visit(picker.value);
+    document.addEventListener('click',e => {
+      const a = e.target.closest('a[href^="#"]');
+      if (!a || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button) return;
+      const hash = a.getAttribute('href');
+      if (hash.startsWith('#tool-') || hash === '#tools') {
+        e.preventDefault();
+        visit(hash);
+      } else if (preview) {
+        e.preventDefault();
+        document.getElementById(hash.slice(1))?.scrollIntoView();
+      }
+    });
+    function route(focus) {
+      const hash = location.hash;
+      if (!hash || hash === '#tools' || hash.startsWith('#tool-')) show(hash,focus);
+      else if (hash.endsWith('-help') || hash === '#help') {
+        show('#tool-' + hash.slice(1,-5),false);
+        document.getElementById(hash.slice(1))?.scrollIntoView();
+      }
+    }
+    window.addEventListener('hashchange',() => route(true));
+    route(false);
+  }
+
+  // HTTP hosts serve directory indexes. A ZIP opened via file: needs explicit filenames.
+  function directoryLinks() {
+    const local = location.protocol === 'file:';
+    for (const link of document.querySelectorAll('a[href$="/"]')) {
+      const href = link.getAttribute('href');
+      if (local && !href.includes(':')) link.setAttribute('href',href+'index.html');
+    }
+    // Retain old bookmarks when upgrading a single-page toolbox at the same address.
+    function followBookmark() {
+      if (!location.hash.startsWith('#tool-')) return;
+      const tile = [...document.querySelectorAll('[data-legacy]')].find(a => a.dataset.legacy === location.hash);
+      if (tile) location.replace(tile.href);
+    }
+    if (location.protocol !== 'about:') {
+      followBookmark();
+      window.addEventListener('hashchange',followBookmark);
+    }
+  }
+
+  function directory(items,esc,heading,paged,offers,publishing) {
+    const slot = placements(offers,'home',esc);
+    const summaries = {
+      words:'Count words, characters and reading time.',
+      discount:'See your final price after two discounts.',
+      percent:'Calculate a share or percentage change.',
+      timer:'Set a countdown with pause and resume.',
+      compress:'Reduce file size and adjust image quality.',
+      convert:'Convert between JPEG, PNG and WebP.',
+      json:'Validate, format or minify JSON.',
+      qr:'Turn text or a link into a scannable PNG.',
+      timestamp:'Convert Unix time to a date and back.'
+    };
+    const cards = items.map(({tool:t,label,seo}) => `<a class="tile" href="${paged ? seo.path : '#tool-'+t.id}"${paged ? ' data-legacy="#tool-'+t.id+'"' : ''}>
+      <span class="tile-top" aria-hidden="true"><b>${t.mark}</b>↗</span>
+      <strong>${esc(label)}</strong><small>${summaries[t.id] || t.intro}</small></a>`).join('');
+    const gallery = `${heading}${slot('top')}<div class="gallery">${cards}</div>${slot('middle')}`;
+    if (paged) return `<div id="tools">${gallery}
+      <section id="help"><div><h2>How to use</h2><p>Select a tool to open its own page. Follow the instructions below the tool to get started.</p></div>
+      <div><h2>Save a shortcut</h2><p>Bookmark the tool page to open it directly. Save your work before leaving the page.</p></div></section>${slot('bottom')}</div>`;
+    const options = items.map(({tool,label}) => '<option value="#tool-' + tool.id + '">' + esc(label) + '</option>').join('');
+    const panels = items.map(item => {
+      const {tool:t,label} = item;
+      return `<div id="tool-${t.id}" data-panel="${t.id}" hidden>
+        <h2 class="tool-heading" tabindex="-1">${esc(label)}</h2><p class="intro">${t.intro}</p>
+        ${toolHTML(item,t.id+'-',esc,offers,publishing)}</div>`;
+    }).join('');
+    return `<div id="tools">${gallery}
+      <section id="help"><div><h2>How to use</h2><p>Choose a tool above. Use the tool menu to switch without clearing your work.</p></div>
+      <div><h2>Keep a shortcut</h2><p>Bookmark a tool to open it directly. Only the tool name is included in the link, never your inputs.</p></div></section>
+      ${slot('bottom')}</div><div class="tool-switch" hidden><a href="#tools">← All tools</a><select aria-label="Switch tools">${options}</select></div>${panels}`;
+  }
+
+  // Never request ads from the editor, a local file, or a copy on another origin.
+  function loadAutoAds() {
+    if (window.top !== window || location.protocol !== 'https:') return;
+    const page = document.querySelector('link[rel="canonical"]');
+    if (!page) return;
+    const expected = new URL(page.href);
+    const directory = path => path.replace(/\/(index\.html)?$/, '');
+    if (expected.origin !== location.origin || directory(expected.pathname) !== directory(location.pathname)) return;
+    const client = document.querySelector('meta[name="google-adsense-account"]').content;
+    const script = document.createElement('script');
+    script.async = true;
+    script.crossOrigin = 'anonymous';
+    script.src = 'https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=' + client;
+    document.head.append(script);
+  }
+  const adsPrivacy = `<p>Google and other third-party vendors may use cookies to serve ads based on prior visits to this and other sites.
+    Google and its partners may personalize ads using these cookies. See <a href="https://policies.google.com/technologies/partner-sites" rel="noopener noreferrer">how Google uses data</a>
+    and <a href="https://www.google.com/settings/ads" rel="noopener noreferrer">manage personalized ads</a>.</p>`;
+
+  function page(t, g, esc, current = null) {
+    const blocks=pageBlocks(esc);
+    const {brand,logo,color,links,items,multi,paged} = g.design;
+    const {published,adsense} = g.design.offers;
+    const admin=g.base && g.design.offers.admin;
+    const publishing=admin?.publishing && (!paged || current);
+    const schema=g.base && (!multi || current)?blocks.schema({desc:g.desc,faq:(current||items[0]).content.faq},g.h1,g.base,!!current):'';
+    const {measurement,verification}=g.design.analytics;
+    const tracking=!!g.base && (measurement || admin?.conversion);
+    const verifyTag=g.base && verification && !current?'<meta name="google-site-verification" content="'+esc(verification)+'">':'';
+    const disclosure=(measurement?'Google Analytics collects page views and successful tool uses using cookies. ':'')+
+      (admin?.conversion?'We use a 30-minute visit cookie to count visits that lead to a verified purchase. ':'')+
+      (admin?.conversion && admin.insights?'We link the first tool used successfully to later orders during this visit. ':'')+
+      'Tool input and results are excluded. You can change your choice in Privacy.';
+    const choices=tracking?`<aside id="analytics-choice" hidden aria-label="Optional analytics" style="max-width:900px;margin:1rem auto;padding:1rem;background:white;color:#163330;border:1px solid #cadad8;border-radius:12px">
+      <strong>Allow optional analytics?</strong><p>${disclosure}</p>
+      <button type="button" data-allow>Allow analytics</button> <button type="button" data-decline>Decline</button></aside>`:'';
+    const store = current ? '../_store/' : '_store/';
+    const offers = published.filter(o => (g.base || !o.checkout) && (!paged || matchesPage(o.scope,current?.tool.id || 'home')))
+      .map(o => o.auto ? {...o,url:store+'product/'+o.key,managed:admin?.products} : o);
+    const delivery = g.base && g.design.offers.server;
+    const client = g.base && adsense.client;
+    const autoAds = client && !adsense.verifyOnly;
+    const adTags = client ? '<meta name="google-adsense-account" content="'+esc(client)+'">\n' +
+      (autoAds ? '<script>('+loadAutoAds.toString()+')();</script>\n' : '') : '';
+    const privacy = delivery && !autoAds ? 'The tools process your inputs in this browser.' : autoAds ? 'The tools process your inputs in this browser. This page also loads Google advertising scripts.'
+      : 'Inputs stay in this tab. This site does not save or upload them.';
+    const home = current ? '../' : multi ? '#tools' : '#top';
+    const path = item => (current ? '../' : '') + item.seo.path;
+    function target(href) {
+      if (!paged || !href.startsWith('#tool-')) return href;
+      return path(items.find(item => '#tool-'+item.tool.id === href));
+    }
+    const name = brand.trim() || (multi ? g.siteName || g.h1 : t.category);
+    const mark = logo ? '<img alt="" src="' + logo + '">' :
+      '<span aria-hidden="true">' + esc(brand.trim() ? Array.from(name)[0] : t.mark) + '</span>';
+    const menu = links.filter(l => l.valid).map(l =>
+      '<a href="' + esc(target(l.href)) + '"' + (l.href === '#help' ? ' data-help' : '') + (l.href.startsWith('#') ? '' : ' target="_blank" rel="noopener noreferrer"') + '>' + esc(l.label) + '</a>').join('');
+    const heading = `<h1 tabindex="-1">${esc(g.h1)}</h1><p class="intro">${editable(publishing,'intro',esc(g.intro))}</p>`;
+    let body, scripts;
+    if (current) {
+      body = `<nav class="tool-switch breadcrumb" aria-label="Breadcrumb"><a href="../">All tools</a>
+        <span aria-hidden="true">/</span><span aria-current="page">${esc(g.h1)}</span></nav>${heading}${toolHTML(current,'',esc,offers,publishing)}`;
+      scripts = runtime(t,'');
+    } else if (multi) {
+      body = directory(items,esc,heading,paged,offers,publishing);
+      scripts = paged ? '' : items.map(({tool}) => runtime(tool,tool.id+'-')).join('\n') + '\n(' + navigate.toString() + ')();';
+    } else {
+      body = heading + toolHTML(items[0],'',esc,offers,publishing);
+      scripts = runtime(t,'');
+    }
+    if (paged) scripts = '(' + directoryLinks.toString() + ')();\n' + scripts;
+    if (tracking) {
+      const scope=new URL(current?'../':'./',g.base).pathname;
+      const args=[measurement,admin?.conversion?scope+'_store/visit':'',scope,!!(admin?.conversion && admin.insights)].map(x=>JSON.stringify(x).replace(/</g,'\\u003c')).join(',');
+      scripts='const trackTool=('+global.QuestSiteTracking.toString()+')('+args+');\n'+scripts;
+    }
+    return `<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+${editable(publishing,'meta',blocks.meta(g))}
+<meta name="theme-color" content="${color}">
+${logo ? '<link rel="icon" type="image/png" href="' + logo + '">' : ''}
+${g.base ? '<link rel="canonical" href="' + esc(g.base) + '">\n<meta property="og:url" content="' + esc(g.base) + '">' : '<meta name="robots" content="noindex">'}
+${verifyTag}${adTags}${editable(publishing && schema,'schema',schema)}
+<style>${css}${collectionCSS}${theme(color)}${offers.length ? offerCSS : ''}</style>
+</head>
+<body id="top">
+<header><a class="brand" href="${home}">${mark}${esc(name)}</a><nav>${menu}${admin?.products && published.some(o=>o.auto) ? '<a href="'+store+'catalog" rel="nofollow">Shop</a>' : ''}${admin?.accounts ? '<a href="'+store+'account" rel="nofollow">My account</a>' : ''}${delivery && published.some(o=>o.auto) ? '<a href="'+store+'purchases" rel="nofollow">My purchases</a>' : ''}</nav></header>
+${choices}<main>
+<noscript>Enable JavaScript to use these tools. All calculations run on your device.</noscript>
+${body}
+</main>
+<footer><div><h2 id="about">About</h2><p>${multi ? esc(name) + ' is a collection of free browser tools.' : t.keyword + ' is a free browser tool.'} You can use it without an account.</p>
+<h2 id="privacy">Privacy</h2><p>${privacy} The web host may log page requests.${offers.length ? ' External offers open on other sites. Their privacy and payment terms apply there.' : ''}</p>${delivery ? '<p>Orders and access rights are stored on our server. A secure browser cookie lets you retrieve purchases.'+(admin?.accounts ? ' Accounts are optional. We store your username, password hash, session information and linked orders.' : '')+(published.some(o=>o.checkout) ? ' The payment provider processes your payment details.' : '')+(admin?.resend || published.some(o=>o.auto && o.emailDelivery) ? ' For email delivery, your payment email is shared with Resend to send your private access instructions.' : '')+'</p>' : ''}${tracking?'<p>'+disclosure+'</p><button id="analytics-settings" type="button" hidden>Analytics settings</button>':''}${autoAds ? adsPrivacy : ''}${client && adsense.privacy.trim() ? '<p><a href="'+esc(adsense.privacy.trim())+'" target="_blank" rel="noopener noreferrer">Full privacy policy</a></p>' : ''}</div>
+${g.email ? '<a href="mailto:' + esc(g.email) + '">' + esc(g.email) + '</a>' : ''}</footer>
+<script>${scripts}</script>
+</body>
+</html>\n`;
+  }
+  global.QuestSiteTemplates = {templates, page, pageBlocks};
+})(typeof window !== 'undefined' ? window : globalThis);

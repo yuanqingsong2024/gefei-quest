@@ -34,7 +34,7 @@
       '请以各项目官方仓库与许可证为准。</div>';
   }
   function introHtml() {
-    return '<p class="rank-intro">每天从 GitHub 等公开仓库里挑「项目向」与「生活向」工具，方便自学与自用。不承诺收益。</p>';
+    return '<p class="rank-intro">从 GitHub 等公开仓库里挑「项目向」与「生活向」工具，方便自学与自用。不承诺收益。</p>';
   }
   function normalize(day) {
     if (!day || !Array.isArray(day.items)) return null;

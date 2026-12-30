@@ -11,7 +11,7 @@
   }
   function finder(key, stamp, found, total, filtered, countId) {
     return '<form class="rank-finder" role="search" aria-label="在当前列表中查找">' +
-      '<label><b>查找条目</b><input type="search" name="term" placeholder="名称、用途或来源" maxlength="120" value="' + esc(queries[key]) + '"></label>' +
+      '<label><b>查找条目</b><input type="search" name="term" placeholder="' + (key === 'directory' ? '如：选词' : '名称、用途或来源') + '" maxlength="120" value="' + esc(queries[key]) + '"></label>' +
       '<button class="btn btn-sm" type="submit">查找</button>' +
       (filtered || queries[key] ? '<button class="btn btn-sm btn-ghost" type="button" data-clear-finder>清除筛选</button>' : '') +
       '<small id="' + esc(countId || 'rank-count') + '" role="status">' + esc(stamp) + ' · 显示 ' + found + ' / ' + total + ' 条</small></form>';

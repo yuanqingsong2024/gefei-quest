@@ -17,7 +17,13 @@
     <div class="bench-result">
       <h2>选词顺序</h2><p id="kw-empty">添加两个或更多候选词，按分数从高到低比较。</p>
       <ol id="kw-list"></ol>
-      <p class="bench-small">每条结果只归一类。重复提交同一词会更新分数。刷新后清空，不写入项目。</p>
+      <form id="kw-save-results" hidden>
+        <label>保存到<select name="destination" required></select></label>
+        <button type="submit">保存候选词和评分</button>
+        <p class="bench-small" role="status"></p>
+        <a id="kw-continue" hidden>查看已保存的候选词 →</a>
+      </form>
+      <p class="bench-small">每条结果只归一类。同一词重复对比会更新分数。未保存的结果刷新后清空。</p>
     </div>
   </div>
   <noscript>开启 JavaScript 后可计算分数；下方是手动比较方法。</noscript>
@@ -25,5 +31,5 @@
     <p>例如前十条里有 2 个大站、4 个论坛或新站，月搜索量 100–1,000，意图为使用工具。得分为 (10 − 2) × 4 + 4 × 4 + 10 + 12 = 70。</p>
     <p id="formula">分数只帮你决定先研究哪个词，不代表排名概率。</p>
   </details>
-  <div class="bench-foot"><a data-scope href="@root/app.html#war-keywords">打开选词练习板</a><a data-scope href="@root/toolbox/seo-preview/index.html">下一步：写标题和描述 →</a></div>
+  <div class="bench-foot"><a data-scope href="@root/app.html#war-keywords">查看选词记录</a><a data-scope href="@root/toolbox/seo-preview/index.html">下一步：写标题和描述 →</a></div>
 </section>

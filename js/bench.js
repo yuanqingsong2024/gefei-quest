@@ -1,4 +1,4 @@
-// 公开工具只在页面内计算，不把输入传入地址栏或项目存档。
+// 关键词仅在用户确认目标并保存时写入本机，输入不进入网址。
 (function () {
   const byId = id => document.getElementById(id);
 
@@ -9,7 +9,57 @@
     const list = byId('kw-list');
     byId('formula').textContent = QuestTools.FORMULA;
 
+    const saveForm = byId('kw-save-results');
+    const destination = saveForm.elements.destination;
+    const feedback = saveForm.querySelector('[role=status]');
+    const next = byId('kw-continue');
+    const requested = new URLSearchParams(location.search).get('site');
+    const root = document.body.dataset.root;
+
+    function syncTargets() {
+      const sites = QuestSave.loadSave().sites.items;
+      const selected = requested === null ? destination.value : 'site:' + requested;
+      destination.replaceChildren(new Option('请选择保存位置', ''), new Option('个人选词练习板', 'board'),
+        ...sites.map(site => new Option('项目 · ' + site.name, 'site:' + site.id)));
+      destination.value = selected;
+      destination.disabled = requested !== null;
+      if (requested !== null && !destination.value) {
+        feedback.textContent = '本机找不到此项目，无法写入。请返回工作台选择站点。';
+      }
+      saveForm.querySelector('button').disabled = requested !== null && !destination.value;
+    }
+    syncTargets();
+    window.addEventListener('pageshow', syncTargets);
+    window.addEventListener('storage', syncTargets);
+    destination.onchange = () => { feedback.textContent = ''; next.hidden = true; };
+    saveForm.onsubmit = event => {
+      event.preventDefault();
+      const state = QuestSave.loadSave();
+      const board = destination.value === 'board';
+      const site = state.sites.items.find(s => 'site:' + s.id === destination.value);
+      if (!items.size || (!board && !site)) { syncTargets(); return; }
+      for (const [key, item] of items) {
+        const {kw, big, weak, vol, intent, observation} = item;
+        if (site) {
+          QuestTools.addCandidate(site, kw, {research:{big, weak, vol, intent, observation}});
+        } else {
+          const prev = state.keywords.items.find(row => row.kw.toLowerCase() === key);
+          if (prev) Object.assign(prev, {big, weak, vol, intent});
+          else state.keywords.items.push(QuestTools.newKeyword({kw, big, weak, vol, intent, src:'其它'}));
+        }
+      }
+      try { QuestSave.saveSave(state); }
+      catch { feedback.textContent = '未能保存，请检查本机浏览器的存储权限。'; return; }
+      feedback.textContent = '已将 ' + items.size + ' 个候选词保存到「' + (site ? site.name : '个人选词练习板') + '」，原备注和主词不变。';
+      next.href = root + 'app.html' + (site ? '?site=' + encodeURIComponent(site.id) : '') + '#war-keywords';
+      next.textContent = site ? '查看候选词并选定主词 →' : '打开个人选词练习板 →';
+      next.hidden = false;
+    };
+
     function draw() {
+      saveForm.hidden = !items.size;
+      destination.onchange();
+      syncTargets();
       list.replaceChildren();
       byId('kw-empty').hidden = items.size > 0;
       for (const [key, item] of [...items].sort((a,b) => b[1].score - a[1].score)) {
@@ -58,7 +108,7 @@
       const observation = '大站 ' + entry.big + ' · 论坛或新站 ' + entry.weak + ' · 月搜索量 ' +
         fields.vol.selectedOptions[0].text + ' · ' + fields.intent.selectedOptions[0].text;
       const score = QuestTools.score(entry);
-      items.set(key, {kw:entry.kw, observation, score});
+      items.set(key, {...entry, observation, score});
       draw();
       window.QuestPilot?.record('keyword_score');
       form.reset();

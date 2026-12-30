@@ -18,9 +18,32 @@
     { id: 'compare', name: '对比/评测页', desc: '对比表、优缺点和结论，以官网为准。', icon: 'list' },
     { id: 'glossary', name: '术语表/词汇站', desc: 'A–Z 跳转和围绕主词的词条卡。', icon: 'book' },
   ];
+  const tools = global.QuestSiteTemplates?.templates || [];
+  const builder = global.QuestSiteBuilder;
+  TEMPLATES.push(...tools,builder.toolbox);
+  function toolFor(kit) {
+    return kit?.template === 'toolbox' ? builder.toolbox : tools.find(t => t.id === kit?.template);
+  }
+  // The four original layouts share one draft. Each functional tool keeps its own copy.
+  function switchTemplate(kit, id) {
+    const from = toolFor(kit)?.id || 'classic';
+    if (id === 'toolbox' && from !== 'toolbox') {
+      kit.lastSingle = templateId(kit);
+      if (!Array.isArray(kit.toolIds) && from !== 'classic') {
+        kit.toolIds = [from, from === 'json' ? 'words' : 'json'];
+      }
+    }
+    kit.template = id;
+    const to = toolFor(kit)?.id || 'classic';
+    if (from === to) return;
+    kit.copies = {...kit.copies, [from]: {keyword:kit.keyword || '', intro:kit.intro || ''}};
+    const copy = kit.copies[to];
+    kit.keyword = typeof copy?.keyword === 'string' ? copy.keyword : '';
+    kit.intro = typeof copy?.intro === 'string' ? copy.intro : '';
+  }
   function templateId(kit) {
     var id = kit && kit.template;
-    return id === 'basic' || id === 'tool' || id === 'compare' || id === 'glossary' ? id : 'basic';
+    return TEMPLATES.some(t => t.id === id) ? id : 'basic';
   }
   function templateMeta(kit) {
     var id = templateId(kit);
@@ -57,10 +80,66 @@
       return u.href.replace(/\/+$/, '') + '/';
     } catch (_) { return ''; }
   }
+  const publicHost = builder.publicHost;
+  function releaseBase(value) {
+    const url=deployBase(value);
+    if (!url || /[<>"]|^https:\/{3}|(?:^|\/)(?:\.|%2e){1,2}(?:\/|$)|%2f|%5c/i.test(String(value).trim())) return '';
+    const u=new URL(url);
+    return u.protocol==='https:' && publicHost(u.hostname) && !u.pathname.includes('//') &&
+      !/\.(?:html?|php|aspx?|xml|txt|js|css|json|zip)\/$/i.test(u.pathname) ? url : '';
+  }
+  function toolSite(kit, tool) {
+    const design = builder.settings(kit);
+    const kw = (kit.keyword || '').trim() || (design.multi && design.brand.trim()) || tool.keyword;
+    const intro = (kit.intro || '').trim() || tool.intro;
+    const url = releaseBase(kit.domain);
+    const email = (kit.email || '').trim();
+    const problems = [], fixes=[];
+    function fix(label,selector) { fixes.push({label,selector}); }
+    if (!url) {
+      problems.push('填写实际 HTTPS 部署目录（含子路径，不带文件名、参数或锚点）');
+      fix('部署网址','#kit-domain, [name=domain]');
+    }
+    if (email && (!/^[a-z\d_+-]+(?:\.[a-z\d_+-]+)*@[^@]+$/i.test(email) || !publicHost(email.split('@')[1]))) {
+      problems.push('在高级设置中核对公开邮箱或留空');
+      fix('公开邮箱','#kit-email, [name=email]');
+    }
+    const invalidLink=design.links.findIndex(l => !l.valid && !l.inactive);
+    if (invalidLink>=0) {
+      problems.push('在品牌与导航里补全或删除无效链接');
+      fix('导航项 '+(invalidLink+1),'.builder-link[data-index="'+invalidLink+'"] '+(design.links[invalidLink].label.trim()?'[data-url]':'[data-label]'));
+    }
+    if (design.analytics.error) {
+      problems.push(design.analytics.error);
+      fix(design.analytics.field==='measurement'?'GA4 衡量 ID':'搜索验证','[data-track="'+design.analytics.field+'"]');
+    }
+    const {adsense,groups,errors}=design.offers;
+    if (errors.length) {
+      problems.push('在网站变现中补全或关闭「'+errors.join('、')+'」');
+      if (adsense.error) fix('AdSense',adsense.field==='publisher'?'[data-publisher]':'[data-ads-privacy]');
+      for (const {type,rows} of groups) rows.forEach(({error,data,field},i)=>{
+        if (!error) return;
+        const key=!data.title.trim()?'title':data.auto?field:'url';
+        fix(type.name+(rows.length>1?' '+(i+1):''),'[data-offer="'+type.key+'"] [data-offer-index="'+i+'"] [data-offer-field="'+key+'"]');
+      });
+    }
+    const brand = design.brand.trim();
+    const title = brand && !kw.toLowerCase().includes(brand.toLowerCase()) ? kw + ' · ' + brand : kw;
+    problems.push(...builder.checkPages(design,title,intro));
+    for (const {tool,seo,content} of design.items) {
+      const parent='[data-seo-id="'+tool.id+'"] ';
+      if (seo?.invalid) fix(tool.name+' · '+({slug:'路径',title:'标题',desc:'描述'})[seo.invalid],parent+'[data-seo="'+seo.invalid+'"]');
+      if (content.invalid) fix(tool.name+' · 问答',parent+'[data-faq-row="'+content.invalid.index+'"] [data-faq="'+content.invalid.field+'"]');
+    }
+    const base = problems.length ? '' : url;
+    return {kw, h1:kw, title, intro, desc:intro, base, email:base ? email : '', problems, fixes, design,
+      domain:base ? new URL(base).hostname : '', slug:slugify(kw).slice(0,80) || tool.id};
+  }
   function gen(kit) {
+    if (toolFor(kit)) return toolSite(kit, toolFor(kit));
     var kw = (kit.keyword || '').trim() || 'YOURBRAND';
     var intro = (kit.intro || '').trim() || (kw + ' is a simple, free page that helps you get one job done fast.');
-    var base = deployBase(kit.domain) || 'https://yourbrand.example/';
+    var base = releaseBase(kit.domain) || 'https://yourbrand.example/';
     var domain = new URL(base).hostname;
     var email = (kit.email || '').trim() || 'you@' + domain;
     var title = kw + ' — ' + (intro.length > 40 ? 'simple free guide' : intro.replace(/\.$/, ''));
@@ -72,11 +151,17 @@
   }
   function rules(g, kit) {
     var has = !!(kit.keyword || '').trim(), low = g.kw.toLowerCase();
+    if (toolFor(kit)) return [
+      {ok:true, t:'已内置交互功能和使用说明，请打开预览试用'},
+      {ok:g.title.length <= 60, t:'标题建议不超过 60 字符'},
+      {ok:g.desc.length >= 120 && g.desc.length <= 160, t:'描述建议 120–160 字符'},
+      {ok:!!g.base, t:g.problems.join('，') || '部署地址与邮箱格式检查通过，请自行确认网址归属'}
+    ];
     var list = [
       { ok: g.title.length <= 60 && g.title.toLowerCase().indexOf(low) >= 0 && has, t: 'title ≤60 字符且含主词（' + g.title.length + '/60）' },
       { ok: g.desc.length >= 120 && g.desc.length <= 160, t: 'description 120–160 字符（' + g.desc.length + '）' },
       { ok: has, t: '页面只有 1 个 h1，且就是主词' },
-      { ok: !!deployBase(kit.domain), t: '已填写域名（用于 canonical / sitemap）' },
+      { ok: !!releaseBase(kit.domain), t: '已填写域名（用于 canonical / sitemap）' },
     ];
     if (templateId(kit) !== 'basic') list.push({ ok: !!kit.templateDone, t: '模板占位内容已替换（tool/compare/glossary 里的 placeholder）' });
     return list;
@@ -95,7 +180,12 @@
       '</main>\n<footer><p>&copy; ' + y + ' ' + esc(g.kw) + ' &middot; ' + esc(g.domain) + '</p></footer>\n<!-- Paste GA4 / Microsoft Clarity snippet here -->\n</body>\n</html>\n';
   }
   function robotsTxt(g) { return 'User-agent: *\nAllow: /\n\nSitemap: ' + g.base + 'sitemap.xml\n'; }
-  function sitemapXml(g) { return '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n  <url><loc>' + esc(g.base) + '</loc><lastmod>' + new Date().toISOString().slice(0, 10) + '</lastmod></url>\n</urlset>\n'; }
+  function sitemapXml(urls) {
+    const day = new Date().toISOString().slice(0,10);
+    const entries = urls.map(url => '  <url><loc>' + esc(url) + '</loc><lastmod>' + day + '</lastmod></url>');
+    return '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
+      entries.join('\n') + '\n</urlset>\n';
+  }
   var BASE_STYLE = null;
   function baseStyle() {
     if (BASE_STYLE == null) {
@@ -222,14 +312,72 @@
   }
   function pageFor(kit, g) {
     var id = templateId(kit);
+    if (toolFor(kit)) return global.QuestSiteTemplates.page(toolFor(kit), g, esc);
     if (id === 'tool') return toolPage(g);
     if (id === 'compare') return comparePage(g);
     if (id === 'glossary') return glossaryPage(g);
     return pageHtml(g);
   }
+  function downloadLabel(kit) {
+    if (!toolFor(kit)) return '下载模板 ZIP';
+    const g = gen(kit);
+    if (!g.base) return '下载离线草稿 ZIP';
+    return g.design.offers.server ? '下载私有服务端 ZIP' : '下载上线 ZIP';
+  }
+  function templateNotice(kit) {
+    if (toolFor(kit)) {
+      const g = gen(kit);
+      const scope = g.design.paged ? '共 ' + (g.design.items.length+1) + ' 页。解压时保留所有子目录。' : '';
+      const {adsense,published} = g.design.offers;
+      const checkout = published.some(o => o.checkout);
+      if (!g.base) return scope + '可离线试用。' + g.problems.join('，') + '后再下载上线包。草稿禁止索引，不展示邮箱。' +
+        (adsense.enabled || checkout ? '草稿不启用 AdSense 和平台收款。' : '');
+      const tracking=(g.design.analytics.measurement?'上线后在 GA4 实时报告中测试同意后的访问。':'')+
+        (g.design.analytics.verification?'在 Search Console 验证网址前缀并提交 sitemap.xml。':'');
+      if (g.design.offers.server) return scope+tracking+'请勿公开私有包或上传到 GitHub Pages。按 README.txt 配置 Node.js、持久磁盘和 HTTPS。'+
+        (g.design.offers.admin ? '在服务器设置管理员密码。后台地址 '+g.base+'_store/admin ' : '')+
+        (published.some(o=>o.auto) ? '配置平台密钥和 Webhook，先用沙盒测试。' : '')+'部署地址 '+g.base;
+      return scope + tracking + '解压后把文件上传到 ' + g.base + ' 对应的静态目录，无需构建。' +
+        (new URL(g.base).pathname !== '/' ? '子目录站点请单独提交 sitemap.xml，robots.txt 仅在域名根目录生效。' : '') +
+        (adsense.client ? '请把 ads.txt 授权行合并到 '+new URL(g.base).origin+'/ads.txt，保留原有条目。' : '') +
+        (checkout ? '上线前核对平台结账页的收款人、价格和币种。' : '') +
+        (g.email ? '页面将公开 ' + g.email + '。' : '') + '下载不会自动发布。';
+    }
+    const base = releaseBase(kit.domain);
+    const note = {tool:'替换示例字数统计工具和说明', compare:'替换示例对比数据和结论', glossary:'替换示例词条与定义', basic:'核对页面文案'}[templateId(kit)];
+    return (base ? '模板使用 ' + base + '。' : '未填写有效部署网址，模板使用示例域名，仅供练习。') +
+      '发布前请' + note + '，核对联系邮箱和隐私说明。下载不会自动发布。';
+  }
+  function downloadTemplate(kit) {
+    const g = gen(kit);
+    if (g.base && g.design?.offers.server) {
+      download(g.slug+'-private-server.zip',makeZip(global.QuestDelivery.bundle(g,files(kit))));
+      return;
+    }
+    const suffix = toolFor(kit) ? (g.base ? '-site' : '-draft') : (releaseBase(kit.domain) ? '-template' : '-draft');
+    download(g.slug + suffix + '.zip', makeZip(files(kit)));
+  }
   function files(kit) {
-    var g = gen(kit);
-    return [{ name: 'index.html', text: pageFor(kit, g) }, { name: 'robots.txt', text: robotsTxt(g) }, { name: 'sitemap.xml', text: sitemapXml(g) }];
+    const g = gen(kit);
+    const sample=!g.design && !releaseBase(kit.domain);
+    const html=pageFor(kit,g);
+    const list = [{name:'index.html', text:sample?html.replace(/<link rel="canonical"[^>]*>/,'<meta name="robots" content="noindex" />'):html}];
+    const urls = [g.base];
+    if (g.design?.paged) {
+      for (const item of g.design.items) {
+        const {tool,seo,label} = item;
+        const base = g.base ? g.base + seo.path : '';
+        const child = {...g,siteName:g.h1,base,kw:label,h1:label,title:seo.title,desc:seo.desc,intro:seo.desc};
+        list.push({name:seo.path+'index.html',text:global.QuestSiteTemplates.page(tool,child,esc,item)});
+        urls.push(base);
+      }
+    }
+    if (g.base && !sample) {
+      list.push({name:'robots.txt',text:robotsTxt(g)}, {name:'sitemap.xml',text:sitemapXml(urls)});
+      const client = g.design?.offers.adsense.client;
+      if (client) list.push({name:'ads.txt',text:'google.com, '+client.slice(3)+', DIRECT, f08c47fec0942fa0\n'});
+    }
+    return list;
   }
 
   /* 零依赖 ZIP（store 模式） */
@@ -260,10 +408,139 @@
   var CHECKS = global.QuestLaunchChecks;
 
   function tplPicker(cur) {
-    return '<fieldset class="kit-tpls"><legend>起步模板</legend><div class="kit-tpl-grid">' + TEMPLATES.map(function (t) {
+    const group = (legend, items) => '<fieldset class="kit-tpls"><legend>' + legend + '</legend><div class="kit-tpl-grid">' + items.map(function (t) {
       var on = cur === t.id;
       return '<label class="kit-tpl' + (on ? ' on' : '') + '"><span class="kit-tpl-top"><input type="radio" name="kit-template" id="kit-tpl-' + t.id + '" value="' + t.id + '"' + (on ? ' checked' : '') + ' />' + I(t.icon) + '<span class="kit-tpl-name">' + esc(t.name) + '</span></span><span class="kit-tpl-desc">' + esc(t.desc) + '</span></label>';
     }).join('') + '</div></fieldset>';
+    return '<div class="site-mode" role="group" aria-label="网站类型"><button type="button" data-mode="single">单一工具 / 原版模板</button>' +
+      '<button type="button" data-mode="toolbox">综合工具箱 · 单页 / 多页面</button></div><div class="single-picker">' +
+      group('可用工具站 · 自带功能和英文文案', tools) +
+      '<details class="kit-original"' + (toolFor({template:cur}) ? '' : ' open') + '><summary>原版模板 · 单页、工具、评测、术语表</summary>' +
+      group('保留原有示例，发布前请编辑', TEMPLATES.filter(t => !t.runtime && t !== builder.toolbox)) + '</details></div><div data-tool-selection></div>';
+  }
+  // The sandbox has no origin access. Let it request only other pages from this export.
+  function previewNavigation() {
+    document.addEventListener('click', event => {
+      const link = event.target.closest('a[href]');
+      if (!link) return;
+      const href = link.getAttribute('href');
+      if (href.startsWith('#')) {
+        event.preventDefault();
+        document.getElementById(href.slice(1))?.scrollIntoView();
+      } else if (!href.includes(':')) {
+        event.preventDefault();
+        window.parent.postMessage({type:'toolbox-preview', path:href.replace(/^\.\.\//,'')+'index.html'},'*');
+      }
+    });
+  }
+  function previewFrame(frame, list) {
+    const pages = list.filter(file => file.name.endsWith('.html'));
+    if (pages.length < 2) {
+      frame._sitePreview?.picker.remove();
+      delete frame._sitePreview;
+      const html = pages[0]?.text || '';
+      if (frame.srcdoc !== html) frame.srcdoc = html;
+      return;
+    }
+    const picker = frame._sitePreview?.picker || document.createElement('select');
+    const current = picker.value;
+    if (!picker.isConnected) {
+      picker.className = 'site-preview-picker';
+      picker.setAttribute('aria-label','切换预览页面');
+      frame.before(picker);
+    }
+    picker.replaceChildren(...pages.map(({name}) => new Option(name === 'index.html' ? '首页 /' : '/' + name.slice(0,-10),name)));
+    function open(name) {
+      const page = pages.find(file => file.name === name);
+      if (!page) return;
+      picker.value = page.name;
+      const html = page.text.replace('</body>', '<script>(' + previewNavigation.toString() + ')();</script></body>');
+      if (frame.srcdoc !== html) frame.srcdoc = html;
+    }
+    frame._sitePreview = {picker,open};
+    picker.onchange = () => open(picker.value);
+    open(pages.some(p => p.name === current) ? current : pages[0].name);
+  }
+  if (typeof window !== 'undefined') window.addEventListener('message', event => {
+    if (event.data?.type !== 'toolbox-preview' || event.origin !== 'null') return;
+    for (const frame of document.querySelectorAll('iframe[sandbox]')) {
+      if (event.source === frame.contentWindow) frame._sitePreview?.open(event.data.path);
+    }
+  });
+
+  function fileButtons() {
+    return '<small class="hint" data-multi-note hidden>单独下载 index.html 只包含首页。部署和离线试用请下载完整 ZIP。</small>' +
+      ['index.html','robots.txt','sitemap.xml','ads.txt'].map(name =>
+      '<button type="button" class="btn btn-sm" data-dl="' + name + '">' + name + '</button>').join('');
+  }
+  function bindFileButtons(root, model) {
+    root.querySelectorAll('[data-dl]').forEach(button => {
+      button.onclick = () => {
+        const file = files(model()).find(f => f.name === button.dataset.dl);
+        if (file) download(file.name, new Blob([file.text], {type:'text/plain;charset=utf-8'}));
+      };
+    });
+  }
+  function syncReleaseCheck(root,g) {
+    const panel=root.querySelector('[data-release-check]');
+    if (!panel) return;
+    panel.hidden=!g.design;
+    if (!g.design) return;
+    const {offers,items,paged}=g.design;
+    const type=offers.server?'Node 私有服务':'静态托管';
+    const summary=g.base?'配置检查通过':'离线草稿 · 待完善 '+g.fixes.length+' 项';
+    const pages=paged?items.length+1:1;
+    const expanded=panel.querySelector('details')?.open;
+    panel.innerHTML='<div class="release-summary"><strong>'+summary+'</strong><span>'+items.length+' 个工具 · '+pages+' 页 · '+type+'</span></div>';
+    if (g.fixes.length) {
+      const row=document.createElement('div');
+      row.className='release-fixes';
+      for (const {label,selector} of g.fixes) {
+        const button=document.createElement('button');
+        button.type='button';
+        button.className='btn btn-sm';
+        button.textContent='修改'+label;
+        button.onclick=()=>{
+          const field=root.querySelector(selector);
+          if (!field) return;
+          for (let el=field.parentElement;el && el!==root;el=el.parentElement) {
+            if (el.tagName==='DETAILS') el.open=true;
+          }
+          field.focus({preventScroll:true});
+          field.scrollIntoView({block:'center'});
+        };
+        row.appendChild(button);
+      }
+      panel.appendChild(row);
+    } else {
+      const steps=document.createElement('details');
+      const tasks=offers.server?
+        ['在私有主机解压，复制 .env.example 为 .env，按 README.txt 配置。',
+         '运行 node --env-file=.env server.mjs --check。通过后再启动服务，核对 HTTPS 和持久目录。']:
+        ['解压 ZIP，保留目录结构。按下方网址上传到静态托管空间。'];
+      tasks.push('在手机和电脑打开首页'+(paged?'及每个独立工具页':'')+'，试用工具并检查 sitemap.xml。');
+      if (offers.published.some(o=>o.auto)) tasks.push('在沙盒验证付款、交付和退款，确认回调后再切换正式环境。');
+      if (offers.published.some(o=>!o.auto)) tasks.push('逐一核对推广和付款链接的目标、价格及收款人。');
+      if (offers.adsense.client) tasks.push('检查域名根目录的 ads.txt，并在 AdSense 确认验证状态。');
+      steps.innerHTML='<summary>下载后怎么上线</summary><ol>'+tasks.map(t=>'<li>'+esc(t)+'</li>').join('')+'</ol>';
+      steps.open=!!expanded;
+      panel.appendChild(steps);
+    }
+  }
+  function syncFileButtons(root, kit) {
+    builder.syncSeo(root,kit);
+    const g = gen(kit);
+    syncReleaseCheck(root,g);
+    root.querySelector('[data-multi-note]').hidden = !!g.design?.offers.server || !(kit.template === 'toolbox' && kit.pageMode === 'multi');
+    const draft = g.design ? !g.base : !releaseBase(kit.domain);
+    const server = !!g.design?.offers.server;
+    const heading = root.querySelector('[data-static-heading]');
+    if (heading) heading.hidden = server;
+    root.querySelectorAll('[data-dl], #kit-publish').forEach(b => {
+      b.hidden = server || (draft && b.dataset.dl !== 'index.html') ||
+        (b.dataset.dl === 'ads.txt' && !g.design?.offers.adsense.client);
+    });
+    return server;
   }
   function renderKit(state, root, ctx) {
     ensure(state);
@@ -271,42 +548,45 @@
     var s2 = state.keywords.s2Target;
     var cur = templateId(kit);
     root.innerHTML = '<div class="tool-wrap">' +
-      '<section class="block glass tool-card"><h2 class="block-title">' + I('wrench') + '1 · 填你的站一信息</h2>' +
-      '<details class="cx-details kit-hint"><summary>填写说明</summary><p class="hint">填一个英文主词就能生成整页；还没想好词？先去 <a href="#war-keywords">选词练习板</a> 记几个候选。</p></details>' +
+      '<section class="block glass tool-card kit-main"><h2 class="block-title">' + I('wrench') + '1 · 选择工具</h2>' +
+      tplPicker(cur) + '<h2 class="block-title">2 · 自定义网站</h2>' +
+      '<p class="hint">工具站留空即可使用英文文案。各工具分别保存文案，共用部署网址和邮箱。<a href="#war-keywords">去选词 →</a></p>' +
       '<div class="form-grid">' +
-      field('keyword', '主词 / 品牌名', 'pdf merge tool', kit.keyword) + field('domain', '域名', 'pdfmergetool.com', kit.domain) +
-      field('intro', '一句话介绍（英文）', 'Merge PDF files online for free in seconds.', kit.intro, true) + field('email', '联系邮箱', 'hi@pdfmergetool.com', kit.email) +
-      '</div>' + tplPicker(cur) + (s2 ? '<p class="hint">站二目标词（来自选词板）：<b>' + esc(s2) + '</b></p>' : '') + '</section>' +
-      '<section class="block glass tool-card" data-tab="2 · 预览与规则"><h2 class="block-title">' + I('search') + '2 · 实时预览与规则</h2><div id="kit-preview" aria-live="polite"></div></section>' +
-      '<section class="block glass tool-card" data-tab="3 · 下载 / 发布"><h2 class="block-title">' + I('download') + '3 · 下载我的站一页面</h2>' +
-      '<p class="hint" id="kit-dl-hint">当前模板：<b id="kit-tpl-name">' + esc(templateMeta(kit).name) + '</b>。生成 index.html（title / description / h1 / 联系邮箱 / canonical）+ robots.txt + sitemap.xml，解压后整个文件夹拖到 GitHub Pages 或 Cloudflare Pages 即可。</p>' +
-      '<p class="kit-files" id="kit-dl-files"></p>' +
-      '<div class="tool-actions"><button type="button" class="btn btn-primary btn-sm" id="kit-dl">' + I('download') + '下载我的站一页面（ZIP）</button>' + '<a class="btn btn-sm" id="kit-publish" href="#war-publish">' + navI('#war-publish', 'rocket') + '直接发布到 GitHub</a>' +
-      '<button type="button" class="btn btn-sm" data-dl="index.html">只下 index.html</button><button type="button" class="btn btn-sm" data-dl="robots.txt">robots.txt</button><button type="button" class="btn btn-sm" data-dl="sitemap.xml">sitemap.xml</button></div></section>' +
-      '<section class="block glass tool-card" data-tab="4 · 上线自查表"><h2 class="block-title">' + I('list') + '4 · 上线自查表 <small class="tool-count" id="kit-count"></small></h2>' +
-      '<p class="hint">标 ⇄ 的项与学习路线任务等价，勾上会同步勾对应任务。</p><ul class="kit-checks">' +
+      field('keyword', '网站标题 / 主词', 'coffee timer', kit.keyword) + field('domain', '部署网址（离线试用可留空）', 'https://你的域名/tools/', kit.domain) +
+      field('intro', '一句话介绍（英文）', 'Time a pour over.', kit.intro, true) + '</div><div data-site-design></div>' +
+      (s2 ? '<p class="hint">站二目标词（来自选词板）：<b>' + esc(s2) + '</b></p>' : '') +
+      '<h2 class="block-title">3 · 预览和下载</h2><div data-release-check></div><p class="hint" id="kit-dl-hint" role="status"></p>' +
+      '<div class="tool-actions"><button type="button" class="btn btn-sm" id="kit-open-preview">' + I('search') + '打开预览</button>' +
+      '<button type="button" class="btn btn-primary" id="kit-dl"></button></div></section>' +
+      '<details id="kit-advanced" class="block glass tool-card kit-options"><summary>高级设置 <small>联系邮箱、搜索预览、AI 辅助、单文件下载与 GitHub 发布</small></summary>' +
+      field('email', '公开联系邮箱（工具站选填）', 'hello@你的域名', kit.email) +
+      '<div id="kit-preview"></div><h3 data-static-heading>单独下载或发布</h3><div class="tool-actions">' + fileButtons() +
+      '<a class="btn btn-sm" id="kit-publish" href="#war-publish">' + navI('#war-publish', 'rocket') + '发布到 GitHub</a></div></details>' +
+      '<details class="block glass tool-card kit-options" id="kit-launch"><summary>上线自查表 <small class="tool-count" id="kit-count"></small></summary>' +
+      '<p class="hint">这是个人练习记录，标 ⇄ 的项会同步学习任务。<a href="toolbox/launch-checklist/index.html">打开清单标记问题或归档到项目 →</a></p><ul class="kit-checks">' +
       CHECKS.map(function (c) {
-        return '<li><label><input type="checkbox" data-kc="' + c.id + '"' + (kit.checks[c.id] ? ' checked' : '') + ' /><span>' + c.t + (c.q ? ' <em title="与任务同步">⇄</em>' : '') + '</span></label><a href="#guide-station-one-playbook" data-anchor="' + c.g + '" class="kit-guide">看手册</a></li>';
+        return '<li><label><input type="checkbox" data-kc="' + c.id + '"' + (kit.checks[c.id] ? ' checked' : '') + ' /><span>' + c.t + (kit.checkExceptions?.[c.id] === 'issue' ? '（待修复）' : kit.checkExceptions?.[c.id] === 'skip' ? '（不适用）' : '') + (c.q ? ' <em title="与任务同步">⇄</em>' : '') + '</span></label><a href="#guide-station-one-playbook" data-anchor="' + c.g + '" class="kit-guide">看手册</a></li>';
       }).join('') +
       '<li id="kit-tpl-row"' + (cur === 'basic' ? ' hidden' : '') + '><label><input type="checkbox" id="kit-tpl-done"' + (kit.templateDone ? ' checked' : '') + ' /><span>模板占位内容已替换（tool/compare/glossary 里的 placeholder）</span></label></li>' +
-      '</ul></section>' + PRIV + '</div>';
+      '</ul></details>' + PRIV + '</div>';
     function syncChrome() {
-      var extra = templateId(kit) !== 'basic';
+      var tool = toolFor(kit);
+      var extra = !tool && templateId(kit) !== 'basic';
+      const multi = kit.template === 'toolbox';
+      root.querySelector('.single-picker').hidden = multi;
+      root.querySelectorAll('[data-mode]').forEach(b => b.setAttribute('aria-pressed',String((b.dataset.mode === 'toolbox') === multi)));
+      root.querySelector('#kit-keyword').placeholder = (multi && builder.settings(kit).brand.trim()) || tool?.keyword || '例：coffee timer';
+      root.querySelector('#kit-intro').placeholder = tool?.intro || '例：Time a pour over.';
       var row = root.querySelector('#kit-tpl-row');
       if (row) row.hidden = !extra;
-      var nameEl = root.querySelector('#kit-tpl-name');
-      if (nameEl) nameEl.textContent = templateMeta(kit).name;
-      var hint = root.querySelector('#kit-dl-hint');
-      if (hint) {
-        var emailFilled = !!(kit.email && String(kit.email).trim());
-        var emailBit = emailFilled ? ('联系邮箱已填：' + String(kit.email).trim()) : '联系邮箱：未填（可后补）';
-        hint.innerHTML = '当前模板：<b id="kit-tpl-name">' + esc(templateMeta(kit).name) + '</b>。生成 index.html（含 title / description / h1 / canonical；' + esc(emailBit) + '）+ robots.txt + sitemap.xml，解压后整个文件夹拖到 GitHub Pages 或 Cloudflare Pages 即可。';
-      }
-      if (!deployBase(kit.domain)) hint.textContent = '可预览并下载练习草稿。正式部署前请填写真实部署基址，再重新下载。';
-      root.querySelector('#kit-dl').textContent = deployBase(kit.domain) ? '下载正式发布包（ZIP）' : '下载练习草稿（ZIP）';
-      var doneN = CHECKS.filter(function (c) { return kit.checks[c.id]; }).length + (extra && kit.templateDone ? 1 : 0);
+      root.querySelector('#kit-dl-hint').textContent = templateNotice(kit);
+      root.querySelector('#kit-dl').textContent = downloadLabel(kit);
+      const server = syncFileButtons(root, kit);
+      root.querySelector('#kit-advanced summary small').textContent = (kit.email ? '已填公开邮箱 · ' : '联系邮箱 · ') + (server ? '搜索预览、AI 辅助和部署文件' : '搜索预览、AI 辅助、单文件下载与 GitHub 发布');
+      var summary = QuestBoard.launchSummary(kit.checks, kit.checkExceptions);
+      var doneN = summary.passed + (extra && kit.templateDone ? 1 : 0);
       var cnt = root.querySelector('#kit-count');
-      if (cnt) cnt.textContent = doneN + '/' + (CHECKS.length + (extra ? 1 : 0));
+      if (cnt) cnt.textContent = doneN + '/' + (CHECKS.length - summary.skipped + (extra ? 1 : 0));
     }
     function closeKitPreview() {
       var M = global.QuestModal;
@@ -316,6 +596,7 @@
       modal.hidden = true;
       modal.innerHTML = '';
       modal.onclick = null;
+      root.querySelector('#kit-open-preview')?.focus();
       if (closeKitPreview._onKey) {
         document.removeEventListener('keydown', closeKitPreview._onKey);
         closeKitPreview._onKey = null;
@@ -329,7 +610,7 @@
         closeKitPreview._onKey = null;
       }
       var g = gen(kit), meta = templateMeta(kit), list = files(kit);
-      var kw = (kit.keyword || '').trim() || g.h1 || '未填主词';
+      var kw = (kit.keyword || '').trim() || (toolFor(kit) ? g.kw : '未填主词');
       var roots = M.ensureRoots();
       var modal = roots.modal;
       modal.hidden = false;
@@ -339,13 +620,13 @@
         '<button type="button" class="rank-detail-close" data-kit-close="1" aria-label="关闭">×</button>' +
         '<div class="rank-detail-head">' +
         '<div class="rank-title"><h2 id="kit-preview-title">生成页预览 · ' + esc(meta.name) + ' · ' + esc(kw) + '</h2>' +
-        '<p class="hint">可滚动查看完整页面；关闭后可继续改主词/模板。</p></div></div>' +
+        '<p class="hint">可直接操作预览中的工具。关闭后可继续编辑。</p></div></div>' +
         '<div class="kit-preview-frame-wrap">' +
-        '<iframe id="kit-frame" class="kit-frame kit-frame--modal" sandbox="allow-scripts allow-forms" title="生成页面预览"></iframe>' +
+        '<iframe id="kit-frame" class="kit-frame kit-frame--modal" sandbox="allow-scripts allow-forms allow-downloads" title="生成页面预览"></iframe>' +
         '</div>' +
         '<div class="modal-actions rank-detail-actions">' +
         '<button type="button" class="btn" data-kit-close="1">关闭</button></div></div>';
-      modal.querySelector('#kit-frame').srcdoc = list[0].text;
+      previewFrame(modal.querySelector('#kit-frame'),list);
       function onKey(e) {
         if (e.key === 'Escape') {
           e.preventDefault();
@@ -364,51 +645,67 @@
       var g = gen(kit), r = rules(g, kit), list = files(kit);
       var box = root.querySelector('#kit-preview');
       var meta = templateMeta(kit);
-      var kw = (kit.keyword || '').trim() || '未填主词';
+      var kw = (kit.keyword || '').trim() || (toolFor(kit) ? g.kw : '未填主词');
       box.innerHTML = '<dl class="kit-prev">' +
         '<dt>&lt;title&gt; <small>' + g.title.length + '/60</small></dt><dd id="kit-title">' + esc(g.title) + '</dd>' +
         '<dt>meta description <small>' + g.desc.length + ' · 建议 120–160</small></dt><dd id="kit-desc">' + esc(g.desc) + '</dd>' +
-        '<dt>h1</dt><dd id="kit-h1">' + esc(g.h1) + '</dd><dt>slug / 网址</dt><dd>' + esc(g.base) + ' <small>（内页可用 /' + esc(g.slug) + '/）</small></dd></dl>' +
+        '<dt>h1</dt><dd id="kit-h1">' + esc(g.h1) + '</dd><dt>首页网址</dt><dd>' + esc(g.base || '离线草稿') + '</dd></dl>' +
         '<div class="kit-preview-actions">' +
         '<p class="kit-frame-label">当前模板：<b>' + esc(meta.name) + '</b> · 主词：<b>' + esc(kw) + '</b></p>' +
-        '<button type="button" class="btn btn-primary btn-sm" id="kit-open-preview">' + I('search') + '打开预览</button>' +
         '</div>' +
         '<ul class="kit-rules">' + r.map(function (x) { return '<li class="' + (x.ok ? 'ok' : 'warn') + '">' + (x.ok ? '✓ ' : '! ') + esc(x.t) + '</li>'; }).join('') + '</ul>' +
-        '<p class="kit-files" id="kit-files">文件：' + list.map(function (f) { return '<code>' + esc(f.name) + '</code>'; }).join(' ') + '</p>';
-      var openBtn = box.querySelector('#kit-open-preview');
-      if (openBtn) openBtn.addEventListener('click', openKitPreview);
+        '<p class="kit-files" id="kit-files">' + (g.base && g.design?.offers.server ?
+          '私有包含 <code>server.mjs</code> <code>private/catalog.json</code> <code>README.txt</code> 等。公开目录 public/ 包含 ' : '文件：') + list.map(function (f) { return '<code>' + esc(f.name) + '</code>'; }).join(' ') + '</p>';
       var live = document.querySelector('#modal-root:not([hidden]) #kit-frame');
       if (live) {
-        live.srcdoc = list[0].text;
+        previewFrame(live,list);
         var tit = document.querySelector('#kit-preview-title');
         if (tit) tit.textContent = '生成页预览 · ' + meta.name + ' · ' + kw;
       }
-      var dl = root.querySelector('#kit-dl-files');
-      if (dl) dl.innerHTML = '文件：' + list.map(function (f) { return '<code>' + esc(f.name) + '</code>'; }).join(' ');
       syncChrome();
     }
+    root.querySelector('#kit-open-preview').addEventListener('click', openKitPreview);
     preview();
     root.querySelectorAll('[data-kit]').forEach(function (inp) {
       inp.addEventListener('input', function () { kit[inp.getAttribute('data-kit')] = inp.value; ctx.save(); preview(); });
     });
-    root.querySelectorAll('input[name="kit-template"]').forEach(function (r) {
-      r.addEventListener('change', function () {
-        if (!r.checked) return;
-        kit.template = r.value;
-        ctx.save();
-        root.querySelectorAll('.kit-tpl').forEach(function (lab) {
-          var inp = lab.querySelector('input');
-          lab.classList.toggle('on', !!(inp && inp.checked));
-        });
-        preview();
-      });
+    const renderDesign = builder.mount(root, () => kit, patch => {
+      const before = {...kit};
+      Object.assign(kit,patch);
+      try { ctx.save(); }
+      catch (e) {
+        for (const key of Object.keys(patch)) kit[key] = before[key];
+        global.QuestModal?.showToast('本机空间不足，请先导出存档。');
+        throw e;
+      }
+      preview();
     });
+    function choose(id) {
+      if (kit.template === id) return;
+      switchTemplate(kit, id);
+      root.querySelector('#kit-keyword').value = kit.keyword;
+      root.querySelector('#kit-intro').value = kit.intro;
+      ctx.save();
+      root.querySelectorAll('.kit-tpl').forEach(label => {
+        const radio = label.querySelector('input');
+        radio.checked = radio.value === kit.template;
+        label.classList.toggle('on',radio.checked);
+      });
+      if (!toolFor(kit)) root.querySelector('.kit-original').open = true;
+      renderDesign();
+      preview();
+    }
+    root.querySelectorAll('input[name="kit-template"]').forEach(r => {
+      r.onchange = () => { if (r.checked) choose(r.value); };
+    });
+    root.querySelector('[data-mode=toolbox]').onclick = () => choose('toolbox');
+    root.querySelector('[data-mode=single]').onclick = () => {
+      if (kit.template === 'toolbox') choose(TEMPLATES.some(t => t.id === kit.lastSingle && t.id !== 'toolbox') ? kit.lastSingle : 'words');
+    };
     var tplDone = root.querySelector('#kit-tpl-done');
     if (tplDone) tplDone.addEventListener('change', function () { kit.templateDone = tplDone.checked; ctx.save(); preview(); });
-    root.querySelector('#kit-dl').addEventListener('click', function () { download('station-one-' + gen(kit).slug + (deployBase(kit.domain) ? '.zip' : '-draft.zip'), makeZip(files(kit))); global.QuestModal && QuestModal.showToast(deployBase(kit.domain) ? '已生成正式发布包，尚未部署' : '已生成练习草稿，未填写部署地址'); });
-    root.querySelectorAll('[data-dl]').forEach(function (b) {
-      b.addEventListener('click', function () { var f = files(kit).filter(function (x) { return x.name === b.getAttribute('data-dl'); })[0]; download(f.name, new Blob([f.text], { type: 'text/plain' })); });
-    });
+    root.querySelector('#kit-dl').addEventListener('click', function () { downloadTemplate(kit); });
+    bindFileButtons(root, () => kit);
     root.querySelectorAll('[data-kc]').forEach(function (cb) {
       cb.addEventListener('change', function () {
         var c = CHECKS.filter(function (x) { return x.id === cb.getAttribute('data-kc'); })[0];
@@ -442,6 +739,17 @@
   /** 新候选词的默认字段（表单「加入练习板」与关键词灵感共用） */
   function newKeyword(data) {
     return Object.assign({ id: uid(), at: Date.now(), star: false, kw: '', src: 'Trends', vol: '', big: '', weak: '', intent: 'tool', note: '' }, data || {});
+  }
+
+  function addCandidate(site, word, fields) {
+    const rows = site.candidates ||= [];
+    let row = rows.find(x => x.word.toLowerCase() === word.toLowerCase());
+    if (!row) {
+      row = {word, note:''};
+      rows.push(row);
+    }
+    if (fields.note) row.note = fields.note;
+    if (fields.research) row.research = fields.research;
   }
 
   function renderKeywords(state, root, ctx, editId) {
@@ -532,7 +840,12 @@
           return;
         }
         if (act === 'star') k.star = !k.star;
-        if (act === 's1') { state.kit.keyword = k.kw; global.QuestModal && QuestModal.showToast('已设为站一主词，去实操助手生成页面'); }
+        if (act === 's1') {
+          // A keyword alone does not imply a working implementation for that task.
+          if (toolFor(state.kit) && !state.kit.keyword && !state.kit.intro && !state.kit.domain && !state.kit.copies) {
+            switchTemplate(state.kit, 'basic');
+          }
+          state.kit.keyword = k.kw; global.QuestModal && QuestModal.showToast('已设为站一主词，去实操助手生成页面'); }
         if (act === 's2') { K.s2Target = k.kw; global.QuestModal && QuestModal.showToast('已设为站二目标词'); }
         ctx.save(); renderKeywords(state, root, ctx);
       });
@@ -656,6 +969,7 @@
       var g = function (k) { return root.querySelector('#site-' + k).value.trim(); };
       var data = { name: g('name'), domain: cleanDomain(g('domain')), kw: g('kw'), station: g('station'), launch: g('launch'), status: g('status'), host: g('host'), money: g('money') };
       if (!data.name) return;
+      if (editing?.publicUrl && editing.domain !== data.domain) delete editing.publicUrl;
       if (editing) Object.assign(editing, data); else items.push(Object.assign({ id: uid(), logs: [] }, data));
       ctx.save(); renderSites(state, root, ctx);
     });
@@ -697,11 +1011,18 @@
   }
   function sf(k, label, ph, v, req) { return '<label class="fld"><span>' + label + '</span><input id="site-' + k + '" placeholder="例：' + esc(ph) + '" value="' + esc(v) + '" ' + (req || '') + ' /></label>'; }
   function siteCard(s, open) {
+    let address = s.domain ? 'https://' + s.domain : '';
+    if (s.publicUrl) {
+      try {
+        const u = new URL(s.publicUrl);
+        if (['https:', 'http:'].includes(u.protocol) && !u.username && !u.password) address = u.href;
+      } catch { /* 旧记录只含域名 */ }
+    }
     const logs = s.logs || [], now = new Date();
     const ym = now.getFullYear() + '-' + String(now.getMonth() + 1).padStart(2, '0');
     return '<section class="block glass tool-card site-card" data-site="' + s.id + '"><div class="site-head"><div><h3>' + esc(s.name) + ' <span class="pill">' + esc(s.station) + '</span> <span class="pill pill-st">' + esc(s.status) + '</span></h3>' +
       '<p class="hint">' + [s.domain && esc(s.domain), s.kw && '主词 ' + esc(s.kw), s.launch && '上线 ' + esc(s.launch), s.host && esc(s.host), s.money && '变现 ' + esc(s.money)].filter(Boolean).join(' · ') + '</p></div>' +
-      '<div class="tool-actions"><a class="btn btn-sm" href="app.html?site=' + encodeURIComponent(s.id) + '#work">继续这个项目 →</a>' + (s.domain ? '<a class="btn btn-sm" href="https://' + esc(s.domain) + '" target="_blank" rel="noopener noreferrer">打开 ↗</a>' : '') + '<button type="button" class="btn btn-sm" data-site-act="edit" data-id="' + s.id + '">编辑</button><button type="button" class="btn btn-sm btn-danger" data-site-act="del" data-id="' + s.id + '">删除</button></div></div>' +
+      '<div class="tool-actions"><a class="btn btn-sm" href="app.html?site=' + encodeURIComponent(s.id) + '#work">继续这个项目 →</a>' + (address ? '<a class="btn btn-sm" href="' + esc(address) + '" target="_blank" rel="noopener noreferrer">打开 ↗</a>' : '') + '<button type="button" class="btn btn-sm" data-site-act="edit" data-id="' + s.id + '">编辑</button><button type="button" class="btn btn-sm btn-danger" data-site-act="del" data-id="' + s.id + '">删除</button></div></div>' +
       (logs.length ? chart(logs) + '<div class="tbl-wrap"><table class="site-logs"><thead><tr><th>月份</th><th>曝光</th><th>点击</th><th>收入 USD</th><th>收入 CNY</th><th>备注</th><th></th></tr></thead><tbody>' +
         logs.map(function (l, i) { return '<tr><td>' + esc(l.month) + '</td><td>' + esc(l.imp ?? '未提供') + '</td><td>' + esc(l.clicks ?? '未提供') + '</td><td>' + esc(l.usd ?? '未提供') + '</td><td>' + esc(l.cny ?? '未提供') + '</td><td>' + esc(l.note) + '</td><td><button type="button" class="btn btn-sm btn-ghost" data-site-act="dellog" data-id="' + s.id + '" data-i="' + i + '" aria-label="删除这条">×</button></td></tr>'; }).join('') + '</tbody></table></div>'
         : '<p class="empty-hint">还没有月度记录。每月 1 号从 GSC「效果」抄一次上月曝光和点击就够。</p>') +
@@ -711,5 +1032,5 @@
       '<label class="fld"><span>备注</span><input name="note" placeholder="同月留空保留原值" /></label><button type="submit" class="btn btn-sm btn-primary">记一笔</button></form></section>';
   }
 
-  global.QuestTools = { metric, sumLogs, incomeText, deployBase, ensure: ensure, renderKit: renderKit, renderKeywords: renderKeywords, renderSites: renderSites, score: score, label: label, gen: gen, files: files, makeZip: makeZip, download: download, summary: summary, FORMULA: FORMULA, TEMPLATES: TEMPLATES, newKeyword: newKeyword };
+  global.QuestTools = { previewFrame, fileButtons, bindFileButtons, syncFileButtons, toolFor, switchTemplate, downloadLabel, metric, sumLogs, incomeText, deployBase, releaseBase, templateNotice, downloadTemplate, addCandidate, ensure: ensure, renderKit: renderKit, renderKeywords: renderKeywords, renderSites: renderSites, score: score, label: label, gen: gen, files: files, makeZip: makeZip, download: download, summary: summary, FORMULA: FORMULA, TEMPLATES: TEMPLATES, newKeyword: newKeyword };
 })(typeof window !== 'undefined' ? window : globalThis);

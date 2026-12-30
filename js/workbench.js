@@ -54,7 +54,7 @@
     var kw = state.keywords && state.keywords.items || [], kit = state.kit || {}, sites = state.sites && state.sites.items || [];
     var steps = [
       ['keywords', '选词', '#war-keywords', kw.length > 0 || !!kit.keyword],
-      ['kit', '实操助手', '#war-kit', !!(kit.keyword && kit.intro)],
+      ['kit', '实操助手', '#war-kit', !!((kit.keyword && kit.intro) || (global.QuestTools.toolFor(kit) && global.QuestTools.gen(kit).base))],
       ['publish', '发布上线', '#war-publish', state.publish.some(function (p) { return p.ok && !p.dry; })],
       ['share', '内容分发', '#war-share', Array.isArray(state.shares) && state.shares.length > 0],
       ['analytics', '数据', '#me-analytics', state.imports.length > 0 || sites.some(function (s) { return (s.logs || []).length > 0; })],
@@ -146,11 +146,19 @@
           var get = plan.repoExists || plan.created ? gh_api(g, 'GET', '/repos/' + o + '/' + r + '/contents/' + encPath(path) + '?ref=' + encodeURIComponent(br)) : Promise.resolve({ ok: false, status: 404 });
           return get.then(function (cur) {
             var sha = cur.ok && cur.json ? cur.json.sha : null, old = cur.ok && cur.json ? unb64(cur.json.content) : null;
-            var action = !sha ? 'create' : old === f.text ? 'same' : 'update';
-            var item = { path: path, action: action, bytes: new Blob([f.text]).size };
+            let content = f.text;
+            if (f.name === 'ads.txt' && cur.ok) {
+              if (typeof old !== 'string' || !cur.json.content && cur.json.size !== 0)
+                throw new Error('无法读取已有的 ads.txt，请手动合并授权行。');
+              const line = content.trim();
+              content = old.split(/\r?\n/).some(row => row.trim() === line) ? old :
+                old + (old && !old.endsWith('\n') ? '\n' : '') + content;
+            }
+            var action = !sha ? 'create' : old === content ? 'same' : 'update';
+            var item = { path: path, action: action, bytes: new Blob([content]).size };
             plan.files.push(item);
             if (opts.dry || action === 'same') return;
-            return gh_api(g, 'PUT', '/repos/' + o + '/' + r + '/contents/' + encPath(path), Object.assign({ message: (action === 'create' ? 'Add ' : 'Update ') + path + ' via 练站营', content: b64(f.text), branch: br }, sha ? { sha: sha } : {})).then(function (w) {
+            return gh_api(g, 'PUT', '/repos/' + o + '/' + r + '/contents/' + encPath(path), Object.assign({ message: (action === 'create' ? 'Add ' : 'Update ') + path + ' via 练站营', content: b64(content), branch: br }, sha ? { sha: sha } : {})).then(function (w) {
               if (!w.ok) throw new Error('写入 ' + path + ' 失败：' + explain(w)); item.done = true; log((action === 'create' ? '已新建 ' : '已更新 ') + path);
             });
           });
@@ -176,15 +184,20 @@
   function renderPublish(state, root, ctx) {
     ensure(state);
     var c = load(), g = c.github, T = global.QuestTools, kit = state.kit || {};
-    var ready = !!(kit.keyword && kit.intro && T.deployBase(kit.domain)), files = ready ? T.files(kit) : [], slug = ready ? T.gen(kit).slug : '';
+    var tool = T.toolFor(kit), page = T.gen(kit);
+    var ready = tool ? !!page.base && !page.design.offers.server : !!(kit.keyword && kit.intro && T.releaseBase(kit.domain));
+    var files = ready ? T.files(kit) : [], slug = ready ? page.slug : '';
+    const manualAds = files.some(f => f.name === 'ads.txt') && new URL(page.base).pathname !== '/';
+    if (manualAds) files = files.filter(f => f.name !== 'ads.txt');
     var tplMeta = (T.TEMPLATES || []).filter(function (t) { return t.id === (kit.template || 'basic'); })[0];
     var tplLabel = tplMeta ? tplMeta.name : '单页介绍';
     if (!g.repo && slug) g.repo = slug;
     var hist = state.publish.slice(-5).reverse();
     root.innerHTML = '<div class="tool-wrap wb">' + pipeline(state, 'publish') +
       '<section class="block glass tool-card"><h2 class="block-title">' + navI('#war-publish') + '发布上线：把实操助手生成的站点写进你的 GitHub 仓库</h2>' +
-      (!ready ? '<div class="tool-empty"><p>还不能发布。下一步：先到站一实操助手填写主词、介绍和实际部署基址（含子目录），再预览发布。</p><a class="btn btn-primary btn-sm" href="#war-kit">去填实操助手</a></div>' :
-        '<p class="hint">将发布 ' + files.length + ' 个文件：' + files.map(function (f) { return '<code>' + esc(f.name) + '</code>'; }).join(' ') + '（来自主词「' + esc(kit.keyword) + '」）。模板：' + esc(tplLabel) + '</p>') +
+      (manualAds ? '<p class="hint">本站部署在子目录。请从生成器下载 ads.txt 并手动合并到域名根目录，本次发布不写入 ads.txt。</p>' : '') +
+      (!ready ? '<div class="tool-empty"><p>还不能发布。' + (tool ? esc(T.templateNotice(kit)) : '先到站一实操助手填写主词、介绍和实际部署基址（含子目录），再预览发布。') + '</p><a class="btn btn-primary btn-sm" href="#war-kit">去填实操助手</a></div>' :
+        '<p class="hint">将发布 ' + files.length + ' 个文件：' + files.map(function (f) { return '<code>' + esc(f.name) + '</code>'; }).join(' ') + '（来自主词「' + esc(page.kw) + '」）。模板：' + esc(tplLabel) + '</p>') +
       (!g.token ? '<div class="tool-empty"><p>' + I('lock') + '还没连接 GitHub。下一步：到账号中心填 Fine-grained Token。</p><a class="btn btn-primary btn-sm" href="#me-accounts">去账号中心</a></div>' : '<p class="hint">已连接：<b>' + esc(g.login || '（未校验）') + '</b> · <a href="#me-accounts">管理</a></p>') +
       '<form id="pub-form" class="form-grid" autocomplete="off">' +
       '<label class="fld"><span>仓库所有者</span><input id="pub-owner" value="' + esc(g.owner || g.login) + '" placeholder="你的 GitHub 用户名" /></label>' +
@@ -197,8 +210,9 @@
       '<button type="button" class="btn btn-primary btn-sm" id="pub-go" disabled>' + navI('#war-publish') + '确认发布</button></div></form>' +
       '<p class="hint">先预览：会列出每个文件是新建、更新还是不变，以及 Pages 状态。确认后才写入。写入使用 GitHub 官方 Contents API。</p>' +
       '<div id="pub-out" aria-live="polite"></div></section>' +
-      (ready ? '<section class="block glass tool-card"><h2 class="block-title">' + I('file') + '页面预览</h2><iframe class="wb-preview" sandbox="allow-scripts allow-forms" title="index.html 预览" srcdoc="' + esc(files[0].text) + '"></iframe></section>' : '') +
+      (ready ? '<section class="block glass tool-card"><h2 class="block-title">' + I('file') + '页面预览</h2><iframe class="wb-preview" sandbox="allow-scripts allow-forms allow-downloads" title="index.html 预览"></iframe></section>' : '') +
       '<section class="block glass tool-card"><h2 class="block-title">' + I('list') + '发布记录</h2>' + (hist.length ? '<ul class="wb-hist">' + hist.map(function (h) { return '<li><b>' + (h.dry ? '预览' : h.ok ? '已发布' : '失败') + '</b> ' + esc(h.repo) + ' · ' + esc(h.at.slice(0, 16).replace('T', ' ')) + (h.url && !h.dry ? ' · <a href="' + esc(h.url) + '" target="_blank" rel="noopener">' + esc(h.url) + '</a>' : '') + (h.err ? ' · ' + esc(h.err) : '') + '</li>'; }).join('') + '</ul>' : '<p class="empty-hint">还没有发布记录。</p>') + '</section></div>';
+    if (ready) T.previewFrame(root.querySelector('iframe.wb-preview'),files);
     if (!ready || !g.token) return;
     var out = root.querySelector('#pub-out'), go = root.querySelector('#pub-go');
     function read() {
@@ -229,8 +243,8 @@
       publish(x, files, { onLog: function (t) { lines.push(t); out.querySelector('.wb-log').innerHTML = lines.map(function (l) { return '<li>' + esc(l) + '</li>'; }).join(''); } }).then(function (plan) {
         record(x, plan, false);
         var sites = state.sites.items, dom = plan.url.replace(/^https?:\/\//, '').replace(/\/$/, '');
-        var s = sites.filter(function (q) { return q.domain === dom || q.kw === kit.keyword; })[0];
-        if (!s) { s = { id: uid(), logs: [], name: kit.keyword, domain: dom, kw: kit.keyword, station: '站一', launch: new Date().toISOString().slice(0, 10), status: '已上线', host: 'GitHub Pages', money: '' }; sites.push(s); }
+        var s = sites.filter(function (q) { return q.domain === dom || (!tool && q.kw === kit.keyword); })[0];
+        if (!s) { s = { id: uid(), logs: [], name: page.kw, domain: dom, kw: page.kw, station: '站一', launch: new Date().toISOString().slice(0, 10), status: '已上线', host: 'GitHub Pages', money: '' }; sites.push(s); }
         else { s.host = 'GitHub Pages'; if (!s.domain) s.domain = dom; if (s.status === '筹备') s.status = '已上线'; if (!s.launch) s.launch = new Date().toISOString().slice(0, 10); }
         ctx.save();
         out.innerHTML = '<h3 class="wb-h">' + navI('#war-publish') + '发布完成</h3>' + table(plan, false) + '<p>站点地址：<a id="pub-url" href="' + esc(plan.url) + '" target="_blank" rel="noopener">' + esc(plan.url) + '</a>（Pages 首次构建通常需要 1–2 分钟）。已写入 <a href="#me-sites">站点台账</a>。</p>';
