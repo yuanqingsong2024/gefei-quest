@@ -160,6 +160,7 @@
     .lesson ol{padding-left:1.6em;margin:30px 0}
     .lesson li{margin:22px 0}.lesson li::marker{font-weight:700;color:var(--action)}
     .lesson h2{font-size:1.2rem;margin-bottom:6px}
+    .guide-step{color:var(--action);font-weight:600;text-decoration:underline;text-underline-offset:3px}
     .guide-open{display:inline-block;background:var(--action);color:white;padding:12px 18px;border-radius:10px;text-decoration:none;font-weight:650}
     @media(min-width:940px){
       .gallery:has(.tile:nth-child(5)){grid-template-columns:repeat(6,minmax(0,1fr))}
@@ -190,16 +191,16 @@
 <body id="top">
 <header><a class="brand" href="../"><span aria-hidden="true">P</span>Pixel Ferry</a><nav><a href="../image-compressor/">Compress</a><a href="../image-converter/">Convert</a><a href="../image-resizer/">Resize</a><a href="../image-cropper/">Crop</a><a href="../rotate-image/">Rotate</a><a href="../jpg-to-pdf/">PDF</a><a href="#privacy" data-studio-privacy>Privacy</a></nav></header>
 <aside id="analytics-choice" hidden aria-label="Optional analytics" style="max-width:900px;margin:1rem auto;padding:1rem;background:white;color:#163330;border:1px solid #cadad8;border-radius:12px">
-      <strong>Allow optional analytics?</strong><p>Google Analytics uses cookies to count page views, successful tool uses, file download clicks and affiliate clicks. Tool input and results are excluded. You can change your choice in Privacy.</p>
+      <strong>Allow optional analytics?</strong><p>Google Analytics uses cookies to count page views, successful tool uses, guide links to tools, first and repeat download clicks, and affiliate clicks. Tool input and results are excluded. You can change your choice in Privacy.</p>
       <button type="button" data-allow>Allow analytics</button> <button type="button" data-decline>Decline</button></aside><main>
 <noscript>Enable JavaScript to use these tools. All calculations run on your device.</noscript>
 <nav class="tool-switch breadcrumb" aria-label="Breadcrumb"><a href="../">All tools</a>
-        <span aria-hidden="true">/</span><span aria-current="page">How to convert WebP to JPG</span></nav><h1 tabindex="-1">How to convert WebP to JPG</h1><p class="intro">Make a WebP photo work with an app that only accepts JPEG. Check transparency, preserve the original dimensions and verify the new file.</p><div class="lesson"><p class="example">A 1600 × 900 WebP produces a 1600 × 900 JPG. Transparent pixels become white.</p><a class="guide-open" href="../image-converter/">Open Image converter →</a>
-      <ol id="help"><li><h2>Check whether JPEG fits the image</h2><p>JPEG is widely accepted for photos. If you need a transparent logo, choose PNG instead. This converter exports a single frame, so keep the original for animated images.</p></li><li><h2>Convert the image data</h2><p>Open the converter and choose the WebP file. Select JPEG and press Convert image. The browser decodes and saves new image data. Renaming the extension alone leaves the original WebP data unchanged.</p></li><li><h2>Review edges and size</h2><p>Look closely at text and transparent edges in the preview. White artwork may disappear against the new white background. The JPG can be larger because the two formats store detail differently.</p></li><li><h2>Save the right copy</h2><p>Download the .jpg file and open it in the destination app. If there is also a size limit, start over with the WebP in the compressor and select JPEG there to avoid a second lossy export.</p></li></ol>
-      <a class="guide-open" href="../image-converter/">Open Image converter →</a></div><section class="guide-links"><h2>Step-by-step guides</h2><div><a href="../how-to-compress-image-to-100kb/">How to compress an image to 100 KB <span aria-hidden="true">→</span></a><a href="../resize-image-without-cropping/">How to resize an image without cropping <span aria-hidden="true">→</span></a><a href="../crop-square-profile-picture/">How to crop a square profile picture <span aria-hidden="true">→</span></a><a href="../rotate-or-mirror-a-photo/">How to rotate or mirror a photo <span aria-hidden="true">→</span></a><a href="../resize-image-to-20kb-or-50kb/">How to resize an image to 20 KB or 50 KB <span aria-hidden="true">→</span></a><a href="../combine-jpg-images-into-one-pdf/">How to combine multiple JPGs into one PDF <span aria-hidden="true">→</span></a></div></section>
+        <span aria-hidden="true">/</span><span aria-current="page">How to convert WebP to JPG</span></nav><h1 tabindex="-1">How to convert WebP to JPG</h1><p class="intro">Make a WebP photo work with an app that only accepts JPEG. Check transparency, preserve the original dimensions and verify the new file.</p><div class="lesson"><p class="example">A 1600 × 900 WebP produces a 1600 × 900 JPG. Transparent pixels become white.</p><a class="guide-open" data-tool="convert" href="../image-converter/">Open Image converter →</a>
+      <ol id="help"><li><h2>Check whether JPEG fits the image</h2><p>JPEG is widely accepted for photos. If you need a transparent logo, choose PNG instead. This converter exports a single frame, so keep the original for animated images.</p></li><li><h2>Convert the image data</h2><p>Open the converter and choose the WebP file. Select JPEG and press Convert image. The browser decodes and saves new image data. Renaming the extension alone leaves the original WebP data unchanged. <a class="guide-step" data-tool="rotate" href="../rotate-image/">Fix a sideways photo before conversion</a></p></li><li><h2>Review edges and size</h2><p>Look closely at text and transparent edges in the preview. White artwork may disappear against the new white background. The JPG can be larger because the two formats store detail differently.</p></li><li><h2>Save the right copy</h2><p>Download the .jpg file and open it in the destination app. If there is also a size limit, start over with the WebP in the compressor and select JPEG there to avoid a second lossy export. <a class="guide-step" data-tool="pdf" href="../jpg-to-pdf/">Combine the finished JPGs into a PDF</a></p></li></ol>
+      <a class="guide-open" data-tool="convert" href="../image-converter/">Open Image converter →</a></div><section class="guide-links"><h2>Step-by-step guides</h2><div><a href="../how-to-compress-image-to-100kb/">How to compress an image to 100 KB <span aria-hidden="true">→</span></a><a href="../resize-image-without-cropping/">How to resize an image without cropping <span aria-hidden="true">→</span></a><a href="../crop-square-profile-picture/">How to crop a square profile picture <span aria-hidden="true">→</span></a><a href="../rotate-or-mirror-a-photo/">How to rotate or mirror a photo <span aria-hidden="true">→</span></a><a href="../resize-image-to-20kb-or-50kb/">How to resize an image to 20 KB or 50 KB <span aria-hidden="true">→</span></a><a href="../combine-jpg-images-into-one-pdf/">How to combine multiple JPGs into one PDF <span aria-hidden="true">→</span></a></div></section>
 </main>
 <footer><div><h2 id="about">About</h2><p>Pixel Ferry is a collection of free browser tools. You can use it without an account.</p><p><a href="../guides.xml">Subscribe to guides (RSS)</a></p>
-<h2 id="privacy">Privacy</h2><p>Inputs stay in this tab. This site does not save or upload them. The web host may log page requests.</p><p>Google Analytics uses cookies to count page views, successful tool uses, file download clicks and affiliate clicks. Tool input and results are excluded. You can change your choice in Privacy.</p><button id="analytics-settings" type="button" hidden>Analytics settings</button></div>
+<h2 id="privacy">Privacy</h2><p>Inputs stay in this tab. This site does not save or upload them. The web host may log page requests.</p><p>Google Analytics uses cookies to count page views, successful tool uses, guide links to tools, first and repeat download clicks, and affiliate clicks. Tool input and results are excluded. You can change your choice in Privacy.</p><button id="analytics-settings" type="button" hidden>Analytics settings</button></div>
 </footer>
 <script>const trackTool=(function tracking(measurement,visit,scope,insights) {
     const noop=()=>()=>{};
@@ -230,8 +231,12 @@
     function event(name) {
       if (allowed && measurement) tag('event',name,{send_to:measurement,page_location:canonical.href});
     }
+    const imageTools=['compress','convert','resize','crop','rotate','pdf'];
     if (measurement) document.addEventListener('click',e=>{
-      if (e.isTrusted && e.target.closest?.('a.offer[data-kind="affiliate"]')) event('affiliate_click');
+      if (!e.isTrusted) return;
+      if (e.target.closest?.('a.offer[data-kind="affiliate"]')) event('affiliate_click');
+      const tool=e.target.closest?.('.lesson a[data-tool]')?.dataset.tool;
+      if (imageTools.includes(tool)) event('guide_open_'+tool);
     });
     function enable() {
       box.hidden=true;
@@ -283,18 +288,25 @@
       if (e.key===preference && e.newValue!=='yes' && allowed) decline();
     });
     return id=>{
-      let timer;
+      const downloadable=imageTools.includes(id);
+      let timer, awaitingDownload=false;
       function report() {
         if (!allowed) return;
         ping(insights?'use:'+id:'visit');
         event('tool_use_'+id);
+        awaitingDownload=downloadable;
       }
       return valid=>{
         if (valid==='download') {
-          if (['compress','convert','resize','crop','rotate','pdf'].includes(id)) event('tool_download_'+id);
+          if (!downloadable || !allowed) return;
+          event('tool_download_'+id);
+          // Count each measured output once, even when its link is used repeatedly.
+          if (awaitingDownload) event('tool_first_download_'+id);
+          awaitingDownload=false;
           return;
         }
         clearTimeout(timer);
+        awaitingDownload=false;
         if (!allowed || valid===false) return;
         if (valid===true) timer=setTimeout(report,900);
         else report();

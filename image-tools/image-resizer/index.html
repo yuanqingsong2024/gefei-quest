@@ -160,6 +160,7 @@
     .lesson ol{padding-left:1.6em;margin:30px 0}
     .lesson li{margin:22px 0}.lesson li::marker{font-weight:700;color:var(--action)}
     .lesson h2{font-size:1.2rem;margin-bottom:6px}
+    .guide-step{color:var(--action);font-weight:600;text-decoration:underline;text-underline-offset:3px}
     .guide-open{display:inline-block;background:var(--action);color:white;padding:12px 18px;border-radius:10px;text-decoration:none;font-weight:650}
     @media(min-width:940px){
       .gallery:has(.tile:nth-child(5)){grid-template-columns:repeat(6,minmax(0,1fr))}
@@ -190,7 +191,7 @@
 <body id="top">
 <header><a class="brand" href="../"><span aria-hidden="true">P</span>Pixel Ferry</a><nav><a href="../image-compressor/">Compress</a><a href="../image-converter/">Convert</a><a href="../image-resizer/">Resize</a><a href="../image-cropper/">Crop</a><a href="../rotate-image/">Rotate</a><a href="../jpg-to-pdf/">PDF</a><a href="#privacy" data-studio-privacy>Privacy</a></nav></header>
 <aside id="analytics-choice" hidden aria-label="Optional analytics" style="max-width:900px;margin:1rem auto;padding:1rem;background:white;color:#163330;border:1px solid #cadad8;border-radius:12px">
-      <strong>Allow optional analytics?</strong><p>Google Analytics uses cookies to count page views, successful tool uses, file download clicks and affiliate clicks. Tool input and results are excluded. You can change your choice in Privacy.</p>
+      <strong>Allow optional analytics?</strong><p>Google Analytics uses cookies to count page views, successful tool uses, guide links to tools, first and repeat download clicks, and affiliate clicks. Tool input and results are excluded. You can change your choice in Privacy.</p>
       <button type="button" data-allow>Allow analytics</button> <button type="button" data-decline>Decline</button></aside><main>
 <noscript>Enable JavaScript to use these tools. All calculations run on your device.</noscript>
 <nav class="tool-switch breadcrumb" aria-label="Breadcrumb"><a href="../">All tools</a>
@@ -216,10 +217,10 @@
     </article>
     <section id="help"><div class="instructions"><h2>How to use</h2><ol><li>Select a JPG, PNG or WebP file up to 25 MB. Choose a preset or enter dimensions in pixels.</li><li>To set just the width, clear the height. For a square photo, set both sides to 1080 and choose Fit without cropping or Fill with center crop.</li><li>Choose JPEG or WebP for a target in KB. Press Resize image, check the dimensions and review the preview before downloading.</li></ol></div>
     <div class="faq"><h2>Frequently asked questions</h2><details open><summary>How do I resize an image for Instagram without cropping?</summary><p>Choose the 1080 × 1080 square or 1080 × 1350 portrait preset and Fit without cropping. JPEG fills extra space with white. PNG and WebP leave it transparent.</p></details><details><summary>Can I resize a photo to 600 pixels wide?</summary><p>Enter 600 for width and clear the height. A 1600 × 900 original becomes 600 × 338 after rounding to whole pixels.</p></details><details><summary>Why does enlarging a photo look soft?</summary><p>Enlargement cannot recover missing detail. Start with the highest resolution original. Output is limited to 16 megapixels and 8192 px on either side.</p></details><details><summary>Will resizing meet a file size limit?</summary><p>Set Target size to 20 KB, 50 KB or a custom maximum. JPEG and WebP adjust quality while keeping the selected pixel dimensions. If the image cannot fit, you will see an error instead of a smaller frame.</p></details></div></section>
-    <section class="related"><h2>Related tools</h2><a href="../image-compressor/">Image compressor</a><a href="../image-cropper/">Image cropper</a><a href="../image-converter/">Image converter</a></section><section class="guide-links"><h2>Step-by-step guides</h2><div><a href="../resize-image-without-cropping/">How to resize an image without cropping <span aria-hidden="true">→</span></a><a href="../resize-image-to-20kb-or-50kb/">How to resize an image to 20 KB or 50 KB <span aria-hidden="true">→</span></a></div></section>
+    <section class="related"><h2>Related tools</h2><a href="../image-compressor/">Image compressor</a><a href="../image-cropper/">Image cropper</a><a href="../image-converter/">Image converter</a></section><section class="guide-links"><h2>Step-by-step guides</h2><div><a href="../resize-image-without-cropping/">How to resize an image without cropping <span aria-hidden="true">→</span></a><a href="../crop-square-profile-picture/">How to crop a square profile picture <span aria-hidden="true">→</span></a><a href="../resize-image-to-20kb-or-50kb/">How to resize an image to 20 KB or 50 KB <span aria-hidden="true">→</span></a></div></section>
 </main>
 <footer><div><h2 id="about">About</h2><p>Pixel Ferry is a collection of free browser tools. You can use it without an account.</p><p><a href="../guides.xml">Subscribe to guides (RSS)</a></p>
-<h2 id="privacy">Privacy</h2><p>Inputs stay in this tab. This site does not save or upload them. The web host may log page requests.</p><p>Google Analytics uses cookies to count page views, successful tool uses, file download clicks and affiliate clicks. Tool input and results are excluded. You can change your choice in Privacy.</p><button id="analytics-settings" type="button" hidden>Analytics settings</button></div>
+<h2 id="privacy">Privacy</h2><p>Inputs stay in this tab. This site does not save or upload them. The web host may log page requests.</p><p>Google Analytics uses cookies to count page views, successful tool uses, guide links to tools, first and repeat download clicks, and affiliate clicks. Tool input and results are excluded. You can change your choice in Privacy.</p><button id="analytics-settings" type="button" hidden>Analytics settings</button></div>
 </footer>
 <script>const trackTool=(function tracking(measurement,visit,scope,insights) {
     const noop=()=>()=>{};
@@ -250,8 +251,12 @@
     function event(name) {
       if (allowed && measurement) tag('event',name,{send_to:measurement,page_location:canonical.href});
     }
+    const imageTools=['compress','convert','resize','crop','rotate','pdf'];
     if (measurement) document.addEventListener('click',e=>{
-      if (e.isTrusted && e.target.closest?.('a.offer[data-kind="affiliate"]')) event('affiliate_click');
+      if (!e.isTrusted) return;
+      if (e.target.closest?.('a.offer[data-kind="affiliate"]')) event('affiliate_click');
+      const tool=e.target.closest?.('.lesson a[data-tool]')?.dataset.tool;
+      if (imageTools.includes(tool)) event('guide_open_'+tool);
     });
     function enable() {
       box.hidden=true;
@@ -303,18 +308,25 @@
       if (e.key===preference && e.newValue!=='yes' && allowed) decline();
     });
     return id=>{
-      let timer;
+      const downloadable=imageTools.includes(id);
+      let timer, awaitingDownload=false;
       function report() {
         if (!allowed) return;
         ping(insights?'use:'+id:'visit');
         event('tool_use_'+id);
+        awaitingDownload=downloadable;
       }
       return valid=>{
         if (valid==='download') {
-          if (['compress','convert','resize','crop','rotate','pdf'].includes(id)) event('tool_download_'+id);
+          if (!downloadable || !allowed) return;
+          event('tool_download_'+id);
+          // Count each measured output once, even when its link is used repeatedly.
+          if (awaitingDownload) event('tool_first_download_'+id);
+          awaitingDownload=false;
           return;
         }
         clearTimeout(timer);
+        awaitingDownload=false;
         if (!allowed || valid===false) return;
         if (valid===true) timer=setTimeout(report,900);
         else report();

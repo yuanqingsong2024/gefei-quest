@@ -15,7 +15,7 @@ Pages 部署完成后，在相同版本的工作区运行 `GEFEI_BROWSER_CHANNEL
 
 ## 图片站 Pixel Ferry
 
-- [Google 资源创建、验证和事件定义](docs/pixel-ferry-google.md)说明如何在 Pixel Ferry 接入 Search Console 和 GA4。原站保留已验证的公开标识，同款新项目默认留空。
+- [Google 资源创建、验证和事件定义](docs/pixel-ferry-google.md)说明如何在 Pixel Ferry 接入 Search Console 和 GA4。原站保留已验证的公开标识，同款新项目默认留空。教程可直接跳到相关工具。访客同意统计后，可分工具观察教程引流、成功处理、首次下载点击和重复下载。
 
 [已部署的图片站](https://yuanqingsong2024.github.io/gefei-quest/image-tools/)提供[图片压缩](https://yuanqingsong2024.github.io/gefei-quest/image-tools/image-compressor/)、[格式转换](https://yuanqingsong2024.github.io/gefei-quest/image-tools/image-converter/)、[尺寸调整](https://yuanqingsong2024.github.io/gefei-quest/image-tools/image-resizer/)、[裁剪](https://yuanqingsong2024.github.io/gefei-quest/image-tools/image-cropper/)、[旋转与镜像](https://yuanqingsong2024.github.io/gefei-quest/image-tools/rotate-image/)和[图片转 PDF](https://yuanqingsong2024.github.io/gefei-quest/image-tools/jpg-to-pdf/)。六项工具在浏览器里运行，输入图片不会传到站点。尺寸调整支持[同时指定像素和 KB 上限](https://yuanqingsong2024.github.io/gefei-quest/image-tools/resize-image-to-20kb-or-50kb/)，无法满足限制时保留指定的尺寸并提示调整。支持静态 JPEG、PNG 和 WebP，单个文件不超过 25 MB。WebP 输出取决于浏览器支持。图片转 PDF 支持 1 至 12 张图片，合计不超过 60 MB，支持排序、移除和分批添加。按页转为 JPEG，长边最多 2480 像素，不包含 OCR 识别。输出上限为 1600 万像素，单边不超过 8192 像素。
 

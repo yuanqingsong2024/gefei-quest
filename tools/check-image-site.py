@@ -21,6 +21,11 @@ ROOT = Path(__file__).resolve().parents[1]
 LIVE = BASE + 'image-tools/'
 PAGES = [path.removeprefix('image-tools/') for path in IMAGE_PAGES]
 GUIDE_TARGETS = dict(zip(IMAGE_GUIDES, IMAGE_TOOLS[:5] + ('image-resizer','jpg-to-pdf'), strict=True))
+RELATED_GUIDES = {
+    'image-resizer': {'crop-square-profile-picture'},
+    'image-converter': {'rotate-or-mirror-a-photo', 'combine-jpg-images-into-one-pdf'},
+    'image-compressor': {'resize-image-to-20kb-or-50kb'},
+}
 FILES = set(PAGES + ['sitemap.xml', 'sitemap.txt', 'robots.txt', 'guides.xml'])
 
 
@@ -171,12 +176,49 @@ def audit_maps(browser):
         parent = read_map(fetch(BASE+'sitemap.xml','text/xml','application/xml'))
         assert {u for u in parent if u.startswith(LIVE)} == set(urls), '主站和图片站地图覆盖不一致'
         print('两份图片站地图和主站地图一致，规范网址数', len(urls),flush=True)
+        incoming = {url:set() for url in urls if url != LIVE}
         for url in urls:
             page = StaticPage(fetch(url,'text/html').decode('utf-8'),url)
             assert page.canonical == [url], (url,page.canonical)
             required = set(urls)-{LIVE} if url == LIVE else {LIVE}
             assert required <= page.links, (url,'缺少静态链接',required-page.links)
+            for dest in page.links & incoming.keys():
+                if url != dest:
+                    incoming[dest].add(url)
+        sparse = [url for url,sources in incoming.items() if len(sources)<2]
+        assert not sparse, ('除首页外缺少其他页面的静态链接',sparse)
         print('规范网址均直接返回 200，原始 HTML 含首页往返链接和自指 canonical。Google 收录状态需单独核实。',flush=True)
+
+
+def verify_events(browser, source):
+    # Serve the exported HTML at its canonical URL with every network request intercepted.
+    with browser.new_context(service_workers="block") as ctx:
+        p = ctx.new_page()
+        def intercept(route):
+            url = route.request.url.split('?')[0]
+            if url == 'https://www.googletagmanager.com/gtag/js':
+                route.fulfill(content_type='text/javascript',body='/* local stub */')
+            elif url in (LIVE+'how-to-compress-image-to-100kb/', LIVE+'image-compressor/'):
+                route.fulfill(content_type='text/html',body=(source/url.removeprefix(LIVE)/'index.html').read_text())
+            else:
+                route.abort()
+        p.route('**/*',intercept)
+        p.goto(LIVE+'image-compressor/')
+        p.set_input_files('#file', ROOT/'assets/apple-touch-icon.png')
+        p.click('#process')
+        expect(p.locator('#download')).to_be_visible()
+        assert p.evaluate('!window.dataLayer')
+        p.click('[data-allow]')
+        with p.expect_download():
+            p.click('#download')
+        events = 'window.dataLayer.filter(e=>e[0]==="event").map(e=>e[1])'
+        assert p.evaluate(events)==['tool_download_compress'], 'No conversion for a pre-consent result'
+        p.goto(LIVE+'how-to-compress-image-to-100kb/?SENSITIVE')
+        p.evaluate("document.querySelectorAll('.lesson a').forEach(a=>a.onclick=e=>e.preventDefault())")
+        p.locator('.guide-step').first.click()
+        p.locator('.guide-open').first.click()
+        assert p.evaluate(events)==['guide_open_crop','guide_open_compress']
+        assert 'SENSITIVE' not in p.evaluate('JSON.stringify(window.dataLayer)')
 
 
 def verify(browser, base, source, shots):
@@ -233,6 +275,12 @@ def verify(browser, base, source, shots):
                     assert nodes['BreadcrumbList']['itemListElement'][0]['item']==urls[0]
                     expect(p.locator('.lesson li')).to_have_count(4)
                     slug = name.split('/')[0]
+                    targets = p.locator('.guide-step').evaluate_all('(links)=>links.map(a=>a.href)')
+                    assert set(targets) <= {base+n+'/' for n in IMAGE_TOOLS}
+                    if slug=='how-to-compress-image-to-100kb':
+                        assert base+'image-cropper/' in targets
+                    if slug=='how-to-convert-webp-to-jpg':
+                        assert base+'jpg-to-pdf/' in targets
                     assert p.locator('.guide-open').first.evaluate('a=>a.href')==base+GUIDE_TARGETS[slug]+'/'
                 else:
                     assert nodes['WebApplication']['url'] == urls[i]
@@ -255,7 +303,9 @@ def verify(browser, base, source, shots):
                     continue
                 if i>len(IMAGE_TOOLS):
                     continue
-                expected = [base+slug+'/' for slug,tool in GUIDE_TARGETS.items() if tool==name.split('/')[0]]
+                slug = name.split('/')[0]
+                expected = [base+guide+'/' for guide,tool in GUIDE_TARGETS.items()
+                            if tool==slug or guide in RELATED_GUIDES.get(slug,set())]
                 assert p.locator('.guide-links a').evaluate_all('(links)=>links.map(a=>a.href)')==expected
                 related = p.locator('.related a').evaluate_all('(a) => a.map(e => e.href)')
                 assert 2<=len(related)<=3 and len(set(related))==len(related)
@@ -413,6 +463,8 @@ if __name__ == '__main__':
                 origin=f'http://127.0.0.1:{server.server_port}/'
                 out = args.out or Path(tmp)/'generated'
                 export(browser,origin+'gefei-quest/',out)
+                if public_settings()[0]:
+                    verify_events(browser, out/'image-tools')
                 (Path(tmp)/'images').symlink_to((out/'image-tools').resolve(), target_is_directory=True)
                 verify(browser,origin+'images/',out/'image-tools',args.shots)
                 if not args.out:

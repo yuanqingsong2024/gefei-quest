@@ -29,8 +29,12 @@
     function event(name) {
       if (allowed && measurement) tag('event',name,{send_to:measurement,page_location:canonical.href});
     }
+    const imageTools=['compress','convert','resize','crop','rotate','pdf'];
     if (measurement) document.addEventListener('click',e=>{
-      if (e.isTrusted && e.target.closest?.('a.offer[data-kind="affiliate"]')) event('affiliate_click');
+      if (!e.isTrusted) return;
+      if (e.target.closest?.('a.offer[data-kind="affiliate"]')) event('affiliate_click');
+      const tool=e.target.closest?.('.lesson a[data-tool]')?.dataset.tool;
+      if (imageTools.includes(tool)) event('guide_open_'+tool);
     });
     function enable() {
       box.hidden=true;
@@ -82,18 +86,25 @@
       if (e.key===preference && e.newValue!=='yes' && allowed) decline();
     });
     return id=>{
-      let timer;
+      const downloadable=imageTools.includes(id);
+      let timer, awaitingDownload=false;
       function report() {
         if (!allowed) return;
         ping(insights?'use:'+id:'visit');
         event('tool_use_'+id);
+        awaitingDownload=downloadable;
       }
       return valid=>{
         if (valid==='download') {
-          if (['compress','convert','resize','crop','rotate','pdf'].includes(id)) event('tool_download_'+id);
+          if (!downloadable || !allowed) return;
+          event('tool_download_'+id);
+          // Count each measured output once, even when its link is used repeatedly.
+          if (awaitingDownload) event('tool_first_download_'+id);
+          awaitingDownload=false;
           return;
         }
         clearTimeout(timer);
+        awaitingDownload=false;
         if (!allowed || valid===false) return;
         if (valid===true) timer=setTimeout(report,900);
         else report();

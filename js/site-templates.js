@@ -575,6 +575,7 @@
     .lesson ol{padding-left:1.6em;margin:30px 0}
     .lesson li{margin:22px 0}.lesson li::marker{font-weight:700;color:var(--action)}
     .lesson h2{font-size:1.2rem;margin-bottom:6px}
+    .guide-step{color:var(--action);font-weight:600;text-decoration:underline;text-underline-offset:3px}
     .guide-open{display:inline-block;background:var(--action);color:white;padding:12px 18px;border-radius:10px;text-decoration:none;font-weight:650}
     @media(min-width:940px){
       .gallery:has(.tile:nth-child(5)){grid-template-columns:repeat(6,minmax(0,1fr))}
@@ -626,11 +627,12 @@
     if (studio) {
       const path = id => esc(items.find(item => item.tool.id === id).seo.path);
       const resize = items.some(item=>item.tool.id==='resize');
+      const next = (id,text) => items.some(item=>item.tool.id===id) ? ' <a href="'+path(id)+'">'+esc(text)+'</a>' : '';
       return `<div id="tools">${gallery}
         <section id="help"><div><h2>Need a smaller photo?</h2>
-        <p><a href="${path('compress')}">Compress a JPG, PNG or WebP</a> to meet an upload limit. Enter 100 or 200 for a limit in KB, or 1000 for 1 MB. Check the resulting byte count before downloading.</p></div>
+        <p><a href="${path('compress')}">Compress a JPG, PNG or WebP</a> to meet an upload limit. Enter 100 or 200 for a limit in KB, or 1000 for 1 MB. Check the byte count before downloading.${next('crop','Crop away extra borders first.')}</p></div>
         <div><h2>Need a different format?</h2>
-        <p><a href="${path('convert')}">Convert WebP to JPG</a> for apps that require JPEG. For a transparent logo, choose PNG or WebP. The converter keeps the original pixel dimensions.</p></div>
+        <p><a href="${path('convert')}">Convert WebP to JPG</a> for apps that require JPEG. For a transparent logo, choose PNG or WebP. The converter keeps the original dimensions.${next('pdf','Combine photos into one PDF.')}</p></div>
         ${resize ? `<div><h2>Need an exact size?</h2><p><a href="${path('resize')}">Resize an image without cropping</a> to fit a square or portrait frame. For a form that specifies both pixels and KB, choose JPEG and set both limits in one step.</p></div>` : ''}</section>
         ${slot('bottom')}</div>`;
     }
@@ -675,10 +677,10 @@
       desc:'Meet a photo upload limit in your browser. Set a target in KB, check the exact bytes and keep small details legible before sending the file.',
       example:'100 KB = 100,000 bytes. For a form that says “under 100 KB”, use 99 KB.',
       steps:[
-        ['Check the upload rules','Look for accepted formats and minimum dimensions. A 600 × 600 profile picture can still exceed a 100 KB limit. If the form requires a square, crop the original first.'],
+        ['Check the upload rules','Look for accepted formats and minimum dimensions. A 600 × 600 profile picture can still exceed a 100 KB limit. If the form requires a square, crop the original first.','crop','Crop a square photo'],
         ['Start with a single export','Select the original photo. Choose JPEG for a typical photo or WebP if the form accepts it. Start at 78% quality. For a 1200 × 800 photo, use 1200 as the longest edge. Enter 100 in Target size and press Compress image.'],
         ['Check the actual file','The compressor lowers quality first and can then reduce pixel dimensions. Read the exact byte count and final width and height beside the download. Zoom in on text, faces and signatures before using the copy.'],
-        ['If the upload still fails','For a strict 50 KB limit, try 49. For a decimal 1 MB limit, enter 1000. If the dimensions are now too small, remove unused borders from the original or try another permitted format. Avoid repeatedly compressing the previous result.']
+        ['If the upload still fails','For a strict 50 KB limit, try 49. For a decimal 1 MB limit, enter 1000. If the dimensions are now too small, remove unused borders from the original or try another permitted format. Avoid repeatedly compressing the previous result.','resize','Set fixed dimensions and a KB limit together']
       ]
     },
     {
@@ -687,9 +689,9 @@
       example:'A 1600 × 900 WebP produces a 1600 × 900 JPG. Transparent pixels become white.',
       steps:[
         ['Check whether JPEG fits the image','JPEG is widely accepted for photos. If you need a transparent logo, choose PNG instead. This converter exports a single frame, so keep the original for animated images.'],
-        ['Convert the image data','Open the converter and choose the WebP file. Select JPEG and press Convert image. The browser decodes and saves new image data. Renaming the extension alone leaves the original WebP data unchanged.'],
+        ['Convert the image data','Open the converter and choose the WebP file. Select JPEG and press Convert image. The browser decodes and saves new image data. Renaming the extension alone leaves the original WebP data unchanged.','rotate','Fix a sideways photo before conversion'],
         ['Review edges and size','Look closely at text and transparent edges in the preview. White artwork may disappear against the new white background. The JPG can be larger because the two formats store detail differently.'],
-        ['Save the right copy','Download the .jpg file and open it in the destination app. If there is also a size limit, start over with the WebP in the compressor and select JPEG there to avoid a second lossy export.']
+        ['Save the right copy','Download the .jpg file and open it in the destination app. If there is also a size limit, start over with the WebP in the compressor and select JPEG there to avoid a second lossy export.','pdf','Combine the finished JPGs into a PDF']
       ]
     },
     {
@@ -700,22 +702,22 @@
         ['For a web page, set one side','Choose Custom size. Enter the desired width and clear the height field. The resizer calculates the height from the original proportions. The same approach works when only the height is fixed.'],
         ['For a square post, keep the whole scene','Choose the 1080 × 1080 preset and Fit without cropping. A landscape photo will have space above and below it. For a 4:5 portrait frame, choose 1080 × 1350.'],
         ['Decide how to fill the space','JPEG creates white padding. PNG and supported WebP exports leave it transparent. A destination app may display transparent areas against its own background. Use JPEG if the border must stay white.'],
-        ['Check the preview','Look for missing edges and verify the output dimensions. Fill with center crop removes part of a photo when its proportions differ from the frame. Choose Fit if you need all four edges. Enlarging a small source cannot restore detail.']
+        ['Check the preview','Look for missing edges and verify the output dimensions. Fill with center crop removes part of a photo when its proportions differ from the frame. Choose Fit if you need all four edges. Enlarging a small source cannot restore detail.','crop','Choose the crop position manually']
       ]
     },
     {
-      tool:'crop', path:'crop-square-profile-picture/', title:'How to crop a square profile picture',
+      tool:'crop', path:'crop-square-profile-picture/', alsoFor:'resize', title:'How to crop a square profile picture',
       desc:'Frame a profile photo for square and circular avatars. Move the crop around the subject, check the corners and export without stretching.',
       example:'On a 1600 × 900 original, a square frame at 80% produces a 720 × 720 crop.',
       steps:[
         ['Choose the square frame','Select a still photo and choose Square. The largest possible square is limited by the shorter edge of the photo. Move the frame size slider to keep more of the surroundings or focus on a face.'],
         ['Move the subject into view','Drag on the preview or use the two position sliders. To include a face on the far right, drag the frame to the right. If a slider is disabled, shrink the frame to make room.'],
         ['Allow for a circular mask','Keep eyes, hair and important details away from the corners. The downloaded image is square, even if the profile app later displays it inside a circle.'],
-        ['Check the final resolution','Press Crop image and check the pixel count. If you need 400 × 400, start with a crop at least that large, save a PNG and use the resizer for the final dimensions.']
+        ['Check the final resolution','Press Crop image and check the pixel count. If you need 400 × 400, start with a crop at least that large, save a PNG and use the resizer for the final dimensions.','resize','Resize the cropped picture']
       ]
     },
     {
-      tool:'rotate', path:'rotate-or-mirror-a-photo/', title:'How to rotate or mirror a photo',
+      tool:'rotate', path:'rotate-or-mirror-a-photo/', alsoFor:'convert', title:'How to rotate or mirror a photo',
       desc:'Fix a sideways phone photo, turn an upside-down scan or undo a mirror effect on a selfie. Use lettering to check the result.',
       example:'A 1200 × 800 photo becomes 800 × 1200 after a quarter turn. A horizontal flip keeps both dimensions.',
       steps:[
@@ -726,7 +728,7 @@
       ]
     },
     {
-      tool:'resize', path:'resize-image-to-20kb-or-50kb/', title:'How to resize an image to 20 KB or 50 KB',
+      tool:'resize', path:'resize-image-to-20kb-or-50kb/', alsoFor:'compress', title:'How to resize an image to 20 KB or 50 KB',
       desc:'Meet a file size limit and a pixel requirement in one export. Resize a photo to 20 KB or 50 KB, verify the bytes and keep the requested dimensions.',
       example:'A 300 × 400 px JPG under 50 KB must pass two checks. Keep the frame at 300 × 400 and choose 49 KB for a strict “less than” rule.',
       steps:[
@@ -737,14 +739,14 @@
       ]
     },
     {
-      tool:'pdf', path:'combine-jpg-images-into-one-pdf/', title:'How to combine multiple JPGs into one PDF',
+      tool:'pdf', path:'combine-jpg-images-into-one-pdf/', alsoFor:'convert', title:'How to combine multiple JPGs into one PDF',
       desc:'Turn phone photos or scans into a single PDF. Sort the pages, choose A4 or US Letter and check text and margins before sharing.',
       example:'For a two-sided document, add the front first and the back second. You should have two pages in one file.',
       steps:[
-        ['Prepare the originals','Check that each picture is upright and the corners are visible. Rotate sideways photos first. Crop out the table around a document to give small print more room. Use only material you intend to share.'],
+        ['Prepare the originals','Check that each picture is upright and the corners are visible. Rotate sideways photos first. Crop out the table around a document to give small print more room. Use only material you intend to share.','rotate','Rotate a photo'],
         ['Arrange the page order','Use Add images to select files together or in batches. Check the numbers beside the filenames. Use the up and down arrows to move a page, or the × button to remove it. The list sets the reading order.'],
         ['Pick the right page size','Use A4 or US Letter for printing. Each sheet turns to match its picture and has a small margin. Fit each image removes the margin and allows different page sizes. Transparent areas turn white.'],
-        ['Check the downloaded PDF','Press Create PDF and download the result. Open the file, count the pages and zoom in on the smallest type. This creates an image document without searchable text. If it exceeds an upload limit, compress the largest photo and rebuild the PDF.']
+        ['Check the downloaded PDF','Press Create PDF and download the result. Open the file, count the pages and zoom in on the smallest type. This creates an image document without searchable text. If it exceeds an upload limit, compress the largest photo and rebuild the PDF.','compress','Compress an image before making the PDF']
       ]
     }
   ];
@@ -753,10 +755,18 @@
     return `<section class="guide-links"><h2>Step-by-step guides</h2><div>${guides.map(guide =>
       '<a href="'+prefix+guide.path+'">'+esc(guide.title)+' <span aria-hidden="true">→</span></a>').join('')}</div></section>`;
   }
-  function guideBody(guide,item,esc) {
-    const link='<a class="guide-open" href="../'+esc(item.seo.path)+'">Open '+esc(item.label)+' →</a>';
+  function guideBody(guide,item,items,esc) {
+    function toolLink(target,label,style) {
+      return '<a class="'+style+'" data-tool="'+esc(target.tool.id)+'" href="../'+esc(target.seo.path)+'">'+esc(label)+'</a>';
+    }
+    const link=toolLink(item,'Open '+item.label+' →','guide-open');
+    const steps=guide.steps.map(([title,body,id,label])=>{
+      const target=id && items.find(row=>row.tool.id===id);
+      const action=target ? ' '+toolLink(target,label,'guide-step') : '';
+      return '<li><h2>'+esc(title)+'</h2><p>'+esc(body)+action+'</p></li>';
+    }).join('');
     return `<div class="lesson"><p class="example">${esc(guide.example)}</p>${link}
-      <ol id="help">${guide.steps.map(([title,body])=>'<li><h2>'+esc(title)+'</h2><p>'+esc(body)+'</p></li>').join('')}</ol>
+      <ol id="help">${steps}</ol>
       ${link}</div>`;
   }
 
@@ -778,7 +788,7 @@
     const tracking=!!g.base && (measurement || admin?.conversion);
     const feed=g.design.imageStudio && g.design.guides.length && g.base ? (current?'../':'')+'guides.xml' : '';
     const verifyTag=g.base && verification && !current?'<meta name="google-site-verification" content="'+esc(verification)+'">':'';
-    const disclosure=(measurement?'Google Analytics uses cookies to count page views, successful tool uses, file download clicks and affiliate clicks. ':'')+
+    const disclosure=(measurement?'Google Analytics uses cookies to count page views, successful tool uses, guide links to tools, first and repeat download clicks, and affiliate clicks. ':'')+
       (admin?.conversion?'We use a 30-minute visit cookie to count visits that lead to a verified purchase. ':'')+
       (admin?.conversion && admin.insights?'We link the first tool used successfully to later orders during this visit. ':'')+
       'Tool input and results are excluded. You can change your choice in Privacy.';
@@ -810,7 +820,7 @@
     let body, scripts;
     if (current) {
       body = `<nav class="tool-switch breadcrumb" aria-label="Breadcrumb"><a href="../">All tools</a>
-        <span aria-hidden="true">/</span><span aria-current="page">${esc(g.h1)}</span></nav>${heading}${guide ? guideBody(guide,current,esc) : toolHTML(current,'',esc,offers,publishing)}`;
+        <span aria-hidden="true">/</span><span aria-current="page">${esc(g.h1)}</span></nav>${heading}${guide ? guideBody(guide,current,items,esc) : toolHTML(current,'',esc,offers,publishing)}`;
       scripts = guide ? '' : runtime(t,'');
     } else if (multi) {
       body = directory(items,esc,heading,paged,offers,publishing,g.design.imageStudio);
@@ -820,7 +830,7 @@
       scripts = runtime(t,'');
     }
     if (g.design.imageStudio) {
-      const links = g.design.guides.filter(row=>guide ? row!==guide : !current || row.tool===current.tool.id);
+      const links = g.design.guides.filter(row=>guide ? row!==guide : !current || row.tool===current.tool.id || row.alsoFor===current.tool.id);
       body+=guideLinks(links,current?'../':'',esc);
     }
     if (paged) scripts = '(' + directoryLinks.toString() + ')();\n' + scripts;

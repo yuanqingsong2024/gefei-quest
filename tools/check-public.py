@@ -1570,7 +1570,17 @@ def check_tracking(browser, base):
                 with t.expect_download() as saved:
                     t.click('#download')
                 assert saved.value.path().stat().st_size > 0
-                assert events()==['tool_use_'+name, 'tool_download_'+name]
+                use,download_event,first='tool_use_'+name,'tool_download_'+name,'tool_first_download_'+name
+                assert events()==[use,download_event,first]
+                with t.expect_download():
+                    t.click('#download')
+                assert events()==[use,download_event,first,download_event]
+                t.click('#process')
+                expect(t.locator('#download')).to_be_visible()
+                with t.expect_download():
+                    t.click('#download')
+                measured=[use,download_event,first,download_event,use,download_event,first]
+                assert events()==measured
                 config=t.evaluate('window.dataLayer.find(e=>e[0]==="config")[2]')
                 assert config['page_location']==root+slug+'/' and config['cookie_path']=='/Tools/'
                 assert 'blob:' not in t.evaluate('JSON.stringify(window.dataLayer)')
@@ -1579,14 +1589,14 @@ def check_tracking(browser, base):
                 else:
                     t.select_option('#format','image/webp')
                 expect(t.locator('#download')).to_be_hidden()
-                assert events()==['tool_use_'+name, 'tool_download_'+name]
+                assert events()==measured
                 t.set_input_files('#file',{'name':'SENSITIVE.png','mimeType':'image/png','buffer':b'broken'})
                 if name in ('crop','rotate'):
                     expect(t.locator('#process')).to_be_disabled()
                 else:
                     t.click('#process')
                 expect(t.locator('#error')).not_to_be_empty()
-                assert events()==['tool_use_'+name, 'tool_download_'+name]
+                assert events()==measured
             assert t.evaluate('document.documentElement.scrollWidth<=innerWidth')
         pages[root]=single
         t.goto(root+'#tool-json')
