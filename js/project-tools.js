@@ -252,9 +252,12 @@
       $('form').onsubmit = event => {
         event.preventDefault();
         const input = event.currentTarget.elements.url;
-        let url;
-        try { url = new URL(input.value.trim()); } catch {}
-        if (!url || !['https:','http:'].includes(url.protocol) || url.username || url.password) { $('[role=status]').textContent = '请输入不含账号密码的 HTTP 或 HTTPS 网址。'; return; }
+        const url = QuestSiteUrl.publishedPage(input.value);
+        if (!url) {
+          $('[role=status]').textContent = QuestSiteUrl.message;
+          input.focus();
+          return;
+        }
         if (change(s => {
           s.publicUrl = url.href; s.domain = url.host;
           if (!['暂停','已收录','有点击','有收入'].includes(s.status)) s.status = '已上线';

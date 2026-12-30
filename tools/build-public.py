@@ -244,7 +244,7 @@ page(CASES, '英文工具站上线自查案例集', '用同一台英文折扣计
 
 for slug, path, title, desc, scripts in [
     ('hub', 'toolbox/index.html', '建站工具中心', '免费对比关键词、预览搜索摘要、检查网站上线结果。无需注册。', ()),
-    ('keyword', 'toolbox/keyword-score/index.html', '关键词对比', '按搜索结果竞争情况、搜索量和意图为候选词打分，比较选题顺序。', ('save', 'site-utilities', 'site-templates', 'site-server', 'site-admin', 'site-operations', 'site-sync', 'site-analytics', 'site-insights', 'site-tasks', 'site-planner', 'site-roi', 'site-costs', 'site-limits', 'site-trials', 'site-strategies', 'site-discovery', 'site-portfolio', 'site-growth', 'site-recovery', 'site-playbook', 'site-experiments', 'site-publishing', 'site-ai-seo', 'site-automation', 'site-reports', 'site-report-ai', 'site-delivery', 'site-offers', 'site-builder', 'tools', 'bench')),
+    ('keyword', 'toolbox/keyword-score/index.html', '关键词对比', '按搜索结果竞争情况、搜索量和意图为候选词打分，比较选题顺序。', ('save', 'site-utilities', 'site-templates', 'site-server', 'site-admin', 'site-operations', 'site-sync', 'site-analytics', 'site-insights', 'site-tasks', 'site-planner', 'site-roi', 'site-costs', 'site-limits', 'site-trials', 'site-strategies', 'site-discovery', 'site-portfolio', 'site-growth', 'site-recovery', 'site-playbook', 'site-experiments', 'site-publishing', 'site-ai-seo', 'site-automation', 'site-reports', 'site-report-ai', 'site-delivery', 'site-offers', 'site-url', 'site-builder', 'tools', 'bench')),
     ('seo', 'toolbox/seo-preview/index.html', 'SEO 标题与描述预览', '检查主词和长度，预览搜索摘要，复制标题和描述 HTML。', ('bench',)),
 ]:
     body = (ROOT / 'content/toolbox' / (slug + '.html')).read_text(encoding='utf-8')
@@ -309,7 +309,7 @@ page(CHECKLIST,'上线清单','六项可操作、可打印的上线检查。',f'
 <label>已部署的完整网址<input name="url" type="url" required placeholder="https://example.org/tool/"></label>
 <button type="submit">创建并归档到该站</button></form></details><p id="archive-error" role="alert"></p></section><section class="support"><h2>有一项始终过不去？</h2>
 <p>记下出错的网址、设备和操作。对照样例，看看应该先修哪一步。</p>
-<a data-scope href="@root/{SERVICE}">查看人工诊断样例与价格 →</a></section></section>''',('save','data','progress','achievements','quest','stats','launch-checks'))
+<a data-scope href="@root/{SERVICE}">查看人工诊断样例与价格 →</a></section></section>''',('save','data','progress','achievements','quest','stats','launch-checks','site-url'))
 contact = f'''<p>确认范围前请勿付款。复制下方提纲，填好后发送至业务邮箱：</p>
 <a class="contact-address" href="mailto:{REVIEW_EMAIL}">{REVIEW_EMAIL}</a>''' if REVIEW_EMAIL else '''
 <p><strong>目前尚未开放接单。</strong> 可以整理问题并对照样例自查，不要付款或发送资料。</p>'''

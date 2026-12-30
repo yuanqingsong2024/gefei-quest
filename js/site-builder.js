@@ -23,11 +23,7 @@
       return !!url.hostname && !url.username && !url.password;
     } catch { return false; }
   }
-  function publicHost(host) {
-    return host.length <= 253 && !/(^|\.)(example\.(com|net|org)|example|local|localhost|invalid|test)$/i.test(host) &&
-      /\.(?:[a-z]{2,63}|xn--[a-z\d-]+)$/i.test(host) &&
-      host.split('.').every(label => /^[a-z\d](?:[a-z\d-]{0,61}[a-z\d])?$/i.test(label));
-  }
+  const {publicHost} = global.QuestSiteUrl;
   const publicLink = href => external(href) && publicHost(new URL(href).hostname);
   const slugs = {
     words:'word-counter', discount:'stacked-discount-calculator', percent:'percentage-calculator',

@@ -16,20 +16,25 @@ CASE = 'cases/stacked-discount-launch/'
 
 
 class StaticHandler(SimpleHTTPRequestHandler):
+    # 一轮会打开数千个本机资源。复用连接，避免连续验收时耗尽临时端口。
+    protocol_version = 'HTTP/1.1'
+
     def log_message(self, *_):
         pass
 
     def do_GET(self):
         # Chromium 的离线模拟不一定覆盖 worker 的 fetch；服务端也暂停应答。
+        if self.server.offline.is_set():
+            self.close_connection = True
+            return
         if getattr(self.server, 'drop_art', False) and self.path.endswith('/assets/art/rank-banner.webp'):
             self.server.dropped = True
             self.send_error(503)
             return
-        if not self.server.offline.is_set():
-            try:
-                super().do_GET()
-            except (BrokenPipeError, ConnectionResetError):
-                pass  # 切换主题或路由时，浏览器可能取消旧图片请求。
+        try:
+            super().do_GET()
+        except (BrokenPipeError, ConnectionResetError):
+            self.close_connection = True  # 切换主题或路由时，浏览器可能取消旧图片请求。
 
     def end_headers(self):
         self.send_header('Cache-Control', 'no-store')
@@ -3002,7 +3007,16 @@ def check_core_flow(browser, base):
             page.locator('#tasks [value=' + item + ']').check()
         page.locator('#new-site summary').click()
         page.locator('#archive-create [name=name]').fill('Coffee')
-        page.locator('#archive-create [name=url]').fill('https://coffee.example/app/')
+        address = page.locator('#archive-create [name=url]')
+        before = page.evaluate('QuestSave.loadSave().kit')
+        for invalid in ('https://coffee.example/app/', 'http://localhost:8765/', 'https://127.0.0.1/'):
+            address.fill(invalid)
+            page.locator('#archive-create button').click()
+            expect(page.locator('#archive-error')).to_contain_text('公开网址')
+            expect(address).to_be_focused()
+            saved = page.evaluate('QuestSave.loadSave()')
+            assert not saved['sites']['items'] and saved['kit'] == before
+        address.fill('https://my-site.org/Coffee/')
         page.locator('#archive-create button').click()
         expect(page.locator('#check-scope')).to_contain_text('Coffee')
         expect(page.locator('#count')).to_contain_text('1 项待修复')
@@ -3012,6 +3026,7 @@ def check_core_flow(browser, base):
         expect(page.locator('#next')).to_contain_text('验收完成')
         state = page.evaluate('QuestSave.loadSave()')
         site = state['sites']['items'][0]
+        assert site['publicUrl'] == 'https://my-site.org/Coffee/'
         assert site['checkExceptions'] == {'stats':'skip'}
         assert not site['launchChecks'].get('stats') and not state['kit']['checks'].get('https')
         assert 'q-s1-03' not in state['done']
@@ -3019,6 +3034,7 @@ def check_core_flow(browser, base):
         action = 'app.html?site=' + site['id'] + '#war-share'
         expect(page.locator('.wk-focus a')).to_have_attribute('href',action)
         page.goto(base)
+        assert not errors, errors
         expect(page.locator('#home-cta')).to_have_attribute('href',action)
         expect(page.locator('.launch-steps [aria-current]')).to_have_attribute('href',action)
         if os.environ.get('GEFEI_SHOTS'):
@@ -3037,7 +3053,7 @@ def check_core_flow(browser, base):
         page.reload()
         expect(page.locator('[data-pick]')).to_be_disabled()
         page.goto(base + 'app.html#me-sites')
-        expect(page.locator('.site-card a[target=_blank]')).to_have_attribute('href','https://coffee.example/app/')
+        expect(page.locator('.site-card a[target=_blank]')).to_have_attribute('href','https://my-site.org/Coffee/')
         page.goto(base + 'toolbox/keyword-score/')
         page.locator('#kw-example').click()
         page.locator('[name=kw]').fill('espresso timer')
@@ -3546,13 +3562,22 @@ def check_work_actions(browser, base):
         assert b'Time a pour over.' in archive.read('index.html')
         assert b'noindex' in archive.read('index.html') and b'rel="canonical"' not in archive.read('index.html')
     editor.get_by_text('部署后记录网址 →').click()
-    editor.get_by_label('公开页面完整网址').fill('https://draft.example/tool/')
+    address = editor.get_by_label('公开页面完整网址')
+    before = page.evaluate('QuestSave.loadSave().sites.items')
+    for invalid in ('https://draft.example/tool/', 'https://shop.example.com/', 'http://localhost:3000/', 'https://u:p@my-site.org/'):
+        address.fill(invalid)
+        editor.get_by_role('button', name='确认已访问并保存').click()
+        expect(editor.locator('#project-step [role=status]')).to_contain_text('公开网址')
+        expect(address).to_be_focused()
+        assert page.evaluate('QuestSave.loadSave().sites.items') == before
+    address.fill('https://my-site.org/Tools/index.html')
     editor.get_by_role('button', name='确认已访问并保存').click()
     editor.get_by_text('打开本站上线清单 →').click()
     expect(page.locator('#check-scope')).to_contain_text('草稿站')
     data = page.evaluate('QuestSave.loadSave()')
     assert data['kit']['keyword'] == 'calculator' and not data['keywords']['items']
-    assert data['sites']['items'][1]['publicUrl'] == 'https://draft.example/tool/'
+    assert data['sites']['items'][1]['publicUrl'] == 'https://my-site.org/Tools/index.html'
+    assert data['sites']['items'][1]['status'] == '已上线'
     assert 'pageDraft' not in data['sites']['items'][0]
     page.goto(base + 'app.html?site=missing#war-kit')
     expect(page.get_by_role('heading', name='找不到这个项目')).to_be_visible()

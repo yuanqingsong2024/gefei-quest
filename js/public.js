@@ -105,10 +105,15 @@
       if (siteId !== null) return;
       const form = event.currentTarget.elements;
       const name = form.name.value.trim();
-      let url;
-      try { url = new URL(form.url.value.trim()); } catch {}
-      if (!name || !url || !['https:', 'http:'].includes(url.protocol) || url.username || url.password) {
-        error.textContent = '请填写站名和不含账号密码的 HTTP 或 HTTPS 网址。';
+      if (!name) {
+        error.textContent = '请填写站点名称。';
+        form.name.focus();
+        return;
+      }
+      const url = QuestSiteUrl.publishedPage(form.url.value);
+      if (!url) {
+        error.textContent = QuestSiteUrl.message;
+        form.url.focus();
         return;
       }
       const state = QuestSave.loadSave();
