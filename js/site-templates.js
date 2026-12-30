@@ -495,8 +495,9 @@
   }
 
   // Inline artwork keeps the image starter usable offline, including at a subpath.
-  function studioArt(compress) {
-    const colors = compress ? ['#b8e0fd','#fff5bf','#618cca','#3265a2','#173c70'] :
+  function studioArt(id) {
+    const compress = id==='compress';
+    const colors = id==='resize' ? ['#b3e8df','#fff2b4','#6fc2b3','#2c8a83','#155254'] : compress ? ['#b8e0fd','#fff5bf','#618cca','#3265a2','#173c70'] :
       ['#ffddbd','#fffcdd','#ec9c77','#b85049','#733846'];
     const [sky,sun,far,mid,near]=colors;
     const landscape = `<rect width="144" height="104" fill="${sky}"/>
@@ -505,6 +506,11 @@
       <path d="M26 39L40 24L55 39L44 34L38 39L35 34Z" fill="#fff"/>
       <path d="M0 55Q42 81 90 58T144 45V104H0Z" fill="${mid}"/>
       <path d="M0 76Q31 63 77 81T144 66V104H0Z" fill="${near}"/>`;
+    if (id==='resize') return `<svg class="studio-art" aria-hidden="true" viewBox="0 0 390 160" fill="none">
+      <g transform="translate(123 28)"><rect x="-5" y="-5" width="154" height="114" rx="8" fill="white"/>${landscape}</g>
+      <path d="M97 52V12h43m110 0h43v40m0 56v40h-43m-110 0H97v-40" stroke="currentColor" stroke-width="4" stroke-linejoin="round"/>
+      <path d="M65 80H15m14-14L15 80l14 14m296-14h50m-14-14 14 14-14 14" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>`;
     return `<svg class="studio-art" aria-hidden="true" viewBox="0 0 390 160" fill="none">
       <g transform="translate(26 28)"><rect x="-5" y="-5" width="154" height="114" rx="8" fill="white"/>${landscape}</g>
       <path d="M186 80h22m-8-8 8 8-8 8" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
@@ -526,12 +532,14 @@
     .tile{border:1px solid #dde3ef;padding:12px 12px 24px;box-shadow:0 8px 24px #243c740a}
     .studio-art{width:100%;height:auto;display:block;background:#e4f1ff;color:#28539c;border-radius:12px}
     .tile[data-legacy="#tool-convert"] .studio-art{background:#fff0e4;color:#873842}
+    .tile[data-legacy="#tool-resize"] .studio-art{background:#dcf5ed;color:#176f66}
     .tile strong,.tile small{margin-left:12px;margin-right:12px}
     .tile strong{align-self:stretch;font-size:1.35rem;letter-spacing:-.035em}
     .tile strong:after{content:"→";float:right;color:var(--action)}
     .tile small{line-height:1.45}
     .gallery{gap:22px}
-    #tools #help,footer{gap:24px}footer{align-items:start}footer div{flex:1 1 270px}
+    #tools #help{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,265px),1fr))}
+    #tools #help,footer{gap:22px}footer{align-items:start}footer div{flex:1 1 270px}
     .utility input[type=file]{padding:12px;background:white;border:1px dashed var(--accent)}
     input::file-selector-button{font:inherit;background:var(--tint);color:var(--action);border:none;border-radius:6px;padding:9px 12px;margin-right:10px;cursor:pointer}
     .utility button{width:100%;min-height:48px}
@@ -549,23 +557,26 @@
       discount:'See your final price after two discounts.',
       percent:'Calculate a share or percentage change.',
       timer:'Set a countdown with pause and resume.',
-      compress:'Reduce file size and adjust image quality.',
+      compress:'Set a target in KB or adjust quality by hand.',
+      resize:'Set pixel dimensions, add padding or crop.',
       convert:'Convert between JPEG, PNG and WebP.',
       json:'Validate, format or minify JSON.',
       qr:'Turn text or a link into a scannable PNG.',
       timestamp:'Convert Unix time to a date and back.'
     };
     const cards = items.map(({tool:t,label,seo}) => `<a class="tile" href="${paged ? seo.path : '#tool-'+t.id}"${paged ? ' data-legacy="#tool-'+t.id+'"' : ''}>
-      ${studio ? studioArt(t.id==='compress') : `<span class="tile-top" aria-hidden="true"><b>${t.mark}</b>↗</span>`}
+      ${studio ? studioArt(t.id) : `<span class="tile-top" aria-hidden="true"><b>${t.mark}</b>↗</span>`}
       <strong>${esc(label)}</strong><small>${summaries[t.id] || t.intro}</small></a>`).join('');
     const gallery = `${heading}${slot('top')}<div class="gallery">${cards}</div>${slot('middle')}`;
     if (studio) {
       const path = id => esc(items.find(item => item.tool.id === id).seo.path);
+      const resize = items.some(item=>item.tool.id==='resize');
       return `<div id="tools">${gallery}
         <section id="help"><div><h2>Need a smaller photo?</h2>
-        <p><a href="${path('compress')}">Compress a JPG, PNG or WebP</a> to meet an upload limit. For a landscape photo, start at 1200 px and 75% quality. Check the file size before downloading.</p></div>
+        <p><a href="${path('compress')}">Compress a JPG, PNG or WebP</a> to meet an upload limit. Enter 100 or 200 for a limit in KB, or 1000 for 1 MB. Check the resulting byte count before downloading.</p></div>
         <div><h2>Need a different format?</h2>
-        <p><a href="${path('convert')}">Convert WebP to JPG</a> for apps that require JPEG. For a transparent logo, choose PNG or WebP. The converter keeps the original pixel dimensions.</p></div></section>
+        <p><a href="${path('convert')}">Convert WebP to JPG</a> for apps that require JPEG. For a transparent logo, choose PNG or WebP. The converter keeps the original pixel dimensions.</p></div>
+        ${resize ? `<div><h2>Need an exact size?</h2><p><a href="${path('resize')}">Resize an image without cropping</a> to fit a square or portrait frame. To keep the original proportions without padding, set only the width or height.</p></div>` : ''}</section>
         ${slot('bottom')}</div>`;
     }
     if (paged) return `<div id="tools">${gallery}

@@ -3,16 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Free Image Compressor for JPG, PNG &amp; WebP · Pixel Ferry</title>
-<meta name="description" content="Compress a photo to JPEG or WebP in your browser. Set the longest edge and quality, compare file sizes and download a smaller copy without uploading.">
+<title>Compress Images to a Target Size in KB · Pixel Ferry</title>
+<meta name="description" content="Compress JPG, PNG or WebP to a target such as 100 KB, 200 KB or 1 MB. Adjust quality and dimensions, then download a JPEG or WebP without uploading.">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Free Image Compressor for JPG, PNG &amp; WebP · Pixel Ferry">
-<meta property="og:description" content="Compress a photo to JPEG or WebP in your browser. Set the longest edge and quality, compare file sizes and download a smaller copy without uploading.">
+<meta property="og:title" content="Compress Images to a Target Size in KB · Pixel Ferry">
+<meta property="og:description" content="Compress JPG, PNG or WebP to a target such as 100 KB, 200 KB or 1 MB. Adjust quality and dimensions, then download a JPEG or WebP without uploading.">
 <meta name="theme-color" content="#2851bc">
 
 <link rel="canonical" href="https://yuanqingsong2024.github.io/gefei-quest/image-tools/image-compressor/">
 <meta property="og:url" content="https://yuanqingsong2024.github.io/gefei-quest/image-tools/image-compressor/">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"Image compressor","description":"Compress a photo to JPEG or WebP in your browser. Set the longest edge and quality, compare file sizes and download a smaller copy without uploading.","url":"https://yuanqingsong2024.github.io/gefei-quest/image-tools/image-compressor/","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","inLanguage":"en","isAccessibleForFree":true,"offers":{"@type":"Offer","price":0}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"All tools","item":"https://yuanqingsong2024.github.io/gefei-quest/image-tools/"},{"@type":"ListItem","position":2,"name":"Image compressor","item":"https://yuanqingsong2024.github.io/gefei-quest/image-tools/image-compressor/"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Can I compress a photo below 200 KB?","acceptedAnswer":{"@type":"Answer","text":"Try a longest edge of 1200 px at 75% quality. Check the result and reduce the edge or quality in small steps. The exact size depends on the photo."}},{"@type":"Question","name":"Can I compress a PNG without losing transparency?","acceptedAnswer":{"@type":"Answer","text":"Choose WebP as the output format to keep transparent pixels. If the image needs to stay a PNG, use the converter. JPEG replaces transparency with white."}},{"@type":"Question","name":"Why did the file get bigger?","acceptedAnswer":{"@type":"Answer","text":"A file that is already optimized may grow when re-encoded. Try WebP or a shorter edge. Keep the original if it is smaller and looks just as good."}},{"@type":"Question","name":"Which images can I use?","acceptedAnswer":{"@type":"Answer","text":"Use still JPEG, PNG or WebP files. Only a single frame is saved. Output is limited to 16 megapixels and 8192 px per side. WebP export depends on your browser."}}]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"Image compressor","description":"Compress JPG, PNG or WebP to a target such as 100 KB, 200 KB or 1 MB. Adjust quality and dimensions, then download a JPEG or WebP without uploading.","url":"https://yuanqingsong2024.github.io/gefei-quest/image-tools/image-compressor/","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","inLanguage":"en","isAccessibleForFree":true,"offers":{"@type":"Offer","price":0}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"All tools","item":"https://yuanqingsong2024.github.io/gefei-quest/image-tools/"},{"@type":"ListItem","position":2,"name":"Image compressor","item":"https://yuanqingsong2024.github.io/gefei-quest/image-tools/image-compressor/"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Can I compress a photo below 200 KB?","acceptedAnswer":{"@type":"Answer","text":"Enter 200 in Target size for a limit of 200,000 bytes. If a form requires strictly less than 200 KB, enter 199. Check the actual byte count in the preview."}},{"@type":"Question","name":"Can I compress a PNG without losing transparency?","acceptedAnswer":{"@type":"Answer","text":"Choose WebP as the output format to keep transparent pixels. If the image needs to stay a PNG, use the converter. JPEG replaces transparency with white."}},{"@type":"Question","name":"Why did the file get bigger?","acceptedAnswer":{"@type":"Answer","text":"A file that is already optimized may grow when re-encoded. Try WebP or a shorter edge. Keep the original if it is smaller and looks just as good."}},{"@type":"Question","name":"Which images can I use?","acceptedAnswer":{"@type":"Answer","text":"Use still JPEG, PNG or WebP files. Only a single frame is saved. Output is limited to 16 megapixels and 8192 px per side. WebP export depends on your browser."}}]}]}</script>
 <style>
     *{box-sizing:border-box}
     body{margin:0;background:#f7f7f1;color:#173933;font:16px/1.55 system-ui,sans-serif;overflow-wrap:anywhere}
@@ -130,12 +130,14 @@
     .tile{border:1px solid #dde3ef;padding:12px 12px 24px;box-shadow:0 8px 24px #243c740a}
     .studio-art{width:100%;height:auto;display:block;background:#e4f1ff;color:#28539c;border-radius:12px}
     .tile[data-legacy="#tool-convert"] .studio-art{background:#fff0e4;color:#873842}
+    .tile[data-legacy="#tool-resize"] .studio-art{background:#dcf5ed;color:#176f66}
     .tile strong,.tile small{margin-left:12px;margin-right:12px}
     .tile strong{align-self:stretch;font-size:1.35rem;letter-spacing:-.035em}
     .tile strong:after{content:"→";float:right;color:var(--action)}
     .tile small{line-height:1.45}
     .gallery{gap:22px}
-    #tools #help,footer{gap:24px}footer{align-items:start}footer div{flex:1 1 270px}
+    #tools #help{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,265px),1fr))}
+    #tools #help,footer{gap:22px}footer{align-items:start}footer div{flex:1 1 270px}
     .utility input[type=file]{padding:12px;background:white;border:1px dashed var(--accent)}
     input::file-selector-button{font:inherit;background:var(--tint);color:var(--action);border:none;border-radius:6px;padding:9px 12px;margin-right:10px;cursor:pointer}
     .utility button{width:100%;min-height:48px}
@@ -147,23 +149,23 @@
   </style>
 </head>
 <body id="top">
-<header><a class="brand" href="../"><span aria-hidden="true">P</span>Pixel Ferry</a><nav><a href="../image-compressor/">Compress</a><a href="../image-converter/">Convert</a><a href="#privacy">Privacy</a></nav></header>
+<header><a class="brand" href="../"><span aria-hidden="true">P</span>Pixel Ferry</a><nav><a href="../image-compressor/">Compress</a><a href="../image-converter/">Convert</a><a href="../image-resizer/">Resize</a><a href="#privacy">Privacy</a></nav></header>
 <aside id="analytics-choice" hidden aria-label="Optional analytics" style="max-width:900px;margin:1rem auto;padding:1rem;background:white;color:#163330;border:1px solid #cadad8;border-radius:12px">
       <strong>Allow optional analytics?</strong><p>Google Analytics uses cookies to count page views, successful tool uses, image download clicks and affiliate clicks. Tool input and results are excluded. You can change your choice in Privacy.</p>
       <button type="button" data-allow>Allow analytics</button> <button type="button" data-decline>Decline</button></aside><main>
 <noscript>Enable JavaScript to use these tools. All calculations run on your device.</noscript>
 <nav class="tool-switch breadcrumb" aria-label="Breadcrumb"><a href="../">All tools</a>
-        <span aria-hidden="true">/</span><span aria-current="page">Image compressor</span></nav><h1 tabindex="-1">Image compressor</h1><p class="intro">Compress a photo to JPEG or WebP in your browser. Set the longest edge and quality, compare file sizes and download a smaller copy without uploading.</p><article id="widget" class="utility" aria-label="Image Compressor">
+        <span aria-hidden="true">/</span><span aria-current="page">Image compressor</span></nav><h1 tabindex="-1">Image compressor</h1><p class="intro">Compress JPG, PNG or WebP to a target such as 100 KB, 200 KB or 1 MB. Adjust quality and dimensions, then download a JPEG or WebP without uploading.</p><article id="widget" class="utility" aria-label="Image Compressor">
       <div class="controls"><label>Image file<input type="file" id="file" accept="image/jpeg,image/png,image/webp"></label>
         <small>JPEG, PNG or WebP · Up to 25 MB · Still images</small>
         <label>Output format<select id="format"><option value="image/jpeg">JPEG</option><option value="image/webp">WebP</option></select></label>
-        <label><span>Quality · <b id="level"></b></span><input id="quality" type="range" min="1" max="100" value="78"></label><label>Longest edge (px)<input id="limit" type="number" value="1920" min="1" max="8192" required></label>
+        <label><span>Quality · <b id="level"></b></span><input id="quality" type="range" min="1" max="100" value="78"></label><label>Longest edge (px)<input id="limit" type="number" value="1920" min="1" max="8192" required></label><label>Target size (KB, optional)<input id="target" type="number" min="1" max="25000" placeholder="e.g. 200"></label><small>With a target, quality and dimensions may decrease. 1 KB = 1,000 bytes for upload limits.</small>
         <button id="process" disabled>Compress image</button><p role="alert" class="error" id="error"></p></div>
       <aside aria-live="polite"><small>Compressed file</small><div class="answer" id="answer">—</div><img id="preview" alt="Output preview" hidden><p id="stats"></p><a class="save" id="download" hidden>Download</a></aside>
     </article>
-    <section id="help"><div class="instructions"><h2>How to use</h2><ol><li>Choose a JPEG, PNG or WebP file up to 25 MB. Pick WebP for transparency or JPEG for a photo on a white background.</li><li>Start with 78% quality. For a 600 px wide card on a high-density screen, try a longest edge of 1200 px for a landscape photo. Smaller originals are never enlarged.</li><li>Press Compress image. Compare the preview and file sizes. Lower the quality or edge length if needed, then download your copy.</li></ol></div>
-    <div class="faq"><h2>Frequently asked questions</h2><details open><summary>Can I compress a photo below 200 KB?</summary><p>Try a longest edge of 1200 px at 75% quality. Check the result and reduce the edge or quality in small steps. The exact size depends on the photo.</p></details><details><summary>Can I compress a PNG without losing transparency?</summary><p>Choose WebP as the output format to keep transparent pixels. If the image needs to stay a PNG, use the converter. JPEG replaces transparency with white.</p></details><details><summary>Why did the file get bigger?</summary><p>A file that is already optimized may grow when re-encoded. Try WebP or a shorter edge. Keep the original if it is smaller and looks just as good.</p></details><details><summary>Which images can I use?</summary><p>Use still JPEG, PNG or WebP files. Only a single frame is saved. Output is limited to 16 megapixels and 8192 px per side. WebP export depends on your browser.</p></details></div></section>
-    <section class="related"><h2>Related tools</h2><a href="../image-converter/">Image converter</a></section>
+    <section id="help"><div class="instructions"><h2>How to use</h2><ol><li>Choose a JPEG, PNG or WebP file up to 25 MB. Pick WebP for transparency or JPEG for a photo on a white background.</li><li>Start at 78% quality. For an upload limit, enter a target in KB. The compressor lowers quality first, then reduces dimensions if needed. Leave the target blank for manual control.</li><li>Press Compress image. Compare the preview and file sizes. Lower the quality or edge length if needed, then download your copy.</li></ol></div>
+    <div class="faq"><h2>Frequently asked questions</h2><details open><summary>Can I compress a photo below 200 KB?</summary><p>Enter 200 in Target size for a limit of 200,000 bytes. If a form requires strictly less than 200 KB, enter 199. Check the actual byte count in the preview.</p></details><details><summary>Can I compress a PNG without losing transparency?</summary><p>Choose WebP as the output format to keep transparent pixels. If the image needs to stay a PNG, use the converter. JPEG replaces transparency with white.</p></details><details><summary>Why did the file get bigger?</summary><p>A file that is already optimized may grow when re-encoded. Try WebP or a shorter edge. Keep the original if it is smaller and looks just as good.</p></details><details><summary>Which images can I use?</summary><p>Use still JPEG, PNG or WebP files. Only a single frame is saved. Output is limited to 16 megapixels and 8192 px per side. WebP export depends on your browser.</p></details></div></section>
+    <section class="related"><h2>Related tools</h2><a href="../image-converter/">Image converter</a><a href="../image-resizer/">Image resizer</a></section>
 </main>
 <footer><div><h2 id="about">About</h2><p>Pixel Ferry is a collection of free browser tools. You can use it without an account.</p>
 <h2 id="privacy">Privacy</h2><p>Inputs stay in this tab. This site does not save or upload them. The web host may log page requests.</p><p>Google Analytics uses cookies to count page views, successful tool uses, image download clicks and affiliate clicks. Tool input and results are excluded. You can change your choice in Privacy.</p><button id="analytics-settings" type="button" hidden>Analytics settings</button></div>
@@ -258,7 +260,7 @@
       }
       return valid=>{
         if (valid==='download') {
-          if (id==='compress' || id==='convert') event('tool_download_'+id);
+          if (['compress','convert','resize'].includes(id)) event('tool_download_'+id);
           return;
         }
         clearTimeout(timer);
@@ -288,6 +290,7 @@
 (function imageTool(root, $, used=()=>{}) {
     const file = $('file'), format = $('format'), quality = $('quality'), limit = $('limit');
     const run = $('process'), link = $('download'), preview = $('preview');
+    const target = $('target'), preset = $('preset'), x = $('width'), y = $('height'), framing = $('framing');
     const size = n => n < 1024 ? n + ' B' : n < 1048576 ? (n / 1024).toFixed(1) + ' KB' : (n / 1048576).toFixed(2) + ' MB';
     let revision = 0, output;
     function clear() {
@@ -319,6 +322,15 @@
         $('error').textContent = 'Use a whole-number edge length from 1 to 8192 pixels.';
         return;
       }
+      if (target && !target.validity.valid) {
+        $('error').textContent = 'Enter a whole number from 1 to 25000 KB or leave the target empty.';
+        return;
+      }
+      if (preset && (!x.validity.valid || !y.validity.valid || (!x.value && !y.value))) {
+        $('error').textContent = 'Enter a width or height from 1 to 8192 pixels.';
+        return;
+      }
+      const maxBytes = target && Number(target.value) * 1000;
       run.disabled = true;
       $('answer').textContent = 'Processing…';
       const url = URL.createObjectURL(input);
@@ -330,35 +342,75 @@
         if (revision !== token) return;
         const w = img.naturalWidth, h = img.naturalHeight;
         const scale = limit ? Math.min(1, Number(limit.value) / Math.max(w,h)) : 1;
-        const width = Math.max(1, Math.round(w * scale)), height = Math.max(1, Math.round(h * scale));
+        let width = Math.max(1, Math.round(w * scale)), height = Math.max(1, Math.round(h * scale));
+        if (preset) {
+          width = Number(x.value) || Math.max(1, Math.round(w * Number(y.value) / h));
+          height = Number(y.value) || Math.max(1, Math.round(h * Number(x.value) / w));
+        }
         if (width * height > 16000000 || Math.max(width,height) > 8192) {
           throw new RangeError('Use a smaller image. Output is limited to 16 megapixels and 8192 pixels per side.');
         }
-        canvas.width = width;
-        canvas.height = height;
         const ctx = canvas.getContext('2d');
-        if (mime === 'image/jpeg') {
-          ctx.fillStyle = '#fff';
-          ctx.fillRect(0,0,width,height);
+        function draw() {
+          canvas.width = width;
+          canvas.height = height;
+          if (mime === 'image/jpeg') {
+            ctx.fillStyle = '#fff';
+            ctx.fillRect(0,0,width,height);
+          }
+          ctx.imageSmoothingQuality = 'high';
+          if (preset && x.value && y.value) {
+            const factor = (framing.value === 'crop' ? Math.max : Math.min)(width/w, height/h);
+            const dw = w*factor, dh = h*factor;
+            ctx.drawImage(img,(width-dw)/2,(height-dh)/2,dw,dh);
+          } else ctx.drawImage(img,0,0,width,height);
         }
-        ctx.imageSmoothingQuality = 'high';
-        ctx.drawImage(img,0,0,width,height);
-        const blob = await new Promise(resolve => canvas.toBlob(resolve, mime, quality ? Number(quality.value) / 100 : 0.92));
+        async function encode(percent) {
+          const data = await new Promise(resolve => canvas.toBlob(resolve, mime, percent/100));
+          if (revision !== token) throw new Error('Superseded');
+          if (!data || !data.size || data.type !== mime) {
+            throw new RangeError('This browser could not encode that format. Choose another format or a smaller image.');
+          }
+          return data;
+        }
+        draw();
+        const ceiling = quality ? Number(quality.value) : 92;
+        let blob = await encode(ceiling);
+        if (maxBytes && blob.size > maxBytes) {
+          // Prefer the current dimensions. Redraw from the original, never from a lossy intermediate.
+          let low = Math.min(35,ceiling), high = ceiling;
+          blob = await encode(low);
+          for (let step=0; blob.size>maxBytes && step<8; step++) {
+            const ratio = Math.min(.85, Math.sqrt(maxBytes/blob.size)*.94);
+            const next = Math.floor(Math.max(width,height)*ratio) / Math.max(w,h);
+            width = Math.max(1,Math.round(w*next));
+            height = Math.max(1,Math.round(h*next));
+            draw();
+            blob = await encode(low);
+          }
+          if (blob.size>maxBytes) throw new RangeError('Target too small. Try a larger KB limit or choose another format.');
+          while (low<high) {
+            const mid = Math.ceil((low+high)/2);
+            const candidate = await encode(mid);
+            if (candidate.size<=maxBytes) {
+              low = mid;
+              blob = candidate;
+            } else high = mid-1;
+          }
+        }
         if (revision !== token) return;
-        if (!blob || !blob.size || blob.type !== mime) {
-          throw new RangeError('This browser could not encode that format. Choose another format or a smaller image.');
-        }
         output = URL.createObjectURL(blob);
         preview.src = link.href = output;
         const ext = mime === 'image/jpeg' ? 'jpg' : mime.split('/')[1];
-        link.download = (input.name.replace(/\.[^.]+$/, '') || 'image') + (quality ? '-compressed.' : '-converted.') + ext;
+        link.download = (input.name.replace(/\.[^.]+$/, '') || 'image') + (preset ? '-resized.' : quality ? '-compressed.' : '-converted.') + ext;
         link.textContent = 'Download ' + format.selectedOptions[0].textContent;
         preview.hidden = link.hidden = false;
         used();
         const savings = (1 - blob.size / input.size) * 100;
         $('answer').textContent = size(blob.size);
         $('stats').textContent = width + ' × ' + height + ' px · Original ' + size(input.size) + ' · ' +
-          (savings > 0 ? savings.toFixed(1) + '% smaller' : savings < 0 ? (-savings).toFixed(1) + '% larger' : 'Same size');
+          (savings > 0 ? savings.toFixed(1) + '% smaller' : savings < 0 ? (-savings).toFixed(1) + '% larger' : 'Same size') +
+          (maxBytes ? ' · Within target (' + blob.size.toLocaleString('en-US') + ' bytes)' : '');
       } catch (e) {
         if (revision !== token) return;
         $('answer').textContent = 'No output';
@@ -373,7 +425,22 @@
       if (event.isTrusted && output && !link.hidden && link.href === output) used('download');
     });
     file.onchange = format.onchange = clear;
-    if (quality) quality.oninput = limit.oninput = clear;
+    if (quality) quality.oninput = limit.oninput = target.oninput = clear;
+    if (preset) {
+      const dimensionsChanged = () => {
+        framing.disabled = !x.value || !y.value;
+        clear();
+      };
+      preset.onchange = () => {
+        if (preset.value) [x.value,y.value] = preset.value.split('x');
+        dimensionsChanged();
+      };
+      x.oninput = y.oninput = () => {
+        preset.value = '';
+        dimensionsChanged();
+      };
+      framing.onchange = clear;
+    }
     run.onclick = process;
     clear();
   })(document.getElementById("widget"), id => document.getElementById("" + id), typeof trackTool==="function" ? trackTool("compress") : undefined);</script>

@@ -7,7 +7,7 @@
     const provider=disabled?'':digest(JSON.stringify([endpoint.href,model]));
     const day=86400000,mode=live?'live':'sandbox',source=digest('experience/'+scope);
     const dir=env.STRATEGY_POOL_DIR?.trim()||'',poolId=dir?digest(dir):'';
-    const tools={compress:'图片压缩',convert:'图片转换',json:'JSON',qr:'二维码',timestamp:'时间戳',
+    const tools={compress:'图片压缩',convert:'图片转换',resize:'图片尺寸调整',json:'JSON',qr:'二维码',timestamp:'时间戳',
       words:'字数统计',discount:'折扣',timer:'倒计时',percent:'百分比',site:'全站'};
     const layouts={single:'单工具',pages:'多页面',hub:'单页工具箱'};
     const offers={ad:'广告',affiliate:'联盟',paid:'付费',support:'赞助',none:'未配置变现'};
@@ -150,7 +150,7 @@
         return {group,issue,id,...items[0].profile,count,wins,losses,roi:Math.round(roi*100)/100,state};
       });
     }
-    const family=t=>['compress','convert'].includes(t)?'image':['discount','percent'].includes(t)?'math':['timestamp','timer'].includes(t)?'time':t;
+    const family=t=>['compress','convert','resize'].includes(t)?'image':['discount','percent'].includes(t)?'math':['timestamp','timer'].includes(t)?'time':t;
     function rank(p,x,local,others) {
       const same=r=>r.group===x.group && r.issue===x.issue;
       const disabledIds=new Set(all("SELECT id FROM strategy_ideas WHERE scope=? AND currency=? AND segment=? AND state<>'approved'",scope,p.currency,signature(x)).map(r=>r.id));

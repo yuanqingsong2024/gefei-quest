@@ -90,7 +90,7 @@
       }
       return valid=>{
         if (valid==='download') {
-          if (id==='compress' || id==='convert') event('tool_download_'+id);
+          if (['compress','convert','resize'].includes(id)) event('tool_download_'+id);
           return;
         }
         clearTimeout(timer);

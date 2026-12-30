@@ -12,11 +12,11 @@ from xml.etree import ElementTree
 from zipfile import ZipFile
 
 from playwright.sync_api import expect, sync_playwright
-from site_meta import BASE
+from site_meta import BASE, IMAGE_PAGES
 
 ROOT = Path(__file__).resolve().parents[1]
 LIVE = BASE + 'image-tools/'
-PAGES = ['index.html', 'image-compressor/index.html', 'image-converter/index.html']
+PAGES = [path.removeprefix('image-tools/') for path in IMAGE_PAGES]
 FILES = set(PAGES + ['sitemap.xml', 'robots.txt'])
 
 
@@ -150,32 +150,54 @@ def verify(browser, base, source, shots):
                 if shots:
                     p.screenshot(path=shots / f'{width}-{i}.png', full_page=True)
                 if not i:
-                    expect(p.locator('.tile')).to_have_count(2)
+                    expect(p.locator('.tile')).to_have_count(len(PAGES)-1)
                     p.locator('.tile').first.click()
                     expect(p).to_have_url(base + 'image-compressor/')
                     continue
-                expect(p.locator('.related a')).to_have_count(1)
+                related = p.locator('.related a').evaluate_all('(a) => a.map(e => e.href)')
+                assert sorted(related) == sorted(base + f[:-10] for f in PAGES[1:] if f != name)
                 p.set_input_files('#file', ROOT / 'assets/apple-touch-icon.png')
                 if i == 1:
                     p.fill('#limit', '96')
-                else:
+                elif i == 2:
                     p.select_option('#format', 'image/webp')
+                else:
+                    p.select_option('#preset','1200x630')
+                    p.fill('#width','160')
+                    p.fill('#height','90')
                 p.click('#process')
                 expect(p.locator('#download')).to_be_visible()
                 with p.expect_download() as dl:
                     p.click('#download')
                 data = dl.value.path().read_bytes()
+                print(width, name, len(data), p.locator('#stats').inner_text(), flush=True)
                 if i == 1:
                     assert data.startswith(bytes.fromhex('ffd8')) and len(data) < (ROOT/'assets/apple-touch-icon.png').stat().st_size
                     expect(p.locator('#stats')).to_contain_text('96 × 96')
-                else:
+                    p.fill('#target','2')
+                    p.click('#process')
+                    with p.expect_download() as limited:
+                        p.click('#download')
+                    actual = limited.value.path().stat().st_size
+                    assert 0 < actual <= 2000
+                    print(width, '目标 2 KB', actual, 'bytes', flush=True)
+                elif i == 2:
                     assert data[8:12] == b'WEBP'
-                print(width, name, len(data), p.locator('#stats').inner_text(), flush=True)
-                p.locator('.related a').click()
-                expect(p).to_have_url(base + PAGES[3-i][:-10])
-            assert len(titles) == 3
+                else:
+                    assert data.startswith(b'\x89PNG') and int.from_bytes(data[16:20],'big')==160 and int.from_bytes(data[20:24],'big')==90
+                    p.fill('#height','')
+                    expect(p.locator('#download')).to_be_hidden()
+                    p.click('#process')
+                    expect(p.locator('#stats')).to_contain_text('160 × 160')
+                    p.fill('#width','8192')
+                    p.click('#process')
+                    expect(p.locator('#error')).to_contain_text('16 megapixels')
+                    expect(p.locator('#download')).to_be_hidden()
+                p.locator('.related a').first.click()
+                expect(p).to_have_url(related[0])
+            assert len(titles) == len(PAGES)
         assert not errors, errors
-        print('通过图片站五个文件、页面目录、SEO、双向导航、手机与桌面图像处理及下载', flush=True)
+        print('通过图片站全部文件、页面目录、SEO、双向导航、手机与桌面图像处理及下载', flush=True)
 
 
 if __name__ == '__main__':

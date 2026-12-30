@@ -580,7 +580,7 @@
     var cur = templateId(kit);
     root.innerHTML = '<div class="tool-wrap">' +
       '<section class="block glass tool-card kit-main"><h2 class="block-title">' + I('wrench') + '1 · 选择工具</h2>' +
-      '<div class="kit-starter"><div><strong>快速建站 · 图片工具箱</strong><small>图片压缩与格式转换，含独立页面、教程和常见问题。单独保存为新项目。</small></div>'+
+      '<div class="kit-starter"><div><strong>快速建站 · 图片工具箱</strong><small>图片压缩、格式转换与尺寸调整，含独立页面、教程和常见问题。单独保存为新项目。</small></div>'+
       '<a href="image-tools/index.html" target="_blank" rel="noopener">查看成品 ↗</a><button type="button" class="btn btn-sm" id="kit-images"></button></div>' +
       tplPicker(cur) + '<h2 class="block-title">2 · 自定义网站</h2>' +
       '<p class="hint">工具站留空即可使用英文文案。各工具分别保存文案，共用部署网址和邮箱。<a href="#war-keywords">去选词 →</a></p>' +

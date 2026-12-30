@@ -3,7 +3,7 @@ import re
 
 BASE = 'https://yuanqingsong2024.github.io/gefei-quest/'
 IMAGE_PAGES = ('image-tools/index.html', 'image-tools/image-compressor/index.html',
-               'image-tools/image-converter/index.html')
+               'image-tools/image-converter/index.html', 'image-tools/image-resizer/index.html')
 SITEMAP = 'http://www.sitemaps.org/schemas/sitemap/0.9'
 
 

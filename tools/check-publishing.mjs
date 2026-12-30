@@ -33,7 +33,7 @@ const render=file=>ctx.publishing.render(readFileSync('public/'+file,'utf8'),fil
 const file='json-formatter/index.html',qrFile='qr-code-generator/index.html';
 if (process.argv[2]) {
   const shared=process.argv[2]==='shared';
-  assert.equal(keywords.length,shared?9:1);
+  assert.equal(keywords.length,shared?10:1);
   const html=()=>render('index.html');
   const original=html();
   const qr=shared && generate('qr');
@@ -49,14 +49,14 @@ if (process.argv[2]) {
     assert.doesNotMatch(html(),/trailing comma fail/);
     assert.match(html(),/printed QR code/);
     for (const key of keywords.filter(t=>!['json','qr'].includes(t))) publish(generate(key));
-    assert.equal(one('SELECT count(*) n FROM seo_versions').n,10);
+    assert.equal(one('SELECT count(*) n FROM seo_versions').n,keywords.length+1);
   } else {
     assert.match(html(),/FAQPage/);
     publish(restoreVersion(1));
     assert.equal(html(),original);
   }
   function restoreVersion(seq) {return change('seoRestore',{target:'json',seq}).query.split('=')[1];}
-  console.log(shared?'通过：单页九工具发布、共用元数据冲突与跨工具回滚隔离':'通过：单独工具首页发布、同步问答与恢复');
+  console.log(shared?'通过：单页十工具发布、共用元数据冲突与跨工具回滚隔离':'通过：单独工具首页发布、同步问答与恢复');
   process.exit(0);
 }
 const original=render(file),other=render(qrFile);

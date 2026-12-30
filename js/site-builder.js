@@ -12,32 +12,43 @@
   // A fresh project never inherits a different site's domain, advertising or billing.
   function imageStarter() {
     return {
-      template:'toolbox', pageMode:'multi', toolIds:['compress','convert'],
-      keyword:'Compress & convert images',
-      intro:'Free online image compressor and converter for JPG, PNG and WebP. Reduce file size or change formats in your browser without uploading your photos.',
+      template:'toolbox', pageMode:'multi', toolIds:['compress','convert','resize'],
+      keyword:'Compress, convert & resize images',
+      intro:'Free tools for JPG, PNG and WebP. Set a file size limit, switch formats or resize images in pixels. Everything runs in your browser without uploading your photos.',
       design:{brand:'Pixel Ferry',color:'#2851bc',imageStudio:true,links:[
-        {label:'Compress',href:'#tool-compress'}, {label:'Convert',href:'#tool-convert'},
+        {label:'Compress',href:'#tool-compress'}, {label:'Convert',href:'#tool-convert'}, {label:'Resize',href:'#tool-resize'},
         {label:'Privacy',href:'#privacy'}
       ]},
-      toolLabels:{compress:'Image compressor',convert:'Image converter'},
+      toolLabels:{compress:'Image compressor',convert:'Image converter',resize:'Image resizer'},
       pageSeo:{
-        compress:{suggestion:'Free Image Compressor for JPG, PNG & WebP',
-          desc:'Compress a photo to JPEG or WebP in your browser. Set the longest edge and quality, compare file sizes and download a smaller copy without uploading.'},
+        compress:{suggestion:'Compress Images to a Target Size in KB',
+          desc:'Compress JPG, PNG or WebP to a target such as 100 KB, 200 KB or 1 MB. Adjust quality and dimensions, then download a JPEG or WebP without uploading.'},
+        resize:{suggestion:'Resize Images Online in Pixels Without Cropping',
+          desc:'Resize JPG, PNG or WebP in your browser. Set a width or height, fit a photo into a square without cropping, or crop to an exact size. No upload.'},
         convert:{suggestion:'Free Image Converter for JPG, PNG & WebP',
           desc:'Switch between PNG, JPEG and WebP in your browser. Keep the original dimensions, preview the result and download a new file without uploading your image.'}
       },
       toolContent:{
         compress:{
-          guide:'Choose a JPEG, PNG or WebP file up to 25 MB. Pick WebP for transparency or JPEG for a photo on a white background.\nStart with 78% quality. For a 600 px wide card on a high-density screen, try a longest edge of 1200 px for a landscape photo. Smaller originals are never enlarged.\nPress Compress image. Compare the preview and file sizes. Lower the quality or edge length if needed, then download your copy.',
+          guide:'Choose a JPEG, PNG or WebP file up to 25 MB. Pick WebP for transparency or JPEG for a photo on a white background.\nStart at 78% quality. For an upload limit, enter a target in KB. The compressor lowers quality first, then reduces dimensions if needed. Leave the target blank for manual control.\nPress Compress image. Compare the preview and file sizes. Lower the quality or edge length if needed, then download your copy.',
           faq:[
-            {question:'Can I compress a photo below 200 KB?',answer:'Try a longest edge of 1200 px at 75% quality. Check the result and reduce the edge or quality in small steps. The exact size depends on the photo.'},
+            {question:'Can I compress a photo below 200 KB?',answer:'Enter 200 in Target size for a limit of 200,000 bytes. If a form requires strictly less than 200 KB, enter 199. Check the actual byte count in the preview.'},
             {question:'Can I compress a PNG without losing transparency?',answer:'Choose WebP as the output format to keep transparent pixels. If the image needs to stay a PNG, use the converter. JPEG replaces transparency with white.'},
             {question:'Why did the file get bigger?',answer:'A file that is already optimized may grow when re-encoded. Try WebP or a shorter edge. Keep the original if it is smaller and looks just as good.'},
             {question:'Which images can I use?',answer:'Use still JPEG, PNG or WebP files. Only a single frame is saved. Output is limited to 16 megapixels and 8192 px per side. WebP export depends on your browser.'}
           ]
         },
+        resize:{
+          guide:'Select a JPG, PNG or WebP file up to 25 MB. Choose a preset or enter dimensions in pixels.\nTo set just the width, clear the height. For a square photo, set both sides to 1080 and choose Fit without cropping or Fill with center crop.\nChoose a format and press Resize image. Check the preview for clipped edges before downloading.',
+          faq:[
+            {question:'How do I resize an image for Instagram without cropping?',answer:'Choose the 1080 × 1080 square or 1080 × 1350 portrait preset and Fit without cropping. JPEG fills extra space with white. PNG and WebP leave it transparent.'},
+            {question:'Can I resize a photo to 600 pixels wide?',answer:'Enter 600 for width and clear the height. A 1600 × 900 original becomes 600 × 338 after rounding to whole pixels.'},
+            {question:'Why does enlarging a photo look soft?',answer:'Enlargement cannot recover missing detail. Start with the highest resolution original. Output is limited to 16 megapixels and 8192 px on either side.'},
+            {question:'Will resizing meet a file size limit?',answer:'Pixel dimensions and file size are different. Use the image compressor to set a limit in KB.'}
+          ]
+        },
         convert:{
-          guide:'Choose a still PNG, JPEG or WebP image up to 25 MB.\nChoose PNG for transparent graphics, JPEG for broad photo compatibility or WebP for a web page.\nPress Convert image, check the preview and download the result. Use the compressor if you also need to reduce pixel dimensions.',
+          guide:'Choose a still PNG, JPEG or WebP image up to 25 MB.\nChoose PNG for transparent graphics, JPEG for broad photo compatibility or WebP for a web page.\nPress Convert image, check the preview and download the result. Use the resizer for exact pixel dimensions.',
           faq:[
             {question:'How do I convert WebP to JPG?',answer:'Choose your WebP file, select JPEG and press Convert image. The downloaded file ends in .jpg. JPG and JPEG refer to the same format.'},
             {question:'Should I convert PNG to JPG or WebP?',answer:'For a photo that needs to open in older apps, choose JPEG. For a web graphic with a transparent background, choose WebP. Use PNG if you need to preserve sharp text without additional lossy compression.'},
@@ -66,7 +77,7 @@
   const publicLink = href => external(href) && publicHost(new URL(href).hostname);
   const slugs = {
     words:'word-counter', discount:'stacked-discount-calculator', percent:'percentage-calculator',
-    timer:'countdown-timer', compress:'image-compressor', convert:'image-converter',
+    timer:'countdown-timer', compress:'image-compressor', convert:'image-converter', resize:'image-resizer',
     json:'json-formatter', qr:'qr-code-generator', timestamp:'unix-timestamp-converter'
   };
   function pageSettings(kit, items, brand) {
@@ -98,7 +109,7 @@
   }
   const affinity = {
     words:['timer','qr','json'], timer:['words','timestamp'], discount:['percent'], percent:['discount'],
-    compress:['convert','qr'], convert:['compress','qr'], qr:['convert','compress','words'],
+    compress:['convert','resize','qr'], convert:['compress','resize','qr'], resize:['compress','convert'], qr:['convert','compress','words'],
     json:['timestamp','words','qr'], timestamp:['json','timer']
   };
   const maxFaq = 10;
@@ -186,7 +197,7 @@
     const error=badMeasurement?'请核对 Google Analytics 的 G- 衡量 ID':
       config.gsc===true && !/^[a-zA-Z0-9_-]{10,150}$/.test(verification)?'请填写 Search Console 验证标签的 content 值':'';
     const analytics={measurement,verification,error,field:badMeasurement?'measurement':'verification'};
-    const imageStudio = spec.imageStudio === true && paged && ids.length === 2 &&
+    const imageStudio = spec.imageStudio === true && paged && ids.every(id=>['compress','convert','resize'].includes(id)) &&
       ids.includes('compress') && ids.includes('convert');
     return {brand,logo,color,items,links,targets,ids,multi,paged,offers,analytics,imageStudio};
   }

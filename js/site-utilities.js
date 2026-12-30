@@ -3,6 +3,7 @@
   function imageTool(root, $, used=()=>{}) {
     const file = $('file'), format = $('format'), quality = $('quality'), limit = $('limit');
     const run = $('process'), link = $('download'), preview = $('preview');
+    const target = $('target'), preset = $('preset'), x = $('width'), y = $('height'), framing = $('framing');
     const size = n => n < 1024 ? n + ' B' : n < 1048576 ? (n / 1024).toFixed(1) + ' KB' : (n / 1048576).toFixed(2) + ' MB';
     let revision = 0, output;
     function clear() {
@@ -34,6 +35,15 @@
         $('error').textContent = 'Use a whole-number edge length from 1 to 8192 pixels.';
         return;
       }
+      if (target && !target.validity.valid) {
+        $('error').textContent = 'Enter a whole number from 1 to 25000 KB or leave the target empty.';
+        return;
+      }
+      if (preset && (!x.validity.valid || !y.validity.valid || (!x.value && !y.value))) {
+        $('error').textContent = 'Enter a width or height from 1 to 8192 pixels.';
+        return;
+      }
+      const maxBytes = target && Number(target.value) * 1000;
       run.disabled = true;
       $('answer').textContent = 'Processing…';
       const url = URL.createObjectURL(input);
@@ -45,35 +55,75 @@
         if (revision !== token) return;
         const w = img.naturalWidth, h = img.naturalHeight;
         const scale = limit ? Math.min(1, Number(limit.value) / Math.max(w,h)) : 1;
-        const width = Math.max(1, Math.round(w * scale)), height = Math.max(1, Math.round(h * scale));
+        let width = Math.max(1, Math.round(w * scale)), height = Math.max(1, Math.round(h * scale));
+        if (preset) {
+          width = Number(x.value) || Math.max(1, Math.round(w * Number(y.value) / h));
+          height = Number(y.value) || Math.max(1, Math.round(h * Number(x.value) / w));
+        }
         if (width * height > 16000000 || Math.max(width,height) > 8192) {
           throw new RangeError('Use a smaller image. Output is limited to 16 megapixels and 8192 pixels per side.');
         }
-        canvas.width = width;
-        canvas.height = height;
         const ctx = canvas.getContext('2d');
-        if (mime === 'image/jpeg') {
-          ctx.fillStyle = '#fff';
-          ctx.fillRect(0,0,width,height);
+        function draw() {
+          canvas.width = width;
+          canvas.height = height;
+          if (mime === 'image/jpeg') {
+            ctx.fillStyle = '#fff';
+            ctx.fillRect(0,0,width,height);
+          }
+          ctx.imageSmoothingQuality = 'high';
+          if (preset && x.value && y.value) {
+            const factor = (framing.value === 'crop' ? Math.max : Math.min)(width/w, height/h);
+            const dw = w*factor, dh = h*factor;
+            ctx.drawImage(img,(width-dw)/2,(height-dh)/2,dw,dh);
+          } else ctx.drawImage(img,0,0,width,height);
         }
-        ctx.imageSmoothingQuality = 'high';
-        ctx.drawImage(img,0,0,width,height);
-        const blob = await new Promise(resolve => canvas.toBlob(resolve, mime, quality ? Number(quality.value) / 100 : 0.92));
+        async function encode(percent) {
+          const data = await new Promise(resolve => canvas.toBlob(resolve, mime, percent/100));
+          if (revision !== token) throw new Error('Superseded');
+          if (!data || !data.size || data.type !== mime) {
+            throw new RangeError('This browser could not encode that format. Choose another format or a smaller image.');
+          }
+          return data;
+        }
+        draw();
+        const ceiling = quality ? Number(quality.value) : 92;
+        let blob = await encode(ceiling);
+        if (maxBytes && blob.size > maxBytes) {
+          // Prefer the current dimensions. Redraw from the original, never from a lossy intermediate.
+          let low = Math.min(35,ceiling), high = ceiling;
+          blob = await encode(low);
+          for (let step=0; blob.size>maxBytes && step<8; step++) {
+            const ratio = Math.min(.85, Math.sqrt(maxBytes/blob.size)*.94);
+            const next = Math.floor(Math.max(width,height)*ratio) / Math.max(w,h);
+            width = Math.max(1,Math.round(w*next));
+            height = Math.max(1,Math.round(h*next));
+            draw();
+            blob = await encode(low);
+          }
+          if (blob.size>maxBytes) throw new RangeError('Target too small. Try a larger KB limit or choose another format.');
+          while (low<high) {
+            const mid = Math.ceil((low+high)/2);
+            const candidate = await encode(mid);
+            if (candidate.size<=maxBytes) {
+              low = mid;
+              blob = candidate;
+            } else high = mid-1;
+          }
+        }
         if (revision !== token) return;
-        if (!blob || !blob.size || blob.type !== mime) {
-          throw new RangeError('This browser could not encode that format. Choose another format or a smaller image.');
-        }
         output = URL.createObjectURL(blob);
         preview.src = link.href = output;
         const ext = mime === 'image/jpeg' ? 'jpg' : mime.split('/')[1];
-        link.download = (input.name.replace(/\.[^.]+$/, '') || 'image') + (quality ? '-compressed.' : '-converted.') + ext;
+        link.download = (input.name.replace(/\.[^.]+$/, '') || 'image') + (preset ? '-resized.' : quality ? '-compressed.' : '-converted.') + ext;
         link.textContent = 'Download ' + format.selectedOptions[0].textContent;
         preview.hidden = link.hidden = false;
         used();
         const savings = (1 - blob.size / input.size) * 100;
         $('answer').textContent = size(blob.size);
         $('stats').textContent = width + ' × ' + height + ' px · Original ' + size(input.size) + ' · ' +
-          (savings > 0 ? savings.toFixed(1) + '% smaller' : savings < 0 ? (-savings).toFixed(1) + '% larger' : 'Same size');
+          (savings > 0 ? savings.toFixed(1) + '% smaller' : savings < 0 ? (-savings).toFixed(1) + '% larger' : 'Same size') +
+          (maxBytes ? ' · Within target (' + blob.size.toLocaleString('en-US') + ' bytes)' : '');
       } catch (e) {
         if (revision !== token) return;
         $('answer').textContent = 'No output';
@@ -88,7 +138,22 @@
       if (event.isTrusted && output && !link.hidden && link.href === output) used('download');
     });
     file.onchange = format.onchange = clear;
-    if (quality) quality.oninput = limit.oninput = clear;
+    if (quality) quality.oninput = limit.oninput = target.oninput = clear;
+    if (preset) {
+      const dimensionsChanged = () => {
+        framing.disabled = !x.value || !y.value;
+        clear();
+      };
+      preset.onchange = () => {
+        if (preset.value) [x.value,y.value] = preset.value.split('x');
+        dimensionsChanged();
+      };
+      x.oninput = y.oninput = () => {
+        preset.value = '';
+        dimensionsChanged();
+      };
+      framing.onchange = clear;
+    }
     run.onclick = process;
     clear();
   }
@@ -256,7 +321,7 @@
       controls:`<label>Image file<input type="file" id="file" accept="image/jpeg,image/png,image/webp"></label>
         <small>JPEG, PNG or WebP · Up to 25 MB · Still images</small>
         <label>Output format<select id="format">${compress ? '' : '<option value="image/png">PNG</option>'}<option value="image/jpeg">JPEG</option><option value="image/webp">WebP</option></select></label>
-        ${compress ? '<label><span>Quality · <b id="level"></b></span><input id="quality" type="range" min="1" max="100" value="78"></label><label>Longest edge (px)<input id="limit" type="number" value="1920" min="1" max="8192" required></label>' : ''}
+        ${compress ? '<label><span>Quality · <b id="level"></b></span><input id="quality" type="range" min="1" max="100" value="78"></label><label>Longest edge (px)<input id="limit" type="number" value="1920" min="1" max="8192" required></label><label>Target size (KB, optional)<input id="target" type="number" min="1" max="25000" placeholder="e.g. 200"></label><small>With a target, quality and dimensions may decrease. 1 KB = 1,000 bytes for upload limits.</small>' : ''}
         <button id="process" disabled>${name} image</button>`,
       result:compress ? 'Compressed file' : 'Converted file',
       details:'<img id="preview" alt="Output preview" hidden><p id="stats"></p><a class="save" id="download" hidden>Download</a>',
@@ -271,6 +336,30 @@
   }
   global.QuestSiteUtilities = [
     imageTemplate(true), imageTemplate(false),
+    {
+      id:'resize', name:'图片尺寸调整', icon:'file', mark:'⤢', category:'Images',
+      desc:'按像素等比缩放，支持补边或居中裁剪', keyword:'Image Resizer',
+      intro:'Resize a JPG, PNG or WebP image in pixels. Keep the entire picture or crop it to fill an exact size. Your image stays on your device.',
+      controls:`<label>Image file<input type="file" id="file" accept="image/jpeg,image/png,image/webp"></label>
+        <small>JPEG, PNG or WebP · Up to 25 MB · Still images</small>
+        <label>Size preset<select id="preset"><option value="">Custom size</option>
+          <option value="1080x1080" selected>Square · 1080 × 1080</option>
+          <option value="1080x1350">Portrait · 1080 × 1350</option>
+          <option value="1080x1920">Story · 1080 × 1920</option>
+          <option value="1200x630">Link preview · 1200 × 630</option></select></label>
+        <div class="pair"><label>Width (px)<input id="width" type="number" value="1080" min="1" max="8192" placeholder="Auto"></label>
+          <label>Height (px)<input id="height" type="number" value="1080" min="1" max="8192" placeholder="Auto"></label></div>
+        <small>Leave one side empty to keep the original proportions.</small>
+        <label>Fit to frame<select id="framing"><option value="fit">Fit without cropping</option><option value="crop">Fill with center crop</option></select></label>
+        <label>Output format<select id="format"><option value="image/png">PNG</option><option value="image/jpeg">JPEG</option><option value="image/webp">WebP</option></select></label>
+        <button id="process" disabled>Resize image</button>`,
+      result:'Resized file',
+      details:'<img id="preview" alt="Output preview" hidden><p id="stats"></p><a class="save" id="download" hidden>Download</a>',
+      guide:'Choose a still photo up to 25 MB and select a preset or enter pixel dimensions.\nLeave one side blank for proportional resizing. With both dimensions set, choose fit or center crop.\nChoose PNG, JPEG or WebP. Press Resize image, review the dimensions and download your copy.',
+      question:'How do I resize an image without cropping it?',
+      answer:'Choose Fit without cropping. Extra space is transparent in PNG and WebP, or white in JPEG. For no padding, leave one dimension empty. Output is limited to 16 megapixels and 8192 px per side.',
+      runtime:imageTool
+    },
     {
       id:'json', name:'JSON 格式化', desc:'校验、缩进、压缩并下载', icon:'list', mark:'{}', category:'Development',
       keyword:'JSON Formatter',
