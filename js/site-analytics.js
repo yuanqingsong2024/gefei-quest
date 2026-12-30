@@ -90,7 +90,7 @@
       }
       return valid=>{
         if (valid==='download') {
-          if (['compress','convert','resize','crop','rotate'].includes(id)) event('tool_download_'+id);
+          if (['compress','convert','resize','crop','rotate','pdf'].includes(id)) event('tool_download_'+id);
           return;
         }
         clearTimeout(timer);

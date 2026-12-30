@@ -1,5 +1,6 @@
 """从真实生成器导出免费的图片站，在本机或线上验证下载结果。"""
 import argparse
+import base64
 import json
 from functools import partial
 from html.parser import HTMLParser
@@ -19,8 +20,8 @@ from site_meta import BASE, IMAGE_PAGES, IMAGE_TOOLS, IMAGE_GUIDES, SITEMAP
 ROOT = Path(__file__).resolve().parents[1]
 LIVE = BASE + 'image-tools/'
 PAGES = [path.removeprefix('image-tools/') for path in IMAGE_PAGES]
-GUIDE_TARGETS = dict(zip(IMAGE_GUIDES, IMAGE_TOOLS + ('image-resizer',), strict=True))
-FILES = set(PAGES + ['sitemap.xml', 'sitemap.txt', 'robots.txt'])
+GUIDE_TARGETS = dict(zip(IMAGE_GUIDES, IMAGE_TOOLS[:5] + ('image-resizer','jpg-to-pdf'), strict=True))
+FILES = set(PAGES + ['sitemap.xml', 'sitemap.txt', 'robots.txt', 'guides.xml'])
 
 
 def public_settings():
@@ -133,6 +134,18 @@ def read_map(xml):
     return urls
 
 
+def guide_urls(data):
+    rss=ElementTree.fromstring(data)
+    assert rss.tag=='rss' and rss.get('version')=='2.0'
+    channel=rss.find('channel')
+    assert channel.findtext('link')==LIVE and channel.findtext('title') and channel.findtext('description')
+    items=channel.findall('item')
+    assert items and all(i.findtext('title') and i.findtext('description') and i.findtext('guid')==i.findtext('link') for i in items)
+    links=[i.findtext('link') for i in items]
+    assert len(set(links))==len(links)
+    return links
+
+
 def audit_maps(browser):
     # Independent of local release files so an unpublished draft cannot mask a live outage.
     with browser.new_context(service_workers='block') as ctx:
@@ -152,6 +165,9 @@ def audit_maps(browser):
         text = fetch(LIVE+'sitemap.txt','text/plain').decode('utf-8').splitlines()
         assert urls == text, 'XML 与文本地图不一致'
         assert LIVE in urls and all(re.fullmatch(re.escape(LIVE)+r'(?:[a-z0-9-]+/)?',url) for url in urls), '非本站规范网址'
+        guides=guide_urls(fetch(LIVE+'guides.xml','application/xml','text/xml','application/rss+xml'))
+        assert set(guides) <= set(urls)
+        print('RSS 教程数',len(guides),flush=True)
         parent = read_map(fetch(BASE+'sitemap.xml','text/xml','application/xml'))
         assert {u for u in parent if u.startswith(LIVE)} == set(urls), '主站和图片站地图覆盖不一致'
         print('两份图片站地图和主站地图一致，规范网址数', len(urls),flush=True)
@@ -166,6 +182,7 @@ def audit_maps(browser):
 def verify(browser, base, source, shots):
     ga, verification = public_settings()
     urls = read_map((source/'sitemap.xml').read_bytes())
+    assert guide_urls((source/'guides.xml').read_bytes()) == [LIVE+slug+'/' for slug in reversed(IMAGE_GUIDES)]
     assert urls == [LIVE + name[:-10] for name in PAGES]
     assert urls == (source/'sitemap.txt').read_text().splitlines()
     assert len(urls) == len(set(urls))
@@ -226,6 +243,8 @@ def verify(browser, base, source, shots):
                 expect(p.locator('h1')).to_have_count(1)
                 assert p.locator('meta[name=description]').get_attribute('content')
                 assert p.evaluate('document.documentElement.scrollWidth <= innerWidth')
+                assert p.locator('link[rel=alternate][type="application/rss+xml"]').evaluate('e=>e.href')==base+'guides.xml'
+                assert p.locator('footer a[href$="guides.xml"]').evaluate('a=>a.href')==base+'guides.xml'
                 titles.add(p.title())
                 if shots:
                     p.screenshot(path=shots / f'{width}-{i}.png', full_page=True)
@@ -242,7 +261,12 @@ def verify(browser, base, source, shots):
                 assert 2<=len(related)<=3 and len(set(related))==len(related)
                 assert set(related) <= {base+n+'/' for n in IMAGE_TOOLS if n+'/'!=name[:-10]}
                 p.set_input_files('#file', ROOT / 'assets/apple-touch-icon.png')
-                if i == 1:
+                if i==6:
+                    p.set_input_files('#file',ROOT/'assets/art/hero-voyage.webp')
+                    p.click('button[aria-label="Move up page 2"]')
+                    expect(p.locator('#pages li').first).to_contain_text('hero-voyage.webp')
+                    assert p.evaluate('document.documentElement.scrollWidth<=innerWidth')
+                elif i == 1:
                     p.fill('#limit', '96')
                 elif i == 2:
                     p.select_option('#format', 'image/webp')
@@ -270,7 +294,31 @@ def verify(browser, base, source, shots):
                     p.click('#download')
                 data = dl.value.path().read_bytes()
                 print(width, name, len(data), p.locator('#stats').inner_text(), flush=True)
-                if i == 1:
+                if i==6:
+                    assert data.startswith(b'%PDF-1.4') and data.endswith(b'%%EOF\n') and b'/Count 2 ' in data
+                    assert data.count(b'/Type /Page ')==2 and b'hero-voyage' not in data
+                    offset=int(data.split(b'startxref\n')[-1].splitlines()[0])
+                    assert data[offset:].startswith(b'xref')
+                    if shots:
+                        (shots/f'pages-{width}.pdf').write_bytes(data)
+                    p.select_option('#paper','letter')
+                    expect(p.locator('#download')).to_be_hidden()
+                    p.click('button[aria-label="Remove page 2"]')
+                    p.click('#process')
+                    expect(p.locator('#answer')).to_have_text('1-page PDF')
+                    p.click('#clear')
+                    expect(p.locator('#process')).to_be_disabled()
+                    sample=p.evaluate("document.createElement('canvas').toDataURL('image/jpeg').split(',')[1]")
+                    jpg={'name':'sample.jpg','mimeType':'image/jpeg','buffer':base64.b64decode(sample)}
+                    p.set_input_files('#file',[jpg]*13)
+                    expect(p.locator('#error')).to_contain_text('12 images')
+                    expect(p.locator('#process')).to_be_disabled()
+                    p.set_input_files('#file',[jpg,jpg])
+                    p.click('#process')
+                    expect(p.locator('#answer')).to_have_text('2-page PDF')
+                    p.click('#clear')
+                    expect(p.locator('#download')).to_be_hidden()
+                elif i == 1:
                     assert data.startswith(bytes.fromhex('ffd8')) and len(data) < (ROOT/'assets/apple-touch-icon.png').stat().st_size
                     expect(p.locator('#stats')).to_contain_text('96 × 96')
                     p.fill('#target','2')

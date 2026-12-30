@@ -29,7 +29,7 @@ def check(browser):
         page.on('response', remember)
         page.goto(BASE + 'app.html#war-kit', wait_until='domcontentloaded', timeout=90000)
         expect(page.locator('#kit-dl')).to_be_visible(timeout=15000)
-        expect(page.locator('[name=kit-template]')).to_have_count(16)
+        expect(page.locator('[name=kit-template]')).to_have_count(17)
         expect(page.locator('#kit-advanced')).not_to_have_attribute('open', '')
         page.click('.kit-original summary')
         page.check('#kit-tpl-tool')
@@ -50,7 +50,7 @@ def check(browser):
         with TemporaryDirectory() as tmp, ZipFile(static.value.path()) as z:
             pages = [name for name in z.namelist() if name.endswith('.html')]
             urls = [n.text for n in ElementTree.fromstring(z.read('sitemap.xml')).findall('.//{*}loc')]
-            assert z.testzip() is None and len(pages) == len(set(urls)) == 13
+            assert z.testzip() is None and len(pages) == len(set(urls)) == 14
             assert urls == ['https://my-site.org/Tools/' + name[:-10] for name in pages]
             assert b'Sitemap: https://my-site.org/Tools/sitemap.xml' in z.read('robots.txt')
             tool = Path(tmp) / 'index.html'
@@ -62,7 +62,7 @@ def check(browser):
             offline.click('#format')
             expect(offline.locator('#answer')).to_have_text('Valid JSON')
             offline.close()
-        print('通过 16 个模板入口、手机布局、多页面导出、站点地图和离线 JSON 格式化', flush=True)
+        print('通过 17 个模板入口、手机布局、多页面导出、站点地图和离线 JSON 格式化', flush=True)
         page.click('.builder-admin summary')
         expect(page.locator('[data-admin=enabled]')).not_to_be_checked()
         page.check('[data-admin=enabled]')

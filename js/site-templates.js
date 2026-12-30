@@ -255,6 +255,12 @@
     .utility canvas,.utility img{width:100%;max-width:300px;max-height:300px;object-fit:contain;align-self:center;border-radius:6px}
     .utility canvas{image-rendering:pixelated}
     .utility .save{color:#143b32;background:#defb89;font-weight:700;text-align:center;text-decoration:none;border-radius:10px;padding:12px}
+    .pdf-pages{display:grid;list-style:none;margin:0;padding:0;gap:8px;width:100%;counter-reset:pages}
+    .pdf-pages:empty{display:none}
+    .pdf-pages li{display:grid;grid-template-columns:minmax(0,1fr) repeat(3,40px);align-items:center;gap:5px;padding-bottom:8px;border-bottom:1px solid #dae2eb}
+    .pdf-pages span{overflow-wrap:anywhere;font-size:.93rem}
+    .utility .pdf-pages button{padding:0;min-height:40px;font-size:1.2rem;background:var(--tint);color:var(--action)}
+    .utility .pdf-pages button:hover:enabled{background:var(--action);color:white}
     .utility .save:hover{background:#fff}
     .utility aside p{padding:10px 0 0}
     @media(max-width:720px){article.utility{grid-template-columns:100%}.utility [id$="output"]{height:12rem}}
@@ -511,6 +517,12 @@
       <path d="M26 39L40 24L55 39L44 34L38 39L35 34Z" fill="#fff"/>
       <path d="M0 55Q42 81 90 58T144 45V104H0Z" fill="${mid}"/>
       <path d="M0 76Q31 63 77 81T144 66V104H0Z" fill="${near}"/>`;
+    if (id==='pdf') return `<svg class="studio-art" aria-hidden="true" viewBox="0 0 390 160" fill="none">
+      <g transform="translate(78 51) rotate(-10) scale(.7)"><rect x="-6" y="-6" width="156" height="116" rx="8" fill="white"/>${landscape}</g>
+      <g transform="translate(110 61) rotate(7) scale(.65)"><rect x="-6" y="-6" width="156" height="116" rx="8" fill="white"/>${landscape}</g>
+      <path d="M233 16h67l25 25v103h-92Z" fill="white"/><path d="M300 16v25h25" fill="#ed9ca2"/>
+      <path d="M248 58h59m-59 12h36" stroke="#f0abac" stroke-width="5"/>
+      <rect x="215" y="85" width="91" height="39" rx="7" fill="#b3344b"/><text x="260" y="112" fill="white" text-anchor="middle" font-family="system-ui" font-weight="700" font-size="23">PDF</text></svg>`;
     if (id==='crop' || id==='rotate') {
       const symbol=id==='crop' ?
         '<path d="M156 8v125h132M103 30h132v122" stroke="white" stroke-width="9"/><path d="M156 8v125h132M103 30h132v122" stroke="currentColor" stroke-width="4"/>' :
@@ -547,6 +559,13 @@
     .tile[data-legacy="#tool-resize"] .studio-art{background:#dcf5ed;color:#176f66}
     .tile[data-legacy="#tool-crop"] .studio-art{background:#f1eaff;color:#65439a}
     .tile[data-legacy="#tool-rotate"] .studio-art{background:#fff4d8;color:#985717}
+    .tile[data-legacy="#tool-pdf"] .studio-art{background:#ffe0e4;color:#a63157}
+    @media(max-width:620px){
+      header:has(nav a[data-studio-privacy]:nth-child(7):last-child){position:relative}
+      header:has(nav a[data-studio-privacy]:nth-child(7):last-child) .brand{max-width:68%}
+      header nav:has(a[data-studio-privacy]:nth-child(7):last-child){width:100%;justify-content:space-between;gap:8px}
+      header nav a[data-studio-privacy]:nth-child(7):last-child{position:absolute;right:0;top:19px;max-width:30%;overflow-wrap:anywhere}
+    }
     .guide-links{display:block;border-top:1px solid #dbe1e9;margin:36px 0;padding-top:24px}
     .guide-links div{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,350px),1fr));gap:0 28px}
     .guide-links a{display:flex;justify-content:space-between;gap:12px;padding:15px 0;border-bottom:1px solid #dbe1e9;font-weight:600;text-decoration:none}
@@ -560,7 +579,7 @@
     @media(min-width:940px){
       .gallery:has(.tile:nth-child(5)){grid-template-columns:repeat(6,minmax(0,1fr))}
       .gallery:has(.tile:nth-child(5)) .tile{grid-column:span 2}
-      .gallery:has(.tile:nth-child(5)) .tile:nth-child(n+4){grid-column:span 3}
+      .gallery:has(.tile:nth-child(5):last-child) .tile:nth-child(n+4){grid-column:span 3}
       .studio-art{height:140px}}
     .tile strong,.tile small{margin-left:12px;margin-right:12px}
     .tile strong{align-self:stretch;font-size:1.35rem;letter-spacing:-.035em}
@@ -593,6 +612,7 @@
       compress:'Set a target in KB or adjust quality by hand.',
       crop:'Move the frame to keep the part you want.',
       rotate:'Turn a photo upright or mirror it.',
+      pdf:'Put up to 12 photos in one PDF.',
       resize:'Set pixel dimensions and a limit in KB.',
       convert:'Convert between JPEG, PNG and WebP.',
       json:'Validate, format or minify JSON.',
@@ -715,6 +735,17 @@
         ['Choose a file size','Select JPEG for a photo. Pick 20 KB or 50 KB under Target size and press Resize image. The resizer adjusts quality without changing the requested pixels. PNG does not have an adjustable quality setting. Try WebP only if the form accepts it.'],
         ['Verify before uploading','Read the exact bytes and dimensions beside the download. Zoom in to check faces, signatures and small text. If the file is too large at minimum quality, try another permitted format or simplify the background. Only reduce dimensions if the form allows it. A maximum size does not guarantee a minimum.']
       ]
+    },
+    {
+      tool:'pdf', path:'combine-jpg-images-into-one-pdf/', title:'How to combine multiple JPGs into one PDF',
+      desc:'Turn phone photos or scans into a single PDF. Sort the pages, choose A4 or US Letter and check text and margins before sharing.',
+      example:'For a two-sided document, add the front first and the back second. You should have two pages in one file.',
+      steps:[
+        ['Prepare the originals','Check that each picture is upright and the corners are visible. Rotate sideways photos first. Crop out the table around a document to give small print more room. Use only material you intend to share.'],
+        ['Arrange the page order','Use Add images to select files together or in batches. Check the numbers beside the filenames. Use the up and down arrows to move a page, or the × button to remove it. The list sets the reading order.'],
+        ['Pick the right page size','Use A4 or US Letter for printing. Each sheet turns to match its picture and has a small margin. Fit each image removes the margin and allows different page sizes. Transparent areas turn white.'],
+        ['Check the downloaded PDF','Press Create PDF and download the result. Open the file, count the pages and zoom in on the smallest type. This creates an image document without searchable text. If it exceeds an upload limit, compress the largest photo and rebuild the PDF.']
+      ]
     }
   ];
   function guideLinks(guides,prefix,esc) {
@@ -745,8 +776,9 @@
       (!multi || current)?blocks.schema({desc:g.desc,faq:(current||items[0]).content.faq},g.h1,g.base,!!current):'';
     const {measurement,verification}=g.design.analytics;
     const tracking=!!g.base && (measurement || admin?.conversion);
+    const feed=g.design.imageStudio && g.design.guides.length && g.base ? (current?'../':'')+'guides.xml' : '';
     const verifyTag=g.base && verification && !current?'<meta name="google-site-verification" content="'+esc(verification)+'">':'';
-    const disclosure=(measurement?'Google Analytics uses cookies to count page views, successful tool uses, image download clicks and affiliate clicks. ':'')+
+    const disclosure=(measurement?'Google Analytics uses cookies to count page views, successful tool uses, file download clicks and affiliate clicks. ':'')+
       (admin?.conversion?'We use a 30-minute visit cookie to count visits that lead to a verified purchase. ':'')+
       (admin?.conversion && admin.insights?'We link the first tool used successfully to later orders during this visit. ':'')+
       'Tool input and results are excluded. You can change your choice in Privacy.';
@@ -773,7 +805,7 @@
     const mark = logo ? '<img alt="" src="' + logo + '">' :
       '<span aria-hidden="true">' + esc(brand.trim() ? Array.from(name)[0] : t.mark) + '</span>';
     const menu = links.filter(l => l.valid).map(l =>
-      '<a href="' + esc(target(l.href)) + '"' + (l.href === '#help' ? ' data-help' : '') + (l.href.startsWith('#') ? '' : ' target="_blank" rel="noopener noreferrer"') + '>' + esc(l.label) + '</a>').join('');
+      '<a href="' + esc(target(l.href)) + '"' + (g.design.imageStudio && l.href==='#privacy' && l.label==='Privacy'?' data-studio-privacy':'') + (l.href === '#help' ? ' data-help' : '') + (l.href.startsWith('#') ? '' : ' target="_blank" rel="noopener noreferrer"') + '>' + esc(l.label) + '</a>').join('');
     const heading = `<h1 tabindex="-1">${esc(g.h1)}</h1><p class="intro">${editable(publishing,'intro',esc(g.intro))}</p>`;
     let body, scripts;
     if (current) {
@@ -806,6 +838,7 @@ ${editable(publishing,'meta',blocks.meta(g))}
 <meta name="theme-color" content="${color}">
 ${logo ? '<link rel="icon" type="image/png" href="' + logo + '">' : ''}
 ${g.base ? '<link rel="canonical" href="' + esc(g.base) + '">\n<meta property="og:url" content="' + esc(g.base) + '">' : '<meta name="robots" content="noindex">'}
+${feed?'<link rel="alternate" type="application/rss+xml" title="Image tool guides" href="'+feed+'">':''}
 ${verifyTag}${adTags}${editable(publishing && schema,'schema',schema)}
 <style>${css.trimEnd()}${collectionCSS}${theme(color)}${g.design.imageStudio ? studioCSS : ""}${offers.length ? offerCSS : ''}</style>
 </head>
@@ -815,7 +848,7 @@ ${choices}<main>
 <noscript>Enable JavaScript to use these tools. All calculations run on your device.</noscript>
 ${body}
 </main>
-<footer><div><h2 id="about">About</h2><p>${multi ? esc(name) + ' is a collection of free browser tools.' : t.keyword + ' is a free browser tool.'} You can use it without an account.</p>
+<footer><div><h2 id="about">About</h2><p>${multi ? esc(name) + ' is a collection of free browser tools.' : t.keyword + ' is a free browser tool.'} You can use it without an account.</p>${feed?'<p><a href="'+feed+'">Subscribe to guides (RSS)</a></p>':''}
 <h2 id="privacy">Privacy</h2><p>${privacy} The web host may log page requests.${offers.length ? ' External offers open on other sites. Their privacy and payment terms apply there.' : ''}</p>${delivery ? '<p>Orders and access rights are stored on our server. A secure browser cookie lets you retrieve purchases.'+(admin?.accounts ? ' Accounts are optional. We store your username, password hash, session information and linked orders.' : '')+(published.some(o=>o.checkout) ? ' The payment provider processes your payment details.' : '')+(admin?.resend || published.some(o=>o.auto && o.emailDelivery) ? ' For email delivery, your payment email is shared with Resend to send your private access instructions.' : '')+'</p>' : ''}${tracking?'<p>'+disclosure+'</p><button id="analytics-settings" type="button" hidden>Analytics settings</button>':''}${autoAds ? adsPrivacy : ''}${client && adsense.privacy.trim() ? '<p><a href="'+esc(adsense.privacy.trim())+'" target="_blank" rel="noopener noreferrer">Full privacy policy</a></p>' : ''}</div>
 ${g.email ? '<a href="mailto:' + esc(g.email) + '">' + esc(g.email) + '</a>' : ''}</footer>
 <script>${scripts}</script>

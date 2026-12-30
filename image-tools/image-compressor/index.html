@@ -12,6 +12,7 @@
 
 <link rel="canonical" href="https://yuanqingsong2024.github.io/gefei-quest/image-tools/image-compressor/">
 <meta property="og:url" content="https://yuanqingsong2024.github.io/gefei-quest/image-tools/image-compressor/">
+<link rel="alternate" type="application/rss+xml" title="Image tool guides" href="../guides.xml">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"Image compressor","description":"Compress JPG, PNG or WebP to a target such as 100 KB, 200 KB or 1 MB. Adjust quality and dimensions, then download a JPEG or WebP without uploading.","url":"https://yuanqingsong2024.github.io/gefei-quest/image-tools/image-compressor/","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","inLanguage":"en","isAccessibleForFree":true,"offers":{"@type":"Offer","price":0}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"All tools","item":"https://yuanqingsong2024.github.io/gefei-quest/image-tools/"},{"@type":"ListItem","position":2,"name":"Image compressor","item":"https://yuanqingsong2024.github.io/gefei-quest/image-tools/image-compressor/"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Can I compress a photo below 200 KB?","acceptedAnswer":{"@type":"Answer","text":"Enter 200 in Target size for a limit of 200,000 bytes. If a form requires strictly less than 200 KB, enter 199. Check the actual byte count in the preview."}},{"@type":"Question","name":"Can I compress a PNG without losing transparency?","acceptedAnswer":{"@type":"Answer","text":"Choose WebP as the output format to keep transparent pixels. If the image needs to stay a PNG, use the converter. JPEG replaces transparency with white."}},{"@type":"Question","name":"Why did the file get bigger?","acceptedAnswer":{"@type":"Answer","text":"A file that is already optimized may grow when re-encoded. Try WebP or a shorter edge. Keep the original if it is smaller and looks just as good."}},{"@type":"Question","name":"Which images can I use?","acceptedAnswer":{"@type":"Answer","text":"Use still JPEG, PNG or WebP files. Only a single frame is saved. Output is limited to 16 megapixels and 8192 px per side. WebP export depends on your browser."}}]}]}</script>
 <style>
     *{box-sizing:border-box}
@@ -69,6 +70,12 @@
     .utility canvas,.utility img{width:100%;max-width:300px;max-height:300px;object-fit:contain;align-self:center;border-radius:6px}
     .utility canvas{image-rendering:pixelated}
     .utility .save{color:#143b32;background:#defb89;font-weight:700;text-align:center;text-decoration:none;border-radius:10px;padding:12px}
+    .pdf-pages{display:grid;list-style:none;margin:0;padding:0;gap:8px;width:100%;counter-reset:pages}
+    .pdf-pages:empty{display:none}
+    .pdf-pages li{display:grid;grid-template-columns:minmax(0,1fr) repeat(3,40px);align-items:center;gap:5px;padding-bottom:8px;border-bottom:1px solid #dae2eb}
+    .pdf-pages span{overflow-wrap:anywhere;font-size:.93rem}
+    .utility .pdf-pages button{padding:0;min-height:40px;font-size:1.2rem;background:var(--tint);color:var(--action)}
+    .utility .pdf-pages button:hover:enabled{background:var(--action);color:white}
     .utility .save:hover{background:#fff}
     .utility aside p{padding:10px 0 0}
     @media(max-width:720px){article.utility{grid-template-columns:100%}.utility [id$="output"]{height:12rem}}
@@ -137,6 +144,13 @@
     .tile[data-legacy="#tool-resize"] .studio-art{background:#dcf5ed;color:#176f66}
     .tile[data-legacy="#tool-crop"] .studio-art{background:#f1eaff;color:#65439a}
     .tile[data-legacy="#tool-rotate"] .studio-art{background:#fff4d8;color:#985717}
+    .tile[data-legacy="#tool-pdf"] .studio-art{background:#ffe0e4;color:#a63157}
+    @media(max-width:620px){
+      header:has(nav a[data-studio-privacy]:nth-child(7):last-child){position:relative}
+      header:has(nav a[data-studio-privacy]:nth-child(7):last-child) .brand{max-width:68%}
+      header nav:has(a[data-studio-privacy]:nth-child(7):last-child){width:100%;justify-content:space-between;gap:8px}
+      header nav a[data-studio-privacy]:nth-child(7):last-child{position:absolute;right:0;top:19px;max-width:30%;overflow-wrap:anywhere}
+    }
     .guide-links{display:block;border-top:1px solid #dbe1e9;margin:36px 0;padding-top:24px}
     .guide-links div{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,350px),1fr));gap:0 28px}
     .guide-links a{display:flex;justify-content:space-between;gap:12px;padding:15px 0;border-bottom:1px solid #dbe1e9;font-weight:600;text-decoration:none}
@@ -150,7 +164,7 @@
     @media(min-width:940px){
       .gallery:has(.tile:nth-child(5)){grid-template-columns:repeat(6,minmax(0,1fr))}
       .gallery:has(.tile:nth-child(5)) .tile{grid-column:span 2}
-      .gallery:has(.tile:nth-child(5)) .tile:nth-child(n+4){grid-column:span 3}
+      .gallery:has(.tile:nth-child(5):last-child) .tile:nth-child(n+4){grid-column:span 3}
       .studio-art{height:140px}}
     .tile strong,.tile small{margin-left:12px;margin-right:12px}
     .tile strong{align-self:stretch;font-size:1.35rem;letter-spacing:-.035em}
@@ -174,9 +188,9 @@
   </style>
 </head>
 <body id="top">
-<header><a class="brand" href="../"><span aria-hidden="true">P</span>Pixel Ferry</a><nav><a href="../image-compressor/">Compress</a><a href="../image-converter/">Convert</a><a href="../image-resizer/">Resize</a><a href="../image-cropper/">Crop</a><a href="../rotate-image/">Rotate</a><a href="#privacy">Privacy</a></nav></header>
+<header><a class="brand" href="../"><span aria-hidden="true">P</span>Pixel Ferry</a><nav><a href="../image-compressor/">Compress</a><a href="../image-converter/">Convert</a><a href="../image-resizer/">Resize</a><a href="../image-cropper/">Crop</a><a href="../rotate-image/">Rotate</a><a href="../jpg-to-pdf/">PDF</a><a href="#privacy" data-studio-privacy>Privacy</a></nav></header>
 <aside id="analytics-choice" hidden aria-label="Optional analytics" style="max-width:900px;margin:1rem auto;padding:1rem;background:white;color:#163330;border:1px solid #cadad8;border-radius:12px">
-      <strong>Allow optional analytics?</strong><p>Google Analytics uses cookies to count page views, successful tool uses, image download clicks and affiliate clicks. Tool input and results are excluded. You can change your choice in Privacy.</p>
+      <strong>Allow optional analytics?</strong><p>Google Analytics uses cookies to count page views, successful tool uses, file download clicks and affiliate clicks. Tool input and results are excluded. You can change your choice in Privacy.</p>
       <button type="button" data-allow>Allow analytics</button> <button type="button" data-decline>Decline</button></aside><main>
 <noscript>Enable JavaScript to use these tools. All calculations run on your device.</noscript>
 <nav class="tool-switch breadcrumb" aria-label="Breadcrumb"><a href="../">All tools</a>
@@ -195,8 +209,8 @@
     <div class="faq"><h2>Frequently asked questions</h2><details open><summary>Can I compress a photo below 200 KB?</summary><p>Enter 200 in Target size for a limit of 200,000 bytes. If a form requires strictly less than 200 KB, enter 199. Check the actual byte count in the preview.</p></details><details><summary>Can I compress a PNG without losing transparency?</summary><p>Choose WebP as the output format to keep transparent pixels. If the image needs to stay a PNG, use the converter. JPEG replaces transparency with white.</p></details><details><summary>Why did the file get bigger?</summary><p>A file that is already optimized may grow when re-encoded. Try WebP or a shorter edge. Keep the original if it is smaller and looks just as good.</p></details><details><summary>Which images can I use?</summary><p>Use still JPEG, PNG or WebP files. Only a single frame is saved. Output is limited to 16 megapixels and 8192 px per side. WebP export depends on your browser.</p></details></div></section>
     <section class="related"><h2>Related tools</h2><a href="../image-converter/">Image converter</a><a href="../image-resizer/">Image resizer</a></section><section class="guide-links"><h2>Step-by-step guides</h2><div><a href="../how-to-compress-image-to-100kb/">How to compress an image to 100 KB <span aria-hidden="true">→</span></a></div></section>
 </main>
-<footer><div><h2 id="about">About</h2><p>Pixel Ferry is a collection of free browser tools. You can use it without an account.</p>
-<h2 id="privacy">Privacy</h2><p>Inputs stay in this tab. This site does not save or upload them. The web host may log page requests.</p><p>Google Analytics uses cookies to count page views, successful tool uses, image download clicks and affiliate clicks. Tool input and results are excluded. You can change your choice in Privacy.</p><button id="analytics-settings" type="button" hidden>Analytics settings</button></div>
+<footer><div><h2 id="about">About</h2><p>Pixel Ferry is a collection of free browser tools. You can use it without an account.</p><p><a href="../guides.xml">Subscribe to guides (RSS)</a></p>
+<h2 id="privacy">Privacy</h2><p>Inputs stay in this tab. This site does not save or upload them. The web host may log page requests.</p><p>Google Analytics uses cookies to count page views, successful tool uses, file download clicks and affiliate clicks. Tool input and results are excluded. You can change your choice in Privacy.</p><button id="analytics-settings" type="button" hidden>Analytics settings</button></div>
 </footer>
 <script>const trackTool=(function tracking(measurement,visit,scope,insights) {
     const noop=()=>()=>{};
@@ -288,7 +302,7 @@
       }
       return valid=>{
         if (valid==='download') {
-          if (['compress','convert','resize','crop','rotate'].includes(id)) event('tool_download_'+id);
+          if (['compress','convert','resize','crop','rotate','pdf'].includes(id)) event('tool_download_'+id);
           return;
         }
         clearTimeout(timer);

@@ -640,7 +640,7 @@ const OLD = { '':'home', map:'path', quest:'path-quests', quests:'path-quests', 
     const a = QuestTools.files(base);
     const b = QuestTools.files(Object.assign({ template: 'basic' }, base));
     const c = QuestTools.files(Object.assign({ template: 'nope' }, base));
-    return a.length === 3 && a.every((f, i) => f.name === b[i].name && f.text === b[i].text && f.text === c[i].text) && QuestTools.TEMPLATES.map(t => t.id).join(',') === 'basic,tool,compare,glossary,words,discount,percent,timer,compress,convert,resize,crop,rotate,json,qr,timestamp,toolbox';
+    return a.length === 3 && a.every((f, i) => f.name === b[i].name && f.text === b[i].text && f.text === c[i].text) && QuestTools.TEMPLATES.map(t => t.id).join(',') === 'basic,tool,compare,glossary,words,discount,percent,timer,compress,convert,resize,crop,rotate,pdf,json,qr,timestamp,toolbox';
   }, kitBase);
   T19(eq, 'default files() equals template:basic (and unknown id)');
   await visit('war-kit'); await p.reload(); await p.waitForTimeout(300);

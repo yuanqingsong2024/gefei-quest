@@ -12,15 +12,17 @@
   // A fresh project never inherits a different site's domain, advertising or billing.
   function imageStarter() {
     return {
-      template:'toolbox', pageMode:'multi', toolIds:['compress','convert','resize','crop','rotate'],
+      template:'toolbox', pageMode:'multi', toolIds:['compress','convert','resize','crop','rotate','pdf'],
       keyword:'Free online image tools',
-      intro:'Compress, convert, resize, crop or rotate JPG, PNG and WebP images in your browser. No uploads or sign-up. Follow a step-by-step guide or pick a tool below.',
+      intro:'Compress, convert, resize, crop or rotate images and combine photos into a PDF. Everything runs in your browser. No uploads or sign-up.',
       design:{brand:'Pixel Ferry',color:'#2851bc',imageStudio:true,links:[
         {label:'Compress',href:'#tool-compress'}, {label:'Convert',href:'#tool-convert'}, {label:'Resize',href:'#tool-resize'},
-        {label:'Crop',href:'#tool-crop'}, {label:'Rotate',href:'#tool-rotate'}, {label:'Privacy',href:'#privacy'}
+        {label:'Crop',href:'#tool-crop'}, {label:'Rotate',href:'#tool-rotate'}, {label:'PDF',href:'#tool-pdf'}, {label:'Privacy',href:'#privacy'}
       ]},
-      toolLabels:{compress:'Image compressor',convert:'Image converter',resize:'Image resizer',crop:'Image cropper',rotate:'Rotate & flip'},
+      toolLabels:{compress:'Image compressor',convert:'Image converter',resize:'Image resizer',crop:'Image cropper',rotate:'Rotate & flip',pdf:'JPG to PDF'},
       pageSeo:{
+        pdf:{suggestion:'JPG to PDF Converter – Combine Images Online',
+          desc:'Convert JPG to PDF in your browser for free. Combine up to 12 photos, reorder pages and export A4, US Letter or image-sized pages without uploading.'},
         crop:{suggestion:'Crop Images Online to Square, Portrait or 16:9',
           desc:'Crop a JPG, PNG or WebP online without uploading. Choose a square, 4:5, 9:16 or 16:9 frame, move it over your subject and download the result.'},
         rotate:{suggestion:'Rotate or Flip Images Online',
@@ -33,6 +35,11 @@
           desc:'Switch between PNG, JPEG and WebP in your browser. Keep the original dimensions, preview the result and download a new file without uploading your image.'}
       },
       toolContent:{
+        pdf:{faq:[
+          {question:'How do I combine several JPGs into one PDF?',answer:'Add the files together or in batches. Check the numbered list, use the arrows to reorder it and press Create PDF. There is one image per page.'},
+          {question:'Does this tool send my files to a server?',answer:'The conversion runs locally in your browser. Names and images stay on your device. Download the PDF before closing the tab.'},
+          {question:'Will text in my photos be searchable?',answer:'The PDF contains pictures only. It does not perform OCR. Images use JPEG compression with a maximum edge of 2,480 pixels. Review small print before sharing.'}
+        ]},
         crop:{faq:[
           {question:'How can I crop a photo for a profile picture?',answer:'Choose Square and drag the frame over your face. Leave a margin around the edges in case the app displays the picture in a circle.'},
           {question:'Can I crop without resizing?',answer:'Yes. Cropping keeps the source pixels inside the selection. Check the output dimensions under the frame. Choose PNG to avoid another lossy JPEG encode.'},
@@ -91,7 +98,7 @@
   const publicLink = href => external(href) && publicHost(new URL(href).hostname);
   const slugs = {
     words:'word-counter', discount:'stacked-discount-calculator', percent:'percentage-calculator',
-    timer:'countdown-timer', compress:'image-compressor', convert:'image-converter', resize:'image-resizer', crop:'image-cropper', rotate:'rotate-image',
+    timer:'countdown-timer', compress:'image-compressor', convert:'image-converter', resize:'image-resizer', crop:'image-cropper', rotate:'rotate-image', pdf:'jpg-to-pdf',
     json:'json-formatter', qr:'qr-code-generator', timestamp:'unix-timestamp-converter'
   };
   function pageSettings(kit, items, brand) {
@@ -123,7 +130,7 @@
   }
   const affinity = {
     words:['timer','qr','json'], timer:['words','timestamp'], discount:['percent'], percent:['discount'],
-    compress:['convert','resize','qr'], convert:['compress','resize','qr'], resize:['compress','crop','convert'], crop:['resize','rotate','compress'], rotate:['crop','convert','resize'], qr:['convert','compress','words'],
+    compress:['convert','resize','qr'], convert:['compress','resize','pdf','qr'], resize:['compress','crop','convert'], crop:['resize','rotate','compress'], rotate:['crop','convert','pdf','resize'], pdf:['rotate','crop','compress'], qr:['convert','compress','words'],
     json:['timestamp','words','qr'], timestamp:['json','timer']
   };
   const maxFaq = 10;
@@ -196,7 +203,7 @@
     if (paged) pageSettings(kit,items,brand.trim());
     for (const item of items) item.content = toolContent(kit,item.tool,items);
     const targets = destinations.concat(multi ? items.map(({tool,label}) => ['#tool-'+tool.id,tool.name,label]) : []);
-    const links = (Array.isArray(spec.links) ? spec.links : defaults).slice(0,6).map(row => {
+    const links = (Array.isArray(spec.links) ? spec.links : defaults).slice(0,7).map(row => {
       const href = text(row?.href,1024).trim(), label = text(row?.label,40);
       const target = targets.find(t => t[0] === href);
       const inactive = href.startsWith('#tool-') && !!known(href.slice(6)) && !target;
@@ -211,7 +218,7 @@
     const error=badMeasurement?'请核对 Google Analytics 的 G- 衡量 ID':
       config.gsc===true && !/^[a-zA-Z0-9_-]{10,150}$/.test(verification)?'请填写 Search Console 验证标签的 content 值':'';
     const analytics={measurement,verification,error,field:badMeasurement?'measurement':'verification'};
-    const imageStudio = spec.imageStudio === true && paged && ids.every(id=>['compress','convert','resize','crop','rotate'].includes(id)) &&
+    const imageStudio = spec.imageStudio === true && paged && ids.every(id=>['compress','convert','resize','crop','rotate','pdf'].includes(id)) &&
       ids.includes('compress') && ids.includes('convert');
     const guides = imageStudio ? global.QuestSiteTemplates.imageGuides.filter(guide =>
       ids.includes(guide.tool) && !items.some(item => item.seo.path===guide.path)) : [];
@@ -276,7 +283,7 @@
       </div>
       <p class="hint" aria-live="polite" data-logo-status></p>
       <div class="builder-head"><b>顶部导航</b><button type="button" class="btn btn-sm" data-add>添加链接</button></div>
-      <p class="hint">最多 6 项。可指向站内栏目、工具或外部 HTTPS 网址。删除导航项不会删除页面内容。</p>
+      <p class="hint">最多 7 项。可指向站内栏目、工具或外部 HTTPS 网址。删除导航项不会删除页面内容。</p>
       <div class="builder-links"></div>
       <p class="hint" aria-live="polite" data-link-status></p>
     </details><details class="kit-options builder-earn"></details>
@@ -501,7 +508,7 @@
           <input data-tool-label="${tool.id}" maxlength="50" value="${esc(text(kit.toolLabels?.[tool.id],50))}" placeholder="${tool.keyword}"></label>
           ${arrows(i,s.items.length,tool.name)}</div>`).join('');
       $('[data-brand-name]').value = s.brand;
-      $('[data-add]').disabled = s.links.length >= 6;
+      $('[data-add]').disabled = s.links.length >= 7;
       $('.builder-links').innerHTML = s.links.map((l,i) => {
         const internal = s.targets.some(t => t[0] === l.href);
         const options = s.targets.map(([href,name]) => '<option value="' + href + '"' + (l.href === href ? ' selected' : '') + '>' + name + '</option>').join('');

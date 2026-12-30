@@ -188,6 +188,20 @@
       '</main>\n<footer><p>&copy; ' + y + ' ' + esc(g.kw) + ' &middot; ' + esc(g.domain) + '</p></footer>\n<!-- Paste GA4 / Microsoft Clarity snippet here -->\n</body>\n</html>\n';
   }
   function robotsTxt(g) { return 'User-agent: *\nAllow: /\n\nSitemap: ' + g.base + 'sitemap.xml\n'; }
+  function guideFeed(g) {
+    const xml = value => esc(value.replace(/[\x00-\x08\x0b\x0c\x0e-\x1f]/g,''));
+    const name = g.design.brand.trim() || g.h1;
+    const items = g.design.guides.slice().reverse().map(guide => {
+      const url=xml(g.base+guide.path);
+      return '<item><title>'+xml(guide.title)+'</title><link>'+url+'</link><guid isPermaLink="true">'+url+'</guid>'+
+        '<description>'+xml(guide.desc)+'</description></item>';
+    });
+    return '<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel>\n'+
+      '<title>'+xml(name)+' image guides</title><link>'+xml(g.base)+'</link><language>en</language>\n'+
+      '<atom:link href="'+xml(g.base)+'guides.xml" rel="self" type="application/rss+xml"/>\n'+
+      '<description>Step-by-step guides for working with images in your browser.</description>\n'+
+      items.join('\n')+'\n</channel></rss>\n';
+  }
   function sitemapXml(urls, includeDate=true) {
     const day = new Date().toISOString().slice(0,10);
     const lastmod = includeDate ? '<lastmod>' + day + '</lastmod>' : '';
@@ -393,6 +407,7 @@
       // The export date alone does not establish a page's last significant edit.
       const studio=g.design?.imageStudio;
       list.push({name:'robots.txt',text:robotsTxt(g)}, {name:'sitemap.xml',text:sitemapXml(urls,!studio)});
+      if (studio && g.design.guides.length) list.push({name:'guides.xml',text:guideFeed(g)});
       if (studio) list.push({name:'sitemap.txt',text:urls.join('\n')+'\n'});
       const client = g.design?.offers.adsense.client;
       if (client) list.push({name:'ads.txt',text:'google.com, '+client.slice(3)+', DIRECT, f08c47fec0942fa0\n'});
@@ -601,7 +616,7 @@
     var cur = templateId(kit);
     root.innerHTML = '<div class="tool-wrap">' +
       '<section class="block glass tool-card kit-main"><h2 class="block-title">' + I('wrench') + '1 · 选择工具</h2>' +
-      '<div class="kit-starter"><div><strong>快速建站 · 图片工具箱</strong><small>压缩、转换、调整尺寸、裁剪与旋转，含独立教程和常见问题。单独保存为新项目。</small></div>'+
+      '<div class="kit-starter"><div><strong>快速建站 · 图片工具箱</strong><small>压缩、转换、调整尺寸、裁剪、旋转和图片转 PDF，含独立教程和常见问题。单独保存为新项目。</small></div>'+
       '<a href="image-tools/index.html" target="_blank" rel="noopener">查看成品 ↗</a><button type="button" class="btn btn-sm" id="kit-images"></button></div>' +
       tplPicker(cur) + '<h2 class="block-title">2 · 自定义网站</h2>' +
       '<p class="hint">工具站留空即可使用英文文案。各工具分别保存文案，共用部署网址和邮箱。<a href="#war-keywords">去选词 →</a></p>' +

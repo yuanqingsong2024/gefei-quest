@@ -42,6 +42,7 @@ def sources():
     yield from IMAGE_PAGES
     yield 'image-tools/sitemap.xml'
     yield 'image-tools/sitemap.txt'
+    yield 'image-tools/guides.xml'
     yield 'image-tools/robots.txt'
     yield 'tools/build-public.py'
     yield 'tools/site_meta.py'

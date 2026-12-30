@@ -2,9 +2,9 @@ from xml.etree import ElementTree as ET
 import re
 
 BASE = 'https://yuanqingsong2024.github.io/gefei-quest/'
-IMAGE_TOOLS = ('image-compressor','image-converter','image-resizer','image-cropper','rotate-image')
+IMAGE_TOOLS = ('image-compressor','image-converter','image-resizer','image-cropper','rotate-image','jpg-to-pdf')
 IMAGE_GUIDES = ('how-to-compress-image-to-100kb','how-to-convert-webp-to-jpg','resize-image-without-cropping',
-                'crop-square-profile-picture','rotate-or-mirror-a-photo','resize-image-to-20kb-or-50kb')
+                'crop-square-profile-picture','rotate-or-mirror-a-photo','resize-image-to-20kb-or-50kb','combine-jpg-images-into-one-pdf')
 IMAGE_PAGES = ('image-tools/index.html',) + tuple('image-tools/'+name+'/index.html' for name in IMAGE_TOOLS+IMAGE_GUIDES)
 SITEMAP = 'http://www.sitemaps.org/schemas/sitemap/0.9'
 

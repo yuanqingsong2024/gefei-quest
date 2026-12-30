@@ -2,11 +2,13 @@
 
 ## 当前状态
 
-[Pixel Ferry](https://yuanqingsong2024.github.io/gefei-quest/image-tools/) 采用 GitHub Pages 子目录。首页、[图片压缩](https://yuanqingsong2024.github.io/gefei-quest/image-tools/image-compressor/)、[图片转换](https://yuanqingsong2024.github.io/gefei-quest/image-tools/image-converter/)、[尺寸调整](https://yuanqingsong2024.github.io/gefei-quest/image-tools/image-resizer/)、[裁剪](https://yuanqingsong2024.github.io/gefei-quest/image-tools/image-cropper/)、[旋转与镜像](https://yuanqingsong2024.github.io/gefei-quest/image-tools/rotate-image/)和六篇教程都有独立规范网址和结构化数据。站点免费，广告和收款保持关闭。已验证正式站网址前缀，GA4 只在访客同意后加载。使用同款模板创建的新项目不继承本站标识。
+[Pixel Ferry](https://yuanqingsong2024.github.io/gefei-quest/image-tools/) 采用 GitHub Pages 子目录。首页、[图片压缩](https://yuanqingsong2024.github.io/gefei-quest/image-tools/image-compressor/)、[图片转换](https://yuanqingsong2024.github.io/gefei-quest/image-tools/image-converter/)、[尺寸调整](https://yuanqingsong2024.github.io/gefei-quest/image-tools/image-resizer/)、[裁剪](https://yuanqingsong2024.github.io/gefei-quest/image-tools/image-cropper/)、[旋转与镜像](https://yuanqingsong2024.github.io/gefei-quest/image-tools/rotate-image/)和[图片转 PDF](https://yuanqingsong2024.github.io/gefei-quest/image-tools/jpg-to-pdf/)及七篇教程都有独立规范网址和结构化数据。站点免费，广告和收款保持关闭。已验证正式站网址前缀，GA4 只在访客同意后加载。使用同款模板创建的新项目不继承本站标识。
 
 ## 地图与收录
 
 [XML 地图](https://yuanqingsong2024.github.io/gefei-quest/image-tools/sitemap.xml)和[纯文本地图](https://yuanqingsong2024.github.io/gefei-quest/image-tools/sitemap.txt)共享同一份规范地址清单。文本版按 [Google 支持的格式](https://developers.google.com/search/docs/crawling-indexing/sitemaps/build-sitemap)每行列出一个绝对网址。图片站不再把导出日期当作所有页面的修改日期。旧 XML 入口继续可用。
+
+教程提供 [RSS 2.0 订阅源](https://yuanqingsong2024.github.io/gefei-quest/image-tools/guides.xml)，各页通过普通链接和 head 中的 alternate 链接指向该文件。订阅源只覆盖教程。它可以单独提交给 Google，原有完整地图仍需保留。三者的发现数量不可相加。不要用重复提交来测试是否恢复。
 
 单独运行 `GEFEI_BROWSER_CHANNEL=chrome python3 tools/check-image-site.py --maps-only` 可检查已上线版本。脚本以正式站地图为准，检查响应码、重定向、内容类型、XML 命名空间、重复网址、主站和两份子站地图的覆盖范围，以及页面原始 HTML 的规范网址和首页往返链接。它不会执行页面脚本或写入访问统计。若根目录 robots.txt 返回 200，另行检查对 Googlebot 生效的规则。子目录内的 robots.txt 不能代替根目录配置。
 
@@ -16,13 +18,14 @@
 
 每日任务在本机按上海时间 09:00 运行。保留项目目录和登录 Google 后台的 Chrome 访问权限。暂停、休眠、离线或 Google 要求重新登录时，记录未检查的时段与受影响报表。不要用前一日的数值代替缺失记录。
 
-1. 运行 `GEFEI_BROWSER_CHANNEL=chrome python3 tools/check-image-site.py --live`。该检查在独立环境阻止第三方请求，测试实际线上文件、两种屏宽和五项图片操作、六篇教程和两种地图。它不会给正式 GA4 发送自测事件。若线上版本与本地不一致，分别检查正式网址返回码、规范网址和地图内容，避免误报服务中断。
+1. 运行 `GEFEI_BROWSER_CHANNEL=chrome python3 tools/check-image-site.py --live`。该检查在独立环境阻止第三方请求，测试实际线上文件、两种屏宽和六项图片操作、七篇教程和两种地图。它不会给正式 GA4 发送自测事件。若线上版本与本地不一致，分别检查正式网址返回码、规范网址和地图内容，避免误报服务中断。
 2. 在已授权的 [Search Console 站点地图](https://search.google.com/search-console/sitemaps?resource_id=https%3A%2F%2Fyuanqingsong2024.github.io%2Fgefei-quest%2Fimage-tools%2F)确认选中本站子目录。读取地图状态、最后读取时间、已发现页面数。在「网页」和「网址检查」对比地图里的每个规范网址，记录已编入、未编入、原因和上次抓取时间。实际网址测试成功只表示可访问。若地图报告失败，检查原始 XML、域名根目录抓取规则、重定向和内容类型，对照[官方排查步骤](https://support.google.com/webmasters/answer/7451001?hl=zh-Hans)。不要每天重复提交。
 3. 在同一资源的「效果」中读取搜索类型为网页的查询及页面。记录最新完整日期，按近七个完整日与前七日比较点击、展示、点击率和平均排名。在已登录的 GA4 选择 Pixel Ferry 和 Pixel Ferry Web，确认衡量 ID 与 `content/pixel-ferry.json` 一致。使用「流量获取」「网页和屏幕」「事件」报告，记录用户、会话、自然搜索、浏览和下表事件。分别标注两种报表的日期与时区。实时数据只作采集检查。数据仍在处理、隐私阈值或权限受限时，写明缺失原因。
 4. 按页面比较展示与点击、浏览与成功处理、处理与下载。多次操作按事件计数，做转化分析时使用同一人群和期间的用户数，分母为空或零时不计算。排除已知运营自测，无法分离时标明。报告只存匿名汇总，留在本机，不把私人报表写入发布内容。
 5. 未收录先检查可抓取性和规范网址。有展示、排名相近但点击下降时，核对搜索意图和标题。浏览后很少使用时，以真实手机尺寸和用户常见输入复现。下载偏低时检查输出质量、大小和操作提示。修改前记录基线与日期，等待同口径观察期再下结论。搜索联想只说明可能的需求，不代表搜索量。
 6. 尺寸调整页与[像素和 KB 教程](https://yuanqingsong2024.github.io/gefei-quest/image-tools/resize-image-to-20kb-or-50kb/)重点关注同时包含 resize 和 KB 的搜索词。按页查看展示、点击和从教程进入工具的访问，结合 tool_use_resize 和 tool_download_resize 评估效果。暂时无法从现有事件区分每个文件大小预设，不从工具合计推算具体用量。
-7. 变现前核对隐私、推广披露和移动端操作空间。广告与联盟入口保持关闭。未来获授权后，优先用与工具明确相关、能与下载按钮区分的链接。不得自点广告或推广链接。联盟收入以平台确认结算为准。
+7. 关注 JPG 转 PDF 和[多图合并教程](https://yuanqingsong2024.github.io/gefei-quest/image-tools/combine-jpg-images-into-one-pdf/)的收录与访问。按页统计展示、点击、成功生成和下载事件。不要记录文件名、图片内容和用户输入。
+8. 变现前核对隐私、推广披露和移动端操作空间。广告与联盟入口保持关闭。未来获授权后，优先用与工具明确相关、能与下载按钮区分的链接。不得自点广告或推广链接。联盟收入以平台确认结算为准。
 
 ## 为其他网站配置 Google
 
@@ -46,6 +49,8 @@
 | `tool_use_resize` | 调整尺寸成功并产生可下载结果 |
 | `tool_use_crop` | 裁剪成功并产生可下载结果 |
 | `tool_use_rotate` | 旋转或翻转成功并产生可下载结果 |
+| `tool_use_pdf` | 图片转 PDF 成功并产生可下载结果 |
+| `tool_download_pdf` | 点击下载合并后的 PDF |
 | `tool_download_compress` | 点击下载压缩结果 |
 | `tool_download_convert` | 点击下载转换结果 |
 | `tool_download_resize` | 点击下载调整尺寸后的结果 |

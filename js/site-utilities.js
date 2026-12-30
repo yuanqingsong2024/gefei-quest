@@ -185,6 +185,169 @@
   }
 
   // Keep the full-resolution source separate from the small interactive preview.
+  function imagesToPdf(root, $, used=()=>{}) {
+    const picker=$('file'), list=$('pages'), make=$('process'), size=$('paper');
+    const link=$('download'), preview=$('preview'), error=$('error'), answer=$('answer');
+    const files=[];
+    let version=0, output;
+    function invalidate() {
+      version++;
+      if (output) URL.revokeObjectURL(output);
+      output=null;
+      preview.removeAttribute('src');
+      link.removeAttribute('href');
+      link.hidden=preview.hidden=true;
+      $('stats').textContent=error.textContent='';
+      answer.textContent=files.length ? files.length+' page'+(files.length===1?'':'s')+' ready' : 'Choose images';
+      make.disabled=!files.length;
+      $('clear').hidden=!files.length;
+    }
+    function render() {
+      invalidate();
+      list.replaceChildren();
+      files.forEach((file,index)=>{
+        const row=document.createElement('li'), name=document.createElement('span');
+        name.textContent=(index+1)+'. '+file.name;
+        row.append(name);
+        for (const [title,sign,step] of [['Move up','↑',-1],['Move down','↓',1],['Remove','×',0]]) {
+          const b=document.createElement('button');
+          b.type='button';
+          b.textContent=sign;
+          b.title=title;
+          b.setAttribute('aria-label',title+' page '+(index+1));
+          b.disabled=!files[index+step];
+          b.onclick=()=>{
+            files.splice(index,1);
+            if (step) files.splice(index+step,0,file);
+            render();
+            const next=list.children[Math.min(files.length-1,index+step)];
+            (next?.querySelector('button:enabled') || picker).focus();
+          };
+          row.append(b);
+        }
+        list.append(row);
+      });
+    }
+    picker.onchange=()=>{
+      const added=Array.from(picker.files);
+      picker.value='';
+      if (!added.length) return;
+      invalidate();
+      if (added.some(f=>!['image/jpeg','image/png','image/webp'].includes(f.type) || !f.size)) {
+        error.textContent='Select nonempty JPEG, PNG or WebP files. No pages were added.';
+      } else if (added.length+files.length>12 || [...files,...added].reduce((n,f)=>n+f.size,0)>60000000 ||
+                 added.some(f=>f.size>25000000)) {
+        error.textContent='Use up to 12 images, 25 MB each and 60 MB total. No pages were added.';
+      } else {
+        files.push(...added);
+        render();
+      }
+    };
+    size.onchange=invalidate;
+    $('clear').onclick=()=>{files.length=0;render();picker.focus();};
+    link.onclick=e=>{if (e.isTrusted && output && link.href===output) used('download');};
+
+    // Only ASCII PDF operators and locally encoded JPEG bytes go into the file.
+    // PDF cross-reference offsets are byte positions, including every stream delimiter.
+    function documentBlob(pages,paper) {
+      const parts=[], offsets=[0];
+      let length=0;
+      function push(data) {
+        parts.push(data);
+        length+=typeof data==='string'?data.length:data.size;
+      }
+      function start() {
+        offsets.push(length);
+        push((offsets.length-1)+' 0 obj\n');
+      }
+      push('%PDF-1.4\n');
+      start();
+      push('<< /Type /Catalog /Pages 2 0 R >>\nendobj\n');
+      start();
+      push('<< /Type /Pages /Count '+pages.length+' /Kids ['+pages.map((_,i)=>(3+i*3)+' 0 R').join(' ')+'] >>\nendobj\n');
+      pages.forEach(({w,h,jpeg},i)=>{
+        const id=3+i*3;
+        let [pw,ph]=paper==='letter'?[612,792]:[595.28,841.89];
+        if (w>h) [pw,ph]=[ph,pw];
+        if (paper==='fit') [pw,ph]=[Math.max(1,w*.75),Math.max(1,h*.75)];
+        const edge=paper==='fit'?0:18;
+        const scale=Math.min((pw-2*edge)/w,(ph-2*edge)/h);
+        const dw=w*scale, dh=h*scale;
+        const matrix=[dw,0,0,dh,(pw-dw)/2,(ph-dh)/2].map(n=>n.toFixed(4)).join(' ');
+        const draw='q\n'+matrix+' cm\n/Photo Do\nQ\n';
+        start();
+        push('<< /Type /Page /Parent 2 0 R /MediaBox [0 0 '+pw+' '+ph+'] /Resources << /XObject << /Photo '+(id+2)+' 0 R >> >> /Contents '+(id+1)+' 0 R >>\nendobj\n');
+        start();
+        push('<< /Length '+draw.length+' >>\nstream\n'+draw+'endstream\nendobj\n');
+        start();
+        push('<< /Type /XObject /Subtype /Image /Width '+w+' /Height '+h+' /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length '+jpeg.size+' >>\nstream\n');
+        push(jpeg);
+        push('\nendstream\nendobj\n');
+      });
+      const xref=length;
+      push('xref\n0 '+offsets.length+'\n0000000000 65535 f \n');
+      for (const at of offsets.slice(1)) push(String(at).padStart(10,'0')+' 00000 n \n');
+      push('trailer\n<< /Size '+offsets.length+' /Root 1 0 R >>\nstartxref\n'+xref+'\n%%EOF\n');
+      return new Blob(parts,{type:'application/pdf'});
+    }
+    make.onclick=async()=>{
+      invalidate();
+      if (!files.length) return;
+      make.disabled=true;
+      const token=version, pages=[];
+      let cover;
+      try {
+        for (const file of files) {
+          answer.textContent='Preparing page '+(pages.length+1)+' of '+files.length;
+          const image=new Image(), url=URL.createObjectURL(file), canvas=document.createElement('canvas');
+          try {
+            image.src=url;
+            await image.decode();
+            if (version!==token) return;
+            const ratio=Math.min(1,2480/Math.max(image.naturalWidth,image.naturalHeight));
+            const w=canvas.width=Math.max(1,Math.round(image.naturalWidth*ratio));
+            const h=canvas.height=Math.max(1,Math.round(image.naturalHeight*ratio));
+            const ctx=canvas.getContext('2d');
+            ctx.fillStyle='white';
+            ctx.fillRect(0,0,w,h);
+            ctx.imageSmoothingQuality='high';
+            ctx.drawImage(image,0,0,w,h);
+            const jpeg=await new Promise(resolve=>canvas.toBlob(resolve,'image/jpeg',.9));
+            if (version!==token) return;
+            if (!jpeg?.size || jpeg.type!=='image/jpeg') throw new Error();
+            pages.push({w,h,jpeg});
+            if (!cover) {
+              canvas.width=Math.max(1,Math.round(w*240/Math.max(w,h)));
+              canvas.height=Math.max(1,Math.round(h*240/Math.max(w,h)));
+              ctx.fillStyle='white';
+              ctx.fillRect(0,0,canvas.width,canvas.height);
+              ctx.drawImage(image,0,0,canvas.width,canvas.height);
+              cover=canvas.toDataURL('image/jpeg');
+            }
+          } finally {
+            URL.revokeObjectURL(url);
+            image.removeAttribute('src');
+            canvas.width=canvas.height=0;
+          }
+        }
+        const pdf=documentBlob(pages,size.value);
+        link.href=output=URL.createObjectURL(pdf);
+        preview.src=cover;
+        preview.hidden=link.hidden=false;
+        answer.textContent=pages.length+'-page PDF';
+        $('stats').textContent='First image · PDF size '+pdf.size.toLocaleString('en-US')+' bytes';
+        used();
+      } catch {
+        if (version!==token) return;
+        answer.textContent='No PDF created';
+        error.textContent='Could not process page '+(pages.length+1)+'. Remove it or try a smaller still image.';
+      } finally {
+        if (version===token) make.disabled=false;
+      }
+    };
+    render();
+  }
+
   function editPhoto(root, $, used=()=>{}) {
     const file=$('file'), format=$('format'), run=$('process'), download=$('download');
     const stage=$('stage'), preview=$('preview'), answer=$('answer'), stats=$('stats');
@@ -579,6 +742,24 @@
       runtime:imageTool
     },
     photoTemplate(true), photoTemplate(false),
+    {
+      id:'pdf', name:'图片转 PDF', icon:'file', mark:'PDF', category:'Images', keyword:'JPG to PDF',
+      desc:'多张图片排序、合并为 PDF，在浏览器本地完成',
+      intro:'Combine JPG, PNG and WebP images into one PDF without uploading. Arrange pages, choose a paper size and download your document.',
+      controls:`<label>Add images<input type="file" id="file" multiple accept="image/jpeg,image/png,image/webp"></label>
+        <small>Up to 12 still images · 25 MB each · 60 MB total</small>
+        <ol class="pdf-pages" id="pages" aria-label="Page order"></ol>
+        <button type="button" id="clear" class="quiet" hidden>Clear images</button>
+        <label>Page size<select id="paper"><option value="a4">A4</option><option value="letter">US Letter</option><option value="fit">Fit each image</option></select></label>
+        <small>One image per page. Landscape photos use a landscape page. Transparent areas become white.</small>
+        <button id="process" disabled>Create PDF</button>`,
+      result:'Your document',
+      details:'<img id="preview" alt="First image in the PDF" hidden><p id="stats"></p><a class="save" id="download" download="images.pdf" hidden>Download PDF</a>',
+      guide:'Select one or more JPG, PNG or WebP images. Add more files in another selection if needed.\nUse the arrows to change the order. Choose A4 or US Letter for printing, or Fit each image to remove margins.\nPress Create PDF, download the file and review every page before sharing.',
+      question:'Can I combine multiple pictures into one PDF?',
+      answer:'Yes. Each picture becomes a separate page in the order shown. The PDF contains images, without searchable text. Pages use JPEG compression and a maximum image edge of 2,480 pixels.',
+      runtime:imagesToPdf
+    },
     {
       id:'json', name:'JSON 格式化', desc:'校验、缩进、压缩并下载', icon:'list', mark:'{}', category:'Development',
       keyword:'JSON Formatter',
