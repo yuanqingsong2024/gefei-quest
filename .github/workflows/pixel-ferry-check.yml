@@ -1,0 +1,41 @@
+name: Pixel Ferry checks
+
+on:
+  pull_request:
+    paths:
+      - 'image-tools/**'
+      - 'content/pixel-ferry.json'
+      - 'js/site-*.js'
+      - 'js/tools.js'
+      - 'js/project-tools.js'
+      - 'tools/check-image-site.py'
+      - 'tools/export-pixel-ferry.cjs'
+      - 'tools/site_meta.py'
+      - 'app.html'
+      - 'sw.js'
+      - '.github/workflows/pixel-ferry-check.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: '24'
+      - name: Check reproducible offline export
+        run: node tools/export-pixel-ferry.cjs --check
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - name: Install Playwright and Chromium
+        run: |
+          python -m pip install playwright==1.62.0
+          python -m playwright install --with-deps chromium
+      - name: Exercise real export, desktop and mobile image tools
+        run: python tools/check-image-site.py

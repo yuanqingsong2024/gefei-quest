@@ -527,7 +527,8 @@
           blob = await encode(low);
           if (preset && blob.size > maxBytes) {
             throw new RangeError('Cannot fit ' + width + ' × ' + height + ' px within ' + target.value +
-              ' KB at the minimum quality. Try another format or raise the limit. Dimensions were not reduced.');
+              ' KB at the minimum quality. The smallest tested output was ' + blob.size.toLocaleString('en-US') +
+              ' bytes. Try a limit of at least ' + Math.ceil(blob.size / 1000) + ' KB or another accepted format. Dimensions were not reduced.');
           }
           for (let step=0; blob.size>maxBytes && step<8; step++) {
             const ratio = Math.min(.85, Math.sqrt(maxBytes/blob.size)*.94);

@@ -78,6 +78,8 @@ Sitemap: https://yuanqingsong2024.github.io/gefei-quest/image-tools/sitemap.xml
 
 ## 项目维护
 
+云端无浏览器时可先运行 `node tools/export-pixel-ferry.cjs --check`，检查生成器输出的全部 18 个文件是否与已提交的站点逐字节一致。使用 `node tools/export-pixel-ferry.cjs --out /tmp/pixel-ferry-export` 可导出到尚不存在的目录；不会覆盖现有站点。这不是浏览器验收的替代品，正式发布前仍须运行 `tools/check-image-site.py`。
+
 仓库中 `content/pixel-ferry.json` 只接受 `ga4MeasurementId` 和 `searchConsoleVerification` 两个公开值。留空即关闭。用 `GEFEI_BROWSER_CHANNEL=chrome python3 tools/check-image-site.py --out /private/tmp/pixel-ferry-new` 导出到新的空闲路径。核对导出差异后只更新站点目录，保留自定义内容。修改 JSON 本身不会自动上线。发布后用 `GEFEI_BROWSER_CHANNEL=chrome python3 tools/check-image-site.py --live` 只读验收。
 
 也可以在生成器的项目中展开「流量与搜索」，填写同样的公开标识并重新导出。其他人的同款新项目默认不继承本站的标识。若以后要将 Google 报表同步至私有管理后台，还需另行配置只读报表授权，不能将其放入静态网站。

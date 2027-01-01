@@ -420,7 +420,7 @@
     settings.className='preset-settings';
     body.before(settings);
     settings.append(document.createElement('summary'),body);
-  })([["fit-800",{"preset":"","width":800,"height":"","framing":"fit","format":"image/png","target":""}],["20kb",{"preset":"","width":300,"height":400,"framing":"fit","format":"image/jpeg","target":20}],["50kb",{"preset":"","width":300,"height":400,"framing":"fit","format":"image/jpeg","target":50}],["49kb",{"preset":"","width":300,"height":400,"framing":"fit","format":"image/jpeg","target":49}]]);
+  })([["fit-800",{"preset":"","width":800,"height":"","framing":"fit","format":"image/png","target":""}],["20kb",{"preset":"","width":300,"height":400,"framing":"fit","format":"image/jpeg","target":20}],["19kb",{"preset":"","width":300,"height":400,"framing":"fit","format":"image/jpeg","target":19}],["50kb",{"preset":"","width":300,"height":400,"framing":"fit","format":"image/jpeg","target":50}],["49kb",{"preset":"","width":300,"height":400,"framing":"fit","format":"image/jpeg","target":49}]]);
 (function imageTool(root, $, used=()=>{}) {
     const file = $('file'), format = $('format'), quality = $('quality'), limit = $('limit');
     const run = $('process'), link = $('download'), preview = $('preview');
@@ -536,7 +536,8 @@
           blob = await encode(low);
           if (preset && blob.size > maxBytes) {
             throw new RangeError('Cannot fit ' + width + ' × ' + height + ' px within ' + target.value +
-              ' KB at the minimum quality. Try another format or raise the limit. Dimensions were not reduced.');
+              ' KB at the minimum quality. The smallest tested output was ' + blob.size.toLocaleString('en-US') +
+              ' bytes. Try a limit of at least ' + Math.ceil(blob.size / 1000) + ' KB or another accepted format. Dimensions were not reduced.');
           }
           for (let step=0; blob.size>maxBytes && step<8; step++) {
             const ratio = Math.min(.85, Math.sqrt(maxBytes/blob.size)*.94);
