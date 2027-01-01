@@ -251,7 +251,7 @@ def verify_presets(browser, source, base):
         'a4': ('pdf', {'paper':'a4'}),
         'letter': ('pdf', {'paper':'letter'}),
     }
-    for kb in ('20','50','49'):
+    for kb in ('20','19','50','49'):
         examples[kb+'kb']=('resize',{'width':'300','height':'400','preset':'','format':'image/jpeg','target':kb})
     with browser.new_context(viewport={'width':390,'height':844}) as ctx:
         p=ctx.new_page()
@@ -283,6 +283,11 @@ def verify_presets(browser, source, base):
                     if key!='fit-800':
                         data=dl.value.path().read_bytes()
                         assert data.startswith(bytes.fromhex('ffd8')) and len(data)<=int(fields['target'])*1000
+                        if key=='19kb':
+                            assert 0<len(data)<20000
+                            assert p.evaluate(
+                                "async enc=>{const img=new Image();img.src='data:image/jpeg;base64,'+enc;await img.decode();return [img.naturalWidth,img.naturalHeight]}",
+                                base64.b64encode(data).decode('ascii'))==[300,400]
                     p.click('.preset-settings summary')
                     p.click('[data-kb="100"]')
                     expect(p.locator('#download')).to_be_hidden()
@@ -604,6 +609,8 @@ def verify(browser, base, source, shots):
                     p.click('#process')
                     expect(p.locator('#download')).to_be_hidden()
                     expect(p.locator('#error')).to_contain_text('Dimensions were not reduced')
+                    expect(p.locator('#error')).to_contain_text('The smallest tested output was')
+                    expect(p.locator('#error')).to_contain_text('Try a limit of at least')
                     p.fill('#target','')
                     p.select_option('#format','image/png')
                     p.fill('#width','160')

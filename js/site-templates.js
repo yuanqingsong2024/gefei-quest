@@ -764,10 +764,10 @@
     },
     {
       tool:'resize', path:'resize-image-to-20kb-or-50kb/', alsoFor:'compress', title:'How to resize an image to 20 KB or 50 KB',
-      presets:[20,50,49].map(target=>[target+'kb',target===49?'Under 50 KB':target+' KB',
+      presets:[20,19,50,49].map(target=>[target+'kb',target===19?'Under 20 KB':target===49?'Under 50 KB':target+' KB',
         {preset:'',width:300,height:400,framing:'fit',format:'image/jpeg',target}]),
       desc:'Meet a file size limit and a pixel requirement in one export. Resize a photo to 20 KB or 50 KB, verify the bytes and keep the requested dimensions.',
-      example:'Open the resizer with a 300 × 400 px JPEG preset. Choose a limit below. “Under 50 KB” uses 49 KB for a strict limit.',
+      example:'Open the resizer with a 300 × 400 px JPEG preset. The target is a maximum, not an exact size. Choose “Under 20 KB” (19 KB) or “Under 50 KB” (49 KB) for strict limits.',
       steps:[
         ['Read the form before you crop','Check the exact width, height, allowed formats and whether the file must also exceed a minimum size. A 20 KB limit allows 20,000 bytes. If the form says less than 20 KB, enter 19. These examples are not official document specifications.'],
         ['Set the pixels once','Start with your original photo. Enter 300 for width and 400 for height if the form requests those dimensions. Choose Fit to keep the whole subject with padding, or Fill to crop the center. If only width is required, clear the height field.'],
